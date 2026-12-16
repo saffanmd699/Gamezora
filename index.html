@@ -1,22 +1,35 @@
 
-<div id="authForms">
-  <h3>Email Login / Register</h3>
-  <input id="email" type="email" placeholder="Email address">
-  <input id="password" type="password" placeholder="Password">
-  <button id="loginBtn" class="primary-btn">Login with Email</button>
-  <button id="registerBtn" class="secondary-btn">Create Email Account</button>
-  <button id="resetBtn" class="text-btn">Forgot Password?</button>
-
-  <hr style="margin:22px 0;border-color:#34415d;">
-
-  <h3>Phone Login / Register</h3>
-  <input id="phoneNumber" type="tel" placeholder="+8801XXXXXXXXX">
-  <button id="sendOtpBtn" class="primary-btn">Send OTP</button>
-
-  <div id="otpSection" hidden>
-    <input id="otpCode" type="text" inputmode="numeric" placeholder="Enter 6-digit OTP">
-    <button id="verifyOtpBtn" class="secondary-btn">Verify OTP</button>
+<div id="authForms" class="auth-card">
+  <div class="auth-brand">
+    <div class="rainbow-ring">
+      <div class="ring-core">G</div>
+    </div>
+    <h2>Game<span>Zora</span></h2>
+    <p>PLAY • EXPLORE • ENJOY</p>
   </div>
 
-  <div id="recaptcha-container"></div>
+  <div class="auth-tabs">
+    <button type="button" class="auth-tab active" data-auth-tab="email">✉ Email</button>
+    <button type="button" class="auth-tab" data-auth-tab="phone">▣ Phone Number</button>
+  </div>
+
+  <div id="emailPanel" class="auth-panel">
+    <input id="email" type="email" placeholder="Enter your email address">
+    <input id="password" type="password" placeholder="Enter your password">
+    <button id="loginBtn" class="primary-btn auth-submit">🚀 Login</button>
+    <button id="registerBtn" class="secondary-btn">Create Account</button>
+    <button id="resetBtn" class="text-btn">Forgot Password?</button>
+  </div>
+
+  <div id="phonePanel" class="auth-panel" hidden>
+    <input id="phoneNumber" type="tel" placeholder="+8801XXXXXXXXX">
+    <div id="recaptcha-container"></div>
+    <button id="sendOtpBtn" class="primary-btn auth-submit">Send OTP</button>
+    <div id="otpSection" hidden>
+      <input id="otpCode" type="text" inputmode="numeric" placeholder="Enter 6-digit OTP">
+      <button id="verifyOtpBtn" class="secondary-btn">Verify OTP</button>
+    </div>
+  </div>
+
+  <p class="auth-footer">✨ Join the GameZora Community ✨</p>
 </div>
