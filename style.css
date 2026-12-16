@@ -383,3 +383,33 @@ footer small {
 }
 
 
+/* Full screen width auth layout */
+
+.account {
+  width: 100%;
+  max-width: 100%;
+  margin: 20px 0;
+  padding: 0;
+}
+
+.auth-card {
+  width: calc(100% - 16px);
+  max-width: 100%;
+  margin: 15px 8px;
+  padding: 28px 18px;
+  border-radius: 20px;
+}
+
+@media (max-width: 600px) {
+  .account {
+    width: 100%;
+    margin: 10px 0;
+  }
+
+  .auth-card {
+    width: calc(100% - 12px);
+    margin: 10px 6px;
+    padding: 25px 16px;
+  }
+}
+
