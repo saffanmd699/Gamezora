@@ -210,3 +210,176 @@ footer small {
     padding: 35px 5%;
   }
 }
+
+
+
+/* ===== GAMEZORA PREMIUM AUTH DESIGN ===== */
+
+.auth-card {
+  position: relative;
+  max-width: 430px;
+  margin: 45px auto;
+  padding: 30px 24px;
+  text-align: center;
+  overflow: hidden;
+  border-radius: 25px;
+  background: linear-gradient(145deg, #151d38, #090f20);
+  border: 1px solid rgba(139, 92, 246, 0.45);
+  box-shadow: 0 15px 55px rgba(0, 0, 0, 0.55),
+              0 0 30px rgba(124, 58, 237, 0.16);
+}
+
+.auth-brand {
+  margin-bottom: 25px;
+}
+
+.rainbow-ring {
+  width: 112px;
+  height: 112px;
+  margin: 0 auto 15px;
+  padding: 5px;
+  border-radius: 50%;
+  background: conic-gradient(
+    #ff1744, #ff9100, #ffee00,
+    #00e676, #00e5ff, #2979ff,
+    #d500f9, #ff1744
+  );
+  box-shadow: 0 0 15px #9b5cff,
+              0 0 35px rgba(0, 229, 255, 0.4);
+  animation: rainbowGlow 4s linear infinite;
+}
+
+.ring-core {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #0b1023;
+  color: #ffffff;
+  font-size: 48px;
+  font-weight: 900;
+  text-shadow: 0 0 15px #a855f7;
+}
+
+@keyframes rainbowGlow {
+  0% { filter: hue-rotate(0deg); }
+  100% { filter: hue-rotate(360deg); }
+}
+
+.auth-brand h2 {
+  color: white;
+  font-size: 29px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.auth-brand h2 span {
+  background: linear-gradient(90deg, #00e5ff, #a855f7, #ff4ecd);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.auth-brand p {
+  color: #9da9c7;
+  font-size: 11px;
+  letter-spacing: 3px;
+  margin-top: 5px;
+}
+
+.auth-tabs {
+  display: flex;
+  gap: 10px;
+  padding: 5px;
+  margin: 20px 0;
+  border-radius: 13px;
+  background: #080d1b;
+  border: 1px solid #303c5c;
+}
+
+.auth-tab {
+  flex: 1;
+  padding: 13px 5px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  color: #aab4ca;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.auth-tab.active {
+  color: white;
+  background: linear-gradient(110deg, #7c3aed, #2563eb);
+  box-shadow: 0 0 18px rgba(124, 58, 237, 0.45);
+}
+
+.auth-panel input {
+  display: block;
+  width: 100%;
+  padding: 15px;
+  margin: 13px 0;
+  color: white;
+  background: #080d1b;
+  border: 1px solid #34415d;
+  border-radius: 11px;
+  outline: none;
+  font-size: 15px;
+}
+
+.auth-panel input:focus {
+  border-color: #a855f7;
+  box-shadow: 0 0 12px rgba(168, 85, 247, 0.25);
+}
+
+.auth-panel .primary-btn,
+.auth-panel .secondary-btn {
+  width: 100%;
+  margin: 9px 0;
+  padding: 15px;
+  border-radius: 11px;
+  font-size: 15px;
+}
+
+.auth-panel .primary-btn {
+  background: linear-gradient(100deg, #7c3aed, #2563eb, #db2777);
+  box-shadow: 0 5px 22px rgba(124, 58, 237, 0.35);
+}
+
+.auth-panel .secondary-btn {
+  background: linear-gradient(100deg, #1e3a8a, #6d28d9);
+}
+
+.auth-panel .text-btn {
+  color: #c4a5ff;
+  cursor: pointer;
+}
+
+.auth-footer {
+  margin-top: 22px;
+  color: #b9a5ff;
+  font-size: 13px;
+}
+
+#recaptcha-container {
+  margin: 12px 0;
+  display: flex;
+  justify-content: center;
+}
+
+@media (max-width: 600px) {
+  .auth-card {
+    margin: 30px 5%;
+    padding: 25px 18px;
+  }
+
+  .rainbow-ring {
+    width: 100px;
+    height: 100px;
+  }
+}
+
+
