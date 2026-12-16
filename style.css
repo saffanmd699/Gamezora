@@ -412,4 +412,23 @@ footer small {
     padding: 25px 16px;
   }
 }
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  overflow-x: hidden;
+}
 
+.account {
+  width: 100%;
+  margin-left: 0;
+  margin-right: 0;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 100%;
+  margin-left: 0;
+  margin-right: 0;
+  box-sizing: border-box;
+}
