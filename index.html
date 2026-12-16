@@ -1,35 +1,133 @@
 
-<div id="authForms" class="auth-card">
-  <div class="auth-brand">
-    <div class="rainbow-ring">
-      <div class="ring-core">G</div>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d1b">
+  <title>GameZora - Play Explore Enjoy</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a href="#" class="logo">Game<span>Zora</span></a>
+  <button class="menu-btn" type="button">☰</button>
+</header>
+
+<section class="hero">
+  <div class="hero-tag">WELCOME TO GAMEZORA</div>
+  <h1>PLAY <span>YOUR</span><br>OWN WORLD</h1>
+  <p>Discover exciting games, challenge yourself and enjoy every moment.</p>
+</section>
+
+<main>
+  <section class="account">
+
+    <div id="authForms" class="auth-card">
+      <div class="auth-brand">
+        <div class="rainbow-ring">
+          <div class="ring-core">G</div>
+        </div>
+        <h2>Game<span>Zora</span></h2>
+        <p>PLAY • EXPLORE • ENJOY</p>
+      </div>
+
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab active" data-auth-tab="email">✉ Email</button>
+        <button type="button" class="auth-tab" data-auth-tab="phone">▣ Phone Number</button>
+      </div>
+
+      <div id="emailPanel" class="auth-panel">
+        <input id="email" type="email" placeholder="Enter your email address">
+        <input id="password" type="password" placeholder="Enter your password">
+        <button id="loginBtn" class="primary-btn auth-submit">🚀 Login</button>
+        <button id="registerBtn" class="secondary-btn">Create Account</button>
+        <button id="resetBtn" class="text-btn">Forgot Password?</button>
+      </div>
+
+      <div id="phonePanel" class="auth-panel" hidden>
+        <input id="phoneNumber" type="tel" placeholder="+8801XXXXXXXXX">
+        <div id="recaptcha-container"></div>
+        <button id="sendOtpBtn" class="primary-btn auth-submit">Send OTP</button>
+        <div id="otpSection" hidden>
+          <input id="otpCode" type="text" inputmode="numeric" placeholder="Enter 6-digit OTP">
+          <button id="verifyOtpBtn" class="secondary-btn">Verify OTP</button>
+        </div>
+      </div>
+
+      <p id="authMessage" class="auth-footer"></p>
+      <p class="auth-footer">✨ Join the GameZora Community ✨</p>
     </div>
-    <h2>Game<span>Zora</span></h2>
-    <p>PLAY • EXPLORE • ENJOY</p>
-  </div>
 
-  <div class="auth-tabs">
-    <button type="button" class="auth-tab active" data-auth-tab="email">✉ Email</button>
-    <button type="button" class="auth-tab" data-auth-tab="phone">▣ Phone Number</button>
-  </div>
-
-  <div id="emailPanel" class="auth-panel">
-    <input id="email" type="email" placeholder="Enter your email address">
-    <input id="password" type="password" placeholder="Enter your password">
-    <button id="loginBtn" class="primary-btn auth-submit">🚀 Login</button>
-    <button id="registerBtn" class="secondary-btn">Create Account</button>
-    <button id="resetBtn" class="text-btn">Forgot Password?</button>
-  </div>
-
-  <div id="phonePanel" class="auth-panel" hidden>
-    <input id="phoneNumber" type="tel" placeholder="+8801XXXXXXXXX">
-    <div id="recaptcha-container"></div>
-    <button id="sendOtpBtn" class="primary-btn auth-submit">Send OTP</button>
-    <div id="otpSection" hidden>
-      <input id="otpCode" type="text" inputmode="numeric" placeholder="Enter 6-digit OTP">
-      <button id="verifyOtpBtn" class="secondary-btn">Verify OTP</button>
+    <div id="userPanel" hidden>
+      <h2>Welcome to GameZora!</h2>
+      <p id="userEmail"></p>
+      <button id="logoutBtn" class="secondary-btn">Logout</button>
     </div>
-  </div>
 
-  <p class="auth-footer">✨ Join the GameZora Community ✨</p>
-</div>
+  </section>
+
+  <section class="games-section">
+    <div class="section-heading">
+      <span>DISCOVER YOUR FUN</span>
+      <h2>Popular Games</h2>
+    </div>
+
+    <div class="game-grid">
+
+      <div class="game-card">
+        <div class="game-icon">🎨</div>
+        <h3>Color Challenge</h3>
+        <p>Test your color guessing skills.</p>
+        <button class="play-btn" data-game="color">Play Now</button>
+      </div>
+
+      <div class="game-card">
+        <div class="game-icon">🎡</div>
+        <h3>Lucky Spin</h3>
+        <p>Spin the wheel and discover surprises.</p>
+        <button class="play-btn" data-game="spin">Play Now</button>
+      </div>
+
+      <div class="game-card">
+        <div class="game-icon">🚀</div>
+        <h3>Rocket Arcade</h3>
+        <p>Test your timing skills.</p>
+        <button class="play-btn" data-game="rocket">Play Now</button>
+      </div>
+
+      <div class="game-card">
+        <div class="game-icon">🔢</div>
+        <h3>Number Master</h3>
+        <p>Guess the secret number.</p>
+        <button class="play-btn" data-game="number">Play Now</button>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="gameArea" class="game-area" hidden>
+    <h2 id="gameTitle"></h2>
+    <p id="gameDescription"></p>
+    <div id="gameContent"></div>
+    <button id="closeGame" class="secondary-btn">Close Game</button>
+  </section>
+</main>
+
+<footer>
+  <h3>GameZora</h3>
+  <p>PLAY • EXPLORE • ENJOY</p>
+  <small>Entertainment only. No cash betting or cash prizes.</small>
+</footer>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+<script src="firebase.js"></script>
+<script src="auth.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
