@@ -1,106 +1,22 @@
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#080d1b">
-  <title>GameZora - Premium Gaming</title>
-  <meta name="description" content="Welcome to GameZora, your premium destination for free online entertainment games.">
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
+<div id="authForms">
+  <h3>Email Login / Register</h3>
+  <input id="email" type="email" placeholder="Email address">
+  <input id="password" type="password" placeholder="Password">
+  <button id="loginBtn" class="primary-btn">Login with Email</button>
+  <button id="registerBtn" class="secondary-btn">Create Email Account</button>
+  <button id="resetBtn" class="text-btn">Forgot Password?</button>
 
-  <header class="topbar">
-    <a class="logo" href="#">GAME<span>ZORA</span></a>
-    <button id="menuBtn" class="menu-btn" aria-label="Menu">☰</button>
-  </header>
+  <hr style="margin:22px 0;border-color:#34415d;">
 
-  <main>
-    <section class="hero">
-      <div class="hero-tag">WELCOME TO GAMEZORA</div>
-      <h1>PLAY. ENJOY.<br><span>LEVEL UP.</span></h1>
-      <p>Your gaming world starts here. Explore exciting free games and enjoy the experience.</p>
-      <a href="#games" class="primary-btn">Explore Games</a>
-    </section>
+  <h3>Phone Login / Register</h3>
+  <input id="phoneNumber" type="tel" placeholder="+8801XXXXXXXXX">
+  <button id="sendOtpBtn" class="primary-btn">Send OTP</button>
 
-    <section class="account">
-      <h2>Your Account</h2>
-      <p>Sign in or create your GameZora account.</p>
+  <div id="otpSection" hidden>
+    <input id="otpCode" type="text" inputmode="numeric" placeholder="Enter 6-digit OTP">
+    <button id="verifyOtpBtn" class="secondary-btn">Verify OTP</button>
+  </div>
 
-      <div id="authForms">
-        <input id="email" type="email" placeholder="Email address">
-        <input id="password" type="password" placeholder="Password">
-        <button id="loginBtn" class="primary-btn">Login</button>
-        <button id="registerBtn" class="secondary-btn">Create Account</button>
-        <button id="resetBtn" class="text-btn">Forgot Password?</button>
-      </div>
-
-      <div id="userPanel" hidden>
-        <p id="userEmail"></p>
-        <button id="logoutBtn" class="secondary-btn">Logout</button>
-      </div>
-
-      <p id="authMessage" role="status"></p>
-    </section>
-
-    <section id="games" class="games-section">
-      <div class="section-heading">
-        <span>DISCOVER</span>
-        <h2>Featured Games</h2>
-      </div>
-
-      <div class="game-grid">
-        <article class="game-card">
-          <div class="game-icon">🎯</div>
-          <h3>Color Challenge</h3>
-          <p>Test your color skills.</p>
-          <button class="play-btn" data-game="color">Play Now</button>
-        </article>
-
-        <article class="game-card">
-          <div class="game-icon">🎡</div>
-          <h3>Lucky Spin</h3>
-          <p>Enjoy a fun spinning challenge.</p>
-          <button class="play-btn" data-game="spin">Play Now</button>
-        </article>
-
-        <article class="game-card">
-          <div class="game-icon">🚀</div>
-          <h3>Rocket Arcade</h3>
-          <p>Enjoy an exciting timing game.</p>
-          <button class="play-btn" data-game="rocket">Play Now</button>
-        </article>
-
-        <article class="game-card">
-          <div class="game-icon">🔢</div>
-          <h3>Number Master</h3>
-          <p>Challenge your number skills.</p>
-          <button class="play-btn" data-game="number">Play Now</button>
-        </article>
-      </div>
-    </section>
-
-    <section id="gameArea" class="game-area" hidden>
-      <h2 id="gameTitle">Game</h2>
-      <p id="gameDescription"></p>
-      <div id="gameContent"></div>
-      <button id="closeGame" class="secondary-btn">Close Game</button>
-    </section>
-  </main>
-
-  <footer>
-    <a class="logo" href="#">GAME<span>ZORA</span></a>
-    <p>© 2026 GameZora. All rights reserved.</p>
-    <small>Free entertainment games. No real-money betting or cash prizes.</small>
-  </footer>
-
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-  <script src="firebase.js"></script>
-  <script src="auth.js"></script>
-  <script src="script.js"></script>
-
-</body>
-</html>
+  <div id="recaptcha-container"></div>
+</div>
