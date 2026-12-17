@@ -953,3 +953,31 @@ footer small {
     padding: 18px 12px;
   }
 }
+html,
+body {
+  width: 100%;
+  min-width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  touch-action: pan-y;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+@media (max-width: 650px) {
+  .showcase,
+  .hero,
+  .auth-card,
+  .feature-list,
+  .games-grid,
+  .container,
+  main {
+    width: 100%;
+    max-width: 100%;
+    margin-left: 0;
+    margin-right: 0;
+  }
+}
