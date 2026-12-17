@@ -1017,3 +1017,46 @@ footer small {
     font-size: 14px;
   }
 }
+
+
+/* Premium 10 Color Rainbow Glow */
+.welcome-title {
+  background: linear-gradient(
+    90deg,
+    #ff1744,
+    #ff9100,
+    #ffee00,
+    #39ff14,
+    #00e5ff,
+    #2979ff,
+    #7c4dff,
+    #e040fb,
+    #ff4081,
+    #ffffff,
+    #ff1744
+  );
+  background-size: 300% auto;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: welcomeRainbow 5s linear infinite,
+             welcomeGlow 2s ease-in-out infinite alternate;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+}
+
+@keyframes welcomeRainbow {
+  to {
+    background-position: 300% center;
+  }
+}
+
+@keyframes welcomeGlow {
+  from {
+    filter: drop-shadow(0 0 3px #00e5ff);
+  }
+  to {
+    filter: drop-shadow(0 0 12px #ff40ff);
+  }
+}
+
