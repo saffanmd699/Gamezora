@@ -92,6 +92,37 @@
   transition: none !important;
   background-position: center !important;
 }
+
+  /* GAMEZORA PREMIUM GAME ICON */
+
+.gz-game-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  margin-top: 10px;
+  border: 2px solid transparent;
+  border-radius: 50%;
+  background:
+    linear-gradient(#100b32, #100b32) padding-box,
+    linear-gradient(135deg,
+      #ff1744, #ff9100, #ffee00,
+      #00e5ff, #2979ff, #e040fb
+    ) border-box;
+  font-size: 25px;
+  box-shadow: 0 0 12px #00e5ff44;
+  animation: gameIconFloat 2.5s ease-in-out infinite;
+}
+
+@keyframes gameIconFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
    </style>
 </head>
 
@@ -135,6 +166,8 @@
       <p>
         Discover exciting games, challenge<br>
         yourself and enjoy every moment.
+     <span class="gz-game-icon">🎮</span>
+      
       </p>
 
       <div class="controller-art">🎮</div>
