@@ -7,53 +7,22 @@
   <meta name="mobile-web-app-capable" content="yes">
   <title>GameZora - Play Explore Enjoy</title>
   <link rel="stylesheet" href="style.css">
+<style>
+  /* ===== GAMEZORA PREMIUM WELCOME BOX ===== */
 
-  <style>
-    /* ===== PREMIUM RAINBOW WELCOME BADGE ===== */
+  .welcome-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 11px 20px;
+    margin-bottom: 18px;
 
-    .welcome-badge {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-      isolation: isolate;
-      padding: 11px 20px;
-      margin-bottom: 18px;
-      border: 2px solid transparent;
-      border-radius: 50px;
+    border: 2px solid transparent;
+    border-radius: 12px;
 
-      background:
-        linear-gradient(#100b32, #100b32) padding-box,
-        linear-gradient(
-          90deg,
-          #ff1744,
-          #ff9100,
-          #ffee00,
-          #39ff14,
-          #00e5ff,
-          #2979ff,
-          #7c4dff,
-          #e040fb,
-          #ff4081,
-          #ffffff,
-          #ff1744
-        ) border-box;
-
-      background-size: auto, 300% 100%;
-      animation:
-        welcomeBorder 5s linear infinite,
-        welcomeGlow 2s ease-in-out infinite alternate;
-
-      font-size: 17px;
-      font-weight: 900;
-      letter-spacing: 1.5px;
-      white-space: nowrap;
-    }
-
-    /* Rainbow text */
-    .welcome-text {
-      display: inline-block;
-      background: linear-gradient(
+    background:
+      linear-gradient(#100b32, #100b32) padding-box,
+      linear-gradient(
         90deg,
         #ff1744,
         #ff9100,
@@ -66,77 +35,39 @@
         #ff4081,
         #ffffff,
         #ff1744
-      );
+      ) border-box;
 
-      background-size: 300% auto;
-      background-clip: text;
-      -webkit-background-clip: text;
-      color: transparent;
-      -webkit-text-fill-color: transparent;
-      animation: welcomeTextRainbow 5s linear infinite;
+    background-size: auto, 300% 100%;
+    animation: welcomeBorder 7s linear infinite;
+
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 900;
+    letter-spacing: 1.3px;
+    white-space: nowrap;
+  }
+
+  .welcome-text {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    background: none !important;
+    text-shadow: none !important;
+    animation: none !important;
+  }
+
+  @keyframes welcomeBorder {
+    to {
+      background-position: 0, 300% center;
     }
+  }
 
-    /* Outer moving glow */
-    .welcome-badge::after {
-      content: "";
-      position: absolute;
-      inset: -6px;
-      z-index: -1;
-      border-radius: 50px;
-
-      background: linear-gradient(
-        90deg,
-        #ff1744,
-        #ff9100,
-        #ffee00,
-        #39ff14,
-        #00e5ff,
-        #2979ff,
-        #7c4dff,
-        #e040fb,
-        #ff4081
-      );
-
-      background-size: 300% 100%;
-      filter: blur(12px);
-      opacity: 0.65;
-      animation: welcomeBorder 5s linear infinite;
+  @media (max-width: 480px) {
+    .welcome-badge {
+      padding: 9px 13px;
+      font-size: 12px;
     }
-
-    @keyframes welcomeBorder {
-      to {
-        background-position: 300% center;
-      }
-    }
-
-    @keyframes welcomeTextRainbow {
-      to {
-        background-position: 300% center;
-      }
-    }
-
-    @keyframes welcomeGlow {
-      from {
-        box-shadow:
-          0 0 8px #00e5ff,
-          inset 0 0 8px #7c4dff55;
-      }
-      to {
-        box-shadow:
-          0 0 22px #e040fb,
-          0 0 35px #00e5ff55,
-          inset 0 0 14px #00e5ff66;
-      }
-    }
-
-    @media (max-width: 480px) {
-      .welcome-badge {
-        padding: 9px 14px;
-        font-size: 13px;
-        letter-spacing: 1px;
-      }
-    }
-  </style>
+  }
+</style>
 </head>
 
 <body>
