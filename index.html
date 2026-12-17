@@ -40,10 +40,8 @@
         OWN <span>WORLD</span>
       </h1>
 
-      <p>
-        Discover exciting games, challenge<br>
-        yourself and enjoy every moment.
-      </p>
+      <p>Discover exciting games, challenge<br>
+      yourself and enjoy every moment.</p>
 
       <div class="controller-art">🎮</div>
       <div class="coin coin-one">🪙</div>
@@ -68,20 +66,37 @@
         </button>
       </div>
 
-      <div class="auth-form">
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab active" data-auth-tab="email">
+          ✉ Gmail
+        </button>
+        <button type="button" class="auth-tab" data-auth-tab="phone">
+          ☎ Phone Number
+        </button>
+      </div>
+
+      <!-- EMAIL LOGIN / REGISTER -->
+      <div class="auth-form" id="emailPanel">
+
         <div class="input-wrap">
           <span>✉</span>
-          <input id="email" type="email" placeholder="Email Address" autocomplete="email">
+          <input id="email" type="email"
+            placeholder="Email Address"
+            autocomplete="email">
         </div>
 
         <div class="input-wrap">
           <span>🔒</span>
-          <input id="password" type="password" placeholder="Password" autocomplete="current-password">
+          <input id="password" type="password"
+            placeholder="Password"
+            autocomplete="current-password">
         </div>
 
         <div class="input-wrap confirm-password" id="confirmWrap" hidden>
           <span>🔒</span>
-          <input id="confirmPassword" type="password" placeholder="Confirm Password">
+          <input id="confirmPassword" type="password"
+            placeholder="Confirm Password"
+            autocomplete="new-password">
         </div>
 
         <button id="loginBtn" class="main-submit" type="button">
@@ -95,6 +110,40 @@
         <button id="resetBtn" class="forgot-btn" type="button">
           Forgot Password?
         </button>
+      </div>
+
+      <!-- PHONE OTP LOGIN -->
+      <div class="auth-form" id="phonePanel" hidden>
+
+        <div class="input-wrap">
+          <span>☎</span>
+          <input id="phoneNumber" type="tel"
+            placeholder="+8801XXXXXXXXX"
+            autocomplete="tel">
+        </div>
+
+        <div id="recaptcha-container"></div>
+
+        <button id="sendOtpBtn" class="main-submit" type="button">
+          📩 Send OTP
+        </button>
+
+        <div id="otpSection" hidden>
+
+          <div class="input-wrap">
+            <span>🔐</span>
+            <input id="otpCode" type="text"
+              inputmode="numeric"
+              maxlength="6"
+              placeholder="Enter 6-digit OTP"
+              autocomplete="one-time-code">
+          </div>
+
+          <button id="verifyOtpBtn" class="main-submit" type="button">
+            ✓ Verify OTP
+          </button>
+
+        </div>
       </div>
 
       <p id="authMessage" class="auth-message"></p>
@@ -139,7 +188,7 @@
         <div class="game-icon">🎨</div>
         <div class="game-info">
           <h3>Color Challenge</h3>
-          <p>Test your color guessing skills.</p>
+          <p>Period-based color and big-small demo game.</p>
           <button class="play-btn" data-game="color">▶ Play Now</button>
         </div>
       </article>
@@ -184,7 +233,9 @@
     <h2 id="gameTitle"></h2>
     <p id="gameDescription"></p>
     <div id="gameContent"></div>
-    <button id="closeGame" class="secondary-btn" type="button">Close Game</button>
+    <button id="closeGame" class="secondary-btn" type="button">
+      Close Game
+    </button>
   </section>
 
 </main>
