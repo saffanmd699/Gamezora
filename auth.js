@@ -1,76 +1,110 @@
 
-async function registerUser() {
-  const email = document.getElementById("email").value.trim();
-  const password = document.getElementById("password").value;
-  const message = document.getElementById("authMessage");
+/* =====================================
+   GAMEZORA - FIREBASE AUTHENTICATION
+===================================== */
 
-  if (!email || !password) {
-    message.textContent = "Please enter email and password.";
-    return;
-  }
-
-  if (password.length < 6) {
-    message.textContent = "Password must be at least 6 characters.";
-    return;
-  }
+// CREATE NEW ACCOUNT
+async function registerUser(email, password) {
+  email = email.trim().toLowerCase();
 
   try {
-    message.textContent = "Creating your account...";
-
-    const result = await auth.createUserWithEmailAndPassword(
+    const credential = await auth.createUserWithEmailAndPassword(
       email,
       password
     );
 
-    await db.collection("Users").doc(result.user.uid).set({
-      email: result.user.email,
-      name: "",
-      createdAt: firebase.firestore.FieldValue.serverTimestamp()
-    });
+    const user = credential.user;
 
-    message.textContent = "Account created successfully!";
+    // Save user information in Firestore
+    await db.collection("Users").doc(user.uid).set({
+      uid: user.uid,
+      email: email,
+      name: email.split("@")[0],
+      emailVerified: false,
+      createdAt: firebase.firestore.FieldValue.serverTimestamp()
+    }, { merge: true });
+
+    // Send verification email
+    await user.sendEmailVerification();
+
+    // Sign out until email is verified
+    await auth.signOut();
+
+    return true;
+
   } catch (error) {
-    message.textContent = error.message;
+    console.error("Registration error:", error);
+    throw error;
   }
 }
 
-async function loginUser() {
-  const email = document.getElementById("email").value.trim();
-  const password = document.getElementById("password").value;
-  const message = document.getElementById("authMessage");
+
+// LOGIN WITH EMAIL AND PASSWORD
+async function loginUser(email, password) {
+  email = email.trim().toLowerCase();
 
   try {
-    message.textContent = "Logging in...";
+    const credential = await auth.signInWithEmailAndPassword(
+      email,
+      password
+    );
 
-    await auth.signInWithEmailAndPassword(email, password);
+    const user = credential.user;
 
-    message.textContent = "Login successful!";
+    // Refresh verification status
+    await user.reload();
+
+    if (!auth.currentUser.emailVerified) {
+      await auth.signOut();
+
+      throw new Error(
+        "আপনার Email এখনো Verify হয়নি। Email inbox থেকে verification করুন।"
+      );
+    }
+
+    // Update verified status in Firestore
+    await db.collection("Users").doc(user.uid).set({
+      email: email,
+      emailVerified: true,
+      lastLogin: firebase.firestore.FieldValue.serverTimestamp()
+    }, { merge: true });
+
+    return true;
+
   } catch (error) {
-    message.textContent = error.message;
+    console.error("Login error:", error);
+    throw error;
   }
 }
 
-async function resetPassword() {
-  const email = document.getElementById("email").value.trim();
-  const message = document.getElementById("authMessage");
+
+// FORGOT PASSWORD
+async function resetPassword(email) {
+  email = email.trim().toLowerCase();
 
   if (!email) {
-    message.textContent = "Enter your email address first.";
-    return;
+    throw new Error("আপনার Email address লিখুন।");
   }
 
   try {
     await auth.sendPasswordResetEmail(email);
-    message.textContent = "Password reset link sent to your email.";
+    return true;
+
   } catch (error) {
-    message.textContent = error.message;
+    console.error("Password reset error:", error);
+    throw error;
   }
 }
 
+
+// LOGOUT
 async function logoutUser() {
   try {
     await auth.signOut();
+    return true;
+
   } catch (error) {
-    document.getElementById("authMessage").textContent = error.message;
+    console.error("Logout error:", error);
+    throw error;
   }
 }
