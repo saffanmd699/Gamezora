@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,153 +8,103 @@
   <meta name="mobile-web-app-capable" content="yes">
   <title>GameZora - Play Explore Enjoy</title>
   <link rel="stylesheet" href="style.css">
-<style>
 
-/* GAMEZORA PREMIUM WELCOME BADGE */
+  <style>
+    /* GAMEZORA PREMIUM WELCOME BADGE */
 
-.welcome-badge {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 10px 18px;
-  margin-bottom: 18px;
-  border: 2px solid transparent;
-  border-radius: 12px;
+    .welcome-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 18px;
+      margin-bottom: 18px;
+      border: 2px solid transparent;
+      border-radius: 12px;
+      background:
+        linear-gradient(#100b32, #100b32) padding-box,
+        linear-gradient(120deg,
+          #ff1744,
+          #ff9100,
+          #ffee00,
+          #00e5ff,
+          #2979ff,
+          #e040fb,
+          #00e676,
+          #ff4081,
+          #7c4dff,
+          #ffffff
+        ) border-box;
+      box-shadow: none;
+    }
 
-  background:
-    linear-gradient(#100b32, #100b32) padding-box,
-    linear-gradient(120deg,
-      #ff1744,
-      #ff9100,
-      #ffee00,
-      #00e5ff,
-      #2979ff,
-      #e040fb
-    ) border-box;
+    /* WELCOME TEXT */
 
-  box-shadow: 0 0 12px #7c4dff22;
-}
+    .welcome-text {
+      color: #ffffff !important;
+      -webkit-text-fill-color: #ffffff !important;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 1.2px;
+      text-shadow: none !important;
+    }
 
-.welcome-text {
-  color: #ffffff !important;
-  -webkit-text-fill-color: #ffffff !important;
-  font-size: 14px;
-  font-weight: 800;
-  letter-spacing: 1.2px;
-  text-shadow: none !important;
-}
+    /* PREMIUM G LOGO */
 
-.gz-mark {
-  width: 38px;
-  height: 38px;
-  min-width: 38px;
-  margin-right: 10px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border: 2px solid transparent;
-  border-radius: 50%;
+    .gz-mark {
+      width: 38px;
+      height: 38px;
+      min-width: 38px;
+      margin-right: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid transparent;
+      border-radius: 50%;
+      background:
+        linear-gradient(#100b32, #100b32) padding-box,
+        linear-gradient(135deg,
+          #ff1744,
+          #ff9100,
+          #ffee00,
+          #00e5ff,
+          #2979ff,
+          #e040fb,
+          #00e676,
+          #ff4081,
+          #7c4dff,
+          #ffffff
+        ) border-box;
+      color: #00e5ff;
+      font-size: 27px;
+      font-weight: 900;
+      font-style: italic;
+      font-family: Arial, sans-serif;
+    }
 
-  background:
-    linear-gradient(#100b32, #100b32) padding-box,
-    linear-gradient(135deg,
-      #ff1744,
-      #ff9100,
-      #ffee00,
-      #00e5ff,
-      #2979ff,
-      #e040fb
-    ) border-box;
+    /* MOBILE RESPONSIVE */
 
-  color: #00e5ff;
-  font-size: 27px;
-  font-weight: 900;
-  font-style: italic;
-  font-family: Arial, sans-serif;
-}
+    @media (max-width: 480px) {
+      .welcome-badge {
+        padding: 9px 12px;
+      }
 
-@media (max-width: 480px) {
-  .welcome-badge {
-    padding: 9px 12px;
-  }
+      .welcome-text {
+        font-size: 12px;
+      }
+    }
 
-  .welcome-text {
-    font-size: 12px;
-  }
-}
+    /* NO ANIMATION */
 
-  .welcome-badge,
-.welcome-badge::before,
-.welcome-badge::after,
-.gz-mark,
-.gz-mark::before,
-.gz-mark::after {
-  animation: none !important;
-  transition: none !important;
-  background-position: center !important;
-}
-
-  /* GAMEZORA PREMIUM GAME ICON */
-
-.gz-game-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 46px;
-  height: 46px;
-  margin-top: 10px;
-  border: 2px solid transparent;
-  border-radius: 50%;
-  background:
-    linear-gradient(#100b32, #100b32) padding-box,
-    linear-gradient(135deg,
-      #ff1744, #ff9100, #ffee00,
-      #00e5ff, #2979ff, #e040fb
-    ) border-box;
-  font-size: 25px;
-  box-shadow: 0 0 12px #00e5ff44;
-  animation: gameIconFloat 2.5s ease-in-out infinite;
-}
-
-@keyframes gameIconFloat {
-  0%, 100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-4px);
-  }
-}
-
-  /* GAMEZORA 10 COLOR PREMIUM CONTROLLER */
-
-.controller-art {
-  display: inline-block;
-  font-size: 58px;
-
-  background: linear-gradient(
-    135deg,
-    #ff1744,
-    #ff5722,
-    #ff9100,
-    #ffd600,
-    #c6ff00,
-    #00e676,
-    #00e5ff,
-    #2979ff,
-    #651fff,
-    #d500f9,
-    #ff4081
-  );
-
-  background-clip: text;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-
-  filter: none !important;
-  text-shadow: none !important;
-  animation: none !important;
-}
-   </style>
+    .welcome-badge,
+    .welcome-badge::before,
+    .welcome-badge::after,
+    .gz-mark,
+    .gz-mark::before,
+    .gz-mark::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  </style>
 </head>
 
 <body>
@@ -183,11 +134,12 @@
 
   <section class="showcase">
 
-<div class="hero">
-  <div class="welcome-badge">
-    <span class="gz-mark">G</span>
-    <span class="welcome-text">WELCOME TO GAMEZORA</span>
-  </div>
+    <div class="hero">
+      <div class="welcome-badge">
+        <span class="gz-mark">G</span>
+        <span class="welcome-text">WELCOME TO GAMEZORA</span>
+      </div>
+
       <h1>
         PLAY <span>YOUR</span><br>
         OWN <span>WORLD</span>
@@ -196,10 +148,7 @@
       <p>
         Discover exciting games, challenge<br>
         yourself and enjoy every moment.
-চলে
-      
       </p>
-
     </div>
 
     <section class="auth-card" id="authForms">
