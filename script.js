@@ -12,12 +12,39 @@ document.addEventListener("DOMContentLoaded", () => {
 
   let confirmationResult = null;
   let recaptchaVerifier = null;
+  let authMode = "login";
 
   function message(text, error = false) {
     if (!authMessage) return;
     authMessage.textContent = text;
     authMessage.style.color = error ? "#ff7777" : "#ffe49a";
   }
+
+  // LOGIN / REGISTER MODE
+  function setAuthMode(mode) {
+    authMode = mode;
+
+    $("showLogin").classList.toggle("active", mode === "login");
+    $("showRegister").classList.toggle("active", mode === "register");
+
+    $("confirmWrap").hidden = mode !== "register";
+    $("loginBtn").hidden = mode !== "login";
+    $("registerBtn").hidden = mode !== "register";
+    $("resetBtn").hidden = mode !== "login";
+
+    $("password").autocomplete =
+      mode === "login" ? "current-password" : "new-password";
+
+    message("");
+  }
+
+  $("showLogin")?.addEventListener("click", () => {
+    setAuthMode("login");
+  });
+
+  $("showRegister")?.addEventListener("click", () => {
+    setAuthMode("register");
+  });
 
   // EMAIL / PHONE TABS
   document.querySelectorAll("[data-auth-tab]").forEach((tab) => {
@@ -47,6 +74,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     try {
+      $("loginBtn").disabled = true;
       message("Logging in...");
 
       await loginUser(email, password);
@@ -54,30 +82,45 @@ document.addEventListener("DOMContentLoaded", () => {
       message("Login successful!");
     } catch (error) {
       message(error.message || "Login failed.", true);
+    } finally {
+      $("loginBtn").disabled = false;
     }
   });
 
-  // CREATE ACCOUNT
+  // EMAIL REGISTRATION
   $("registerBtn")?.addEventListener("click", async () => {
     const email = $("email").value.trim();
     const password = $("password").value;
+    const confirmPassword = $("confirmPassword").value;
 
-    if (!email || !password) {
-      return message("Email এবং Password লিখুন।", true);
+    if (!email || !password || !confirmPassword) {
+      return message("সবগুলো ঘর পূরণ করুন।", true);
     }
 
     if (password.length < 6) {
       return message("Password কমপক্ষে ৬ অক্ষরের হতে হবে।", true);
     }
 
+    if (password !== confirmPassword) {
+      return message("দুটি Password মিলছে না।", true);
+    }
+
     try {
+      $("registerBtn").disabled = true;
       message("Creating your account...");
 
       await registerUser(email, password);
 
-      message("Account তৈরি হয়েছে। Email verification করুন।");
+      $("password").value = "";
+      $("confirmPassword").value = "";
+
+      message("Account তৈরি হয়েছে। Gmail Inbox থেকে Verification Link খুলুন।");
+      setAuthMode("login");
+
     } catch (error) {
       message(error.message || "Account creation failed.", true);
+    } finally {
+      $("registerBtn").disabled = false;
     }
   });
 
@@ -90,10 +133,124 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     try {
+      $("resetBtn").disabled = true;
+      message("Sending password reset email...");
+
       await resetPassword(email);
-      message("Password reset email পাঠানো হয়েছে।");
+
+      message("Password reset link আপনার Email-এ পাঠানো হয়েছে।");
     } catch (error) {
       message(error.message || "Reset failed.", true);
+    } finally {
+      $("resetBtn").disabled = false;
+    }
+  });
+
+  // PHONE RECAPTCHA
+  async function setupRecaptcha() {
+    if (recaptchaVerifier) {
+      return recaptchaVerifier;
+    }
+
+    recaptchaVerifier = new firebase.auth.RecaptchaVerifier(
+      "recaptcha-container",
+      {
+        size: "normal"
+      }
+    );
+
+    await recaptchaVerifier.render();
+
+    return recaptchaVerifier;
+  }
+
+  function clearRecaptcha() {
+    if (recaptchaVerifier) {
+      recaptchaVerifier.clear();
+      recaptchaVerifier = null;
+    }
+  }
+
+  // SEND PHONE OTP
+  $("sendOtpBtn")?.addEventListener("click", async () => {
+    const phone = $("phoneNumber").value.trim();
+
+    if (!/^\+[1-9]\d{7,14}$/.test(phone)) {
+      return message(
+        "Country code সহ সঠিক নম্বর লিখুন। যেমন +8801XXXXXXXXX",
+        true
+      );
+    }
+
+    try {
+      $("sendOtpBtn").disabled = true;
+      message("Preparing phone verification...");
+
+      const verifier = await setupRecaptcha();
+
+      confirmationResult = await auth.signInWithPhoneNumber(
+        phone,
+        verifier
+      );
+
+      $("otpSection").hidden = false;
+      message("OTP পাঠানো হয়েছে। SMS চেক করুন।");
+
+    } catch (error) {
+      console.error("Phone OTP error:", error);
+      message(error.message || "OTP পাঠানো যায়নি।", true);
+
+      confirmationResult = null;
+      clearRecaptcha();
+
+    } finally {
+      $("sendOtpBtn").disabled = false;
+    }
+  });
+
+  // VERIFY PHONE OTP
+  $("verifyOtpBtn")?.addEventListener("click", async () => {
+    const otp = $("otpCode").value.trim();
+
+    if (!/^\d{6}$/.test(otp)) {
+      return message("৬ সংখ্যার OTP লিখুন।", true);
+    }
+
+    if (!confirmationResult) {
+      return message("প্রথমে OTP পাঠান।", true);
+    }
+
+    try {
+      $("verifyOtpBtn").disabled = true;
+      message("Verifying OTP...");
+
+      const result = await confirmationResult.confirm(otp);
+      const user = result.user;
+
+      await user.getIdToken(true);
+
+      const userRef = db.collection("Users").doc(user.uid);
+      const userDoc = await userRef.get();
+
+      if (!userDoc.exists) {
+        await userRef.set({
+          phoneNumber: user.phoneNumber,
+          createdAt: firebase.firestore.FieldValue.serverTimestamp()
+        });
+      }
+
+      $("otpCode").value = "";
+      $("otpSection").hidden = true;
+      confirmationResult = null;
+
+      message("Phone verification successful!");
+
+    } catch (error) {
+      console.error("OTP verification error:", error);
+      message(error.message || "OTP সঠিক নয়।", true);
+
+    } finally {
+      $("verifyOtpBtn").disabled = false;
     }
   });
 
@@ -107,82 +264,8 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  // PHONE OTP SETUP
-  function setupRecaptcha() {
-    if (recaptchaVerifier) return;
-
-    recaptchaVerifier = new firebase.auth.RecaptchaVerifier(
-      "recaptcha-container",
-      {
-        size: "normal"
-      }
-    );
-
-    recaptchaVerifier.render();
-  }
-
-  // SEND OTP
-  $("sendOtpBtn")?.addEventListener("click", async () => {
-    const phone = $("phoneNumber").value.trim();
-
-    if (!/^\+[1-9]\d{7,14}$/.test(phone)) {
-      return message("সঠিক country code সহ নম্বর লিখুন। যেমন +8801XXXXXXXXX", true);
-    }
-
-    try {
-      message("Preparing OTP verification...");
-
-      setupRecaptcha();
-
-      await recaptchaVerifier.verify();
-
-      confirmationResult = await firebase.auth().signInWithPhoneNumber(
-        phone,
-        recaptchaVerifier
-      );
-
-      $("otpSection").hidden = false;
-      message("OTP পাঠানো হয়েছে। SMS চেক করুন।");
-    } catch (error) {
-      message(error.message || "OTP পাঠানো যায়নি।", true);
-
-      if (recaptchaVerifier) {
-        recaptchaVerifier.clear();
-        recaptchaVerifier = null;
-      }
-    }
-  });
-
-  // VERIFY OTP
-  $("verifyOtpBtn")?.addEventListener("click", async () => {
-    const otp = $("otpCode").value.trim();
-
-    if (!/^\d{6}$/.test(otp)) {
-      return message("৬ সংখ্যার OTP লিখুন।", true);
-    }
-
-    if (!confirmationResult) {
-      return message("প্রথমে OTP পাঠান।", true);
-    }
-
-    try {
-      message("Verifying OTP...");
-
-      const result = await confirmationResult.confirm(otp);
-
-      await db.collection("Users").doc(result.user.uid).set({
-        phoneNumber: result.user.phoneNumber,
-        createdAt: firebase.firestore.FieldValue.serverTimestamp()
-      }, { merge: true });
-
-      message("Phone verification successful!");
-    } catch (error) {
-      message(error.message || "OTP সঠিক নয়।", true);
-    }
-  });
-
   // AUTH STATE
-  firebase.auth().onAuthStateChanged((user) => {
+  auth.onAuthStateChanged((user) => {
     if (user) {
       if (authForms) authForms.hidden = true;
       if (userPanel) userPanel.hidden = false;
@@ -345,11 +428,15 @@ document.addEventListener("DOMContentLoaded", () => {
 
     $("guessButton").addEventListener("click", () => {
       const guess = Number($("numberGuess").value);
-      attempts++;
 
       if (!guess || guess < 1 || guess > 100) {
         $("numberResult").textContent = "১ থেকে ১০০ এর মধ্যে সংখ্যা দিন।";
-      } else if (guess === secret) {
+        return;
+      }
+
+      attempts++;
+
+      if (guess === secret) {
         $("numberResult").textContent = "🎉 অভিনন্দন! সঠিক উত্তর!";
       } else if (guess < secret) {
         $("numberResult").textContent = "আরও বড় সংখ্যা দিন।";
@@ -382,5 +469,8 @@ document.addEventListener("DOMContentLoaded", () => {
     gameArea.hidden = true;
     gameContent.innerHTML = "";
   });
+
+  // INITIAL MODE
+  setAuthMode("login");
 
 });
