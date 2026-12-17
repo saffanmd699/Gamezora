@@ -8,66 +8,54 @@
   <title>GameZora - Play Explore Enjoy</title>
   <link rel="stylesheet" href="style.css">
 <style>
-  /* ===== GAMEZORA PREMIUM WELCOME BOX ===== */
+  /* GAMEZORA SIGNATURE G LOGO */
 
-  .welcome-badge {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 11px 20px;
-    margin-bottom: 18px;
+.gz-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 
-    border: 2px solid transparent;
-    border-radius: 12px;
+  width: 38px;
+  height: 38px;
+  min-width: 38px;
+  margin-right: 10px;
 
-    background:
-      linear-gradient(#100b32, #100b32) padding-box,
-      linear-gradient(
-        90deg,
-        #ff1744,
-        #ff9100,
-        #ffee00,
-        #39ff14,
-        #00e5ff,
-        #2979ff,
-        #7c4dff,
-        #e040fb,
-        #ff4081,
-        #ffffff,
-        #ff1744
-      ) border-box;
+  border: 2px solid transparent;
+  border-radius: 50%;
 
-    background-size: auto, 300% 100%;
-    animation: welcomeBorder 7s linear infinite;
+  background:
+    linear-gradient(#100b32, #100b32) padding-box,
+    linear-gradient(135deg,
+      #ff1744,
+      #ff9100,
+      #ffee00,
+      #00e5ff,
+      #2979ff,
+      #e040fb
+    ) border-box;
 
-    color: #ffffff;
-    font-size: 15px;
-    font-weight: 900;
-    letter-spacing: 1.3px;
-    white-space: nowrap;
-  }
+  font-family: "Arial Black", Arial, sans-serif;
+  font-size: 27px;
+  font-weight: 900;
+  font-style: italic;
+  line-height: 1;
 
-  .welcome-text {
-    color: #ffffff !important;
-    -webkit-text-fill-color: #ffffff !important;
-    background: none !important;
-    text-shadow: none !important;
-    animation: none !important;
-  }
+  background-image:
+    linear-gradient(#100b32, #100b32),
+    linear-gradient(135deg,
+      #ff1744, #ff9100, #ffee00,
+      #00e5ff, #2979ff, #e040fb
+    );
 
-  @keyframes welcomeBorder {
-    to {
-      background-position: 0, 300% center;
-    }
-  }
+  background-clip: padding-box, border-box;
+  color: #00e5ff;
+  -webkit-text-fill-color: #00e5ff;
 
-  @media (max-width: 480px) {
-    .welcome-badge {
-      padding: 9px 13px;
-      font-size: 12px;
-    }
-  }
-</style>
+  text-shadow:
+    1px 1px 0 #2979ff,
+    0 0 5px #00e5ff55;
+}
+   </style>
 </head>
 
 <body>
