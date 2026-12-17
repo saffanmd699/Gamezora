@@ -1174,3 +1174,10 @@ footer small {
 
 
 
+.hero-auth-actions {
+  margin-top: -25px !important;
+  margin-bottom: 16px !important;
+  padding-top: 0 !important;
+}
+
+
