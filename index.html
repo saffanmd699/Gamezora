@@ -122,12 +122,19 @@
     <a href="#support">☏ Support</a>
   </nav>
 
-  <div class="header-actions">
-    <div class="coin-balance">
-      🪙 <strong>1,250</strong> <span>＋</span>
-    </div>
-    <button class="profile-btn" type="button">♙</button>
-  </div>
+<div class="header-actions">
+  <button class="top-auth-btn top-login" type="button"
+    onclick="document.getElementById('authForms').scrollIntoView({behavior:'smooth'}); document.getElementById('showLogin').click();">
+    LOGIN
+  </button>
+
+  <button class="top-auth-btn top-register" type="button"
+    onclick="document.getElementById('authForms').scrollIntoView({behavior:'smooth'}); document.getElementById('showRegister').click();">
+    REGISTER
+  </button>
+</div>
+
+  
 </header>
 
 <main>
