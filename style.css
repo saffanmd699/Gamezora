@@ -104,7 +104,7 @@ button {
 
 .logo-name span,
 .footer-logo span {
-  color: #6b91c0;
+  color: #FF1744;
 }
 
 .header-actions {
@@ -114,7 +114,7 @@ button {
   flex-shrink: 0;
 }
 
-/* PREMIUM PILL LOGIN & REGISTER */
+/* PREMIUM PILL BUTTONS */
 
 .top-auth-btn {
   height: 30px;
@@ -144,11 +144,13 @@ button {
   box-shadow: 0 3px 12px rgba(36,0,184,.40);
 }
 
-/* PREMIUM RED REGISTER */
+/* BRIGHT CRIMSON REGISTER */
 
 .top-register {
-  width: 135px;
-  min-width: 135px;
+  width: 135px !important;
+  min-width: 135px !important;
+  max-width: 135px !important;
+  flex: 0 0 135px !important;
   font-size: 12px;
   background: linear-gradient(110deg, #FF1744 0%, #F0002B 50%, #C50020 100%);
   border: 1px solid #FF1744;
@@ -792,8 +794,10 @@ footer small {
   }
 
   .top-register {
-    width: 148px;
-    min-width: 148px;
+    width: 135px !important;
+    min-width: 135px !important;
+    max-width: 135px !important;
+    flex: 0 0 135px !important;
     font-size: 12px;
   }
 
@@ -1026,8 +1030,10 @@ footer small {
   }
 
   .top-register {
-    width: 148px;
-    min-width: 148px;
+    width: 135px !important;
+    min-width: 135px !important;
+    max-width: 135px !important;
+    flex: 0 0 135px !important;
     font-size: 11px;
   }
 
@@ -1048,7 +1054,7 @@ footer small {
   }
 }
 
-/* FORCE BUTTON COLORS */
+/* FORCE LOGIN COLOR */
 
 .topbar .header-actions .top-auth-btn.top-login {
   background: linear-gradient(110deg, #2400B8, #1A0DAB, #3520D5) !important;
@@ -1057,4 +1063,3 @@ footer small {
   color: #ffffff !important;
   box-shadow: 0 3px 12px rgba(36,0,184,.45) !important;
 }
-
