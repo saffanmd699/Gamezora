@@ -144,14 +144,14 @@ button {
   box-shadow: 0 3px 12px rgba(36,0,184,.40);
 }
 
-/* BRIGHT CRIMSON REGISTER */
+/* BRIGHT CRIMSON REGISTER - MATCH LOGIN */
 
 .top-register {
-  width: 135px !important;
-  min-width: 135px !important;
-  max-width: 135px !important;
-  flex: 0 0 135px !important;
-  font-size: 12px;
+  width: 108px;
+  min-width: 108px;
+  max-width: 108px;
+  flex: 0 0 108px;
+  font-size: 10px;
   background: linear-gradient(110deg, #FF1744 0%, #F0002B 50%, #C50020 100%);
   border: 1px solid #FF1744;
   color: #FFFFFF;
@@ -794,11 +794,11 @@ footer small {
   }
 
   .top-register {
-    width: 135px !important;
-    min-width: 135px !important;
-    max-width: 135px !important;
-    flex: 0 0 135px !important;
-    font-size: 12px;
+    width: clamp(64px, 20vw, 105px);
+    min-width: clamp(64px, 20vw, 105px);
+    max-width: clamp(64px, 20vw, 105px);
+    flex: 0 0 clamp(64px, 20vw, 105px);
+    font-size: 10px;
   }
 
   .main-nav {
@@ -1030,11 +1030,11 @@ footer small {
   }
 
   .top-register {
-    width: 135px !important;
-    min-width: 135px !important;
-    max-width: 135px !important;
-    flex: 0 0 135px !important;
-    font-size: 11px;
+    width: 75px;
+    min-width: 75px;
+    max-width: 75px;
+    flex: 0 0 75px;
+    font-size: 9px;
   }
 
   .header-actions {
