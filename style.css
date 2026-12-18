@@ -134,8 +134,8 @@ button {
 /* ROYAL BLUE LOGIN */
 
 .top-login {
-  width: 148px;
-  min-width: 148px;
+  width: 108px;
+  min-width: 108px;
   font-size: 10px;
   background: linear-gradient(110deg, #2400B8, #1A0DAB, #3520D5);
   border: 1px solid #2910B8;
@@ -145,8 +145,8 @@ button {
 /* PREMIUM RED REGISTER */
 
 .top-register {
-  width: 150px;
-  min-width: 150px;
+  width: 145px;
+  min-width: 145px;
   font-size: 12px;
   background: linear-gradient(110deg, #ff4055, #f00025, #c50020);
   border: 1px solid #c9001c;
@@ -1039,3 +1039,4 @@ footer small {
   color: #ffffff !important;
   box-shadow: 0 3px 12px rgba(36,0,184,.45) !important;
 }
+
