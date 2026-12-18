@@ -11,19 +11,19 @@
 <body>
 
 <header class="topbar">
-  <a class="logo" href="#">
+  <a class="logo" href="index.html">
     <span class="gz-symbol"><span>G</span></span>
     <span class="logo-name">Game<span>Zora</span></span>
   </a>
 
   <div class="header-actions">
-    <div class="coin-balance"><span class="coin-icon">★</span><strong>1,250</strong><span class="plus">＋</span></div>
-    <button class="profile-btn" type="button">♙</button>
+    <a href="login.html" class="top-auth-btn top-login">LOGIN</a>
+    <a href="register.html" class="top-auth-btn top-register">REGISTER</a>
   </div>
 </header>
 
 <nav class="main-nav">
-  <a class="active" href="#">⌂ Home</a>
+  <a class="active" href="#home">⌂ Home</a>
   <a href="#games">🎮 Games</a>
   <a href="#rewards">🏆 Rewards</a>
   <a href="#leaderboard">▮ Leaderboard</a>
@@ -31,147 +31,206 @@
 </nav>
 
 <main>
-  <section class="showcase">
+
+  <section class="showcase" id="home">
 
     <section class="hero">
-      <div class="hero-auth-actions">
-        <button class="top-auth-btn top-login" type="button"
-          onclick="document.getElementById('authForms').scrollIntoView({behavior:'smooth'});document.getElementById('showLogin').click();">
-          LOGIN
-        </button>
-        <button class="top-auth-btn top-register" type="button"
-          onclick="document.getElementById('authForms').scrollIntoView({behavior:'smooth'});document.getElementById('showRegister').click();">
-          REGISTER
-        </button>
+
+      <div class="hero-content">
+        <div class="welcome-badge">
+          <span class="gz-symbol welcome-logo"><span>G</span></span>
+          <span>WELCOME TO GAMEZORA</span>
+        </div>
+
+        <h1>PLAY <span>YOUR</span><br>OWN <span>WORLD</span></h1>
+
+        <div class="hero-slogan">PLAY • EXPLORE • ENJOY</div>
+
+        <p class="hero-description">
+          Discover exciting games, challenge yourself and enjoy every moment with GameZora!
+        </p>
+
+        <a href="#games" class="start-playing-btn">
+          🎮 START PLAYING NOW
+        </a>
       </div>
 
-      <div class="floating-object object-left">🎮</div>
-      <div class="floating-object object-right coin-token">★</div>
+      <div class="floating-object object-left">🎲</div>
+      <div class="floating-object object-right">🪙</div>
+      <div class="dice-object">🎲</div>
+      <div class="coin-object">🪙</div>
 
-      <div class="welcome-badge">
-        <span class="gz-symbol welcome-logo"><span>G</span></span>
-        <span>WELCOME TO GAMEZORA</span>
+      <div class="hero-3d-art">
+        <div class="hero-g-logo gz-symbol"><span>G</span></div>
+        <div class="hero-controller">🎮</div>
+        <div class="hero-coin">🪙</div>
+        <div class="hero-dice">🎲</div>
       </div>
 
-      <h1>PLAY <span>YOUR</span><br>OWN <span>WORLD</span></h1>
-
-      <p class="hero-description">
-        Discover exciting games, challenge yourself and enjoy every moment.
-      </p>
-
-      <div class="floating-object dice-object">🎲</div>
-      <div class="floating-object coin-object coin-token">★</div>
     </section>
 
-    <section class="auth-card" id="authForms">
-      <div class="auth-brand">
-        <div class="brand-logo gz-symbol"><span>G</span></div>
-        <h2>Game<span>Zora</span></h2>
-        <p>PLAY • EXPLORE • ENJOY</p>
-      </div>
-
-      <div class="auth-actions">
-        <button type="button" class="auth-mode active" id="showLogin">♟ Login</button>
-        <button type="button" class="auth-mode" id="showRegister">✚ Create Account</button>
-      </div>
-
-      <div class="auth-tabs">
-        <button type="button" class="auth-tab active" data-auth-tab="email">✉ Gmail</button>
-        <button type="button" class="auth-tab" data-auth-tab="phone">☎ Phone Number</button>
-      </div>
-
-      <div class="auth-form" id="emailPanel">
-        <div class="input-wrap">
-          <span>✉</span>
-          <input id="email" type="email" placeholder="Enter your email address" autocomplete="email">
-        </div>
-
-        <div class="input-wrap">
-          <span>🔒</span>
-          <input id="password" type="password" placeholder="Enter your password" autocomplete="current-password">
-        </div>
-
-        <div class="input-wrap confirm-password" id="confirmWrap" hidden>
-          <span>🔒</span>
-          <input id="confirmPassword" type="password" placeholder="Confirm Password" autocomplete="new-password">
-        </div>
-
-        <button id="loginBtn" class="main-submit" type="button">🚀 Login</button>
-        <button id="registerBtn" class="main-submit" type="button" hidden>🚀 Create Account</button>
-        <button id="resetBtn" class="forgot-btn" type="button">ⓘ Forgot Password?</button>
-      </div>
-
-      <div class="auth-form" id="phonePanel" hidden>
-        <div class="input-wrap">
-          <span>☎</span>
-          <input id="phoneNumber" type="tel" placeholder="+8801XXXXXXXXX" autocomplete="tel">
-        </div>
-
-        <div id="recaptcha-container"></div>
-
-        <button id="sendOtpBtn" class="main-submit" type="button">📩 Send OTP</button>
-
-        <div id="otpSection" hidden>
-          <div class="input-wrap">
-            <span>🔐</span>
-            <input id="otpCode" type="text" inputmode="numeric" maxlength="6" placeholder="Enter 6-digit OTP" autocomplete="one-time-code">
-          </div>
-          <button id="verifyOtpBtn" class="main-submit" type="button">✓ Verify OTP</button>
-        </div>
-      </div>
-
-      <p id="authMessage" class="auth-message"></p>
-      <div class="auth-bottom">🎮 Join the GameZora Community <span>★</span></div>
-    </section>
-
-    <aside class="feature-list">
-      <div class="feature-item"><span>⚡</span><div><strong>Instant Play</strong><small>No Download</small></div></div>
-      <div class="feature-item" id="rewards"><span>🎁</span><div><strong>Daily Rewards</strong><small>Play & Enjoy</small></div></div>
-      <div class="feature-item" id="leaderboard"><span>🏆</span><div><strong>Top Leaderboard</strong><small>Be the Best</small></div></div>
-      <div class="feature-item"><span>🛡️</span><div><strong>Secure & Fair</strong><small>Play Always</small></div></div>
-    </aside>
   </section>
 
   <section class="games-section" id="games">
-    <div class="games-title">DISCOVER YOUR FAVORITE GAMES</div>
+
+    <div class="games-heading">
+      <span>🎮</span>
+      <h2>POPULAR GAMES</h2>
+      <span class="games-subtitle">PLAY • EXPLORE • ENJOY</span>
+    </div>
 
     <div class="game-grid">
-      <article class="game-card color-card">
-        <div class="game-icon">🎨</div>
-        <div class="game-info">
-          <h3>Color Challenge</h3>
-          <p>Period-based color and big-small demo game.</p>
-          <button class="play-btn" data-game="color">▶ Play Now</button>
-        </div>
+
+      <article class="game-card wingo-card">
+        <div class="game-icon">🔴</div>
+        <h3>WINGO</h3>
+        <p>Color & Number Game</p>
+        <button class="play-btn" type="button">EXPLORE</button>
+      </article>
+
+      <article class="game-card slot-card">
+        <div class="game-icon">🎰</div>
+        <h3>SLOT</h3>
+        <p>Classic Slot Experience</p>
+        <button class="play-btn" type="button">EXPLORE</button>
       </article>
 
       <article class="game-card spin-card">
         <div class="game-icon">🎡</div>
-        <div class="game-info">
-          <h3>Lucky Spin</h3>
-          <p>Spin the wheel and discover surprises.</p>
-          <button class="play-btn" data-game="spin">▶ Play Now</button>
-        </div>
+        <h3>LUCKY SPIN</h3>
+        <p>Spin the Colorful Wheel</p>
+        <button class="play-btn" type="button">EXPLORE</button>
+      </article>
+
+      <article class="game-card baccarat-card">
+        <div class="game-icon">🃏</div>
+        <h3>BACCARAT</h3>
+        <p>Card Table Experience</p>
+        <button class="play-btn" type="button">EXPLORE</button>
+      </article>
+
+      <article class="game-card dragon-card">
+        <div class="game-icon">🐉</div>
+        <h3>DRAGON TIGER</h3>
+        <p>Dragon vs Tiger Theme</p>
+        <button class="play-btn" type="button">EXPLORE</button>
+      </article>
+
+      <article class="game-card mines-card">
+        <div class="game-icon">💣</div>
+        <h3>MINES</h3>
+        <p>Mine Puzzle Challenge</p>
+        <button class="play-btn" type="button">EXPLORE</button>
+      </article>
+
+      <article class="game-card dice-card">
+        <div class="game-icon">🎲</div>
+        <h3>DICE</h3>
+        <p>Classic Dice Game</p>
+        <button class="play-btn" type="button">EXPLORE</button>
       </article>
 
       <article class="game-card rocket-card">
         <div class="game-icon">🚀</div>
-        <div class="game-info">
-          <h3>Rocket Arcade</h3>
-          <p>Test your timing skills.</p>
-          <button class="play-btn" data-game="rocket">▶ Play Now</button>
-        </div>
+        <h3>ROCKET</h3>
+        <p>Rocket Arcade</p>
+        <button class="play-btn" type="button">EXPLORE</button>
       </article>
 
-      <article class="game-card number-card">
+      <article class="game-card ball-card">
         <div class="game-icon">🎱</div>
-        <div class="game-info">
-          <h3>Number Master</h3>
-          <p>Guess the secret number.</p>
-          <button class="play-btn" data-game="number">▶ Play Now</button>
-        </div>
+        <h3>8 BALL</h3>
+        <p>Classic Pool Theme</p>
+        <button class="play-btn" type="button">EXPLORE</button>
       </article>
+
+      <article class="game-card cards-card">
+        <div class="game-icon">🂡</div>
+        <h3>CARD GAME</h3>
+        <p>Classic Card Collection</p>
+        <button class="play-btn" type="button">EXPLORE</button>
+      </article>
+
     </div>
+  </section>
+
+  <section class="feature-list">
+    <div class="feature-item" id="rewards">
+      <span>🎁</span>
+      <div><strong>Daily Rewards</strong><small>Play & Enjoy</small></div>
+    </div>
+
+    <div class="feature-item" id="leaderboard">
+      <span>🏆</span>
+      <div><strong>Leaderboard</strong><small>Discover Players</small></div>
+    </div>
+
+    <div class="feature-item" id="support">
+      <span>🛡️</span>
+      <div><strong>Secure Platform</strong><small>Entertainment Only</small></div>
+    </div>
+  </section>
+
+  <!-- Existing authentication elements preserved for auth.js -->
+  <section class="auth-card" id="authForms" hidden>
+
+    <div class="auth-brand">
+      <div class="brand-logo gz-symbol"><span>G</span></div>
+      <h2>Game<span>Zora</span></h2>
+      <p>PLAY • EXPLORE • ENJOY</p>
+    </div>
+
+    <div class="auth-actions">
+      <button type="button" class="auth-mode active" id="showLogin">Login</button>
+      <button type="button" class="auth-mode" id="showRegister">Create Account</button>
+    </div>
+
+    <div class="auth-tabs">
+      <button type="button" class="auth-tab active" data-auth-tab="email">Gmail</button>
+      <button type="button" class="auth-tab" data-auth-tab="phone">Phone Number</button>
+    </div>
+
+    <div class="auth-form" id="emailPanel">
+      <div class="input-wrap">
+        <span>✉</span>
+        <input id="email" type="email" placeholder="Enter your email address" autocomplete="email">
+      </div>
+
+      <div class="input-wrap">
+        <span>🔒</span>
+        <input id="password" type="password" placeholder="Enter your password" autocomplete="current-password">
+      </div>
+
+      <div class="input-wrap confirm-password" id="confirmWrap" hidden>
+        <span>🔒</span>
+        <input id="confirmPassword" type="password" placeholder="Confirm Password" autocomplete="new-password">
+      </div>
+
+      <button id="loginBtn" class="main-submit" type="button">Login</button>
+      <button id="registerBtn" class="main-submit" type="button" hidden>Create Account</button>
+      <button id="resetBtn" class="forgot-btn" type="button">Forgot Password?</button>
+    </div>
+
+    <div class="auth-form" id="phonePanel" hidden>
+      <div class="input-wrap">
+        <span>☎</span>
+        <input id="phoneNumber" type="tel" placeholder="+8801XXXXXXXXX" autocomplete="tel">
+      </div>
+
+      <div id="recaptcha-container"></div>
+      <button id="sendOtpBtn" class="main-submit" type="button">Send OTP</button>
+
+      <div id="otpSection" hidden>
+        <div class="input-wrap">
+          <span>🔐</span>
+          <input id="otpCode" type="text" inputmode="numeric" maxlength="6" placeholder="Enter 6-digit OTP">
+        </div>
+        <button id="verifyOtpBtn" class="main-submit" type="button">Verify OTP</button>
+      </div>
+    </div>
+
+    <p id="authMessage" class="auth-message"></p>
+    <div class="auth-bottom">Join the GameZora Community</div>
   </section>
 
   <section id="userPanel" hidden>
@@ -186,18 +245,49 @@
     <div id="gameContent"></div>
     <button id="closeGame" class="secondary-btn" type="button">Close Game</button>
   </section>
+
 </main>
 
-<footer id="support">
+<footer>
   <div class="footer-logo">Game<span>Zora</span></div>
   <p>Play • Explore • Enjoy</p>
-  <small>Entertainment only. No cash betting or real money prizes.</small>
-  <div class="footer-stars">★★★★★</div>
+  <small>Entertainment only. No cash betting or real-money prizes.</small>
 </footer>
+
+<!-- Bottom Navigation -->
+<nav class="bottom-nav">
+
+  <a href="index.html" class="bottom-nav-item active">
+    <span class="bottom-icon">🏠</span>
+    <span>Home</span>
+  </a>
+
+  <a href="activity.html" class="bottom-nav-item">
+    <span class="bottom-icon">📊</span>
+    <span>Activity</span>
+  </a>
+
+  <a href="promotion.html" class="bottom-nav-item">
+    <span class="bottom-icon">🎁</span>
+    <span>Promotion</span>
+  </a>
+
+  <a href="wallet.html" class="bottom-nav-item">
+    <span class="bottom-icon">👛</span>
+    <span>Wallet</span>
+  </a>
+
+  <a href="account.html" class="bottom-nav-item">
+    <span class="bottom-icon">👤</span>
+    <span>Account</span>
+  </a>
+
+</nav>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
 <script src="firebase.js"></script>
 <script src="auth.js"></script>
 <script src="script.js"></script>
