@@ -5,9 +5,9 @@
   --bg: #ffffff;
   --text: #263247;
   --muted: #788397;
-  --green: #278653;
-  --red: #d94d55;
-  --border: #e8ebf0;
+  --green: #168747;
+  --red: #dc3545;
+  --border: #e2e7ef;
   --gold: #c99c52;
 }
 
@@ -112,25 +112,26 @@ button {
 }
 
 .top-auth-btn {
-  min-width: 88px;
-  padding: 10px 15px;
+  min-width: 96px;
+  padding: 12px 17px;
   text-align: center;
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 800;
-  letter-spacing: .5px;
-  border-radius: 25px;
+  letter-spacing: .6px;
+  border-radius: 28px;
   color: #ffffff;
   transition: .2s;
+  box-shadow: 0 3px 8px rgba(35,45,60,.16);
 }
 
 .top-login {
-  background: #278653;
-  border: 1px solid #278653;
+  background: linear-gradient(135deg, #20aa60, #08783c);
+  border: 1px solid #08783c;
 }
 
 .top-register {
-  background: #d94d55;
-  border: 1px solid #d94d55;
+  background: linear-gradient(135deg, #f0525b, #d51f32);
+  border: 1px solid #d51f32;
 }
 
 .top-auth-btn:active {
@@ -174,8 +175,8 @@ button {
   padding: 24px 25px;
   overflow: hidden;
   border-radius: 19px;
-  border: 1px solid #e1e6ee;
-  background: linear-gradient(115deg, #eaf1fa 0%, #f5f0e6 100%);
+  border: 1px solid #dce5f0;
+  background: linear-gradient(115deg, #e4edf9 0%, #f2e9d8 100%);
 }
 
 .hero {
@@ -198,7 +199,7 @@ button {
   gap: 8px;
   padding: 6px 13px 6px 6px;
   margin-bottom: 14px;
-  border: 1px solid #d7dfeb;
+  border: 1px solid #d2ddec;
   border-radius: 30px;
   background: #ffffff;
   color: #506783;
@@ -226,7 +227,7 @@ button {
 }
 
 .hero h1 span {
-  color: #6e91bb;
+  color: #6288b5;
 }
 
 .hero-slogan {
@@ -234,9 +235,9 @@ button {
   margin-top: 12px;
   padding: 7px 14px;
   border-radius: 20px;
-  border: 1px solid #e2d5b9;
-  background: #fffaf0;
-  color: #967744;
+  border: 1px solid #ddc99f;
+  background: #fff5dc;
+  color: #89652c;
   font-family: 'Orbitron', sans-serif;
   font-size: clamp(10px, 1.8vw, 14px);
   font-weight: 800;
@@ -257,7 +258,7 @@ button {
   padding: 10px 20px;
   border-radius: 25px;
   color: #ffffff;
-  background: #597eaa;
+  background: linear-gradient(135deg, #648fbe, #426b9a);
   font-size: 15px;
   font-weight: 800;
   transition: .2s;
@@ -283,7 +284,7 @@ button {
   width: clamp(105px, 17vw, 190px);
   height: clamp(105px, 17vw, 190px);
   padding: 6px;
-  background: linear-gradient(140deg, #a4c0df, #d8c49c);
+  background: linear-gradient(140deg, #8eafd5, #d2b477);
 }
 
 .hero-g-logo > span {
@@ -298,7 +299,7 @@ button {
   right: 8%;
   border-radius: 22px;
   transform: rotate(-12deg);
-  background: linear-gradient(145deg, #c3d0df, #8299b4);
+  background: linear-gradient(145deg, #b5c8df, #718ba9);
   border: 2px solid #e8edf3;
 }
 
@@ -345,7 +346,7 @@ button {
   margin: 18px 10px;
   padding: 17px 13px;
   border-radius: 17px;
-  border: 1px solid #edf0f3;
+  border: 1px solid #e5eaf1;
   background: #ffffff;
 }
 
@@ -366,7 +367,7 @@ button {
 
 .games-subtitle {
   margin-left: auto;
-  color: #8a96a8;
+  color: #78869b;
   font-size: 12px;
   font-weight: 700;
   letter-spacing: .7px;
@@ -392,7 +393,7 @@ button {
   text-align: center;
   border-radius: 15px;
   border: 1px solid transparent;
-  transition: transform .2s;
+  transition: transform .2s, box-shadow .2s;
 }
 
 .game-card:active {
@@ -417,8 +418,8 @@ button {
   place-items: center;
   border-radius: 17px;
   font-size: 34px;
-  background: rgba(255,255,255,.65);
-  border: 1px solid rgba(255,255,255,.8);
+  background: rgba(255,255,255,.75);
+  border: 1px solid rgba(255,255,255,.9);
 }
 
 .game-card h3 {
@@ -426,122 +427,132 @@ button {
   font-family: 'Orbitron', sans-serif;
   font-size: clamp(10px, 1.3vw, 13px);
   font-weight: 900;
-  color: #39485d;
+  color: #34445b;
 }
 
 .game-card p {
   margin: 4px 0 9px;
-  color: #69788d;
+  color: #53647a;
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .play-btn {
   width: 94%;
-  padding: 7px 4px;
+  padding: 8px 4px;
   display: block;
   border-radius: 20px;
   color: #ffffff;
-  background: rgba(63,83,108,.75);
+  background: #526b89;
   font-weight: 800;
   font-size: 11px;
   letter-spacing: .5px;
 }
 
-/* SOFT CARD COLORS */
+/* INDIVIDUAL CARD COLORS */
 
 .wingo-card {
-  background: #f9e9e9;
-  border-color: #f0d7d7;
+  background: linear-gradient(145deg, #f6dada, #f1caca);
+  border-color: #e9bfc2;
 }
 
 .slot-card {
-  background: #f8f0df;
-  border-color: #eee2c7;
+  background: linear-gradient(145deg, #f5e5bd, #edd8a8);
+  border-color: #e5d09c;
 }
 
 .spin-card {
-  background: #f0ebfa;
-  border-color: #e3daf3;
+  background: linear-gradient(145deg, #e5dafa, #d8caf1);
+  border-color: #d0c0ed;
 }
 
 .baccarat-card {
-  background: #e8f4ed;
-  border-color: #d4e9dc;
+  background: linear-gradient(145deg, #d9efdf, #c5e4d0);
+  border-color: #b8dbc5;
 }
 
 .dragon-card {
-  background: #f9ece4;
-  border-color: #f0ded2;
+  background: linear-gradient(145deg, #f5ddce, #edcbb6);
+  border-color: #e8c2a9;
 }
 
 .mines-card {
-  background: #edf0f7;
-  border-color: #dfe4ef;
+  background: linear-gradient(145deg, #dfe5f1, #ccd6e8);
+  border-color: #c3cfe2;
 }
 
 .dice-card {
-  background: #e6f2f5;
-  border-color: #d3e7eb;
+  background: linear-gradient(145deg, #d4ebef, #bfe0e7);
+  border-color: #b5d8e0;
 }
 
 .rocket-card {
-  background: #eaf0fa;
-  border-color: #d8e3f2;
+  background: linear-gradient(145deg, #dbe7fa, #c8d9f2);
+  border-color: #bdcfea;
 }
 
 .ball-card {
-  background: #f7eddf;
-  border-color: #eee0c9;
+  background: linear-gradient(145deg, #f3e1c8, #e9d1ae);
+  border-color: #e1c69b;
 }
 
 .cards-card {
-  background: #f0eaf7;
-  border-color: #e4d9ef;
+  background: linear-gradient(145deg, #e7d9f2, #d9c8eb);
+  border-color: #d0bde4;
 }
 
-/* GAME ICONS */
+/* GAME ICON COLORS */
 
 .logo-wingo {
-  background: #f6d4d8;
+  background: #f0c2c8;
+  border-color: #e9aeb7;
 }
 
 .logo-slot {
-  background: #f2e1bd;
+  background: #ebd49e;
+  border-color: #e2c583;
 }
 
 .logo-spin {
-  background: #e5daf9;
+  background: #d7c8f2;
+  border-color: #c9b6eb;
   border-radius: 50%;
 }
 
 .logo-baccarat {
-  background: #d1e9dc;
+  background: #bfe0cc;
+  border-color: #abd5bb;
 }
 
 .logo-dragon {
-  background: #f3d8c8;
+  background: #edc5ae;
+  border-color: #e3b498;
 }
 
 .logo-mines {
-  background: #dce2ed;
+  background: #cbd5e7;
+  border-color: #bac7dd;
 }
 
 .logo-dice {
-  background: #d1e9ee;
+  background: #bfe0e7;
+  border-color: #a9d1da;
 }
 
 .logo-rocket {
-  background: #d7e2f6;
+  background: #c4d6f1;
+  border-color: #b0c8e9;
 }
 
 .logo-ball {
-  background: #f1dfc3;
+  background: #e8d0a9;
+  border-color: #dfc291;
   border-radius: 50%;
 }
 
 .logo-cards {
-  background: #e5d9f0;
+  background: #d8c6e9;
+  border-color: #c9b2e0;
 }
 
 /* FEATURES */
@@ -559,8 +570,8 @@ button {
   gap: 10px;
   padding: 13px;
   border-radius: 13px;
-  background: #f7f9fc;
-  border: 1px solid #e8edf3;
+  background: linear-gradient(135deg, #eef3fa, #e4edf7);
+  border: 1px solid #dce5f0;
 }
 
 .feature-item strong,
@@ -574,7 +585,7 @@ button {
 }
 
 .feature-item small {
-  color: #8995a6;
+  color: #718097;
   font-size: 12px;
 }
 
@@ -587,17 +598,28 @@ button {
   background: #e9eff7;
 }
 
-.reward-symbol { background: #f7edda; }
-.leaderboard-symbol { background: #eee8f8; }
-.security-symbol { background: #e5f2eb; }
+.reward-symbol {
+  background: #f2dfb9;
+  border-color: #e7d1a5;
+}
+
+.leaderboard-symbol {
+  background: #e0d3f1;
+  border-color: #d2c2e8;
+}
+
+.security-symbol {
+  background: #cce7d6;
+  border-color: #b9dcc7;
+}
 
 /* FOOTER */
 
 footer {
   padding: 27px 15px 23px;
   text-align: center;
-  background: #f8fafc;
-  border-top: 1px solid #edf0f3;
+  background: #f5f7fa;
+  border-top: 1px solid #e6eaf0;
 }
 
 .footer-logo {
@@ -609,11 +631,11 @@ footer {
 
 footer p {
   margin: 7px;
-  color: #738197;
+  color: #65758c;
 }
 
 footer small {
-  color: #929dad;
+  color: #7d899b;
 }
 
 /* BOTTOM NAV */
@@ -730,8 +752,8 @@ footer small {
 
   .top-auth-btn {
     min-width: 0;
-    padding: 9px 12px;
-    font-size: 11px;
+    padding: 11px 14px;
+    font-size: 12px;
   }
 
   .main-nav {
@@ -932,7 +954,7 @@ footer small {
   }
 
   .top-auth-btn {
-    padding: 8px 9px;
+    padding: 9px 10px;
     font-size: 10px;
   }
 
