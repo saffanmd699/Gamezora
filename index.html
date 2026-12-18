@@ -37,8 +37,6 @@
       box-shadow: none;
     }
 
-    /* WELCOME TEXT */
-
     .welcome-text {
       color: #ffffff !important;
       -webkit-text-fill-color: #ffffff !important;
@@ -47,8 +45,6 @@
       letter-spacing: 1.2px;
       text-shadow: none !important;
     }
-
-    /* PREMIUM G LOGO */
 
     .gz-mark {
       width: 38px;
@@ -81,8 +77,6 @@
       font-family: Arial, sans-serif;
     }
 
-    /* MOBILE RESPONSIVE */
-
     @media (max-width: 480px) {
       .welcome-badge {
         padding: 9px 12px;
@@ -92,8 +86,6 @@
         font-size: 12px;
       }
     }
-
-    /* NO ANIMATION */
 
     .welcome-badge,
     .welcome-badge::before,
@@ -110,6 +102,7 @@
 <body>
 
 <header class="topbar">
+
   <a class="logo" href="#">
     <span class="crown">♛</span> Game<span>Zora</span>
   </a>
@@ -122,45 +115,45 @@
     <a href="#support">☏ Support</a>
   </nav>
 
-<div class="header-actions">
-  <button class="top-auth-btn top-login" type="button"
-    onclick="document.getElementById('authForms').scrollIntoView({behavior:'smooth'}); document.getElementById('showLogin').click();">
-    LOGIN
-  </button>
+  <!-- ORIGINAL HEADER ACTIONS -->
 
-  <button class="top-auth-btn top-register" type="button"
-    onclick="document.getElementById('authForms').scrollIntoView({behavior:'smooth'}); document.getElementById('showRegister').click();">
-    REGISTER
-  </button>
-</div>
+  <div class="header-actions">
+    <div class="coin-balance">
+      🪙 <strong>1,250</strong> <span>＋</span>
+    </div>
+    <button class="profile-btn" type="button">♙</button>
+  </div>
 
-  
 </header>
 
 <main>
 
+  <!-- MAIN SHOWCASE -->
+
   <section class="showcase">
 
+    <!-- HERO -->
+
     <div class="hero">
-      
-      
-<section class="showcase">
 
-  <div class="hero">
+      <!-- LOGIN REGISTER ABOVE WELCOME -->
 
-    <div class="hero-auth-actions">
-      <button class="top-auth-btn top-login" type="button"
-        onclick="document.getElementById('authForms').scrollIntoView({behavior:'smooth'}); document.getElementById('showLogin').click();">
-        LOGIN
-      </button>
+      <div class="hero-auth-actions">
 
-      <button class="top-auth-btn top-register" type="button"
-        onclick="document.getElementById('authForms').scrollIntoView({behavior:'smooth'}); document.getElementById('showRegister').click();">
-        REGISTER
-      </button>
-    </div>
+        <button class="top-auth-btn top-login" type="button"
+          onclick="document.getElementById('authForms').scrollIntoView({behavior:'smooth'}); document.getElementById('showLogin').click();">
+          LOGIN
+        </button>
 
-    
+        <button class="top-auth-btn top-register" type="button"
+          onclick="document.getElementById('authForms').scrollIntoView({behavior:'smooth'}); document.getElementById('showRegister').click();">
+          REGISTER
+        </button>
+
+      </div>
+
+      <!-- WELCOME LOGO ONLY ONCE -->
+
       <div class="welcome-badge">
         <span class="gz-mark">G</span>
         <span class="welcome-text">WELCOME TO GAMEZORA</span>
@@ -175,7 +168,10 @@
         Discover exciting games, challenge<br>
         yourself and enjoy every moment.
       </p>
+
     </div>
+
+    <!-- AUTH PANEL -->
 
     <section class="auth-card" id="authForms">
 
@@ -186,6 +182,7 @@
       </div>
 
       <div class="auth-actions">
+
         <button type="button" class="auth-mode active" id="showLogin">
           ♟ Login
         </button>
@@ -193,9 +190,11 @@
         <button type="button" class="auth-mode" id="showRegister">
           ✚ Create Account
         </button>
+
       </div>
 
       <div class="auth-tabs">
+
         <button type="button" class="auth-tab active" data-auth-tab="email">
           ✉ Gmail
         </button>
@@ -203,7 +202,10 @@
         <button type="button" class="auth-tab" data-auth-tab="phone">
           ☎ Phone Number
         </button>
+
       </div>
+
+      <!-- EMAIL PANEL -->
 
       <div class="auth-form" id="emailPanel">
 
@@ -235,6 +237,8 @@
         </button>
 
       </div>
+
+      <!-- PHONE PANEL -->
 
       <div class="auth-form" id="phonePanel" hidden>
 
@@ -274,6 +278,8 @@
 
     </section>
 
+    <!-- RIGHT FEATURES -->
+
     <aside class="feature-list">
 
       <div class="feature-item">
@@ -311,6 +317,8 @@
     </aside>
 
   </section>
+
+  <!-- GAMES SECTION -->
 
   <section class="games-section" id="games">
 
@@ -360,11 +368,15 @@
 
   </section>
 
+  <!-- USER PANEL -->
+
   <section id="userPanel" hidden>
     <h2>Welcome to GameZora!</h2>
     <p id="userEmail"></p>
     <button id="logoutBtn" class="secondary-btn" type="button">Logout</button>
   </section>
+
+  <!-- GAME AREA -->
 
   <section id="gameArea" class="game-area" hidden>
     <h2 id="gameTitle"></h2>
