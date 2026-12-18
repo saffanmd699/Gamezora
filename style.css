@@ -134,11 +134,15 @@ button {
   transition: .2s ease;
 }
 
+/* ROYAL BLUE LOGIN */
+
 .top-login {
-  background: linear-gradient(110deg, #21e879, #08b85a, #07813d);
-  border: 1px solid #07813d;
-  box-shadow: 0 3px 10px rgba(8,163,76,.28);
+  background: linear-gradient(110deg, #2400B8, #1A0DAB, #3520D5);
+  border: 1px solid #2910B8;
+  box-shadow: 0 3px 12px rgba(36,0,184,.40);
 }
+
+/* PREMIUM RED REGISTER */
 
 .top-register {
   background: linear-gradient(110deg, #ff4055, #f00025, #c50020);
@@ -149,7 +153,6 @@ button {
 .top-auth-btn:active {
   transform: scale(.96);
 }
-
 
 .top-login {
   background: linear-gradient(110deg, #21e879, #08b85a, #07813d);
