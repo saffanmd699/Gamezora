@@ -94,7 +94,7 @@ button {
 
 .logo-name {
   font-family: 'Orbitron', sans-serif;
-  font-size: clamp(18px, 3.5vw, 26px);
+  font-size: clamp(19px, 3.5vw, 27px);
   font-weight: 900;
   white-space: nowrap;
   color: #29364b;
@@ -116,8 +116,8 @@ button {
 .top-auth-btn {
   height: 46px;
   min-height: 46px;
-  min-width: 0;
-  padding: 0 11px;
+  min-width: 112px;
+  padding: 0 20px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -764,7 +764,7 @@ footer small {
     height: 46px;
     min-height: 46px;
     min-width: 0;
-    padding: 0 9px;
+    padding: 0 15px;
     font-size: 11px;
   }
 
@@ -968,7 +968,8 @@ footer small {
   .top-auth-btn {
     height: 44px;
     min-height: 44px;
-    padding: 0 7px;
+    min-width: 0;
+    padding: 0 12px;
     font-size: 10px;
   }
 
