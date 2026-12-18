@@ -1056,9 +1056,17 @@ footer small {
   color: #ffffff !important;
   box-shadow: 0 3px 12px rgba(36,0,184,.45) !important;
 }
-
+/* PREMIUM BRIGHT RED REGISTER BUTTON */
 .topbar .header-actions .top-auth-btn.top-register {
-  background: linear-gradient(110deg, #ff4055, #f00025, #c50020) !important;
-  border: 1px solid #c9001c !important;
-  color: #ffffff !important;
+  background: linear-gradient(
+    110deg,
+    #FF1744 0%,
+    #F0002B 50%,
+    #C50020 100%
+  ) !important;
+
+  background-color: #F0002B !important;
+  border: 1px solid #FF1744 !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 3px 12px rgba(240, 0, 43, 0.40) !important;
 }
