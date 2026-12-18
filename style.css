@@ -65,6 +65,8 @@ button {
   display: flex;
   align-items: center;
   gap: 8px;
+  flex: 1 1 auto;
+  min-width: 0;
 }
 
 .gz-symbol {
@@ -117,7 +119,7 @@ button {
 .top-auth-btn {
   height: 30px;
   min-height: 30px;
-  padding: 0 14px;
+  padding: 0 5px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -134,8 +136,8 @@ button {
 /* ROYAL BLUE LOGIN */
 
 .top-login {
-  width: 108px;
-  min-width: 108px;
+  width: 105px;
+  min-width: 105px;
   font-size: 10px;
   background: linear-gradient(110deg, #2400B8, #1A0DAB, #3520D5);
   border: 1px solid #2910B8;
@@ -145,8 +147,8 @@ button {
 /* PREMIUM RED REGISTER */
 
 .top-register {
-  width: 145px;
-  min-width: 145px;
+  width: 148px;
+  min-width: 148px;
   font-size: 12px;
   background: linear-gradient(110deg, #ff4055, #f00025, #c50020);
   border: 1px solid #c9001c;
@@ -750,12 +752,13 @@ footer small {
   .topbar {
     min-height: 62px;
     padding: 7px 8px;
-    gap: 4px;
+    gap: 5px;
   }
 
   .logo {
-    gap: 5px;
+    gap: 4px;
     min-width: 0;
+    flex: 1 1 auto;
   }
 
   .gz-symbol {
@@ -768,7 +771,7 @@ footer small {
   }
 
   .logo-name {
-    font-size: clamp(13px, 3.5vw, 17px);
+    font-size: clamp(12px, 3.2vw, 17px);
   }
 
   .header-actions {
@@ -778,18 +781,18 @@ footer small {
   .top-auth-btn {
     height: 30px;
     min-height: 30px;
-    padding: 0 7px;
+    padding: 0 4px;
   }
 
   .top-login {
-    width: 148px;
-    min-width: 148px;
+    width: clamp(64px, 20vw, 105px);
+    min-width: clamp(64px, 20vw, 105px);
     font-size: 10px;
   }
 
   .top-register {
-    width: 150px;
-    min-width: 150px;
+    width: 148px;
+    min-width: 148px;
     font-size: 12px;
   }
 
@@ -986,31 +989,45 @@ footer small {
 /* SMALL MOBILE */
 
 @media (max-width: 360px) {
+  .topbar {
+    gap: 4px;
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+
+  .logo {
+    gap: 3px;
+  }
+
   .logo-name {
-    font-size: 13px;
+    font-size: 11px;
   }
 
   .gz-symbol {
-    width: 32px;
-    height: 32px;
+    width: 30px;
+    height: 30px;
+  }
+
+  .gz-symbol > span {
+    font-size: 20px;
   }
 
   .top-auth-btn {
     height: 30px;
     min-height: 30px;
-    padding: 0 5px;
+    padding: 0 3px;
   }
 
   .top-login {
-    width: 148px;
-    min-width: 148px;
-    font-size: 10px;
+    width: 50px;
+    min-width: 50px;
+    font-size: 9px;
   }
 
   .top-register {
-    width: 150px;
-    min-width: 150px;
-    font-size: 12px;
+    width: 148px;
+    min-width: 148px;
+    font-size: 11px;
   }
 
   .header-actions {
@@ -1030,13 +1047,18 @@ footer small {
   }
 }
 
-/* FORCE ROYAL BLUE LOGIN BUTTON */
+/* FORCE BUTTON COLORS */
 
 .topbar .header-actions .top-auth-btn.top-login {
-  background: linear-gradient(110deg, #2400B8 0%, #1A0DAB 50%, #3520D5 100%) !important;
+  background: linear-gradient(110deg, #2400B8, #1A0DAB, #3520D5) !important;
   background-color: #1A0DAB !important;
   border: 1px solid #2400B8 !important;
   color: #ffffff !important;
   box-shadow: 0 3px 12px rgba(36,0,184,.45) !important;
 }
 
+.topbar .header-actions .top-auth-btn.top-register {
+  background: linear-gradient(110deg, #ff4055, #f00025, #c50020) !important;
+  border: 1px solid #c9001c !important;
+  color: #ffffff !important;
+}
