@@ -4,10 +4,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <meta name="theme-color" content="#05051b">
+  <meta name="theme-color" content="#080b20">
   <title>GameZora - Play Explore Enjoy</title>
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
 <header class="topbar">
@@ -23,155 +24,222 @@
 </header>
 
 <nav class="main-nav">
-  <a class="active" href="#home">⌂ Home</a>
-  <a href="#games">🎮 Games</a>
-  <a href="#rewards">🏆 Rewards</a>
-  <a href="#leaderboard">▮ Leaderboard</a>
-  <a href="#support">☎ Support</a>
+  <a class="active" href="#home">HOME</a>
+  <a href="#games">GAMES</a>
+  <a href="#rewards">REWARDS</a>
+  <a href="#leaderboard">LEADERBOARD</a>
+  <a href="#support">SUPPORT</a>
 </nav>
 
 <main>
 
+  <!-- HERO SECTION -->
   <section class="showcase" id="home">
-
     <section class="hero">
 
       <div class="hero-content">
+
         <div class="welcome-badge">
           <span class="gz-symbol welcome-logo"><span>G</span></span>
           <span>WELCOME TO GAMEZORA</span>
         </div>
 
-        <h1>PLAY <span>YOUR</span><br>OWN <span>WORLD</span></h1>
+        <h1>
+          PLAY <span>YOUR</span><br>
+          OWN <span>WORLD</span>
+        </h1>
 
-        <div class="hero-slogan">PLAY • EXPLORE • ENJOY</div>
+        <div class="hero-slogan">
+          PLAY • EXPLORE • ENJOY
+        </div>
 
         <p class="hero-description">
-          Discover exciting games, challenge yourself and enjoy every moment with GameZora!
+          Discover exciting games, challenge yourself and enjoy every moment with GameZora.
         </p>
 
         <a href="#games" class="start-playing-btn">
-          🎮 START PLAYING NOW
+          START PLAYING NOW
         </a>
-      </div>
 
-      <div class="floating-object object-left">🎲</div>
-      <div class="floating-object object-right">🪙</div>
-      <div class="dice-object">🎲</div>
-      <div class="coin-object">🪙</div>
+      </div>
 
       <div class="hero-3d-art">
-        <div class="hero-g-logo gz-symbol"><span>G</span></div>
-        <div class="hero-controller">🎮</div>
-        <div class="hero-coin">🪙</div>
-        <div class="hero-dice">🎲</div>
+        <div class="hero-g-logo gz-symbol">
+          <span>G</span>
+        </div>
+
+        <div class="hero-controller"></div>
+        <div class="hero-coin"></div>
+        <div class="hero-dice"></div>
       </div>
 
-    </section>
+      <div class="hero-light light-one"></div>
+      <div class="hero-light light-two"></div>
 
+    </section>
   </section>
 
+
+  <!-- GAMES SECTION -->
   <section class="games-section" id="games">
 
     <div class="games-heading">
-      <span>🎮</span>
       <h2>POPULAR GAMES</h2>
-      <span class="games-subtitle">PLAY • EXPLORE • ENJOY</span>
+      <span class="games-subtitle">
+        CHOOSE YOUR GAME
+      </span>
     </div>
 
     <div class="game-grid">
 
       <article class="game-card wingo-card">
-        <div class="game-icon">🔴</div>
-        <h3>WINGO</h3>
-        <p>Color & Number Game</p>
-        <button class="play-btn" type="button">EXPLORE</button>
+        <a href="login.html?game=wingo" class="game-link" data-game="wingo">
+          <div class="game-icon logo-wingo">
+            <span>W</span>
+          </div>
+          <h3>WINGO</h3>
+          <p>Color & Number Game</p>
+          <span class="play-btn">EXPLORE</span>
+        </a>
       </article>
 
       <article class="game-card slot-card">
-        <div class="game-icon">🎰</div>
-        <h3>SLOT</h3>
-        <p>Classic Slot Experience</p>
-        <button class="play-btn" type="button">EXPLORE</button>
+        <a href="login.html?game=slot" class="game-link" data-game="slot">
+          <div class="game-icon logo-slot">
+            <span>SLOT</span>
+          </div>
+          <h3>SLOT</h3>
+          <p>Classic Slot Experience</p>
+          <span class="play-btn">EXPLORE</span>
+        </a>
       </article>
 
       <article class="game-card spin-card">
-        <div class="game-icon">🎡</div>
-        <h3>LUCKY SPIN</h3>
-        <p>Spin the Colorful Wheel</p>
-        <button class="play-btn" type="button">EXPLORE</button>
+        <a href="login.html?game=spin" class="game-link" data-game="spin">
+          <div class="game-icon logo-spin">
+            <span>SPIN</span>
+          </div>
+          <h3>LUCKY SPIN</h3>
+          <p>Lucky Wheel Challenge</p>
+          <span class="play-btn">EXPLORE</span>
+        </a>
       </article>
 
       <article class="game-card baccarat-card">
-        <div class="game-icon">🃏</div>
-        <h3>BACCARAT</h3>
-        <p>Card Table Experience</p>
-        <button class="play-btn" type="button">EXPLORE</button>
+        <a href="login.html?game=baccarat" class="game-link" data-game="baccarat">
+          <div class="game-icon logo-baccarat">
+            <span>B</span>
+          </div>
+          <h3>BACCARAT</h3>
+          <p>Card Table Experience</p>
+          <span class="play-btn">EXPLORE</span>
+        </a>
       </article>
 
       <article class="game-card dragon-card">
-        <div class="game-icon">🐉</div>
-        <h3>DRAGON TIGER</h3>
-        <p>Dragon vs Tiger Theme</p>
-        <button class="play-btn" type="button">EXPLORE</button>
+        <a href="login.html?game=dragon-tiger" class="game-link" data-game="dragon-tiger">
+          <div class="game-icon logo-dragon">
+            <span>D/T</span>
+          </div>
+          <h3>DRAGON TIGER</h3>
+          <p>Dragon vs Tiger</p>
+          <span class="play-btn">EXPLORE</span>
+        </a>
       </article>
 
       <article class="game-card mines-card">
-        <div class="game-icon">💣</div>
-        <h3>MINES</h3>
-        <p>Mine Puzzle Challenge</p>
-        <button class="play-btn" type="button">EXPLORE</button>
+        <a href="login.html?game=mines" class="game-link" data-game="mines">
+          <div class="game-icon logo-mines">
+            <span>M</span>
+          </div>
+          <h3>MINES</h3>
+          <p>Mine Puzzle Challenge</p>
+          <span class="play-btn">EXPLORE</span>
+        </a>
       </article>
 
       <article class="game-card dice-card">
-        <div class="game-icon">🎲</div>
-        <h3>DICE</h3>
-        <p>Classic Dice Game</p>
-        <button class="play-btn" type="button">EXPLORE</button>
+        <a href="login.html?game=dice" class="game-link" data-game="dice">
+          <div class="game-icon logo-dice">
+            <span>D</span>
+          </div>
+          <h3>DICE</h3>
+          <p>Classic Dice Game</p>
+          <span class="play-btn">EXPLORE</span>
+        </a>
       </article>
 
       <article class="game-card rocket-card">
-        <div class="game-icon">🚀</div>
-        <h3>ROCKET</h3>
-        <p>Rocket Arcade</p>
-        <button class="play-btn" type="button">EXPLORE</button>
+        <a href="login.html?game=rocket" class="game-link" data-game="rocket">
+          <div class="game-icon logo-rocket">
+            <span>R</span>
+          </div>
+          <h3>ROCKET</h3>
+          <p>Rocket Arcade</p>
+          <span class="play-btn">EXPLORE</span>
+        </a>
       </article>
 
       <article class="game-card ball-card">
-        <div class="game-icon">🎱</div>
-        <h3>8 BALL</h3>
-        <p>Classic Pool Theme</p>
-        <button class="play-btn" type="button">EXPLORE</button>
+        <a href="login.html?game=8ball" class="game-link" data-game="8ball">
+          <div class="game-icon logo-ball">
+            <span>8</span>
+          </div>
+          <h3>8 BALL</h3>
+          <p>Classic Pool Theme</p>
+          <span class="play-btn">EXPLORE</span>
+        </a>
       </article>
 
       <article class="game-card cards-card">
-        <div class="game-icon">🂡</div>
-        <h3>CARD GAME</h3>
-        <p>Classic Card Collection</p>
-        <button class="play-btn" type="button">EXPLORE</button>
+        <a href="login.html?game=cards" class="game-link" data-game="cards">
+          <div class="game-icon logo-cards">
+            <span>A</span>
+          </div>
+          <h3>CARD GAME</h3>
+          <p>Classic Card Collection</p>
+          <span class="play-btn">EXPLORE</span>
+        </a>
       </article>
 
     </div>
   </section>
 
+
+  <!-- FEATURES -->
   <section class="feature-list">
+
     <div class="feature-item" id="rewards">
-      <span>🎁</span>
-      <div><strong>Daily Rewards</strong><small>Play & Enjoy</small></div>
+      <div class="feature-symbol reward-symbol"></div>
+      <div>
+        <strong>Daily Rewards</strong>
+        <small>Play & Enjoy</small>
+      </div>
     </div>
 
     <div class="feature-item" id="leaderboard">
-      <span>🏆</span>
-      <div><strong>Leaderboard</strong><small>Discover Players</small></div>
+      <div class="feature-symbol leaderboard-symbol"></div>
+      <div>
+        <strong>Leaderboard</strong>
+        <small>Discover Players</small>
+      </div>
     </div>
 
     <div class="feature-item" id="support">
-      <span>🛡️</span>
-      <div><strong>Secure Platform</strong><small>Entertainment Only</small></div>
+      <div class="feature-symbol security-symbol"></div>
+      <div>
+        <strong>Secure Platform</strong>
+        <small>Entertainment Only</small>
+      </div>
     </div>
+
   </section>
 
-  <!-- Existing authentication elements preserved for auth.js -->
+
+  <!-- HIDDEN LEGACY AUTH ELEMENTS
+       Kept for compatibility with existing auth.js.
+       They are not visible on the homepage. -->
+
   <section class="auth-card" id="authForms" hidden>
 
     <div class="auth-brand">
@@ -191,47 +259,51 @@
     </div>
 
     <div class="auth-form" id="emailPanel">
+
       <div class="input-wrap">
-        <span>✉</span>
         <input id="email" type="email" placeholder="Enter your email address" autocomplete="email">
       </div>
 
       <div class="input-wrap">
-        <span>🔒</span>
         <input id="password" type="password" placeholder="Enter your password" autocomplete="current-password">
       </div>
 
       <div class="input-wrap confirm-password" id="confirmWrap" hidden>
-        <span>🔒</span>
         <input id="confirmPassword" type="password" placeholder="Confirm Password" autocomplete="new-password">
       </div>
 
       <button id="loginBtn" class="main-submit" type="button">Login</button>
       <button id="registerBtn" class="main-submit" type="button" hidden>Create Account</button>
       <button id="resetBtn" class="forgot-btn" type="button">Forgot Password?</button>
+
     </div>
 
     <div class="auth-form" id="phonePanel" hidden>
+
       <div class="input-wrap">
-        <span>☎</span>
         <input id="phoneNumber" type="tel" placeholder="+8801XXXXXXXXX" autocomplete="tel">
       </div>
 
       <div id="recaptcha-container"></div>
+
       <button id="sendOtpBtn" class="main-submit" type="button">Send OTP</button>
 
       <div id="otpSection" hidden>
         <div class="input-wrap">
-          <span>🔐</span>
           <input id="otpCode" type="text" inputmode="numeric" maxlength="6" placeholder="Enter 6-digit OTP">
         </div>
         <button id="verifyOtpBtn" class="main-submit" type="button">Verify OTP</button>
       </div>
+
     </div>
 
     <p id="authMessage" class="auth-message"></p>
     <div class="auth-bottom">Join the GameZora Community</div>
+
   </section>
+
+
+  <!-- EXISTING USER AND GAME ELEMENTS -->
 
   <section id="userPanel" hidden>
     <h2>Welcome to GameZora!</h2>
@@ -248,42 +320,49 @@
 
 </main>
 
+
+<!-- FOOTER -->
 <footer>
   <div class="footer-logo">Game<span>Zora</span></div>
   <p>Play • Explore • Enjoy</p>
-  <small>Entertainment only. No cash betting or real-money prizes.</small>
+  <small>
+    Entertainment only. No cash betting or real-money prizes.
+  </small>
 </footer>
 
-<!-- Bottom Navigation -->
+
+<!-- BOTTOM NAVIGATION -->
 <nav class="bottom-nav">
 
   <a href="index.html" class="bottom-nav-item active">
-    <span class="bottom-icon">🏠</span>
+    <span class="bottom-icon">⌂</span>
     <span>Home</span>
   </a>
 
   <a href="activity.html" class="bottom-nav-item">
-    <span class="bottom-icon">📊</span>
+    <span class="bottom-icon">▤</span>
     <span>Activity</span>
   </a>
 
   <a href="promotion.html" class="bottom-nav-item">
-    <span class="bottom-icon">🎁</span>
+    <span class="bottom-icon">◇</span>
     <span>Promotion</span>
   </a>
 
   <a href="wallet.html" class="bottom-nav-item">
-    <span class="bottom-icon">👛</span>
+    <span class="bottom-icon">▣</span>
     <span>Wallet</span>
   </a>
 
-  <a href="account.html" class="bottom-nav-item">
-    <span class="bottom-icon">👤</span>
+  <a href="login.html" class="bottom-nav-item" id="accountNav">
+    <span class="bottom-icon">◉</span>
     <span>Account</span>
   </a>
 
 </nav>
 
+
+<!-- FIREBASE -->
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
@@ -291,6 +370,46 @@
 <script src="firebase.js"></script>
 <script src="auth.js"></script>
 <script src="script.js"></script>
+
+
+<!-- AUTHENTICATION ROUTING -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  if (!window.firebase || !firebase.apps.length) return;
+
+  const auth = firebase.auth();
+
+  const accountNav = document.getElementById("accountNav");
+
+  auth.onAuthStateChanged(function (user) {
+
+    if (accountNav) {
+      accountNav.href = user ? "account.html" : "login.html";
+    }
+
+    document.querySelectorAll("[data-game]").forEach(function (link) {
+
+      const game = link.getAttribute("data-game");
+
+      link.onclick = function (event) {
+        event.preventDefault();
+
+        if (user) {
+          window.location.href =
+            "game.html?game=" + encodeURIComponent(game);
+        } else {
+          window.location.href =
+            "login.html?game=" + encodeURIComponent(game);
+        }
+      };
+
+    });
+
+  });
+
+});
+</script>
 
 </body>
 </html>
