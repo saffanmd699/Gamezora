@@ -1179,3 +1179,34 @@ footer small {
   padding-top: 0 !important;
   transform: translateY(-8px);
 }
+
+.gamezora-logo {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  display: block;
+  flex-shrink: 0;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+/* FIX LOGIN REGISTER POSITION */
+.hero-auth-actions {
+  position: relative !important;
+  z-index: 20 !important;
+  margin-top: 25px !important;
+  margin-bottom: 35px !important;
+  padding: 0 5px !important;
+  transform: none !important;
+}
+
+.hero-auth-actions .top-auth-btn {
+  position: relative;
+  z-index: 21;
+}
+
+
