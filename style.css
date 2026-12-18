@@ -47,10 +47,9 @@ button {
 }
 
 /* HEADER */
-
-.topbar {
-  position: relative;
-  z-index: 20;
+position: sticky;
+top: 0;
+z-index: 1000;
   min-height: 68px;
   padding: 8px 3%;
   display: flex;
