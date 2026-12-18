@@ -108,40 +108,42 @@ button {
 .header-actions {
   display: flex;
   align-items: center;
-  gap: 7px;
+  gap: 8px;
+  flex-shrink: 0;
 }
 
-/* LOGIN & REGISTER BUTTONS */
+/* PREMIUM PILL LOGIN & REGISTER */
 
 .top-auth-btn {
-  height: 46px;
-  min-height: 46px;
-  min-width: 112px;
-  padding: 0 20px;
+  width: 110px;
+  min-width: 110px;
+  height: 38px;
+  min-height: 38px;
+  padding: 0 12px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   text-align: center;
-  font-size: 13px;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 11px;
   font-weight: 900;
-  letter-spacing: .5px;
-  border-radius: 28px;
+  letter-spacing: .4px;
+  border-radius: 999px;
   color: #ffffff;
-  transition: .2s;
-  box-shadow: 0 4px 10px rgba(35,45,60,.18);
   white-space: nowrap;
+  transition: .2s ease;
 }
 
 .top-login {
-  background: linear-gradient(135deg, #20e878, #08a34c, #087437);
+  background: linear-gradient(110deg, #21e879, #08b85a, #07813d);
   border: 1px solid #07813d;
-  box-shadow: 0 4px 12px rgba(8,163,76,.25);
+  box-shadow: 0 3px 10px rgba(8,163,76,.28);
 }
 
 .top-register {
-  background: linear-gradient(135deg, #ff263e, #ed001e, #b90019);
+  background: linear-gradient(110deg, #ff4055, #f00025, #c50020);
   border: 1px solid #c9001c;
-  box-shadow: 0 4px 12px rgba(237,0,30,.28);
+  box-shadow: 0 3px 10px rgba(237,0,30,.28);
 }
 
 .top-auth-btn:active {
@@ -740,32 +742,39 @@ footer small {
 
   .topbar {
     min-height: 62px;
-    padding: 7px 10px;
+    padding: 7px 8px;
+    gap: 4px;
+  }
+
+  .logo {
+    gap: 5px;
+    min-width: 0;
   }
 
   .gz-symbol {
-    width: 39px;
-    height: 39px;
+    width: 35px;
+    height: 35px;
   }
 
   .gz-symbol > span {
-    font-size: 25px;
+    font-size: 23px;
   }
 
   .logo-name {
-    font-size: 17px;
+    font-size: clamp(13px, 3.5vw, 17px);
   }
 
   .header-actions {
-    gap: 6px;
+    gap: 5px;
   }
 
   .top-auth-btn {
-    height: 46px;
-    min-height: 46px;
-    min-width: 0;
-    padding: 0 15px;
-    font-size: 11px;
+    width: 96px;
+    min-width: 96px;
+    height: 38px;
+    min-height: 38px;
+    padding: 0 9px;
+    font-size: 10px;
   }
 
   .main-nav {
@@ -962,15 +971,25 @@ footer small {
 
 @media (max-width: 360px) {
   .logo-name {
-    font-size: 15px;
+    font-size: 13px;
+  }
+
+  .gz-symbol {
+    width: 32px;
+    height: 32px;
   }
 
   .top-auth-btn {
-    height: 44px;
-    min-height: 44px;
-    min-width: 0;
-    padding: 0 12px;
-    font-size: 10px;
+    width: 84px;
+    min-width: 84px;
+    height: 36px;
+    min-height: 36px;
+    padding: 0 7px;
+    font-size: 9px;
+  }
+
+  .header-actions {
+    gap: 4px;
   }
 
   .hero h1 {
