@@ -6,7 +6,7 @@
   --text: #263247;
   --muted: #788397;
   --green: #168747;
-  --red: #dc3545;
+  --red: #dc1528;
   --border: #e2e7ef;
   --gold: #c99c52;
 }
@@ -94,7 +94,7 @@ button {
 
 .logo-name {
   font-family: 'Orbitron', sans-serif;
-  font-size: clamp(15px, 3vw, 23px);
+  font-size: clamp(18px, 3.5vw, 26px);
   font-weight: 900;
   white-space: nowrap;
   color: #29364b;
@@ -108,34 +108,44 @@ button {
 .header-actions {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
 }
 
+/* LOGIN & REGISTER BUTTONS */
+
 .top-auth-btn {
-  min-width: 96px;
-  padding: 12px 17px;
+  height: 46px;
+  min-height: 46px;
+  min-width: 0;
+  padding: 0 11px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   text-align: center;
-  font-size: 15px;
-  font-weight: 800;
-  letter-spacing: .6px;
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: .5px;
   border-radius: 28px;
   color: #ffffff;
   transition: .2s;
-  box-shadow: 0 3px 8px rgba(35,45,60,.16);
+  box-shadow: 0 4px 10px rgba(35,45,60,.18);
+  white-space: nowrap;
 }
 
 .top-login {
-  background: linear-gradient(135deg, #20aa60, #08783c);
-  border: 1px solid #08783c;
+  background: linear-gradient(135deg, #20e878, #08a34c, #087437);
+  border: 1px solid #07813d;
+  box-shadow: 0 4px 12px rgba(8,163,76,.25);
 }
 
 .top-register {
-  background: linear-gradient(135deg, #f0525b, #d51f32);
-  border: 1px solid #d51f32;
+  background: linear-gradient(135deg, #ff263e, #ed001e, #b90019);
+  border: 1px solid #c9001c;
+  box-shadow: 0 4px 12px rgba(237,0,30,.28);
 }
 
 .top-auth-btn:active {
-  transform: scale(.97);
+  transform: scale(.96);
 }
 
 /* NAVIGATION */
@@ -743,7 +753,7 @@ footer small {
   }
 
   .logo-name {
-    font-size: 14px;
+    font-size: 17px;
   }
 
   .header-actions {
@@ -751,9 +761,11 @@ footer small {
   }
 
   .top-auth-btn {
+    height: 46px;
+    min-height: 46px;
     min-width: 0;
-    padding: 11px 14px;
-    font-size: 12px;
+    padding: 0 9px;
+    font-size: 11px;
   }
 
   .main-nav {
@@ -950,11 +962,13 @@ footer small {
 
 @media (max-width: 360px) {
   .logo-name {
-    font-size: 12px;
+    font-size: 15px;
   }
 
   .top-auth-btn {
-    padding: 9px 10px;
+    height: 44px;
+    min-height: 44px;
+    padding: 0 7px;
     font-size: 10px;
   }
 
