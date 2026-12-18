@@ -10,8 +10,24 @@
   <link rel="stylesheet" href="style.css">
 
   <style>
-    /* GAMEZORA PREMIUM WELCOME BADGE */
+    /* GAMEZORA PREMIUM HEADER LOGO */
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      text-decoration: none;
+      white-space: nowrap;
+    }
 
+    .gamezora-logo {
+      width: 48px;
+      height: 48px;
+      object-fit: contain;
+      display: block;
+      flex-shrink: 0;
+    }
+
+    /* GAMEZORA PREMIUM WELCOME BADGE */
     .welcome-badge {
       display: inline-flex;
       align-items: center;
@@ -23,16 +39,9 @@
       background:
         linear-gradient(#100b32, #100b32) padding-box,
         linear-gradient(120deg,
-          #ff1744,
-          #ff9100,
-          #ffee00,
-          #00e5ff,
-          #2979ff,
-          #e040fb,
-          #00e676,
-          #ff4081,
-          #7c4dff,
-          #ffffff
+          #ff1744, #ff9100, #ffee00, #00e5ff,
+          #2979ff, #e040fb, #00e676, #ff4081,
+          #7c4dff, #ffffff
         ) border-box;
       box-shadow: none;
     }
@@ -59,16 +68,9 @@
       background:
         linear-gradient(#100b32, #100b32) padding-box,
         linear-gradient(135deg,
-          #ff1744,
-          #ff9100,
-          #ffee00,
-          #00e5ff,
-          #2979ff,
-          #e040fb,
-          #00e676,
-          #ff4081,
-          #7c4dff,
-          #ffffff
+          #ff1744, #ff9100, #ffee00, #00e5ff,
+          #2979ff, #e040fb, #00e676, #ff4081,
+          #7c4dff, #ffffff
         ) border-box;
       color: #00e5ff;
       font-size: 27px;
@@ -84,6 +86,11 @@
 
       .welcome-text {
         font-size: 12px;
+      }
+
+      .gamezora-logo {
+        width: 40px;
+        height: 40px;
       }
     }
 
@@ -104,7 +111,10 @@
 <header class="topbar">
 
   <a class="logo" href="#">
-    <span class="crown">♛</span> Game<span>Zora</span>
+    <img src="gamezora-logo.png"
+         alt="GameZora Logo"
+         class="gamezora-logo">
+    <span>Game<span>Zora</span></span>
   </a>
 
   <nav class="main-nav">
