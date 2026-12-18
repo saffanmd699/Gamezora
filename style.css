@@ -115,8 +115,6 @@ button {
 /* PREMIUM PILL LOGIN & REGISTER */
 
 .top-auth-btn {
-  width: 150px;
-  min-width: 150px;
   height: 30px;
   min-height: 30px;
   padding: 0 14px;
@@ -125,7 +123,6 @@ button {
   justify-content: center;
   text-align: center;
   font-family: 'Orbitron', sans-serif;
-  font-size: 11px;
   font-weight: 900;
   letter-spacing: .4px;
   border-radius: 999px;
@@ -137,6 +134,9 @@ button {
 /* ROYAL BLUE LOGIN */
 
 .top-login {
+  width: 148px;
+  min-width: 148px;
+  font-size: 10px;
   background: linear-gradient(110deg, #2400B8, #1A0DAB, #3520D5);
   border: 1px solid #2910B8;
   box-shadow: 0 3px 12px rgba(36,0,184,.40);
@@ -145,22 +145,9 @@ button {
 /* PREMIUM RED REGISTER */
 
 .top-register {
-  background: linear-gradient(110deg, #ff4055, #f00025, #c50020);
-  border: 1px solid #c9001c;
-  box-shadow: 0 3px 10px rgba(237,0,30,.28);
-}
-
-.top-auth-btn:active {
-  transform: scale(.96);
-}
-
-.top-login {
-  background: linear-gradient(110deg, #21e879, #08b85a, #07813d);
-  border: 1px solid #07813d;
-  box-shadow: 0 3px 10px rgba(8,163,76,.28);
-}
-
-.top-register {
+  width: 150px;
+  min-width: 150px;
+  font-size: 12px;
   background: linear-gradient(110deg, #ff4055, #f00025, #c50020);
   border: 1px solid #c9001c;
   box-shadow: 0 3px 10px rgba(237,0,30,.28);
@@ -789,12 +776,21 @@ footer small {
   }
 
   .top-auth-btn {
-    width: 96px;
-    min-width: 96px;
-    height: 38px;
-    min-height: 38px;
-    padding: 0 9px;
+    height: 30px;
+    min-height: 30px;
+    padding: 0 7px;
+  }
+
+  .top-login {
+    width: 148px;
+    min-width: 148px;
     font-size: 10px;
+  }
+
+  .top-register {
+    width: 150px;
+    min-width: 150px;
+    font-size: 12px;
   }
 
   .main-nav {
@@ -1000,12 +996,21 @@ footer small {
   }
 
   .top-auth-btn {
-    width: 84px;
-    min-width: 84px;
-    height: 36px;
-    min-height: 36px;
-    padding: 0 7px;
-    font-size: 9px;
+    height: 30px;
+    min-height: 30px;
+    padding: 0 5px;
+  }
+
+  .top-login {
+    width: 148px;
+    min-width: 148px;
+    font-size: 10px;
+  }
+
+  .top-register {
+    width: 150px;
+    min-width: 150px;
+    font-size: 12px;
   }
 
   .header-actions {
