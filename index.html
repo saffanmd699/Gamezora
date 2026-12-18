@@ -2,119 +2,376 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no">
-  <meta name="theme-color" content="#08051d">
-  <meta name="mobile-web-app-capable" content="yes">
-  <title>GameZora - Play Explore Enjoy</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#08051d">
+<meta name="mobile-web-app-capable" content="yes">
+<title>GameZora - Play Explore Enjoy</title>
 
-  <style>
-    /* GAMEZORA PREMIUM HEADER LOGO */
-    .logo {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      text-decoration: none;
-      white-space: nowrap;
-    }
+<link rel="stylesheet" href="style.css">
 
-    .gamezora-logo {
-      width: 48px;
-      height: 48px;
-      object-fit: contain;
-      display: block;
-      flex-shrink: 0;
-    }
+<style>
+/* ===== PREMIUM GAMEZORA LOGO ===== */
 
-    /* GAMEZORA PREMIUM WELCOME BADGE */
-    .welcome-badge {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 10px 18px;
-      margin-bottom: 18px;
-      border: 2px solid transparent;
-      border-radius: 12px;
-      background:
-        linear-gradient(#100b32, #100b32) padding-box,
-        linear-gradient(120deg,
-          #ff1744, #ff9100, #ffee00, #00e5ff,
-          #2979ff, #e040fb, #00e676, #ff4081,
-          #7c4dff, #ffffff
-        ) border-box;
-      box-shadow: none;
-    }
+.logo {
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  text-decoration:none;
+  white-space:nowrap;
+}
 
-    .welcome-text {
-      color: #ffffff !important;
-      -webkit-text-fill-color: #ffffff !important;
-      font-size: 14px;
-      font-weight: 800;
-      letter-spacing: 1.2px;
-      text-shadow: none !important;
-    }
+.gz-symbol {
+  width:46px;
+  height:46px;
+  min-width:46px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:50%;
+  background:linear-gradient(135deg,#ff00d4,#672aff,#00dfff,#00e6a8);
+  padding:3px;
+  box-shadow:0 0 12px #a000ff,0 0 25px #008cff;
+}
 
-    .gz-mark {
-      width: 38px;
-      height: 38px;
-      min-width: 38px;
-      margin-right: 10px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      border: 2px solid transparent;
-      border-radius: 50%;
-      background:
-        linear-gradient(#100b32, #100b32) padding-box,
-        linear-gradient(135deg,
-          #ff1744, #ff9100, #ffee00, #00e5ff,
-          #2979ff, #e040fb, #00e676, #ff4081,
-          #7c4dff, #ffffff
-        ) border-box;
-      color: #00e5ff;
-      font-size: 27px;
-      font-weight: 900;
-      font-style: italic;
-      font-family: Arial, sans-serif;
-    }
+.gz-symbol-inner {
+  width:100%;
+  height:100%;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:#08051d;
+  color:white;
+  font-size:30px;
+  font-weight:900;
+  font-style:italic;
+  text-shadow:0 0 12px #00cfff;
+}
 
-    @media (max-width: 480px) {
-      .welcome-badge {
-        padding: 9px 12px;
-      }
+.logo-name {
+  color:#fff;
+  font-size:25px;
+  font-weight:900;
+  font-style:italic;
+  text-shadow:0 0 12px #087dff;
+}
 
-      .welcome-text {
-        font-size: 12px;
-      }
+.logo-name span {
+  color:#ffc629;
+}
 
-      .gamezora-logo {
-        width: 40px;
-        height: 40px;
-      }
-    }
+/* ===== HERO LOGIN REGISTER ===== */
 
-    .welcome-badge,
-    .welcome-badge::before,
-    .welcome-badge::after,
-    .gz-mark,
-    .gz-mark::before,
-    .gz-mark::after {
-      animation: none !important;
-      transition: none !important;
-    }
-  </style>
+.hero-auth-actions {
+  width:100%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin:0 0 28px;
+  padding:0 8px;
+}
+
+.top-auth-btn {
+  min-width:125px;
+  padding:13px 22px;
+  border:0;
+  border-radius:50px;
+  color:white;
+  font-size:13px;
+  font-weight:900;
+  letter-spacing:2px;
+}
+
+.top-login {
+  background:linear-gradient(110deg,#087dff,#7225ff);
+  box-shadow:0 0 15px #592bff;
+}
+
+.top-register {
+  background:linear-gradient(110deg,#ffc629,#ff6a00);
+  color:#180b24;
+  box-shadow:0 0 15px #ff8a00;
+}
+
+/* ===== WELCOME BADGE ===== */
+
+.welcome-badge {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  padding:10px 16px;
+  margin-bottom:20px;
+  border:2px solid transparent;
+  border-radius:18px;
+  background:
+    linear-gradient(#100b32,#100b32) padding-box,
+    linear-gradient(110deg,#ff1744,#ff9100,#ffee00,#00e5ff,#2979ff,#e040fb,#00e676) border-box;
+  box-shadow:0 0 18px #8b20ff;
+}
+
+.gz-mark {
+  width:38px;
+  height:38px;
+  min-width:38px;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:linear-gradient(135deg,#ff00d4,#672aff,#00dfff);
+  color:#fff;
+  font-size:25px;
+  font-weight:900;
+  font-style:italic;
+}
+
+.welcome-text {
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  font-size:13px;
+  font-weight:900;
+  letter-spacing:1.2px;
+}
+
+/* ===== PREMIUM AUTH CARD ===== */
+
+.auth-card {
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  padding:30px 18px 25px;
+  border:2px solid #a000ff;
+  border-radius:30px;
+  background:
+    radial-gradient(ellipse at 50% 0%,#172d79 0%,transparent 55%),
+    linear-gradient(145deg,#10103b,#05091f 65%,#080525);
+  box-shadow:
+    0 0 12px #b000ff,
+    0 0 28px #7b00ff,
+    0 0 55px rgba(0,100,255,.35),
+    inset 0 0 25px rgba(0,140,255,.15);
+}
+
+.auth-card::before {
+  content:"";
+  position:absolute;
+  inset:12px;
+  border:1.5px solid #168cff;
+  border-radius:23px;
+  box-shadow:0 0 15px #087dff;
+  pointer-events:none;
+  z-index:-1;
+}
+
+.auth-brand {
+  position:relative;
+  z-index:1;
+  text-align:center;
+  margin:5px 0 28px;
+}
+
+.brand-crown {
+  color:#ffca28;
+  font-size:58px;
+  text-shadow:0 0 12px #ffae00,0 0 25px #ffae00;
+}
+
+.auth-brand h2 {
+  color:#fff;
+  font-size:36px;
+  font-weight:900;
+  font-style:italic;
+  text-shadow:0 0 14px #168cff;
+}
+
+.auth-brand h2 span {
+  color:#ffc629;
+  text-shadow:0 0 12px #ff9d00;
+}
+
+.auth-brand p {
+  color:#fff;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:5px;
+}
+
+/* ===== AUTH BUTTONS ===== */
+
+.auth-actions,.auth-tabs {
+  position:relative;
+  z-index:1;
+  display:flex;
+  gap:10px;
+  margin:17px 0;
+}
+
+.auth-mode,.auth-tab {
+  flex:1;
+  min-width:0;
+  min-height:58px;
+  border:1px solid #5145a8;
+  border-radius:50px;
+  background:#080d2b;
+  color:#fff;
+  font-size:14px;
+  font-weight:800;
+}
+
+.auth-mode.active,.auth-tab.active {
+  border:2px solid #ff83ff;
+  background:linear-gradient(110deg,#ec00c9,#751aff,#087dff);
+  box-shadow:0 0 12px #d000ff,0 0 25px #087dff;
+}
+
+/* ===== INPUT BOX ===== */
+
+.auth-form {
+  position:relative;
+  z-index:1;
+}
+
+.input-wrap {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  min-height:62px;
+  margin:16px 0;
+  padding:0 17px;
+  border:1.5px solid transparent;
+  border-radius:18px;
+  background:
+    linear-gradient(#090e2b,#090e2b) padding-box,
+    linear-gradient(110deg,#d000ff,#087dff,#00eaff) border-box;
+  box-shadow:0 0 12px rgba(92,40,255,.2);
+}
+
+.input-wrap span {
+  color:#c7baff;
+  font-size:21px;
+}
+
+.input-wrap input {
+  width:100%;
+  min-width:0;
+  border:0;
+  outline:0;
+  background:transparent;
+  color:#fff;
+  font-size:15px;
+}
+
+.input-wrap input::placeholder {
+  color:#969bc5;
+}
+
+/* ===== MAIN LOGIN BUTTON ===== */
+
+.main-submit {
+  width:100%;
+  min-height:62px;
+  margin-top:12px;
+  border:2px solid #fff;
+  border-radius:50px;
+  color:#fff;
+  font-size:20px;
+  font-weight:900;
+  background:linear-gradient(100deg,#f000c8,#671cff,#087cff,#00eaff);
+  box-shadow:0 0 12px #e000ff,0 0 25px #087dff;
+}
+
+.forgot-btn {
+  display:block;
+  margin:18px auto;
+  border:0;
+  background:transparent;
+  color:#e64cff;
+  font-weight:800;
+}
+
+.auth-bottom {
+  position:relative;
+  z-index:1;
+  margin-top:25px;
+  text-align:center;
+  color:#ffca28;
+  font-weight:800;
+  text-shadow:0 0 12px #ff9d00;
+}
+
+.auth-message {
+  color:white;
+  text-align:center;
+}
+
+/* ===== MOBILE ===== */
+
+@media(max-width:480px) {
+  .gz-symbol {
+    width:38px;
+    height:38px;
+    min-width:38px;
+  }
+
+  .gz-symbol-inner {
+    font-size:25px;
+  }
+
+  .logo-name {
+    font-size:21px;
+  }
+
+  .hero-auth-actions {
+    margin-bottom:28px;
+  }
+
+  .top-auth-btn {
+    min-width:110px;
+    padding:12px 16px;
+    font-size:12px;
+  }
+
+  .welcome-badge {
+    padding:9px 12px;
+  }
+
+  .welcome-text {
+    font-size:11px;
+  }
+
+  .auth-card {
+    padding:25px 14px;
+    border-radius:25px;
+  }
+
+  .auth-brand h2 {
+    font-size:31px;
+  }
+
+  .auth-mode,.auth-tab {
+    font-size:12px;
+    min-height:52px;
+  }
+
+  .input-wrap {
+    min-height:58px;
+  }
+}
+</style>
 </head>
 
 <body>
 
+<!-- ===== HEADER ===== -->
+
 <header class="topbar">
 
   <a class="logo" href="#">
-    <img src="gamezora-logo.png"
-         alt="GameZora Logo"
-         class="gamezora-logo">
-    <span>Game<span>Zora</span></span>
+    <span class="gz-symbol">
+      <span class="gz-symbol-inner">G</span>
+    </span>
+    <span class="logo-name">Game<span>Zora</span></span>
   </a>
 
   <nav class="main-nav">
@@ -124,8 +381,6 @@
     <a href="#leaderboard">▮ Leaderboard</a>
     <a href="#support">☏ Support</a>
   </nav>
-
-  <!-- ORIGINAL HEADER ACTIONS -->
 
   <div class="header-actions">
     <div class="coin-balance">
@@ -138,264 +393,260 @@
 
 <main>
 
-  <!-- MAIN SHOWCASE -->
+<!-- ===== SHOWCASE ===== -->
 
-  <section class="showcase">
+<section class="showcase">
 
-    <!-- HERO -->
+  <div class="hero">
 
-    <div class="hero">
+    <div class="hero-auth-actions">
 
-      <!-- LOGIN REGISTER ABOVE WELCOME -->
+      <button class="top-auth-btn top-login" type="button"
+        onclick="document.getElementById('authForms').scrollIntoView({behavior:'smooth'});document.getElementById('showLogin').click();">
+        LOGIN
+      </button>
 
-      <div class="hero-auth-actions">
-
-        <button class="top-auth-btn top-login" type="button"
-          onclick="document.getElementById('authForms').scrollIntoView({behavior:'smooth'}); document.getElementById('showLogin').click();">
-          LOGIN
-        </button>
-
-        <button class="top-auth-btn top-register" type="button"
-          onclick="document.getElementById('authForms').scrollIntoView({behavior:'smooth'}); document.getElementById('showRegister').click();">
-          REGISTER
-        </button>
-
-      </div>
-
-      <!-- WELCOME LOGO ONLY ONCE -->
-
-      <div class="welcome-badge">
-        <span class="gz-mark">G</span>
-        <span class="welcome-text">WELCOME TO GAMEZORA</span>
-      </div>
-
-      <h1>
-        PLAY <span>YOUR</span><br>
-        OWN <span>WORLD</span>
-      </h1>
-
-      <p>
-        Discover exciting games, challenge<br>
-        yourself and enjoy every moment.
-      </p>
+      <button class="top-auth-btn top-register" type="button"
+        onclick="document.getElementById('authForms').scrollIntoView({behavior:'smooth'});document.getElementById('showRegister').click();">
+        REGISTER
+      </button>
 
     </div>
 
-    <!-- AUTH PANEL -->
-
-    <section class="auth-card" id="authForms">
-
-      <div class="auth-brand">
-        <div class="brand-crown">♛</div>
-        <h2>Game<span>Zora</span></h2>
-        <p>PLAY • EXPLORE • ENJOY</p>
-      </div>
-
-      <div class="auth-actions">
-
-        <button type="button" class="auth-mode active" id="showLogin">
-          ♟ Login
-        </button>
-
-        <button type="button" class="auth-mode" id="showRegister">
-          ✚ Create Account
-        </button>
-
-      </div>
-
-      <div class="auth-tabs">
-
-        <button type="button" class="auth-tab active" data-auth-tab="email">
-          ✉ Gmail
-        </button>
-
-        <button type="button" class="auth-tab" data-auth-tab="phone">
-          ☎ Phone Number
-        </button>
-
-      </div>
-
-      <!-- EMAIL PANEL -->
-
-      <div class="auth-form" id="emailPanel">
-
-        <div class="input-wrap">
-          <span>✉</span>
-          <input id="email" type="email" placeholder="Email Address" autocomplete="email">
-        </div>
-
-        <div class="input-wrap">
-          <span>🔒</span>
-          <input id="password" type="password" placeholder="Password" autocomplete="current-password">
-        </div>
-
-        <div class="input-wrap confirm-password" id="confirmWrap" hidden>
-          <span>🔒</span>
-          <input id="confirmPassword" type="password" placeholder="Confirm Password" autocomplete="new-password">
-        </div>
-
-        <button id="loginBtn" class="main-submit" type="button">
-          🚀 Login
-        </button>
-
-        <button id="registerBtn" class="main-submit" type="button" hidden>
-          🚀 Create Account
-        </button>
-
-        <button id="resetBtn" class="forgot-btn" type="button">
-          Forgot Password?
-        </button>
-
-      </div>
-
-      <!-- PHONE PANEL -->
-
-      <div class="auth-form" id="phonePanel" hidden>
-
-        <div class="input-wrap">
-          <span>☎</span>
-          <input id="phoneNumber" type="tel" placeholder="+8801XXXXXXXXX" autocomplete="tel">
-        </div>
-
-        <div id="recaptcha-container"></div>
-
-        <button id="sendOtpBtn" class="main-submit" type="button">
-          📩 Send OTP
-        </button>
-
-        <div id="otpSection" hidden>
-
-          <div class="input-wrap">
-            <span>🔐</span>
-            <input id="otpCode" type="text" inputmode="numeric" maxlength="6" placeholder="Enter 6-digit OTP" autocomplete="one-time-code">
-          </div>
-
-          <button id="verifyOtpBtn" class="main-submit" type="button">
-            ✓ Verify OTP
-          </button>
-
-        </div>
-
-      </div>
-
-      <p id="authMessage" class="auth-message"></p>
-
-      <div class="auth-bottom">
-        <span>★</span>
-        Join the GameZora Community
-        <span>★</span>
-      </div>
-
-    </section>
-
-    <!-- RIGHT FEATURES -->
-
-    <aside class="feature-list">
-
-      <div class="feature-item">
-        <span>⚡</span>
-        <div>
-          <strong>Instant Play</strong>
-          <small>No Download</small>
-        </div>
-      </div>
-
-      <div class="feature-item" id="rewards">
-        <span>🎁</span>
-        <div>
-          <strong>Daily Rewards</strong>
-          <small>Win Big</small>
-        </div>
-      </div>
-
-      <div class="feature-item" id="leaderboard">
-        <span>🏆</span>
-        <div>
-          <strong>Top Leaderboard</strong>
-          <small>Be the Best</small>
-        </div>
-      </div>
-
-      <div class="feature-item">
-        <span>🛡️</span>
-        <div>
-          <strong>Secure & Fair</strong>
-          <small>Play Always</small>
-        </div>
-      </div>
-
-    </aside>
-
-  </section>
-
-  <!-- GAMES SECTION -->
-
-  <section class="games-section" id="games">
-
-    <div class="games-title">
-      <span>DISCOVER YOUR FAVORITE GAMES</span>
+    <div class="welcome-badge">
+      <span class="gz-mark">G</span>
+      <span class="welcome-text">WELCOME TO GAMEZORA</span>
     </div>
 
-    <div class="game-grid">
+    <h1>
+      PLAY <span>YOUR</span><br>
+      OWN <span>WORLD</span>
+    </h1>
 
-      <article class="game-card color-card">
-        <div class="game-icon">🎨</div>
-        <div class="game-info">
-          <h3>Color Challenge</h3>
-          <p>Period-based color and big-small demo game.</p>
-          <button class="play-btn" data-game="color">▶ Play Now</button>
-        </div>
-      </article>
+    <p>
+      Discover exciting games, challenge<br>
+      yourself and enjoy every moment.
+    </p>
 
-      <article class="game-card spin-card">
-        <div class="game-icon">🎡</div>
-        <div class="game-info">
-          <h3>Lucky Spin</h3>
-          <p>Spin the wheel and discover surprises.</p>
-          <button class="play-btn" data-game="spin">▶ Play Now</button>
-        </div>
-      </article>
+  </div>
 
-      <article class="game-card rocket-card">
-        <div class="game-icon">🚀</div>
-        <div class="game-info">
-          <h3>Rocket Arcade</h3>
-          <p>Test your timing skills.</p>
-          <button class="play-btn" data-game="rocket">▶ Play Now</button>
-        </div>
-      </article>
+<!-- ===== AUTH PANEL ===== -->
 
-      <article class="game-card number-card">
-        <div class="game-icon">🎱</div>
-        <div class="game-info">
-          <h3>Number Master</h3>
-          <p>Guess the secret number.</p>
-          <button class="play-btn" data-game="number">▶ Play Now</button>
-        </div>
-      </article>
+<section class="auth-card" id="authForms">
+
+  <div class="auth-brand">
+    <div class="brand-crown">♛</div>
+    <h2>Game<span>Zora</span></h2>
+    <p>PLAY • EXPLORE • ENJOY</p>
+  </div>
+
+  <div class="auth-actions">
+
+    <button type="button" class="auth-mode active" id="showLogin">
+      ♟ Login
+    </button>
+
+    <button type="button" class="auth-mode" id="showRegister">
+      ✚ Create Account
+    </button>
+
+  </div>
+
+  <div class="auth-tabs">
+
+    <button type="button" class="auth-tab active" data-auth-tab="email">
+      ✉ Email
+    </button>
+
+    <button type="button" class="auth-tab" data-auth-tab="phone">
+      ☎ Phone Number
+    </button>
+
+  </div>
+
+  <!-- EMAIL PANEL -->
+
+  <div class="auth-form" id="emailPanel">
+
+    <div class="input-wrap">
+      <span>✉</span>
+      <input id="email" type="email" placeholder="Enter your email address" autocomplete="email">
+    </div>
+
+    <div class="input-wrap">
+      <span>🔒</span>
+      <input id="password" type="password" placeholder="Enter your password" autocomplete="current-password">
+    </div>
+
+    <div class="input-wrap confirm-password" id="confirmWrap" hidden>
+      <span>🔒</span>
+      <input id="confirmPassword" type="password" placeholder="Confirm Password" autocomplete="new-password">
+    </div>
+
+    <button id="loginBtn" class="main-submit" type="button">
+      🚀 Login
+    </button>
+
+    <button id="registerBtn" class="main-submit" type="button" hidden>
+      🚀 Create Account
+    </button>
+
+    <button id="resetBtn" class="forgot-btn" type="button">
+      Forgot Password?
+    </button>
+
+  </div>
+
+  <!-- PHONE PANEL -->
+
+  <div class="auth-form" id="phonePanel" hidden>
+
+    <div class="input-wrap">
+      <span>☎</span>
+      <input id="phoneNumber" type="tel" placeholder="+8801XXXXXXXXX" autocomplete="tel">
+    </div>
+
+    <div id="recaptcha-container"></div>
+
+    <button id="sendOtpBtn" class="main-submit" type="button">
+      📩 Send OTP
+    </button>
+
+    <div id="otpSection" hidden>
+
+      <div class="input-wrap">
+        <span>🔐</span>
+        <input id="otpCode" type="text" inputmode="numeric" maxlength="6" placeholder="Enter 6-digit OTP" autocomplete="one-time-code">
+      </div>
+
+      <button id="verifyOtpBtn" class="main-submit" type="button">
+        ✓ Verify OTP
+      </button>
 
     </div>
 
-  </section>
+  </div>
 
-  <!-- USER PANEL -->
+  <p id="authMessage" class="auth-message"></p>
 
-  <section id="userPanel" hidden>
-    <h2>Welcome to GameZora!</h2>
-    <p id="userEmail"></p>
-    <button id="logoutBtn" class="secondary-btn" type="button">Logout</button>
-  </section>
+  <div class="auth-bottom">
+    <span>🎮</span>
+    Join the GameZora Community
+    <span>★</span>
+  </div>
 
-  <!-- GAME AREA -->
+</section>
 
-  <section id="gameArea" class="game-area" hidden>
-    <h2 id="gameTitle"></h2>
-    <p id="gameDescription"></p>
-    <div id="gameContent"></div>
-    <button id="closeGame" class="secondary-btn" type="button">Close Game</button>
-  </section>
+<!-- ===== FEATURES ===== -->
+
+<aside class="feature-list">
+
+  <div class="feature-item">
+    <span>⚡</span>
+    <div>
+      <strong>Instant Play</strong>
+      <small>No Download</small>
+    </div>
+  </div>
+
+  <div class="feature-item" id="rewards">
+    <span>🎁</span>
+    <div>
+      <strong>Daily Rewards</strong>
+      <small>Win Big</small>
+    </div>
+  </div>
+
+  <div class="feature-item" id="leaderboard">
+    <span>🏆</span>
+    <div>
+      <strong>Top Leaderboard</strong>
+      <small>Be the Best</small>
+    </div>
+  </div>
+
+  <div class="feature-item">
+    <span>🛡️</span>
+    <div>
+      <strong>Secure & Fair</strong>
+      <small>Play Always</small>
+    </div>
+  </div>
+
+</aside>
+
+</section>
+
+<!-- ===== GAMES ===== -->
+
+<section class="games-section" id="games">
+
+  <div class="games-title">
+    <span>DISCOVER YOUR FAVORITE GAMES</span>
+  </div>
+
+  <div class="game-grid">
+
+    <article class="game-card color-card">
+      <div class="game-icon">🎨</div>
+      <div class="game-info">
+        <h3>Color Challenge</h3>
+        <p>Period-based color and big-small demo game.</p>
+        <button class="play-btn" data-game="color">▶ Play Now</button>
+      </div>
+    </article>
+
+    <article class="game-card spin-card">
+      <div class="game-icon">🎡</div>
+      <div class="game-info">
+        <h3>Lucky Spin</h3>
+        <p>Spin the wheel and discover surprises.</p>
+        <button class="play-btn" data-game="spin">▶ Play Now</button>
+      </div>
+    </article>
+
+    <article class="game-card rocket-card">
+      <div class="game-icon">🚀</div>
+      <div class="game-info">
+        <h3>Rocket Arcade</h3>
+        <p>Test your timing skills.</p>
+        <button class="play-btn" data-game="rocket">▶ Play Now</button>
+      </div>
+    </article>
+
+    <article class="game-card number-card">
+      <div class="game-icon">🎱</div>
+      <div class="game-info">
+        <h3>Number Master</h3>
+        <p>Guess the secret number.</p>
+        <button class="play-btn" data-game="number">▶ Play Now</button>
+      </div>
+    </article>
+
+  </div>
+
+</section>
+
+<!-- ===== USER PANEL ===== -->
+
+<section id="userPanel" hidden>
+  <h2>Welcome to GameZora!</h2>
+  <p id="userEmail"></p>
+  <button id="logoutBtn" class="secondary-btn" type="button">Logout</button>
+</section>
+
+<!-- ===== GAME AREA ===== -->
+
+<section id="gameArea" class="game-area" hidden>
+  <h2 id="gameTitle"></h2>
+  <p id="gameDescription"></p>
+  <div id="gameContent"></div>
+  <button id="closeGame" class="secondary-btn" type="button">Close Game</button>
+</section>
 
 </main>
+
+<!-- ===== FOOTER ===== -->
 
 <footer id="support">
   <div class="footer-logo">Game<span>Zora</span></div>
@@ -403,6 +654,8 @@
   <small>Entertainment only. No cash betting or real money prizes.</small>
   <div class="footer-stars">★★★★★</div>
 </footer>
+
+<!-- ===== FIREBASE ===== -->
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
