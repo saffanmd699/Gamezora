@@ -1029,3 +1029,13 @@ footer small {
     font-size: 9px;
   }
 }
+
+/* FORCE ROYAL BLUE LOGIN BUTTON */
+
+.topbar .header-actions .top-auth-btn.top-login {
+  background: linear-gradient(110deg, #2400B8 0%, #1A0DAB 50%, #3520D5 100%) !important;
+  background-color: #1A0DAB !important;
+  border: 1px solid #2400B8 !important;
+  color: #ffffff !important;
+  box-shadow: 0 3px 12px rgba(36,0,184,.45) !important;
+}
