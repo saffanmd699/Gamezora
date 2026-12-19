@@ -1297,11 +1297,10 @@ footer small {
   z-index: 7 !important;
 }
 
-/* POPULAR GAME - MATCHED IMAGE DESIGN */
+
+/* POPULAR GAME - FLOATING IMAGE FIX */
 
 .popular-card {
-  background: linear-gradient(145deg, #a8c9f5, #82afea) !important;
-  border-color: #91b8e9 !important;
   overflow: visible !important;
 }
 
@@ -1315,28 +1314,30 @@ footer small {
   top: -17px !important;
   left: 50% !important;
   transform: translateX(-50%) !important;
-  width: 90px !important;
-  height: 90px !important;
+  width: 65px !important;
+  height: 65px !important;
+  padding: 0 !important;
   background: transparent !important;
   border: none !important;
   overflow: visible !important;
   z-index: 5 !important;
 }
 
-.popular-card .logo-popular .game-picture {
+.popular-card .game-picture {
   width: 100% !important;
   height: 100% !important;
   object-fit: contain !important;
-  transform: scale(1.2) !important;
+  transform: scale(1.25) !important;
 }
 
 .popular-card h3 {
-  margin-top: 75px !important;
+  margin-top: 43px !important;
   position: relative !important;
   z-index: 6 !important;
 }
 
+.popular-card p,
 .popular-card .play-btn {
   position: relative !important;
-  z-index: 7 !important;
+  z-index: 6 !important;
 }
