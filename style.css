@@ -1298,24 +1298,19 @@ footer small {
 }
 
 
-/* POPULAR GAME - FINAL */
+/* POPULAR CARD - SIZE AND POSITION FIX */
 
 .popular-card {
   overflow: visible !important;
 }
 
-.popular-card .game-link {
-  overflow: visible !important;
-  position: relative !important;
-}
-
 .popular-card .logo-popular {
   position: absolute !important;
-  top: -5px !important;
+  top: -10px !important;
   left: 50% !important;
   transform: translateX(-50%) !important;
-  width: 68px !important;
-  height: 68px !important;
+  width: 78px !important;
+  height: 78px !important;
   background: transparent !important;
   border: none !important;
   overflow: visible !important;
@@ -1343,7 +1338,40 @@ footer small {
 }
 
 .popular-card .play-btn {
+  width: 96% !important;
+  min-height: 22px !important;
+  height: 22px !important;
+  padding: 4px 2px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+  font-size: 9px !important;
   position: relative !important;
   z-index: 7 !important;
+}
+
+/* MOBILE POSITION FIX */
+@media (max-width: 600px) {
+  .popular-card .game-link {
+    position: absolute !important;
+    top: 5px !important;
+    right: 4px !important;
+    bottom: 5px !important;
+    left: 4px !important;
+    width: auto !important;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+  }
+}
+
+/* SMALL MOBILE BUTTON SIZE */
+@media (max-width: 360px) {
+  .popular-card .play-btn {
+    min-height: 20px !important;
+    height: 20px !important;
+    font-size: 8px !important;
+  }
 }
 
