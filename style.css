@@ -1033,16 +1033,17 @@ footer small {
     gap: 8px !important;
   }
 
-  /* SQUARE CARD SIZE */
+  /* SQUARE GAME CARDS */
 
   .game-card {
     width: 100%;
     min-width: 0;
     min-height: 0 !important;
     height: auto !important;
-    aspect-ratio: 1 / 1;
-    padding: 6px 4px;
+    aspect-ratio: 1 / 1.02;
+    padding: 5px 4px;
     border-radius: 12px;
+    overflow: hidden;
   }
 
   .game-link {
@@ -1052,49 +1053,52 @@ footer small {
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: space-between;
+    justify-content: flex-start;
+    gap: 0;
   }
 
   .game-icon,
   .logo-lottery-image,
   .logo-slots-image {
-    width: 42px;
-    height: 42px;
+    width: 38px;
+    height: 38px;
     flex-shrink: 0;
-    border-radius: 12px;
-    font-size: 25px;
+    border-radius: 11px;
+    font-size: 23px;
   }
 
-  /* KEEP ORIGINAL GAME TEXT SIZE */
-
-  .game-card h3,
-  .popular-card h3,
-  .lottery-card h3,
-  .slot-card h3 {
-    font-size: 10px !important;
-    line-height: 1.2;
+  .game-card h3 {
+    width: 100%;
     margin-top: 4px;
-  }
-
-  .game-card p,
-  .popular-card p,
-  .lottery-card p,
-  .slot-card p {
-    font-size: 10px !important;
+    font-size: 9px !important;
     line-height: 1.2;
-    margin: 2px 0 4px;
+    font-weight: 900;
   }
 
-  /* EXPLORE BUTTON INSIDE CARD */
+  .game-card p {
+    width: 100%;
+    margin: 3px 0 0;
+    font-size: 9px !important;
+    line-height: 1.15;
+  }
+
+  /* EXPLORE BUTTON - FIXED INSIDE CARD */
 
   .play-btn {
     width: 96%;
+    min-height: 21px;
+    margin-top: auto;
+    margin-bottom: 0;
+    padding: 5px 2px;
     flex-shrink: 0;
-    display: block;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     text-align: center;
+    border-radius: 20px;
     font-size: 9px;
-    padding: 5px 3px;
-    line-height: 1.2;
+    line-height: 1;
+    letter-spacing: .3px;
   }
 
   .feature-list {
@@ -1208,42 +1212,28 @@ footer small {
   .bottom-nav-item {
     font-size: 9px;
   }
-}
 
-/* FIX EXPLORE BUTTON POSITION */
-@media (max-width: 600px) {
-  .game-card {
-    min-height: 153px !important;
-    height: 153px !important;
-    aspect-ratio: auto !important;
-    padding: 8px 5px !important;
-  }
+  /* EXTRA SMALL SCREEN GAME CARD FIT */
 
-  .game-link {
-    height: 100% !important;
-    min-height: 0 !important;
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: center !important;
-    justify-content: flex-start !important;
+  .game-icon,
+  .logo-lottery-image,
+  .logo-slots-image {
+    width: 34px;
+    height: 34px;
+    font-size: 21px;
   }
 
   .game-card h3 {
-    margin-top: 5px !important;
-    font-size: 10px !important;
+    font-size: 8px !important;
   }
 
   .game-card p {
-    margin: 3px 0 0 !important;
-    font-size: 10px !important;
+    font-size: 8px !important;
   }
 
   .play-btn {
-    margin-top: auto !important;
-    flex-shrink: 0 !important;
-    width: 94% !important;
-    padding: 6px 3px !important;
-    font-size: 9px !important;
-    line-height: 1.2 !important;
+    font-size: 8px;
+    min-height: 19px;
+    padding: 4px 2px;
   }
 }
