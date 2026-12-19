@@ -1239,3 +1239,34 @@ footer small {
   background: linear-gradient(145deg, #e5d9f0, #d9c9e9);
 }
 
+
+/* NEW POPULAR AND LOTTERY COLORS */
+
+.popular-card {
+  background: linear-gradient(145deg, #a8c9f5, #82afea);
+  border-color: #91b8e9;
+}
+
+.lottery-card {
+  background: linear-gradient(145deg, #e6c9f2, #d9b1ed);
+  border-color: #d7b3e9;
+}
+
+.logo-popular {
+  background: #9bbff0;
+  border-color: #85afe8;
+}
+
+.logo-lottery {
+  background: transparent;
+  border: none;
+  overflow: hidden;
+}
+
+.lottery-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
