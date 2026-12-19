@@ -1154,7 +1154,7 @@ footer small {
   color: #ff1f35 !important;
 }
 
-/* MOBILE GAME GRID - 3 CARDS PER ROW */
+/* MOBILE - 3 SQUARE GAME CARDS PER ROW */
 @media (max-width: 600px) {
   .game-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
@@ -1162,13 +1162,39 @@ footer small {
   }
 
   .game-card {
+    width: 100%;
     min-width: 0 !important;
+    min-height: 0 !important;
+    height: auto !important;
+    aspect-ratio: 1 / 1 !important;
+    padding: 7px 5px;
+    border-radius: 12px;
+  }
+
+  .game-link {
+    min-height: 0 !important;
+    height: 100%;
+  }
+
+  .game-icon {
+    width: 46px;
+    height: 46px;
+    font-size: 25px;
+  }
+
+  .game-card h3 {
+    font-size: 9px;
+    margin-top: 5px;
+  }
+
+  .game-card p {
+    font-size: 9px;
+    margin: 3px 0 5px;
+  }
+
+  .play-btn {
+    font-size: 9px;
+    padding: 6px 3px;
   }
 }
 
-@media (max-width: 600px) {
-  .game-card {
-    min-height: 0 !important;
-    height: calc(100% - 5px) !important;
-  }
-}
