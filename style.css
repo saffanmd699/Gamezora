@@ -1381,15 +1381,35 @@ footer small {
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.65) !important;
 }
 
+
+/* LOTTERY & SLOTS - SAME BUTTON SIZE AND BOTTOM GAP */
+
 @media (max-width: 600px) {
+  .lottery-card .game-link,
+  .slot-card .game-link {
+    position: absolute !important;
+    top: 5px !important;
+    right: 4px !important;
+    bottom: 5px !important;
+    left: 4px !important;
+    width: auto !important;
+    height: auto !important;
+    min-height: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 0 !important;
+    overflow: visible !important;
+  }
+
   .lottery-card .play-btn,
   .slot-card .play-btn {
     width: 96% !important;
     min-height: 22px !important;
     height: 22px !important;
+    margin: 0 !important;
     padding: 4px 2px !important;
-    font-size: 9px !important;
-    flex-shrink: 0 !important;
   }
 }
 
