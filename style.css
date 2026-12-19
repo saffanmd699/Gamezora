@@ -108,7 +108,7 @@ button {
 
 .logo-name span,
 .footer-logo span {
-  color: #FF1744;
+  color: #ff1f35 !important;
 }
 
 .header-actions {
@@ -118,7 +118,7 @@ button {
   flex-shrink: 0;
 }
 
-/* PREMIUM PILL BUTTONS */
+/* LOGIN AND REGISTER BUTTONS */
 
 .top-auth-btn {
   height: 30px;
@@ -137,8 +137,6 @@ button {
   transition: .2s ease;
 }
 
-/* ROYAL BLUE LOGIN */
-
 .top-login {
   width: 108px;
   min-width: 108px;
@@ -147,8 +145,6 @@ button {
   border: 1px solid #2910B8;
   box-shadow: 0 3px 12px rgba(36,0,184,.40);
 }
-
-/* BRIGHT CRIMSON REGISTER */
 
 .top-register {
   width: 108px;
@@ -159,11 +155,19 @@ button {
   background: linear-gradient(110deg, #FF1744 0%, #F0002B 50%, #C50020 100%);
   border: 1px solid #FF1744;
   color: #FFFFFF;
-  box-shadow: 0 3px 12px rgba(240, 0, 43, .40);
+  box-shadow: 0 3px 12px rgba(240,0,43,.40);
 }
 
 .top-auth-btn:active {
   transform: scale(.96);
+}
+
+.topbar .header-actions .top-auth-btn.top-login {
+  background: linear-gradient(110deg, #2400B8, #1A0DAB, #3520D5) !important;
+  background-color: #1A0DAB !important;
+  border: 1px solid #2400B8 !important;
+  color: #ffffff !important;
+  box-shadow: 0 3px 12px rgba(36,0,184,.45) !important;
 }
 
 /* NAVIGATION */
@@ -194,7 +198,7 @@ button {
   background: #edf3fa;
 }
 
-/* HERO CARD */
+/* HERO SECTION */
 
 .showcase {
   position: relative;
@@ -407,7 +411,7 @@ button {
   gap: 12px;
 }
 
-/* INDIVIDUAL GAME CARDS */
+/* GAME CARDS */
 
 .game-card {
   position: relative;
@@ -442,6 +446,7 @@ button {
   position: relative;
   width: 68px;
   height: 68px;
+  flex-shrink: 0;
   display: grid;
   place-items: center;
   border-radius: 17px;
@@ -455,6 +460,7 @@ button {
   font-family: 'Orbitron', sans-serif;
   font-size: clamp(10px, 1.3vw, 13px);
   font-weight: 900;
+  line-height: 1.2;
   color: #34445b;
 }
 
@@ -463,12 +469,14 @@ button {
   color: #53647a;
   font-size: 12px;
   font-weight: 700;
+  line-height: 1.2;
 }
 
 .play-btn {
   width: 94%;
   padding: 8px 4px;
   display: block;
+  text-align: center;
   border-radius: 20px;
   color: #ffffff;
   background: #526b89;
@@ -477,68 +485,76 @@ button {
   letter-spacing: .5px;
 }
 
-/* INDIVIDUAL CARD COLORS */
+/* GAME CARD COLORS */
 
-.wingo-card {
-  background: linear-gradient(145deg, #f6dada, #f1caca);
-  border-color: #e9bfc2;
+.popular-card {
+  background: linear-gradient(145deg, #a8c9f5, #82afea);
+  border-color: #91b8e9;
+}
+
+.lottery-card {
+  background: linear-gradient(145deg, #e6c9f2, #d9b1ed);
+  border-color: #d7b3e9;
 }
 
 .slot-card {
-  background: linear-gradient(145deg, #f5e5bd, #edd8a8);
+  background: linear-gradient(145deg, #f4e3b9, #ecd5a0);
   border-color: #e5d09c;
 }
 
 .spin-card {
-  background: linear-gradient(145deg, #e5dafa, #d8caf1);
+  background: linear-gradient(145deg, #e3d7f5, #d6c8ef);
   border-color: #d0c0ed;
 }
 
 .baccarat-card {
-  background: linear-gradient(145deg, #d9efdf, #c5e4d0);
+  background: linear-gradient(145deg, #d7ecdc, #c5e2ce);
   border-color: #b8dbc5;
 }
 
 .dragon-card {
-  background: linear-gradient(145deg, #f5ddce, #edcbb6);
+  background: linear-gradient(145deg, #f3d9ca, #ebc8b4);
   border-color: #e8c2a9;
 }
 
 .mines-card {
-  background: linear-gradient(145deg, #dfe5f1, #ccd6e8);
+  background: linear-gradient(145deg, #dfe5f0, #ced7e7);
   border-color: #c3cfe2;
 }
 
 .dice-card {
-  background: linear-gradient(145deg, #d4ebef, #bfe0e7);
+  background: linear-gradient(145deg, #d4e9ed, #c2dfe5);
   border-color: #b5d8e0;
 }
 
 .rocket-card {
-  background: linear-gradient(145deg, #dbe7fa, #c8d9f2);
+  background: linear-gradient(145deg, #dce6f7, #cad9ef);
   border-color: #bdcfea;
 }
 
 .ball-card {
-  background: linear-gradient(145deg, #f3e1c8, #e9d1ae);
+  background: linear-gradient(145deg, #f2e0c7, #e9d2b0);
   border-color: #e1c69b;
 }
 
 .cards-card {
-  background: linear-gradient(145deg, #e7d9f2, #d9c8eb);
+  background: linear-gradient(145deg, #e5d9f0, #d9c9e9);
   border-color: #d0bde4;
 }
 
 /* GAME ICON COLORS */
 
-.logo-wingo {
-  background: #f0c2c8;
-  border-color: #e9aeb7;
+.logo-popular {
+  background: #9bbff0;
+  border-color: #85afe8;
 }
 
-.logo-slot {
-  background: #ebd49e;
-  border-color: #e2c583;
+.logo-lottery,
+.logo-lottery-image,
+.logo-slots-image {
+  background: transparent;
+  border: none;
+  overflow: hidden;
 }
 
 .logo-spin {
@@ -581,6 +597,24 @@ button {
 .logo-cards {
   background: #d8c6e9;
   border-color: #c9b2e0;
+}
+
+/* LOTTERY AND SLOTS PICTURES */
+
+.logo-lottery-image,
+.logo-slots-image {
+  width: 68px;
+  height: 68px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.game-picture {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
 }
 
 /* FEATURES */
@@ -666,7 +700,62 @@ footer small {
   color: #7d899b;
 }
 
-/* BOTTOM NAV */
+/* TRUST MESSAGE */
+
+.trust-message {
+  margin: 15px 10px 20px;
+  padding: 15px 12px;
+  text-align: center;
+  border-radius: 14px;
+  border: 1px solid #e1e7ef;
+  background: linear-gradient(135deg, #f5f8fc, #ffffff);
+}
+
+.trust-message h3 {
+  color: #34465f;
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(10px, 2.2vw, 14px);
+  line-height: 1.5;
+  font-weight: 900;
+}
+
+.trust-message h4 {
+  margin-top: 8px;
+  color: #54749b;
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(9px, 1.9vw, 12px);
+  line-height: 1.5;
+  font-weight: 800;
+}
+
+.trust-message p {
+  max-width: 620px;
+  margin: 8px auto;
+  color: #68778c;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.trust-message strong,
+.trust-message b {
+  display: block;
+  margin-top: 7px;
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(9px, 1.8vw, 11px);
+  line-height: 1.5;
+  font-weight: 800;
+}
+
+.trust-message strong {
+  color: #426b9a;
+}
+
+.trust-message b {
+  color: #bd344b;
+}
+
+/* BOTTOM NAVIGATION */
 
 .bottom-nav {
   position: fixed;
@@ -752,6 +841,7 @@ footer small {
 /* MOBILE */
 
 @media (max-width: 600px) {
+
   body {
     padding-top: 62px;
     padding-bottom: 85px;
@@ -915,6 +1005,8 @@ footer small {
     height: 24px;
   }
 
+  /* THREE GAME CARDS PER ROW */
+
   .games-section {
     margin: 13px 7px;
     padding: 12px 9px;
@@ -937,34 +1029,72 @@ footer small {
   }
 
   .game-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 9px;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 8px !important;
   }
 
+  /* SQUARE CARD SIZE */
+
   .game-card {
-    min-height: 153px;
-    padding: 9px 5px;
+    width: 100%;
+    min-width: 0;
+    min-height: 0 !important;
+    height: auto !important;
+    aspect-ratio: 1 / 1;
+    padding: 6px 4px;
     border-radius: 12px;
   }
 
-  .game-icon {
-    width: 58px;
-    height: 58px;
-    border-radius: 14px;
-    font-size: 29px;
+  .game-link {
+    width: 100%;
+    height: 100%;
+    min-height: 0 !important;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
   }
 
-  .game-card h3 {
-    font-size: 10px;
+  .game-icon,
+  .logo-lottery-image,
+  .logo-slots-image {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    font-size: 25px;
   }
 
-  .game-card p {
-    font-size: 10px;
+  /* KEEP ORIGINAL GAME TEXT SIZE */
+
+  .game-card h3,
+  .popular-card h3,
+  .lottery-card h3,
+  .slot-card h3 {
+    font-size: 10px !important;
+    line-height: 1.2;
+    margin-top: 4px;
   }
+
+  .game-card p,
+  .popular-card p,
+  .lottery-card p,
+  .slot-card p {
+    font-size: 10px !important;
+    line-height: 1.2;
+    margin: 2px 0 4px;
+  }
+
+  /* EXPLORE BUTTON INSIDE CARD */
 
   .play-btn {
+    width: 96%;
+    flex-shrink: 0;
+    display: block;
+    text-align: center;
     font-size: 9px;
-    padding: 6px 3px;
+    padding: 5px 3px;
+    line-height: 1.2;
   }
 
   .feature-list {
@@ -994,11 +1124,36 @@ footer small {
   footer {
     padding-bottom: 23px;
   }
+
+  .trust-message {
+    margin: 12px 7px 16px;
+    padding: 12px 9px;
+    border-radius: 12px;
+  }
+
+  .trust-message h3 {
+    font-size: 10px;
+  }
+
+  .trust-message h4 {
+    font-size: 9px;
+  }
+
+  .trust-message p {
+    font-size: 11px;
+    line-height: 1.45;
+  }
+
+  .trust-message strong,
+  .trust-message b {
+    font-size: 9px;
+  }
 }
 
 /* SMALL MOBILE */
 
 @media (max-width: 360px) {
+
   .topbar {
     gap: 4px;
     padding-left: 8px;
@@ -1050,253 +1205,7 @@ footer small {
     font-size: 27px;
   }
 
-  .game-card {
-    min-height: 145px;
-  }
-
   .bottom-nav-item {
     font-size: 9px;
   }
 }
-
-/* FORCE LOGIN COLOR */
-
-.topbar .header-actions .top-auth-btn.top-login {
-  background: linear-gradient(110deg, #2400B8, #1A0DAB, #3520D5) !important;
-  background-color: #1A0DAB !important;
-  border: 1px solid #2400B8 !important;
-  color: #ffffff !important;
-  box-shadow: 0 3px 12px rgba(36,0,184,.45) !important;
-}
-
-/* GAMEZORA TRUST MESSAGE */
-
-.trust-message {
-  margin: 15px 10px 20px;
-  padding: 15px 12px;
-  text-align: center;
-  border-radius: 14px;
-  border: 1px solid #e1e7ef;
-  background: linear-gradient(135deg, #f5f8fc, #ffffff);
-}
-
-.trust-message h3 {
-  color: #34465f;
-  font-family: 'Orbitron', sans-serif;
-  font-size: clamp(10px, 2.2vw, 14px);
-  line-height: 1.5;
-  font-weight: 900;
-}
-
-.trust-message h4 {
-  margin-top: 8px;
-  color: #54749b;
-  font-family: 'Orbitron', sans-serif;
-  font-size: clamp(9px, 1.9vw, 12px);
-  line-height: 1.5;
-  font-weight: 800;
-}
-
-.trust-message p {
-  max-width: 620px;
-  margin: 8px auto;
-  color: #68778c;
-  font-size: 12px;
-  font-weight: 600;
-  line-height: 1.5;
-}
-
-.trust-message strong,
-.trust-message b {
-  display: block;
-  margin-top: 7px;
-  font-family: 'Orbitron', sans-serif;
-  font-size: clamp(9px, 1.8vw, 11px);
-  line-height: 1.5;
-  font-weight: 800;
-}
-
-.trust-message strong {
-  color: #426b9a;
-}
-
-.trust-message b {
-  color: #bd344b;
-}
-
-@media (max-width: 600px) {
-  .trust-message {
-    margin: 12px 7px 16px;
-    padding: 12px 9px;
-    border-radius: 12px;
-  }
-
-  .trust-message h3 {
-    font-size: 10px;
-  }
-
-  .trust-message h4 {
-    font-size: 9px;
-  }
-
-  .trust-message p {
-    font-size: 11px;
-    line-height: 1.45;
-  }
-
-  .trust-message strong,
-  .trust-message b {
-    font-size: 9px;
-  }
-}
-
-.logo-name span {
-  color: #ff1f35 !important;
-}
-
-/* MOBILE - 3 SQUARE GAME CARDS PER ROW */
-@media (max-width: 600px) {
-  .game-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-    gap: 8px !important;
-  }
-
-  .game-card {
-    width: 100%;
-    min-width: 0 !important;
-    min-height: 0 !important;
-    height: auto !important;
-    aspect-ratio: 1 / 1 !important;
-    padding: 7px 5px;
-    border-radius: 12px;
-  }
-
-  .game-link {
-    min-height: 0 !important;
-    height: 100%;
-  }
-
-  .game-icon {
-    width: 46px;
-    height: 46px;
-    font-size: 25px;
-  }
-
-  .game-card h3 {
-    font-size: 9px;
-    margin-top: 5px;
-  }
-
-  .game-card p {
-    font-size: 9px;
-    margin: 3px 0 5px;
-  }
-
-  .play-btn {
-    font-size: 9px;
-    padding: 6px 3px;
-  }
-}
-/* VERY LIGHT COLOR ENHANCEMENT */
-
-.wingo-card {
-  background: linear-gradient(145deg, #f5d5d5, #efc5c5);
-}
-
-.slot-card {
-  background: linear-gradient(145deg, #f4e3b9, #ecd5a0);
-}
-
-.spin-card {
-  background: linear-gradient(145deg, #e3d7f5, #d6c8ef);
-}
-
-.baccarat-card {
-  background: linear-gradient(145deg, #d7ecdc, #c5e2ce);
-}
-
-.dragon-card {
-  background: linear-gradient(145deg, #f3d9ca, #ebc8b4);
-}
-
-.mines-card {
-  background: linear-gradient(145deg, #dfe5f0, #ced7e7);
-}
-
-.dice-card {
-  background: linear-gradient(145deg, #d4e9ed, #c2dfe5);
-}
-
-.rocket-card {
-  background: linear-gradient(145deg, #dce6f7, #cad9ef);
-}
-
-.ball-card {
-  background: linear-gradient(145deg, #f2e0c7, #e9d2b0);
-}
-
-.cards-card {
-  background: linear-gradient(145deg, #e5d9f0, #d9c9e9);
-}
-
-
-/* NEW POPULAR AND LOTTERY COLORS */
-
-.popular-card {
-  background: linear-gradient(145deg, #a8c9f5, #82afea);
-  border-color: #91b8e9;
-}
-
-.lottery-card {
-  background: linear-gradient(145deg, #e6c9f2, #d9b1ed);
-  border-color: #d7b3e9;
-}
-
-.logo-popular {
-  background: #9bbff0;
-  border-color: #85afe8;
-}
-
-.logo-lottery {
-  background: transparent;
-  border: none;
-  overflow: hidden;
-}
-
-.lottery-image {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  display: block;
-}
-
-
-/* LOTTERY AND SLOTS IMAGE DISPLAY */
-
-.logo-lottery-image,
-.logo-slots-image {
-  overflow: hidden;
-  display: grid;
-  place-items: center;
-}
-
-.game-picture {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  display: block;
-}
-
-/* SAME TEXT SIZE AS OTHER GAME CARDS */
-.popular-card h3,
-.lottery-card h3,
-.slot-card h3 {
-  font-size: clamp(10px, 1.3vw, 13px);
-}
-
-.popular-card p,
-.lottery-card p,
-.slot-card p {
-  font-size: 12px;
-}
-
