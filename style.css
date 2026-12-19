@@ -1250,3 +1250,17 @@ footer small {
     padding: 4px 2px !important;
   }
 }
+
+.logo-lottery-image,
+.logo-slots-image {
+  width: 85px !important;
+  height: 85px !important;
+  flex-shrink: 0;
+}
+
+.game-picture {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
