@@ -1197,33 +1197,45 @@ footer small {
     padding: 6px 3px;
   }
 }
-/* SOFT PREMIUM GAME CARD COLORS */
+/* VERY LIGHT COLOR ENHANCEMENT */
 
-.game-card {
-  background: linear-gradient(
-    145deg,
-    #263d68,
-    #302653,
-    #1d3b59
-  ) !important;
-  border-color: #526b91 !important;
-  box-shadow: 0 3px 10px rgba(20, 35, 65, 0.16) !important;
+.wingo-card {
+  background: linear-gradient(145deg, #f5d5d5, #efc5c5);
 }
 
-.game-card h3 {
-  color: #ffffff !important;
+.slot-card {
+  background: linear-gradient(145deg, #f4e3b9, #ecd5a0);
 }
 
-.game-card p {
-  color: #cbd9ed !important;
+.spin-card {
+  background: linear-gradient(145deg, #e3d7f5, #d6c8ef);
 }
 
-.play-btn {
-  background: linear-gradient(
-    110deg,
-    #2879d8,
-    #7650c9
-  ) !important;
-  color: #ffffff !important;
+.baccarat-card {
+  background: linear-gradient(145deg, #d7ecdc, #c5e2ce);
+}
+
+.dragon-card {
+  background: linear-gradient(145deg, #f3d9ca, #ebc8b4);
+}
+
+.mines-card {
+  background: linear-gradient(145deg, #dfe5f0, #ced7e7);
+}
+
+.dice-card {
+  background: linear-gradient(145deg, #d4e9ed, #c2dfe5);
+}
+
+.rocket-card {
+  background: linear-gradient(145deg, #dce6f7, #cad9ef);
+}
+
+.ball-card {
+  background: linear-gradient(145deg, #f2e0c7, #e9d2b0);
+}
+
+.cards-card {
+  background: linear-gradient(145deg, #e5d9f0, #d9c9e9);
 }
 
