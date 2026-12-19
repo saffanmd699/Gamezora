@@ -1251,21 +1251,48 @@ footer small {
   }
 }
 
-.logo-lottery-image,
-.logo-slots-image {
-  width: 38px !important;
-  height: 38px !important;
+/* FLOATING BIG LOTTERY & SLOTS IMAGES */
+
+.lottery-card,
+.slot-card {
   overflow: visible !important;
-  position: relative;
-  z-index: 2;
 }
 
-.logo-lottery-image .game-picture,
-.logo-slots-image .game-picture {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  display: block;
-  transform: scale(1.7);
-  transform-origin: center;
+.lottery-card .game-link,
+.slot-card .game-link {
+  overflow: visible !important;
+  position: relative !important;
+}
+
+.lottery-card .logo-lottery-image,
+.slot-card .logo-slots-image {
+  position: absolute !important;
+  top: -17px !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  width: 65px !important;
+  height: 65px !important;
+  overflow: visible !important;
+  z-index: 5 !important;
+}
+
+.lottery-card .game-picture,
+.slot-card .game-picture {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+  transform: scale(1.15) !important;
+}
+
+.lottery-card h3,
+.slot-card h3 {
+  margin-top: 43px !important;
+  position: relative;
+  z-index: 6;
+}
+
+.lottery-card .play-btn,
+.slot-card .play-btn {
+  position: relative !important;
+  z-index: 7 !important;
 }
