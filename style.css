@@ -1209,3 +1209,41 @@ footer small {
     font-size: 9px;
   }
 }
+
+/* FIX EXPLORE BUTTON POSITION */
+@media (max-width: 600px) {
+  .game-card {
+    min-height: 153px !important;
+    height: 153px !important;
+    aspect-ratio: auto !important;
+    padding: 8px 5px !important;
+  }
+
+  .game-link {
+    height: 100% !important;
+    min-height: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+  }
+
+  .game-card h3 {
+    margin-top: 5px !important;
+    font-size: 10px !important;
+  }
+
+  .game-card p {
+    margin: 3px 0 0 !important;
+    font-size: 10px !important;
+  }
+
+  .play-btn {
+    margin-top: auto !important;
+    flex-shrink: 0 !important;
+    width: 94% !important;
+    padding: 6px 3px !important;
+    font-size: 9px !important;
+    line-height: 1.2 !important;
+  }
+}
