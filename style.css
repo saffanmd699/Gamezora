@@ -1005,7 +1005,7 @@ footer small {
     height: 24px;
   }
 
-  /* THREE GAME CARDS PER ROW */
+  /* GAMES SECTION */
 
   .games-section {
     margin: 13px 7px;
@@ -1028,14 +1028,18 @@ footer small {
     font-size: 10px;
   }
 
+  /* THREE GAME CARDS PER ROW */
+
   .game-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
     gap: 8px !important;
+    align-items: stretch;
   }
 
   /* SQUARE GAME CARDS */
 
   .game-card {
+    position: relative;
     width: 100%;
     min-width: 0;
     min-height: 0 !important;
@@ -1046,15 +1050,22 @@ footer small {
     overflow: hidden;
   }
 
+  /* KEEP ALL CARD CONTENT INSIDE */
+
   .game-link {
-    width: 100%;
-    height: 100%;
+    position: absolute !important;
+    top: 5px !important;
+    right: 4px !important;
+    bottom: 5px !important;
+    left: 4px !important;
+    width: auto !important;
+    height: auto !important;
     min-height: 0 !important;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: flex-start;
-    gap: 0;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 0 !important;
   }
 
   .game-icon,
@@ -1069,36 +1080,38 @@ footer small {
 
   .game-card h3 {
     width: 100%;
-    margin-top: 4px;
+    margin-top: 3px !important;
     font-size: 9px !important;
-    line-height: 1.2;
+    line-height: 1.15 !important;
     font-weight: 900;
   }
 
   .game-card p {
     width: 100%;
-    margin: 3px 0 0;
+    margin: 2px 0 !important;
     font-size: 9px !important;
-    line-height: 1.15;
+    line-height: 1.15 !important;
   }
 
-  /* EXPLORE BUTTON - FIXED INSIDE CARD */
+  /* EXPLORE BUTTON AT CARD BOTTOM */
 
-  .play-btn {
-    width: 96%;
-    min-height: 21px;
-    margin-top: auto;
-    margin-bottom: 0;
-    padding: 5px 2px;
-    flex-shrink: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+  .game-card .play-btn {
+    position: relative;
+    width: 96% !important;
+    min-height: 22px !important;
+    height: 22px !important;
+    margin: 0 !important;
+    padding: 4px 2px !important;
+    flex-shrink: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
     text-align: center;
     border-radius: 20px;
-    font-size: 9px;
-    line-height: 1;
+    font-size: 9px !important;
+    line-height: 1 !important;
     letter-spacing: .3px;
+    white-space: nowrap;
   }
 
   .feature-list {
@@ -1213,8 +1226,6 @@ footer small {
     font-size: 9px;
   }
 
-  /* EXTRA SMALL SCREEN GAME CARD FIT */
-
   .game-icon,
   .logo-lottery-image,
   .logo-slots-image {
@@ -1231,9 +1242,10 @@ footer small {
     font-size: 8px !important;
   }
 
-  .play-btn {
-    font-size: 8px;
-    min-height: 19px;
-    padding: 4px 2px;
+  .game-card .play-btn {
+    font-size: 8px !important;
+    min-height: 20px !important;
+    height: 20px !important;
+    padding: 4px 2px !important;
   }
 }
