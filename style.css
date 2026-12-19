@@ -1253,14 +1253,19 @@ footer small {
 
 .logo-lottery-image,
 .logo-slots-image {
-  width: 85px !important;
-  height: 85px !important;
-  flex-shrink: 0;
+  width: 38px !important;
+  height: 38px !important;
+  overflow: visible !important;
+  position: relative;
+  z-index: 2;
 }
 
-.game-picture {
+.logo-lottery-image .game-picture,
+.logo-slots-image .game-picture {
   width: 100%;
   height: 100%;
   object-fit: contain;
   display: block;
+  transform: scale(1.7);
+  transform-origin: center;
 }
