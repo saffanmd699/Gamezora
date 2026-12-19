@@ -1270,3 +1270,33 @@ footer small {
   display: block;
 }
 
+
+/* LOTTERY AND SLOTS IMAGE DISPLAY */
+
+.logo-lottery-image,
+.logo-slots-image {
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+
+.game-picture {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+/* SAME TEXT SIZE AS OTHER GAME CARDS */
+.popular-card h3,
+.lottery-card h3,
+.slot-card h3 {
+  font-size: clamp(10px, 1.3vw, 13px);
+}
+
+.popular-card p,
+.lottery-card p,
+.slot-card p {
+  font-size: 12px;
+}
+
