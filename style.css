@@ -1154,4 +1154,14 @@ footer small {
   color: #ff1f35 !important;
 }
 
+/* MOBILE GAME GRID - 3 CARDS PER ROW */
+@media (max-width: 600px) {
+  .game-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
 
+  .game-card {
+    min-width: 0 !important;
+  }
+}
