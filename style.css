@@ -1197,4 +1197,33 @@ footer small {
     padding: 6px 3px;
   }
 }
+/* SOFT PREMIUM GAME CARD COLORS */
+
+.game-card {
+  background: linear-gradient(
+    145deg,
+    #263d68,
+    #302653,
+    #1d3b59
+  ) !important;
+  border-color: #526b91 !important;
+  box-shadow: 0 3px 10px rgba(20, 35, 65, 0.16) !important;
+}
+
+.game-card h3 {
+  color: #ffffff !important;
+}
+
+.game-card p {
+  color: #cbd9ed !important;
+}
+
+.play-btn {
+  background: linear-gradient(
+    110deg,
+    #2879d8,
+    #7650c9
+  ) !important;
+  color: #ffffff !important;
+}
 
