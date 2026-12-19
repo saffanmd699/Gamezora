@@ -1296,3 +1296,33 @@ footer small {
   position: relative !important;
   z-index: 7 !important;
 }
+
+/* POPULAR GAME PREMIUM IMAGE DESIGN */
+
+.game-card:has(.logo-popular) {
+  background: linear-gradient(
+    145deg,
+    #061b55,
+    #073c91,
+    #061b55
+  ) !important;
+  border-color: #168cff !important;
+  overflow: hidden !important;
+}
+
+.logo-popular {
+  width: 100% !important;
+  height: 110px !important;
+  margin-top: -5px !important;
+  background: transparent !important;
+  border: none !important;
+  overflow: visible !important;
+}
+
+.logo-popular .game-picture {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+  transform: scale(1.25) !important;
+  transform-origin: center top !important;
+}
