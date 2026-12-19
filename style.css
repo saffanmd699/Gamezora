@@ -1298,29 +1298,11 @@ footer small {
 }
 
 
-/* POPULAR GAME - FLOATING IMAGE FIX */
-
-.popular-card {
-  overflow: visible !important;
-}
-
-.popular-card .game-link {
-  position: relative !important;
-  overflow: visible !important;
-}
+/* POPULAR GAME - FINAL SIZE FIX */
 
 .popular-card .logo-popular {
-  position: absolute !important;
-  top: -17px !important;
-  left: 50% !important;
-  transform: translateX(-50%) !important;
-  width: 65px !important;
-  height: 65px !important;
-  padding: 0 !important;
-  background: transparent !important;
-  border: none !important;
-  overflow: visible !important;
-  z-index: 5 !important;
+  width: 68px !important;
+  height: 68px !important;
 }
 
 .popular-card .game-picture {
@@ -1332,12 +1314,17 @@ footer small {
 
 .popular-card h3 {
   margin-top: 43px !important;
-  position: relative !important;
-  z-index: 6 !important;
 }
 
-.popular-card p,
 .popular-card .play-btn {
-  position: relative !important;
-  z-index: 6 !important;
+  width: 96% !important;
+  min-height: 22px !important;
+  height: 22px !important;
+  padding: 4px 2px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 9px !important;
+  border-radius: 20px !important;
 }
+
