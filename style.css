@@ -1165,3 +1165,10 @@ footer small {
     min-width: 0 !important;
   }
 }
+
+@media (max-width: 600px) {
+  .game-card {
+    min-height: 0 !important;
+    height: calc(100% - 5px) !important;
+  }
+}
