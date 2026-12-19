@@ -1380,3 +1380,10 @@ footer small {
   font-weight: 900 !important;
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.65) !important;
 }
+.popular-card h3 {
+  margin-top: 3px !important;
+}
+
+.popular-card p {
+  margin: 2px 0 !important;
+}
