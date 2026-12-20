@@ -1432,3 +1432,21 @@ footer small {
   outline: none !important;
   box-shadow: none !important;
 }
+
+.lottery-section-heading {
+  font-family: 'Orbitron', sans-serif !important;
+  font-size: 17px !important;
+  font-weight: 900 !important;
+  letter-spacing: 1px !important;
+  text-transform: uppercase;
+  color: #f04e68 !important;
+  text-shadow: 0 2px 8px rgba(240, 78, 104, 0.22);
+  padding: 10px 0;
+}
+
+.lottery-section-heading::before {
+  width: 5px;
+  height: 28px;
+  background: linear-gradient(180deg, #ff526b, #ff9a75);
+  border-radius: 5px;
+}
