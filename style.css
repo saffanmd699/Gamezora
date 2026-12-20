@@ -1422,3 +1422,20 @@ footer small {
   position: relative;
   left: -1.5px;
 }
+
+.showcase {
+  margin-bottom: 0 !important;
+  padding-bottom: 0 !important;
+  line-height: 0 !important;
+  height: auto !important;
+}
+
+.gamezora-hero-image {
+  display: block !important;
+  margin-bottom: 0 !important;
+  vertical-align: top !important;
+}
+
+.game-grid {
+  margin-top: 0 !important;
+}
