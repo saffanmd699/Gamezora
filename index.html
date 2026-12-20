@@ -3,299 +3,185 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <meta name="theme-color" content="#ffffff">
-  <title>GameZora - Play Explore Enjoy</title>
-  <link rel="stylesheet" href="style.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f7ff">
+  <title>GameZora - Lottery</title>
+
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700;800&display=swap">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      padding: 0 0 30px;
+      background: #f7f7ff;
+      font-family: 'Rajdhani', sans-serif;
+      color: #263247;
+    }
+
+    .header {
+      height: 68px;
+      padding: 0 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #ffffff;
+      box-shadow: 0 2px 10px rgba(0,0,0,.05);
+    }
+
+    .logo {
+      font-size: 25px;
+      font-weight: 900;
+      color: #29364b;
+    }
+
+    .logo span {
+      color: #ff263e;
+    }
+
+    .back {
+      font-size: 16px;
+      font-weight: 800;
+      color: #526b89;
+      text-decoration: none;
+    }
+
+    .container {
+      padding: 18px 15px;
+    }
+
+    .heading {
+      margin: 0 0 15px;
+      font-size: 23px;
+      font-weight: 900;
+      border-left: 5px solid #f05b69;
+      padding-left: 10px;
+    }
+
+    .lottery-list {
+      display: flex;
+      flex-direction: column;
+      gap: 17px;
+    }
+
+    .lottery-item {
+      position: relative;
+      min-height: 156px;
+      padding: 16px 105px 15px 19px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      overflow: hidden;
+      border-radius: 27px;
+      background: linear-gradient(110deg, #f45460 0%, #ff9b91 100%);
+      color: #ffffff;
+      text-decoration: none;
+      box-shadow: 0 4px 10px rgba(239, 91, 103, .12);
+      transition: transform .15s;
+    }
+
+    .lottery-item:active {
+      transform: scale(.98);
+    }
+
+    .lottery-item h2 {
+      font-size: 27px;
+      font-weight: 900;
+      line-height: 1.2;
+      margin-bottom: 19px;
+    }
+
+    .lottery-item p {
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.35;
+      margin-top: 3px;
+    }
+
+    .game-art {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 105px;
+      height: 115px;
+      display: grid;
+      place-items: center;
+      font-size: 65px;
+      filter: drop-shadow(0 5px 4px rgba(100, 30, 30, .2));
+    }
+
+    @media (max-width: 380px) {
+      .lottery-item {
+        min-height: 145px;
+        padding-right: 90px;
+      }
+
+      .game-art {
+        width: 90px;
+        font-size: 55px;
+      }
+
+      .lottery-item h2 {
+        font-size: 24px;
+      }
+
+      .lottery-item p {
+        font-size: 16px;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
-<header class="topbar">
-  <a class="logo" href="#">
-    <span class="gz-symbol"><span>G</span></span>
-    <span class="logo-name">Game<span>Zora</span></span>
-  </a>
+  <header class="header">
+    <a href="./index.html" class="back">← BACK</a>
+    <div class="logo">Game<span>Zora</span></div>
+  </header>
 
-  <div class="header-actions">
-    <a href="#" class="top-auth-btn top-login">LOGIN</a>
-    <a href="#" class="top-auth-btn top-register">REGISTER</a>
-  </div>
-</header>
+  <main class="container">
 
-<nav class="main-nav">
-  <a class="active" href="#home">HOME</a>
-  <a href="#games">GAMES</a>
-  <a href="#rewards">REWARDS</a>
-  <a href="#leaderboard">LEADERBOARD</a>
-  <a href="#support">SUPPORT</a>
-</nav>
+    <h1 class="heading">Lottery</h1>
 
-<main>
+    <div class="lottery-list">
 
-  <!-- WELCOME SECTION -->
-  <section class="showcase" id="home">
-    <section class="hero">
+      <a href="./wingo.html" class="lottery-item">
+        <h2>Win Go</h2>
+        <p>Guess Number</p>
+        <p>Green/Red/Violet to win</p>
+        <div class="game-art">🎱</div>
+      </a>
 
-      <div class="hero-content">
+      <a href="./k3.html" class="lottery-item">
+        <h2>K3</h2>
+        <p>Guess Number</p>
+        <p>Big/Small/Odd/Even</p>
+        <div class="game-art">🎲</div>
+      </a>
 
-        <div class="welcome-badge">
-          <span class="gz-symbol welcome-logo"><span>G</span></span>
-          <span>WELCOME TO GAMEZORA</span>
-        </div>
+      <a href="./5d.html" class="lottery-item">
+        <h2>5D</h2>
+        <p>Guess Number</p>
+        <p>Big/Small/Odd/Even</p>
+        <div class="game-art">🪐</div>
+      </a>
 
-        <h1>
-          PLAY <span>YOUR</span><br>
-          OWN <span>WORLD</span>
-        </h1>
-
-        <div class="hero-slogan">
-          PLAY • EXPLORE • ENJOY
-        </div>
-
-        <p class="hero-description">
-          Discover exciting games, challenge yourself and enjoy every moment with GameZora.
-        </p>
-
-        <a href="#" class="start-playing-btn">
-          START PLAYING NOW
-        </a>
-
-      </div>
-
-      <div class="hero-3d-art">
-        <div class="hero-g-logo gz-symbol">
-          <span>G</span>
-        </div>
-        <div class="hero-controller"></div>
-        <div class="hero-coin"></div>
-        <div class="hero-dice"></div>
-      </div>
-
-    </section>
-  </section>
-
-  <!-- GAMES SECTION -->
-  <section class="games-section" id="games">
-
-    <div class="games-heading">
-      <h2>POPULAR GAMES</h2>
-      <span class="games-subtitle">CHOOSE YOUR GAME</span>
-    </div>
-
-    <div class="game-grid">
-
-      <!-- POPULAR -->
-      <article class="game-card popular-card">
-        <a href="#" class="game-link">
-          <div class="game-icon logo-popular">
-  <img src="./popular-1.png" alt="Popular Game" class="game-picture">
-</div>
-          <h3>POPULAR</h3>
-          <p>Popular Games</p>
-          <span class="play-btn">EXPLORE</span>
-        </a>
-      </article>
-
-      <!-- LOTTERY IMAGE -->
-      <article class="game-card lottery-card">
-        <a href="#" class="game-link">
-          <div class="game-icon logo-lottery-image">
-            <img
-              src="./lottery.png"
-              alt="Bingo Lottery Balls"
-              class="game-picture"
-            >
-          </div>
-          <h3>LOTTERY</h3>
-          <p>Lucky Number Game</p>
-          <span class="play-btn">EXPLORE</span>
-        </a>
-      </article>
-
-      <!-- SLOTS IMAGE -->
-      <article class="game-card slot-card">
-        <a href="#" class="game-link">
-          <div class="game-icon logo-slots-image">
-            <img
-              src="./slots.png"
-              alt="777 Slots"
-              class="game-picture"
-            >
-          </div>
-          <h3>SLOTS</h3>
-          <p>Classic Slot Experience</p>
-          <span class="play-btn">EXPLORE</span>
-        </a>
-      </article>
-
-      <!-- LUCKY SPIN -->
-      <article class="game-card spin-card">
-        <a href="#" class="game-link">
-          <div class="game-icon logo-spin">🎡</div>
-          <h3>LUCKY SPIN</h3>
-          <p>Lucky Wheel Challenge</p>
-          <span class="play-btn">EXPLORE</span>
-        </a>
-      </article>
-
-      <!-- BACCARAT -->
-      <article class="game-card baccarat-card">
-        <a href="#" class="game-link">
-          <div class="game-icon logo-baccarat">🃏</div>
-          <h3>BACCARAT</h3>
-          <p>Card Table Experience</p>
-          <span class="play-btn">EXPLORE</span>
-        </a>
-      </article>
-
-      <!-- DRAGON TIGER -->
-      <article class="game-card dragon-card">
-        <a href="#" class="game-link">
-          <div class="game-icon logo-dragon">🐉</div>
-          <h3>DRAGON TIGER</h3>
-          <p>Dragon vs Tiger</p>
-          <span class="play-btn">EXPLORE</span>
-        </a>
-      </article>
-
-      <!-- MINES -->
-      <article class="game-card mines-card">
-        <a href="#" class="game-link">
-          <div class="game-icon logo-mines">💣</div>
-          <h3>MINES</h3>
-          <p>Mine Puzzle Challenge</p>
-          <span class="play-btn">EXPLORE</span>
-        </a>
-      </article>
-
-      <!-- DICE -->
-      <article class="game-card dice-card">
-        <a href="#" class="game-link">
-          <div class="game-icon logo-dice">🎲</div>
-          <h3>DICE</h3>
-          <p>Classic Dice Game</p>
-          <span class="play-btn">EXPLORE</span>
-        </a>
-      </article>
-
-      <!-- ROCKET -->
-      <article class="game-card rocket-card">
-        <a href="#" class="game-link">
-          <div class="game-icon logo-rocket">🚀</div>
-          <h3>ROCKET</h3>
-          <p>Rocket Arcade</p>
-          <span class="play-btn">EXPLORE</span>
-        </a>
-      </article>
-
-      <!-- 8 BALL -->
-      <article class="game-card ball-card">
-        <a href="#" class="game-link">
-          <div class="game-icon logo-ball">🎱</div>
-          <h3>8 BALL</h3>
-          <p>Classic Pool Theme</p>
-          <span class="play-btn">EXPLORE</span>
-        </a>
-      </article>
-
-      <!-- CARD GAME -->
-      <article class="game-card cards-card">
-        <a href="#" class="game-link">
-          <div class="game-icon logo-cards">🂡</div>
-          <h3>CARD GAME</h3>
-          <p>Classic Card Collection</p>
-          <span class="play-btn">EXPLORE</span>
-        </a>
-      </article>
+      <a href="./trx-win.html" class="lottery-item">
+        <h2>Trx Win</h2>
+        <p>Guess Number</p>
+        <p>Green/Red/Violet to win</p>
+        <div class="game-art">💎</div>
+      </a>
 
     </div>
-  </section>
 
-  <!-- INFORMATION CARDS -->
-  <section class="feature-list">
-
-    <div class="feature-item" id="rewards">
-      <div class="feature-symbol reward-symbol"></div>
-      <div>
-        <strong>Daily Rewards</strong>
-        <small>Play & Enjoy</small>
-      </div>
-    </div>
-
-    <div class="feature-item" id="leaderboard">
-      <div class="feature-symbol leaderboard-symbol"></div>
-      <div>
-        <strong>Leaderboard</strong>
-        <small>Discover Players</small>
-      </div>
-    </div>
-
-    <div class="feature-item" id="support">
-      <div class="feature-symbol security-symbol"></div>
-      <div>
-        <strong>Secure Platform</strong>
-        <small>Player Support</small>
-      </div>
-    </div>
-
-  </section>
-
-</main>
-
-<!-- FOOTER -->
-<footer>
-  <div class="footer-logo">Game<span>Zora</span></div>
-  <p>Play • Explore • Enjoy</p>
-</footer>
-
-<!-- TRUST MESSAGE -->
-<section class="trust-message">
-
-  <h3>PLAY WITH CONFIDENCE • ENJOY MORE • GET REWARDED</h3>
-
-  <h4>OUR PROMISE: YOUR EXPERIENCE, YOUR SECURITY, YOUR REWARDS.</h4>
-
-  <p>
-    Enjoy a premium gaming experience with transparent rules,
-    account security features, fair-play principles and dedicated player support.
-  </p>
-
-  <strong>MORE VALUE. MORE CONTROL. MORE CONFIDENCE.</strong>
-
-  <b>YOUR GAME. YOUR BENEFITS. YOUR TRUST.</b>
-
-</section>
-
-<!-- BOTTOM NAVIGATION -->
-<nav class="bottom-nav">
-
-  <a href="#" class="bottom-nav-item active">
-    <span class="bottom-icon">⌂</span>
-    <span>Home</span>
-  </a>
-
-  <a href="#" class="bottom-nav-item">
-    <span class="bottom-icon">▤</span>
-    <span>Activity</span>
-  </a>
-
-  <a href="#" class="bottom-nav-item">
-    <span class="bottom-icon">◇</span>
-    <span>Promotion</span>
-  </a>
-
-  <a href="#" class="bottom-nav-item">
-    <span class="bottom-icon">▣</span>
-    <span>Wallet</span>
-  </a>
-
-  <a href="#" class="bottom-nav-item">
-    <span class="bottom-icon">◉</span>
-    <span>Account</span>
-  </a>
-
-</nav>
+  </main>
 
 </body>
 </html>
