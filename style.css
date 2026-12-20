@@ -1416,3 +1416,15 @@ footer small {
   }
 }
 
+/* HERO CARD BOTTOM SPACE FIX */
+.showcase {
+  margin-bottom: 4px !important;
+  padding-bottom: 0 !important;
+}
+
+/* GAME CARD TOP SPACE FIX */
+.game-grid {
+  margin-top: 4px !important;
+}
+
+
