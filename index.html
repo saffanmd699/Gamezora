@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -133,37 +132,23 @@
   }
 }
 
-  /* GAMEZORA CHERRY RED HERO */
+/* NEW FULL-IMAGE GAMEZORA HERO CARD */
 .showcase {
-  background: linear-gradient(120deg, #650b32, #e52b55) !important;
-  padding: 20px 3.2% 14px !important;
-  border-radius: 25px !important;
-  border: 1px solid rgba(255,255,255,0.18) !important;
-  box-shadow: 0 8px 24px rgba(101,11,50,0.18) !important;
+  width: 100%;
+  padding: 0 !important;
+  margin: 0;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  border-radius: 20px;
+  overflow: hidden;
+  line-height: 0;
 }
-
-.hero {
-  padding: 8px 0 !important;
-}
-
-.hero h1 {
-  color: #ffffff !important;
-}
-
-.hero h1 span {
-  color: #ffd1df !important;
-}
-
-.hero-description {
-  color: #ffe5ed !important;
-}
-
-@media (max-width: 600px) {
-  .showcase {
-    padding: 9px 8px 6px !important;
-
-  .hero {
-    padding: 3px 5px !important;
+.gamezora-hero-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 20px;
 }
 </style>
 </head>
@@ -190,27 +175,9 @@
 
 <main>
 <section class="showcase" id="home">
-<section class="hero">
-  <div class="hero-content">
-    <div class="welcome-badge">
-      <span class="gz-symbol welcome-logo"><span>G</span></span>
-      <span>WELCOME TO GAMEZORA</span>
-    </div>
-    <h1>PLAY <span>YOUR</span><br>OWN <span>WORLD</span></h1>
-    <div class="hero-slogan">PLAY • EXPLORE • ENJOY</div>
-    <p class="hero-description">
-      Discover exciting games, challenge yourself and enjoy every moment with GameZora.
-    </p>
-    <a href="#" class="start-playing-btn">START PLAYING NOW</a>
-  </div>
-
-  <div class="hero-3d-art">
-    <div class="hero-g-logo gz-symbol"><span>G</span></div>
-    <div class="hero-controller"></div>
-    <div class="hero-coin"></div>
-    <div class="hero-dice"></div>
-  </div>
-</section>
+  <img src="./gamezora-hero.png"
+       alt="Welcome to GameZora"
+       class="gamezora-hero-image">
 </section>
 
 <section class="games-section" id="games">
@@ -368,7 +335,6 @@
       <span class="lottery-option-subtitle">Green/Red/Violet to win</span>
     </span>
     <img src="./trx-win.png" alt="Trx Win" class="lottery-option-art">
-    
   </a>
 
   <a href="./motorace.html" class="lottery-option">
@@ -377,7 +343,6 @@
       <span class="lottery-option-subtitle">In the competition</span>
       <span class="lottery-option-subtitle">Bet on the top three</span>
     </span>
-    
     <img src="./motorace.png" alt="MotoRace" class="lottery-option-art">
   </a>
 </div>
