@@ -1439,7 +1439,3 @@ footer small {
 .game-grid {
   margin-top: 0 !important;
 }
-.gamezora-hero-image {
-  transform: scale(1.03);
-  transform-origin: center center;
-}
