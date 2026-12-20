@@ -9,6 +9,20 @@
 <link rel="stylesheet" href="style.css">
 
 <style>
+
+/* REMOVE EXTRA THIN BORDERS FROM GAME CARDS */
+.game-grid .game-card {
+  border: none !important;
+  outline: none !important;
+}
+
+.game-grid .game-card::before,
+.game-grid .game-card::after {
+  border: none !important;
+  outline: none !important;
+}
+
+/* LOTTERY OPTIONS PANEL */
 .lottery-options-panel {
   width: 100%;
   display: grid;
@@ -23,7 +37,29 @@
   display: none !important;
 }
 
-/* ALL FIVE CARDS - EXACT SAME 82PX SIZE */
+/* LOTTERY HEADING */
+.lottery-section-heading {
+  color: #f05b65;
+  font-size: 21px;
+  font-weight: 800;
+  line-height: 1.3;
+  margin: 4px 0 10px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.lottery-section-heading::before {
+  content: "";
+  display: inline-block;
+  width: 5px;
+  height: 25px;
+  border-radius: 3px;
+  background: #f05b65;
+  flex-shrink: 0;
+}
+
+/* ALL FIVE LOTTERY CARDS */
 .lottery-option {
   width: 100%;
   height: 82px;
@@ -31,6 +67,8 @@
   max-height: 82px;
   box-sizing: border-box;
   padding: 8px 16px;
+  border: none;
+  outline: none;
   border-radius: 20px;
   background: linear-gradient(110deg, #f45460, #ff9990);
   color: #ffffff;
@@ -75,6 +113,7 @@
   filter: drop-shadow(0 4px 5px rgba(0,0,0,0.12));
 }
 
+/* SLIDE ANIMATION */
 .lottery-options-panel.lottery-open {
   animation: lotterySlideUp 0.35s ease-out both;
 }
@@ -94,6 +133,10 @@
   .lottery-options-panel {
     grid-template-columns: repeat(2, 1fr);
   }
+
+  .lottery-section-heading {
+    grid-column: 1 / -1;
+  }
 }
 
 @media (max-width: 380px) {
@@ -101,18 +144,11 @@
     padding: 8px 14px;
   }
 
-  .lottery-option-title {
-    font-size: 19px;
-  }
-
-  .lottery-option-subtitle {
-    font-size: 12px;
-  }
-
   .lottery-option-art {
     font-size: 40px;
   }
 }
+
 </style>
 </head>
 
@@ -310,9 +346,12 @@
 
     </div>
 
-    <!-- LOTTERY OPTIONS - BELOW ALL GAME CARDS -->
-
+    <!-- LOTTERY OPTIONS BELOW ALL GAME CARDS -->
     <div class="lottery-options-panel" id="lottery-options" hidden>
+
+      <h2 class="lottery-section-heading">
+        LOTTERY • CHOOSE YOUR GAME
+      </h2>
 
       <!-- WIN GO -->
       <a href="./wingo.html" class="lottery-option">
