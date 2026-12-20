@@ -9,7 +9,6 @@
 <link rel="stylesheet" href="style.css">
 
 <style>
-/* REMOVE EXTRA THIN BORDERS FROM GAME CARDS */
 .game-grid .game-card {
   border: none !important;
   outline: none !important;
@@ -20,7 +19,6 @@
   outline: none !important;
 }
 
-/* LOTTERY OPTIONS PANEL */
 .lottery-options-panel {
   width: 100%;
   display: grid;
@@ -34,7 +32,6 @@
   display: none !important;
 }
 
-/* LOTTERY HEADING */
 .lottery-section-heading {
   color: #f05b65;
   font-size: 21px;
@@ -61,7 +58,6 @@
   letter-spacing: 0.6px;
 }
 
-/* ALL FIVE LOTTERY CARDS */
 .lottery-option {
   width: 100%;
   height: 82px;
@@ -104,14 +100,14 @@
   letter-spacing: 0.2px;
 }
 .lottery-option-art {
-  font-size: 42px;
-  line-height: 1;
+  width: 58px;
+  height: 58px;
+  object-fit: contain;
   flex-shrink: 0;
   margin-left: 5px;
   filter: drop-shadow(0 4px 5px rgba(0,0,0,0.12));
 }
 
-/* SLIDE ANIMATION */
 .lottery-options-panel.lottery-open {
   animation: lotterySlideUp 0.35s ease-out both;
 }
@@ -130,7 +126,10 @@
 }
 @media (max-width: 380px) {
   .lottery-option { padding: 8px 14px; }
-  .lottery-option-art { font-size: 40px; }
+  .lottery-option-art {
+    width: 54px;
+    height: 54px;
+  }
 }
 </style>
 </head>
@@ -305,7 +304,7 @@
       <span class="lottery-option-subtitle">Guess Number</span>
       <span class="lottery-option-subtitle">Green/Red/Violet to win</span>
     </span>
-    <span class="lottery-option-art">🎱</span>
+    <img src="./wingo-logo.png" alt="Win Go Logo" class="lottery-option-art">
   </a>
 
   <a href="./k3.html" class="lottery-option">
