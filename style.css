@@ -1415,3 +1415,19 @@ footer small {
     font-size: 8px !important;
   }
 }
+
+/* REMOVE EXTRA OUTER BORDER */
+.game-card {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+.game-card::before,
+.game-card::after {
+  display: none !important;
+  content: none !important;
+}
+
+.game-link {
+  outline: none !important;
+}
