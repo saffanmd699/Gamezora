@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,6 +7,64 @@
   <meta name="theme-color" content="#ffffff">
   <title>GameZora - Play Explore Enjoy</title>
   <link rel="stylesheet" href="style.css">
+
+  <style>
+    /* LOTTERY OPTIONS */
+    .lottery-options-panel {
+      grid-column: 1 / -1;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      padding: 8px 0 16px;
+      scroll-margin-top: 90px;
+    }
+
+    .lottery-options-panel[hidden] {
+      display: none !important;
+    }
+
+    .lottery-option {
+      min-height: 82px;
+      padding: 18px 24px;
+      border-radius: 20px;
+      background: linear-gradient(120deg, #f04467, #ff8b9c);
+      color: #ffffff;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      box-shadow: 0 5px 15px rgba(240, 68, 103, 0.20);
+    }
+
+    .lottery-option span:last-child {
+      font-size: 30px;
+    }
+
+    .lottery-options-panel.lottery-open {
+      animation: lotterySlideUp 0.35s ease-out both;
+    }
+
+    @keyframes lotterySlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(25px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (min-width: 600px) {
+      .lottery-options-panel {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
 </head>
 
 <body>
@@ -98,7 +157,7 @@
 
       <!-- LOTTERY -->
       <article class="game-card lottery-card">
-        <a href="./lottery.html" class="game-link">
+        <a href="#lottery-options" class="game-link" id="lottery-trigger">
           <div class="game-icon logo-lottery-image">
             <img
               src="./lottery.png"
@@ -111,6 +170,31 @@
           <span class="play-btn">EXPLORE</span>
         </a>
       </article>
+
+      <!-- LOTTERY OPTIONS -->
+      <div class="lottery-options-panel" id="lottery-options" hidden>
+
+        <a href="./wingo.html" class="lottery-option">
+          <span>WIN GO</span>
+          <span>›</span>
+        </a>
+
+        <a href="./k3.html" class="lottery-option">
+          <span>K3</span>
+          <span>›</span>
+        </a>
+
+        <a href="./5d.html" class="lottery-option">
+          <span>5D</span>
+          <span>›</span>
+        </a>
+
+        <a href="./trx-win.html" class="lottery-option">
+          <span>TRX WIN</span>
+          <span>›</span>
+        </a>
+
+      </div>
 
       <!-- SLOTS -->
       <article class="game-card slot-card">
@@ -295,6 +379,39 @@
   </a>
 
 </nav>
+
+<script>
+const lotteryTrigger = document.getElementById('lottery-trigger');
+const lotteryOptions = document.getElementById('lottery-options');
+
+lotteryTrigger.addEventListener('click', function(event) {
+  event.preventDefault();
+
+  const isOpening = lotteryOptions.hidden;
+
+  if (isOpening) {
+    lotteryOptions.hidden = false;
+
+    lotteryOptions.classList.remove('lottery-open');
+    void lotteryOptions.offsetWidth;
+    lotteryOptions.classList.add('lottery-open');
+
+    setTimeout(function() {
+      const card = document.querySelector('.lottery-card');
+      const top = card.getBoundingClientRect().top + window.scrollY - 90;
+
+      window.scrollTo({
+        top: top,
+        behavior: 'smooth'
+      });
+    }, 30);
+
+  } else {
+    lotteryOptions.hidden = true;
+    lotteryOptions.classList.remove('lottery-open');
+  }
+});
+</script>
 
 </body>
 </html>
