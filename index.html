@@ -9,39 +9,70 @@
   <link rel="stylesheet" href="style.css">
 
   <style>
-    /* LOTTERY OPTIONS */
+    /* LOTTERY OPTIONS PANEL */
     .lottery-options-panel {
-      grid-column: 1 / -1;
       width: 100%;
       display: grid;
       grid-template-columns: 1fr;
-      gap: 12px;
-      padding: 8px 0 16px;
+      gap: 16px;
+      padding: 12px 0 20px;
       scroll-margin-top: 90px;
+      box-sizing: border-box;
     }
 
     .lottery-options-panel[hidden] {
       display: none !important;
     }
 
+    /* ALL FOUR CARDS SAME SIZE */
     .lottery-option {
-      min-height: 82px;
-      padding: 18px 24px;
-      border-radius: 20px;
-      background: linear-gradient(120deg, #f04467, #ff8b9c);
+      width: 100%;
+      height: 156px;
+      min-height: 156px;
+      box-sizing: border-box;
+      padding: 18px 27px;
+      border-radius: 27px;
+      background: linear-gradient(110deg, #f45460, #ff9990);
       color: #ffffff;
       text-decoration: none;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 19px;
-      font-weight: 800;
-      letter-spacing: 1px;
-      box-shadow: 0 5px 15px rgba(240, 68, 103, 0.20);
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0 4px 12px rgba(240, 68, 103, 0.12);
     }
 
-    .lottery-option span:last-child {
-      font-size: 30px;
+    .lottery-option-copy {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 8px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .lottery-option-title {
+      font-size: 27px;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 10px;
+    }
+
+    .lottery-option-subtitle {
+      font-size: 17px;
+      font-weight: 600;
+      line-height: 1.35;
+      letter-spacing: 0.2px;
+    }
+
+    .lottery-option-art {
+      font-size: 65px;
+      line-height: 1;
+      flex-shrink: 0;
+      margin-left: 8px;
+      filter: drop-shadow(0 4px 5px rgba(0,0,0,0.12));
     }
 
     .lottery-options-panel.lottery-open {
@@ -62,6 +93,24 @@
     @media (min-width: 600px) {
       .lottery-options-panel {
         grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 380px) {
+      .lottery-option {
+        padding: 16px 20px;
+      }
+
+      .lottery-option-title {
+        font-size: 24px;
+      }
+
+      .lottery-option-subtitle {
+        font-size: 15px;
+      }
+
+      .lottery-option-art {
+        font-size: 53px;
       }
     }
   </style>
@@ -159,11 +208,7 @@
       <article class="game-card lottery-card">
         <a href="#lottery-options" class="game-link" id="lottery-trigger">
           <div class="game-icon logo-lottery-image">
-            <img
-              src="./lottery.png"
-              alt="Lottery"
-              class="game-picture"
-            >
+            <img src="./lottery.png" alt="Lottery" class="game-picture">
           </div>
           <h3>LOTTERY</h3>
           <p>Lucky Number Game</p>
@@ -171,40 +216,11 @@
         </a>
       </article>
 
-      <!-- LOTTERY OPTIONS -->
-      <div class="lottery-options-panel" id="lottery-options" hidden>
-
-        <a href="./wingo.html" class="lottery-option">
-          <span>WIN GO</span>
-          <span>›</span>
-        </a>
-
-        <a href="./k3.html" class="lottery-option">
-          <span>K3</span>
-          <span>›</span>
-        </a>
-
-        <a href="./5d.html" class="lottery-option">
-          <span>5D</span>
-          <span>›</span>
-        </a>
-
-        <a href="./trx-win.html" class="lottery-option">
-          <span>TRX WIN</span>
-          <span>›</span>
-        </a>
-
-      </div>
-
       <!-- SLOTS -->
       <article class="game-card slot-card">
         <a href="#" class="game-link">
           <div class="game-icon logo-slots-image">
-            <img
-              src="./slots.png"
-              alt="777 Slots"
-              class="game-picture"
-            >
+            <img src="./slots.png" alt="777 Slots" class="game-picture">
           </div>
           <h3>SLOTS</h3>
           <p>Classic Slot Experience</p>
@@ -293,6 +309,48 @@
       </article>
 
     </div>
+
+    <!-- LOTTERY OPTIONS: AFTER ALL GAME CARDS -->
+    <div class="lottery-options-panel" id="lottery-options" hidden>
+
+      <a href="./wingo.html" class="lottery-option">
+        <span class="lottery-option-copy">
+          <span class="lottery-option-title">Win Go</span>
+          <span class="lottery-option-subtitle">Guess Number</span>
+          <span class="lottery-option-subtitle">Green/Red/Violet to win</span>
+        </span>
+        <span class="lottery-option-art">🎱</span>
+      </a>
+
+      <a href="./k3.html" class="lottery-option">
+        <span class="lottery-option-copy">
+          <span class="lottery-option-title">K3</span>
+          <span class="lottery-option-subtitle">Guess Number</span>
+          <span class="lottery-option-subtitle">Big/Small/Odd/Even</span>
+        </span>
+        <span class="lottery-option-art">🎲</span>
+      </a>
+
+      <a href="./5d.html" class="lottery-option">
+        <span class="lottery-option-copy">
+          <span class="lottery-option-title">5D</span>
+          <span class="lottery-option-subtitle">Guess Number</span>
+          <span class="lottery-option-subtitle">Big/Small/Odd/Even</span>
+        </span>
+        <span class="lottery-option-art">🪐</span>
+      </a>
+
+      <a href="./trx-win.html" class="lottery-option">
+        <span class="lottery-option-copy">
+          <span class="lottery-option-title">Trx Win</span>
+          <span class="lottery-option-subtitle">Guess Number</span>
+          <span class="lottery-option-subtitle">Green/Red/Violet to win</span>
+        </span>
+        <span class="lottery-option-art">💎</span>
+      </a>
+
+    </div>
+
   </section>
 
   <!-- INFORMATION CARDS -->
@@ -397,14 +455,15 @@ lotteryTrigger.addEventListener('click', function(event) {
     lotteryOptions.classList.add('lottery-open');
 
     setTimeout(function() {
-      const card = document.querySelector('.lottery-card');
-      const top = card.getBoundingClientRect().top + window.scrollY - 90;
+      const top =
+        lotteryOptions.getBoundingClientRect().top +
+        window.scrollY - 90;
 
       window.scrollTo({
         top: top,
         behavior: 'smooth'
       });
-    }, 30);
+    }, 50);
 
   } else {
     lotteryOptions.hidden = true;
