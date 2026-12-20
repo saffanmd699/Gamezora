@@ -1439,3 +1439,15 @@ footer small {
 .game-grid {
   margin-top: 0 !important;
 }
+
+/* REMOVE HERO TO GAME SECTION GAP */
+@media (max-width: 600px) {
+  .showcase {
+    min-height: 0 !important;
+    height: auto !important;
+  }
+
+  .games-section {
+    margin-top: 4px !important;
+  }
+}
