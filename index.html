@@ -2,119 +2,118 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <meta name="theme-color" content="#ffffff">
-  <title>GameZora - Play Explore Enjoy</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#ffffff">
+<title>GameZora - Play Explore Enjoy</title>
+<link rel="stylesheet" href="style.css">
 
-  <style>
-    /* LOTTERY OPTIONS PANEL */
-    .lottery-options-panel {
-      width: 100%;
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 10px;
-      padding: 8px 0 16px;
-      scroll-margin-top: 90px;
-      box-sizing: border-box;
-    }
+<style>
+.lottery-options-panel {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  padding: 8px 0 16px;
+  scroll-margin-top: 90px;
+  box-sizing: border-box;
+}
 
-    .lottery-options-panel[hidden] {
-      display: none !important;
-    }
+.lottery-options-panel[hidden] {
+  display: none !important;
+}
 
-    /* FOUR EQUAL 82PX CARDS */
-    .lottery-option {
-      width: 100%;
-      height: 82px;
-      min-height: 82px;
-      max-height: 82px;
-      box-sizing: border-box;
-      padding: 8px 16px;
-      border-radius: 20px;
-      background: linear-gradient(110deg, #f45460, #ff9990);
-      color: #ffffff;
-      text-decoration: none;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      overflow: hidden;
-      position: relative;
-      box-shadow: 0 4px 12px rgba(240, 68, 103, 0.12);
-    }
+/* ALL FIVE CARDS - EXACT SAME 82PX SIZE */
+.lottery-option {
+  width: 100%;
+  height: 82px;
+  min-height: 82px;
+  max-height: 82px;
+  box-sizing: border-box;
+  padding: 8px 16px;
+  border-radius: 20px;
+  background: linear-gradient(110deg, #f45460, #ff9990);
+  color: #ffffff;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 4px 12px rgba(240, 68, 103, 0.12);
+}
 
-    .lottery-option-copy {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      justify-content: center;
-      gap: 3px;
-      position: relative;
-      z-index: 2;
-    }
+.lottery-option-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 3px;
+  position: relative;
+  z-index: 2;
+}
 
-    .lottery-option-title {
-      font-size: 19px;
-      font-weight: 800;
-      line-height: 1.2;
-      margin-bottom: 5px;
-    }
+.lottery-option-title {
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 1.2;
+  margin-bottom: 5px;
+}
 
-    .lottery-option-subtitle {
-      font-size: 12px;
-      font-weight: 600;
-      line-height: 1.35;
-      letter-spacing: 0.2px;
-    }
+.lottery-option-subtitle {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: 0.2px;
+}
 
-    .lottery-option-art {
-      font-size: 42px;
-      line-height: 1;
-      flex-shrink: 0;
-      margin-left: 5px;
-      filter: drop-shadow(0 4px 5px rgba(0,0,0,0.12));
-    }
+.lottery-option-art {
+  font-size: 42px;
+  line-height: 1;
+  flex-shrink: 0;
+  margin-left: 5px;
+  filter: drop-shadow(0 4px 5px rgba(0,0,0,0.12));
+}
 
-    .lottery-options-panel.lottery-open {
-      animation: lotterySlideUp 0.35s ease-out both;
-    }
+.lottery-options-panel.lottery-open {
+  animation: lotterySlideUp 0.35s ease-out both;
+}
 
-    @keyframes lotterySlideUp {
-      from {
-        opacity: 0;
-        transform: translateY(20px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
+@keyframes lotterySlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
 
-    @media (min-width: 600px) {
-      .lottery-options-panel {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
+@media (min-width: 600px) {
+  .lottery-options-panel {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
 
-    @media (max-width: 380px) {
-      .lottery-option {
-        padding: 8px 14px;
-      }
+@media (max-width: 380px) {
+  .lottery-option {
+    padding: 8px 14px;
+  }
 
-      .lottery-option-title {
-        font-size: 19px;
-      }
+  .lottery-option-title {
+    font-size: 19px;
+  }
 
-      .lottery-option-subtitle {
-        font-size: 12px;
-      }
+  .lottery-option-subtitle {
+    font-size: 12px;
+  }
 
-      .lottery-option-art {
-        font-size: 40px;
-      }
-    }
-  </style>
+  .lottery-option-art {
+    font-size: 40px;
+  }
+}
+</style>
 </head>
 
 <body>
@@ -311,9 +310,11 @@
 
     </div>
 
-    <!-- LOTTERY OPTIONS: AFTER ALL GAME CARDS -->
+    <!-- LOTTERY OPTIONS - BELOW ALL GAME CARDS -->
+
     <div class="lottery-options-panel" id="lottery-options" hidden>
 
+      <!-- WIN GO -->
       <a href="./wingo.html" class="lottery-option">
         <span class="lottery-option-copy">
           <span class="lottery-option-title">Win Go</span>
@@ -323,6 +324,7 @@
         <span class="lottery-option-art">🎱</span>
       </a>
 
+      <!-- K3 -->
       <a href="./k3.html" class="lottery-option">
         <span class="lottery-option-copy">
           <span class="lottery-option-title">K3</span>
@@ -332,6 +334,7 @@
         <span class="lottery-option-art">🎲</span>
       </a>
 
+      <!-- 5D -->
       <a href="./5d.html" class="lottery-option">
         <span class="lottery-option-copy">
           <span class="lottery-option-title">5D</span>
@@ -341,6 +344,7 @@
         <span class="lottery-option-art">🪐</span>
       </a>
 
+      <!-- TRX WIN -->
       <a href="./trx-win.html" class="lottery-option">
         <span class="lottery-option-copy">
           <span class="lottery-option-title">Trx Win</span>
@@ -348,6 +352,16 @@
           <span class="lottery-option-subtitle">Green/Red/Violet to win</span>
         </span>
         <span class="lottery-option-art">💎</span>
+      </a>
+
+      <!-- MOTORACE -->
+      <a href="./motorace.html" class="lottery-option">
+        <span class="lottery-option-copy">
+          <span class="lottery-option-title">MotoRace</span>
+          <span class="lottery-option-subtitle">In the competition</span>
+          <span class="lottery-option-subtitle">Bet on the top three</span>
+        </span>
+        <span class="lottery-option-art">🏍️</span>
       </a>
 
     </div>
