@@ -4,8 +4,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#101827">
-<title>GameZora - Create Account</title>
+<meta name="theme-color" content="#100b25">
+<title>GameZora | Create Account</title>
 
 <style>
 * {
@@ -16,109 +16,214 @@
 
 body {
   min-height: 100vh;
-  padding: 22px 16px;
+  padding: 22px 12px;
   display: flex;
-  align-items: center;
   justify-content: center;
+  align-items: center;
   font-family: Arial, sans-serif;
-  color: #f4f6fa;
+  color: #ffffff;
   background:
-    radial-gradient(circle at 15% 15%, #26364d 0, transparent 38%),
-    radial-gradient(circle at 90% 85%, #263a43 0, transparent 35%),
-    #101827;
+    radial-gradient(ellipse at 10% 10%, rgba(132,55,255,.30), transparent 40%),
+    radial-gradient(ellipse at 90% 80%, rgba(0,191,255,.20), transparent 40%),
+    linear-gradient(135deg, #0c0920, #17102f 50%, #0a1229);
+  overflow-x: hidden;
 }
 
 .wrapper {
   width: 100%;
-  max-width: 420px;
+  max-width: 440px;
+  position: relative;
 }
 
 .header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 22px;
+  margin-bottom: 19px;
+  padding: 0 5px;
 }
 
-.logo {
-  font-size: 23px;
-  font-weight: 800;
-  letter-spacing: 1px;
-  color: #d9bd78;
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
 }
 
-.home {
-  color: #dce4ed;
+.logo-icon {
+  width: 43px;
+  height: 43px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 13px;
+  background: linear-gradient(145deg, #a855f7, #5634d8 55%, #2479ff);
+  box-shadow: 0 0 20px rgba(139,72,255,.45);
+  border: 1px solid rgba(255,255,255,.35);
+  color: white;
+  font-size: 25px;
+  font-weight: 900;
+  font-style: italic;
+}
+
+.brand-name {
+  font-size: 21px;
+  font-weight: 900;
+  letter-spacing: 1.3px;
+  color: #ffffff;
+  text-shadow: 0 0 13px rgba(167,111,255,.7);
+}
+
+.brand-name span {
+  color: #bd8cff;
+}
+
+.home-btn {
   text-decoration: none;
-  font-size: 13px;
-  font-weight: 700;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .8px;
   padding: 10px 17px;
-  border: 1px solid #536174;
+  border: 1px solid rgba(177,137,255,.55);
   border-radius: 30px;
+  background: rgba(102,62,180,.18);
+  box-shadow: 0 0 13px rgba(133,78,255,.15);
 }
 
 .card {
   width: 100%;
-  padding: 30px 24px;
-  border: 1px solid #46566a;
-  border-radius: 23px;
-  background: linear-gradient(145deg, #202d40, #172333 65%, #192b32);
-  box-shadow: 0 18px 55px rgba(0,0,0,.38);
+  overflow: hidden;
+  position: relative;
+  border-radius: 22px;
+  border: 1px solid rgba(174,130,255,.65);
+  background: linear-gradient(150deg, #21163f, #17152f 48%, #111d39);
+  box-shadow:
+    0 0 12px rgba(151,91,255,.22),
+    0 18px 55px rgba(0,0,0,.48),
+    inset 0 1px 0 rgba(255,255,255,.10);
 }
 
-.card h1 {
-  color: #f3d99b;
+.card-top {
+  position: relative;
+  overflow: hidden;
+  padding: 24px 20px 21px;
+  text-align: center;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(197,126,255,.42), transparent 70%),
+    linear-gradient(120deg, #46227b, #31216a 50%, #183c75);
+  border-bottom: 1px solid rgba(183,144,255,.38);
+}
+
+.card-top::before {
+  content: "";
+  position: absolute;
+  width: 170px;
+  height: 170px;
+  border: 1px solid rgba(255,255,255,.10);
+  border-radius: 50%;
+  top: -110px;
+  right: -40px;
+}
+
+.card-top::after {
+  content: "";
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  border: 1px solid rgba(255,255,255,.09);
+  border-radius: 50%;
+  bottom: -90px;
+  left: -30px;
+}
+
+.top-symbol {
+  width: 48px;
+  height: 48px;
+  margin: 0 auto 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 15px;
+  background: linear-gradient(145deg, #c58aff, #7850ff 60%, #347eff);
+  border: 1px solid rgba(255,255,255,.5);
+  box-shadow: 0 0 24px rgba(166,105,255,.65);
   font-size: 25px;
-  font-weight: 800;
-  text-align: center;
-  letter-spacing: .5px;
-  margin-bottom: 9px;
+  font-weight: 900;
+  color: #ffffff;
+  position: relative;
+  z-index: 1;
 }
 
-.subtitle {
-  color: #c4ceda;
-  text-align: center;
-  font-size: 13px;
-  margin-bottom: 27px;
+.card-top h1 {
+  position: relative;
+  z-index: 1;
+  font-size: 24px;
+  font-weight: 900;
+  letter-spacing: .6px;
+  color: #ffffff;
+  text-shadow: 0 2px 12px rgba(0,0,0,.35);
+}
+
+.card-top p {
+  position: relative;
+  z-index: 1;
+  margin-top: 8px;
+  color: #e0d5ff;
+  font-size: 12px;
+  letter-spacing: .3px;
+}
+
+.card-body {
+  padding: 24px 20px 22px;
+  background:
+    radial-gradient(ellipse at 100% 100%, rgba(47,100,190,.10), transparent 55%),
+    linear-gradient(160deg, #1b1834, #15172e 65%, #131d34);
 }
 
 .field {
-  margin-bottom: 17px;
+  margin-bottom: 16px;
 }
 
 .field label {
   display: block;
   margin-bottom: 8px;
-  color: #e1e7ef;
   font-size: 13px;
   font-weight: 700;
+  color: #e8e3ff;
+}
+
+.input-wrap {
+  position: relative;
 }
 
 .field input {
   width: 100%;
   height: 49px;
   padding: 0 15px;
-  border: 1px solid #526276;
+  border: 1px solid #514574;
   border-radius: 11px;
   outline: none;
-  background: #111c2b;
   color: #ffffff;
   font-size: 14px;
-  transition: border-color .2s, box-shadow .2s;
+  background: linear-gradient(120deg, #17152d, #20203d);
+  box-shadow: inset 0 2px 7px rgba(0,0,0,.20);
+  transition: .2s ease;
 }
 
 .field input::placeholder {
-  color: #8998aa;
+  color: #9b94b7;
 }
 
 .field input:focus {
-  border-color: #d5b66e;
-  box-shadow: 0 0 0 3px rgba(213,182,110,.12);
+  border-color: #a978ff;
+  box-shadow:
+    0 0 0 3px rgba(157,105,255,.13),
+    0 0 15px rgba(157,105,255,.18);
 }
 
 .invite-field input {
-  border-color: #a78b53;
-  background: #252b32;
+  border-color: #8265bd;
+  background: linear-gradient(120deg, #282044, #25203d);
 }
 
 .register-btn {
@@ -134,6 +239,7 @@ body {
   letter-spacing: 1px;
   cursor: pointer;
   box-shadow: 0 7px 20px rgba(8,120,78,.25);
+  transition: transform .2s;
 }
 
 .register-btn:active {
@@ -142,26 +248,36 @@ body {
 
 .message {
   display: none;
-  margin-top: 16px;
+  margin-top: 15px;
   padding: 12px;
-  border-radius: 9px;
-  background: #302b22;
-  color: #f1d99f;
+  border: 1px solid rgba(189,140,255,.35);
+  border-radius: 10px;
+  background: rgba(100,62,160,.17);
+  color: #e8d7ff;
   font-size: 13px;
   line-height: 1.6;
   text-align: center;
 }
 
 .footer-text {
-  margin-top: 22px;
-  color: #aebac8;
-  font-size: 12px;
+  margin-top: 19px;
+  color: #8f89aa;
   text-align: center;
+  font-size: 11px;
+  letter-spacing: .4px;
 }
 
 @media (max-width: 380px) {
-  .card {
-    padding: 25px 18px;
+  body {
+    padding: 17px 9px;
+  }
+
+  .card-body {
+    padding: 21px 16px;
+  }
+
+  .card-top {
+    padding: 21px 15px;
   }
 }
 </style>
@@ -172,76 +288,82 @@ body {
 <div class="wrapper">
 
   <div class="header">
-    <div class="logo">GAMEZORA</div>
-    <a class="home" href="./index.html">HOME</a>
+    <div class="brand">
+      <div class="logo-icon">G</div>
+      <div class="brand-name">GAME<span>ZORA</span></div>
+    </div>
+    <a href="./index.html" class="home-btn">HOME</a>
   </div>
 
   <div class="card">
 
-    <h1>CREATE ACCOUNT</h1>
-    <p class="subtitle">Join GameZora and start your journey</p>
+    <div class="card-top">
+      <div class="top-symbol">G</div>
+      <h1>CREATE ACCOUNT</h1>
+      <p>Enter the GameZora world</p>
+    </div>
 
-    <form id="registerForm">
+    <div class="card-body">
 
-      <div class="field">
-        <label for="identifier">Phone Number or Email</label>
-        <input
-          type="text"
-          id="identifier"
-          placeholder="Enter phone or email"
-          autocomplete="username"
-          required>
-      </div>
+      <form id="registerForm">
 
-      <div class="field">
-        <label for="password">New Password</label>
-        <input
-          type="password"
-          id="password"
-          placeholder="Create password"
-          autocomplete="new-password"
-          required>
-      </div>
+        <div class="field">
+          <label for="identifier">Phone Number or Email</label>
+          <input
+            type="text"
+            id="identifier"
+            placeholder="Enter phone or email"
+            autocomplete="username"
+            required>
+        </div>
 
-      <div class="field">
-        <label for="confirmPassword">Confirm Password</label>
-        <input
-          type="password"
-          id="confirmPassword"
-          placeholder="Confirm your password"
-          autocomplete="new-password"
-          required>
-      </div>
+        <div class="field">
+          <label for="password">New Password</label>
+          <input
+            type="password"
+            id="password"
+            placeholder="Create your password"
+            autocomplete="new-password"
+            required>
+        </div>
 
-      <div class="field invite-field">
-        <label for="inviteCode">Invite Code</label>
-        <input
-          type="text"
-          id="inviteCode"
-          placeholder="Enter your invite code"
-          required>
-      </div>
+        <div class="field">
+          <label for="confirmPassword">Confirm Password</label>
+          <input
+            type="password"
+            id="confirmPassword"
+            placeholder="Confirm your password"
+            autocomplete="new-password"
+            required>
+        </div>
 
-      <button type="submit" class="register-btn" id="registerBtn">
-        REGISTER
-      </button>
+        <div class="field invite-field">
+          <label for="inviteCode">Invite Code</label>
+          <input
+            type="text"
+            id="inviteCode"
+            placeholder="Enter your invite code"
+            required>
+        </div>
 
-      <div class="message" id="message"></div>
+        <button type="submit" class="register-btn" id="registerBtn">
+          REGISTER
+        </button>
 
-    </form>
+        <div class="message" id="message"></div>
 
+      </form>
+
+    </div>
   </div>
 
-  <p class="footer-text">
-    © 2026 GameZora. All rights reserved.
-  </p>
+  <p class="footer-text">© 2026 GAMEZORA • ALL RIGHTS RESERVED</p>
 
 </div>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-
 <script src="./firebase.js"></script>
 <script src="./auth.js"></script>
 
