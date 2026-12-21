@@ -211,7 +211,8 @@
 
 <section class="showcase" id="home">
   <img
-    src="./gamezora-hero.png"
+    id="gamezoraHero"
+    src="./gamezora-card-1.png"
     alt="Welcome to GameZora"
     class="gamezora-hero-image">
 </section>
@@ -487,6 +488,20 @@ lotteryTrigger.addEventListener('click', function(event) {
     lotteryOptions.classList.remove('lottery-open');
   }
 });
+  // GAMEZORA HERO AUTO SLIDER
+const heroImages = [
+  "./gamezora-card-1.png",
+  "./gamezora-card-2.png",
+  "./gamezora-card-3.png"
+];
+
+let heroIndex = 0;
+const heroImage = document.getElementById("gamezoraHero");
+
+setInterval(function() {
+  heroIndex = (heroIndex + 1) % heroImages.length;
+  heroImage.src = heroImages[heroIndex];
+}, 10000);
 </script>
 
 </body>
