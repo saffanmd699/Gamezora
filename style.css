@@ -1155,3 +1155,16 @@ footer small {
     font-size: 8px;
   }
 }
+.showcase {
+  background: #ffffff;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.gamezora-hero-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #ffffff;
+  border-radius: 12px;
+}
