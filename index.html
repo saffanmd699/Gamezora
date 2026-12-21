@@ -21,6 +21,15 @@
   outline: none;
 }
 
+/* PREMIUM GREEN NAVIGATION TEXT */
+.main-nav a {
+  color: #087b50;
+}
+
+.main-nav a.active {
+  color: #087b50;
+}
+
 /* LOTTERY OPTIONS PANEL */
 .lottery-options-panel {
   width: 100%;
@@ -225,11 +234,10 @@
     <span class="logo-name">Game<span>Zora</span></span>
   </a>
 
-<div class="header-actions">
-  <a href="./login.html" class="top-auth-btn top-login">LOGIN</a>
-  <a href="./register.html" class="top-auth-btn top-register">REGISTER</a>
-</div>
-  
+  <div class="header-actions">
+    <a href="./login.html" class="top-auth-btn top-login">LOGIN</a>
+    <a href="./register.html" class="top-auth-btn top-register">REGISTER</a>
+  </div>
 </header>
 
 <nav class="main-nav">
@@ -521,7 +529,8 @@ lotteryTrigger.addEventListener('click', function(event) {
     lotteryOptions.classList.remove('lottery-open');
   }
 });
-  // GAMEZORA HERO AUTO SLIDER
+
+// GAMEZORA HERO AUTO SLIDER
 const heroImages = [
   "./gamezora-card-1.png",
   "./gamezora-card-2.png",
