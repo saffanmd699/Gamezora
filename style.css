@@ -1452,3 +1452,9 @@ footer small {
     margin-top: 4px !important;
   }
 }
+.topbar .top-login {
+  background: #FF8C00 !important;
+  background-image: none !important;
+  border-color: #FF8C00 !important;
+  box-shadow: 0 3px 12px rgba(255,140,0,.45) !important;
+}
