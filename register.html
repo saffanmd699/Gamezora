@@ -104,7 +104,7 @@ body {
 
 .heading {
   text-align: center;
-  margin-bottom: 22px;
+  margin-bottom: 20px;
 }
 
 .heading h1 {
@@ -124,7 +124,7 @@ body {
 }
 
 .form-group {
-  margin-bottom: 16px;
+  margin-bottom: 10px;
 }
 
 .field-label {
@@ -223,15 +223,27 @@ body {
   padding: 5px;
   background: transparent;
   color: #796875;
-  font-size: 11px;
   cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.show-password svg {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .terms-row {
   display: flex;
   align-items: flex-start;
   gap: 8px;
-  margin: 18px 1px 18px;
+  margin: 15px 1px 16px;
   color: #C8B9C5;
   font-size: 10px;
   line-height: 1.6;
@@ -272,7 +284,7 @@ body {
   text-align: center;
   color: #BBAAB8;
   font-size: 10px;
-  margin-top: 17px;
+  margin-top: 15px;
   line-height: 1.6;
 }
 
@@ -284,7 +296,7 @@ body {
 
 .message {
   display: none;
-  margin: 0 0 14px;
+  margin: 0 0 12px;
   padding: 10px 12px;
   border-radius: 9px;
   font-size: 11px;
@@ -313,10 +325,6 @@ body {
 
   .heading h1 {
     font-size: 21px;
-  }
-
-  .form-group {
-    margin-bottom: 13px;
   }
 
   .field-input {
@@ -366,6 +374,7 @@ body {
           PHONE NUMBER OR EMAIL
         </label>
       </div>
+
       <input
         class="field-input"
         id="identifier"
@@ -390,6 +399,7 @@ body {
           NEW PASSWORD
         </label>
       </div>
+
       <div class="password-wrap">
         <input
           class="field-input"
@@ -400,8 +410,15 @@ body {
           minlength="6"
           required
         >
+
         <button class="show-password" type="button"
-          onclick="togglePassword('password', this)">SHOW</button>
+          aria-label="Show or hide password"
+          onclick="togglePassword('password', this)">
+          <svg viewBox="0 0 24 24">
+            <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"></path>
+            <circle cx="12" cy="12" r="3"></circle>
+          </svg>
+        </button>
       </div>
     </div>
 
@@ -418,6 +435,7 @@ body {
           CONFIRM PASSWORD
         </label>
       </div>
+
       <div class="password-wrap">
         <input
           class="field-input"
@@ -428,8 +446,15 @@ body {
           minlength="6"
           required
         >
+
         <button class="show-password" type="button"
-          onclick="togglePassword('confirmPassword', this)">SHOW</button>
+          aria-label="Show or hide password"
+          onclick="togglePassword('confirmPassword', this)">
+          <svg viewBox="0 0 24 24">
+            <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"></path>
+            <circle cx="12" cy="12" r="3"></circle>
+          </svg>
+        </button>
       </div>
     </div>
 
@@ -448,6 +473,7 @@ body {
           INVITE CODE
         </label>
       </div>
+
       <input
         class="field-input"
         id="inviteCode"
@@ -485,12 +511,28 @@ body {
 function togglePassword(id, button) {
   const field = document.getElementById(id);
 
+  const eyeIcon = `
+    <svg viewBox="0 0 24 24">
+      <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"></path>
+      <circle cx="12" cy="12" r="3"></circle>
+    </svg>`;
+
+  const eyeOffIcon = `
+    <svg viewBox="0 0 24 24">
+      <path d="M3 3l18 18"></path>
+      <path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"></path>
+      <path d="M9.9 5.2A10.8 10.8 0 0 1 12 5c6.5 0 10 7 10 7a15 15 0 0 1-3 3.8"></path>
+      <path d="M6.2 6.2C3.5 8 2 12 2 12s3.5 7 10 7c1.1 0 2.1-.2 3-.5"></path>
+    </svg>`;
+
   if (field.type === "password") {
     field.type = "text";
-    button.textContent = "HIDE";
+    button.innerHTML = eyeOffIcon;
+    button.setAttribute("aria-label", "Hide password");
   } else {
     field.type = "password";
-    button.textContent = "SHOW";
+    button.innerHTML = eyeIcon;
+    button.setAttribute("aria-label", "Show password");
   }
 }
 
