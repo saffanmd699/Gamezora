@@ -23,7 +23,7 @@ html, body {
 body {
   min-height: 100vh;
   background: #180f19;
-  color: #ffffff;
+  color: #fff;
 }
 
 .top-header {
@@ -64,14 +64,14 @@ body {
 
 .home-link {
   text-decoration: none;
-  color: #ffffff;
+  color: #fff;
   font-size: 13px;
   font-weight: 800;
   letter-spacing: 1px;
   padding: 11px 17px;
-  border: 1px solid rgba(255,255,255,0.35);
+  border: 1px solid rgba(255,255,255,.35);
   border-radius: 30px;
-  background: rgba(255,255,255,0.10);
+  background: rgba(255,255,255,.10);
 }
 
 .page-content {
@@ -97,12 +97,12 @@ body {
   font-size: 29px;
   font-weight: 900;
   letter-spacing: 1.2px;
-  color: #ffe2eb;
+  color: #ffd18a;
 }
 
 .heading p {
   margin: 0;
-  color: #cbbac5;
+  color: #d2c1cb;
   font-size: 14px;
   line-height: 1.6;
 }
@@ -111,20 +111,20 @@ body {
   margin-bottom: 19px;
 }
 
-.field label {
+.field > label {
   display: block;
   margin-bottom: 9px;
   color: #f5e8ef;
   font-size: 13px;
   font-weight: 800;
-  letter-spacing: 0.5px;
+  letter-spacing: .5px;
 }
 
 .input-box {
   width: 100%;
   height: 54px;
   border-radius: 13px;
-  background: #fff8fb;
+  background: #e9dfe5;
   overflow: hidden;
 }
 
@@ -135,33 +135,70 @@ body {
   border-radius: 13px;
   outline: none;
   padding: 0 15px;
-  background: #fff8fb;
+  background: #e9dfe5;
   color: #28121e;
   font-size: 15px;
 }
 
 .input-box input::placeholder {
-  color: #8b7883;
+  color: #796875;
 }
 
 .input-box input:focus {
-  background: #ffffff;
+  background: #f0e8ed;
 }
 
-.field:nth-of-type(1) .input-box input { border-color: #EC4899; }
-.field:nth-of-type(2) .input-box input { border-color: #F43F5E; }
-.field:nth-of-type(3) .input-box input { border-color: #F97316; }
-.field:nth-of-type(4) .input-box input { border-color: #991B1B; }
-.field:nth-of-type(5) .input-box input { border-color: #DB2777; }
+.field:nth-of-type(1) .input-box input {
+  border-color: #EC4899;
+}
+
+.field:nth-of-type(2) .input-box input {
+  border-color: #F43F5E;
+}
+
+.field:nth-of-type(3) .input-box input {
+  border-color: #F97316;
+}
+
+.field:nth-of-type(4) .input-box input {
+  border-color: #991B1B;
+}
+
+.agree-area {
+  margin: 22px 0 17px;
+}
+
+.agree-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: #f5e8ef;
+  font-size: 13px;
+  line-height: 1.7;
+  cursor: pointer;
+}
+
+.agree-label input {
+  width: 17px;
+  height: 17px;
+  margin: 2px 0 0;
+  accent-color: #159b65;
+  flex-shrink: 0;
+}
+
+.agree-label a {
+  color: #ff8db6;
+  text-decoration: underline;
+}
 
 .register-btn {
   width: 100%;
   height: 55px;
-  margin-top: 10px;
+  margin-top: 5px;
   border: none;
   border-radius: 14px;
   background: linear-gradient(100deg, #159b65, #08784e);
-  color: #ffffff;
+  color: #fff;
   font-size: 16px;
   font-weight: 900;
   letter-spacing: 1px;
@@ -169,7 +206,7 @@ body {
 }
 
 .register-btn:active {
-  transform: scale(0.99);
+  transform: scale(.99);
 }
 
 .message {
@@ -208,7 +245,6 @@ body {
     <div class="brand-logo">G</div>
     <div class="brand-name">GAMEZORA</div>
   </div>
-
   <a class="home-link" href="./index.html">HOME</a>
 </header>
 
@@ -225,58 +261,52 @@ body {
       <div class="field">
         <label for="identifier">PHONE NUMBER OR EMAIL</label>
         <div class="input-box">
-          <input
-            type="text"
-            id="identifier"
+          <input type="text" id="identifier"
             placeholder="Enter phone number or email"
-            autocomplete="username"
-            required
-          >
+            autocomplete="username" required>
         </div>
       </div>
 
       <div class="field">
         <label for="password">NEW PASSWORD</label>
         <div class="input-box">
-          <input
-            type="password"
-            id="password"
+          <input type="password" id="password"
             placeholder="Create your password"
-            minlength="6"
-            autocomplete="new-password"
-            required
-          >
+            minlength="6" autocomplete="new-password" required>
         </div>
       </div>
 
       <div class="field">
         <label for="confirmPassword">CONFIRM PASSWORD</label>
         <div class="input-box">
-          <input
-            type="password"
-            id="confirmPassword"
+          <input type="password" id="confirmPassword"
             placeholder="Enter password again"
-            minlength="6"
-            autocomplete="new-password"
-            required
-          >
+            minlength="6" autocomplete="new-password" required>
         </div>
       </div>
 
       <div class="field">
         <label for="inviteCode">INVITE CODE</label>
         <div class="input-box">
-          <input
-            type="text"
-            id="inviteCode"
+          <input type="text" id="inviteCode"
             placeholder="Enter your invite code"
-            autocomplete="off"
-            required
-          >
+            autocomplete="off" required>
         </div>
       </div>
 
-      <button class="register-btn" id="registerBtn" type="submit">
+      <div class="agree-area">
+        <label class="agree-label">
+          <input type="checkbox" id="agreeTerms" required>
+          <span>
+            I have read and agree to the
+            <a href="./terms.html">Terms &amp; Conditions</a>
+            and
+            <a href="./privacy.html">Privacy Policy</a>.
+          </span>
+        </label>
+      </div>
+
+      <button class="register-btn" type="submit">
         CREATE ACCOUNT
       </button>
 
@@ -294,24 +324,28 @@ body {
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-
 <script src="./firebase.js"></script>
 <script src="./auth.js"></script>
 
 <script>
 const registerForm = document.getElementById("registerForm");
 const message = document.getElementById("message");
-const registerBtn = document.getElementById("registerBtn");
 
-registerForm.addEventListener("submit", async function(event) {
+registerForm.addEventListener("submit", function(event) {
   event.preventDefault();
 
   const identifier = document.getElementById("identifier").value.trim();
   const password = document.getElementById("password").value;
   const confirmPassword = document.getElementById("confirmPassword").value;
   const inviteCode = document.getElementById("inviteCode").value.trim();
+  const agreeTerms = document.getElementById("agreeTerms");
 
   message.style.color = "#ffb5c7";
+
+  if (!agreeTerms.checked) {
+    message.textContent = "Please agree to the Terms & Conditions and Privacy Policy first.";
+    return;
+  }
 
   if (!identifier || !password || !confirmPassword || !inviteCode) {
     message.textContent = "Please complete all fields.";
@@ -329,13 +363,11 @@ registerForm.addEventListener("submit", async function(event) {
   }
 
   if (!identifier.includes("@")) {
-    message.textContent =
-      "Phone registration is not enabled yet. Please use your email address.";
+    message.textContent = "Phone registration is not enabled yet. Please use your email address.";
     return;
   }
 
-  message.textContent =
-    "Invite code verification is not configured yet. Registration is not submitted.";
+  message.textContent = "Invite code verification is not configured yet. Registration is not submitted.";
 });
 </script>
 
