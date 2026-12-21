@@ -107,6 +107,35 @@ body {
   padding: 23px 21px 22px;
 }
 
+/* BACK BUTTON */
+.back-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: -12px;
+  margin-bottom: 15px;
+  margin-left: -8px;
+  padding: 8px 14px;
+  border: 1px solid #287A7D;
+  border-radius: 20px;
+  background: #174A50;
+  color: #FFFFFF;
+  font-size: 11px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.back-button svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
 .heading {
   text-align: center;
   margin-bottom: 20px;
@@ -128,7 +157,6 @@ body {
   margin: 0;
 }
 
-/* Compact and equal field spacing */
 .form-group {
   margin-bottom: 3px;
 }
@@ -360,6 +388,14 @@ body {
 
 <main class="page">
 
+  <button class="back-button" type="button" onclick="goBack()">
+    <svg viewBox="0 0 24 24">
+      <path d="M19 12H5"></path>
+      <path d="m12 19-7-7 7-7"></path>
+    </svg>
+    BACK
+  </button>
+
   <div class="heading">
     <h1>CREATE ACCOUNT</h1>
     <p>Your gaming journey starts here.</p>
@@ -369,7 +405,6 @@ body {
 
   <form id="registerForm" autocomplete="on">
 
-    <!-- PHONE NUMBER OR EMAIL -->
     <div class="form-group">
       <div class="field-label">
         <div class="icon-box icon-mail">
@@ -383,17 +418,11 @@ body {
         </label>
       </div>
 
-      <input
-        class="field-input"
-        id="identifier"
-        type="text"
+      <input class="field-input" id="identifier" type="text"
         placeholder="Enter phone number or email"
-        autocomplete="username"
-        required
-      >
+        autocomplete="username" required>
     </div>
 
-    <!-- NEW PASSWORD -->
     <div class="form-group">
       <div class="field-label">
         <div class="icon-box icon-lock">
@@ -409,15 +438,9 @@ body {
       </div>
 
       <div class="password-wrap">
-        <input
-          class="field-input"
-          id="password"
-          type="password"
+        <input class="field-input" id="password" type="password"
           placeholder="Create a password"
-          autocomplete="new-password"
-          minlength="6"
-          required
-        >
+          autocomplete="new-password" minlength="6" required>
 
         <button class="show-password" type="button"
           aria-label="Show or hide password"
@@ -430,7 +453,6 @@ body {
       </div>
     </div>
 
-    <!-- CONFIRM PASSWORD -->
     <div class="form-group">
       <div class="field-label">
         <div class="icon-box icon-shield">
@@ -445,15 +467,9 @@ body {
       </div>
 
       <div class="password-wrap">
-        <input
-          class="field-input"
-          id="confirmPassword"
-          type="password"
+        <input class="field-input" id="confirmPassword" type="password"
           placeholder="Enter password again"
-          autocomplete="new-password"
-          minlength="6"
-          required
-        >
+          autocomplete="new-password" minlength="6" required>
 
         <button class="show-password" type="button"
           aria-label="Show or hide password"
@@ -466,7 +482,6 @@ body {
       </div>
     </div>
 
-    <!-- INVITE CODE -->
     <div class="form-group">
       <div class="field-label">
         <div class="icon-box icon-invite">
@@ -482,14 +497,9 @@ body {
         </label>
       </div>
 
-      <input
-        class="field-input"
-        id="inviteCode"
-        type="text"
+      <input class="field-input" id="inviteCode" type="text"
         placeholder="Enter your invitation code"
-        autocomplete="off"
-        required
-      >
+        autocomplete="off" required>
     </div>
 
     <div class="terms-row">
@@ -516,6 +526,14 @@ body {
 </main>
 
 <script>
+function goBack() {
+  if (document.referrer && document.referrer !== window.location.href) {
+    history.back();
+  } else {
+    window.location.href = "index.html";
+  }
+}
+
 function togglePassword(id, button) {
   const field = document.getElementById(id);
 
