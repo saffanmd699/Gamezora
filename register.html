@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#25101f">
+<meta name="theme-color" content="#352033">
 <title>GameZora - Create Account</title>
 
 <style>
@@ -22,15 +22,15 @@ html, body {
 
 body {
   min-height: 100vh;
-  background: #180f19;
-  color: #fff;
+  background: #352735;
+  color: #ffffff;
 }
 
 .top-header {
   width: 100%;
   min-height: 76px;
   padding: 14px 18px;
-  background: linear-gradient(110deg, #4a172f, #831f45, #4b1938);
+  background: linear-gradient(110deg, #57263e, #853c58, #633047);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -49,8 +49,8 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(145deg, #ffb15c, #ed477b);
-  color: #32101f;
+  background: linear-gradient(145deg, #ffca79, #ed6b91);
+  color: #402033;
   font-size: 25px;
   font-weight: 900;
 }
@@ -59,7 +59,14 @@ body {
   font-size: 21px;
   font-weight: 900;
   letter-spacing: 1.5px;
-  color: #fff0e8;
+}
+
+.brand-name .game {
+  color: #ffd18a;
+}
+
+.brand-name .zora {
+  color: #ff91b8;
 }
 
 .home-link {
@@ -69,7 +76,7 @@ body {
   font-weight: 800;
   letter-spacing: 1px;
   padding: 11px 17px;
-  border: 1px solid rgba(255,255,255,.35);
+  border: 1px solid rgba(255,255,255,.30);
   border-radius: 30px;
   background: rgba(255,255,255,.10);
 }
@@ -78,7 +85,7 @@ body {
   width: 100%;
   min-height: calc(100vh - 76px);
   padding: 35px 20px 45px;
-  background: #180f19;
+  background: #352735;
 }
 
 .form-area {
@@ -102,7 +109,7 @@ body {
 
 .heading p {
   margin: 0;
-  color: #d2c1cb;
+  color: #eee0e8;
   font-size: 14px;
   line-height: 1.6;
 }
@@ -114,7 +121,7 @@ body {
 .field > label {
   display: block;
   margin-bottom: 9px;
-  color: #f5e8ef;
+  color: #fff0f5;
   font-size: 13px;
   font-weight: 800;
   letter-spacing: .5px;
@@ -131,7 +138,7 @@ body {
 .input-box input {
   width: 100%;
   height: 100%;
-  border: 2px solid transparent;
+  border: none;
   border-radius: 13px;
   outline: none;
   padding: 0 15px;
@@ -148,22 +155,6 @@ body {
   background: #f0e8ed;
 }
 
-.field:nth-of-type(1) .input-box input {
-  border-color: #EC4899;
-}
-
-.field:nth-of-type(2) .input-box input {
-  border-color: #F43F5E;
-}
-
-.field:nth-of-type(3) .input-box input {
-  border-color: #F97316;
-}
-
-.field:nth-of-type(4) .input-box input {
-  border-color: #991B1B;
-}
-
 .agree-area {
   margin: 22px 0 17px;
 }
@@ -172,7 +163,7 @@ body {
   display: flex;
   align-items: flex-start;
   gap: 10px;
-  color: #f5e8ef;
+  color: #fff0f5;
   font-size: 13px;
   line-height: 1.7;
   cursor: pointer;
@@ -187,7 +178,7 @@ body {
 }
 
 .agree-label a {
-  color: #ff8db6;
+  color: #ffb1cc;
   text-decoration: underline;
 }
 
@@ -215,13 +206,13 @@ body {
   text-align: center;
   font-size: 13px;
   line-height: 1.5;
-  color: #ffb5c7;
+  color: #ffe0eb;
 }
 
 .bottom-note {
   margin-top: 25px;
   text-align: center;
-  color: #bbaab5;
+  color: #e1d0da;
   font-size: 12px;
   line-height: 1.6;
 }
@@ -243,8 +234,11 @@ body {
 <header class="top-header">
   <div class="brand">
     <div class="brand-logo">G</div>
-    <div class="brand-name">GAMEZORA</div>
+    <div class="brand-name">
+      <span class="game">GAME</span><span class="zora">ZORA</span>
+    </div>
   </div>
+
   <a class="home-link" href="./index.html">HOME</a>
 </header>
 
@@ -340,7 +334,7 @@ registerForm.addEventListener("submit", function(event) {
   const inviteCode = document.getElementById("inviteCode").value.trim();
   const agreeTerms = document.getElementById("agreeTerms");
 
-  message.style.color = "#ffb5c7";
+  message.style.color = "#ffe0eb";
 
   if (!agreeTerms.checked) {
     message.textContent = "Please agree to the Terms & Conditions and Privacy Policy first.";
