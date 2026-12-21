@@ -3,13 +3,14 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no">
 <meta name="theme-color" content="#174A50">
 <title>GameZora - Create Account</title>
 
 <style>
 * {
   box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
 }
 
 html, body {
@@ -17,209 +18,309 @@ html, body {
   padding: 0;
   width: 100%;
   min-height: 100%;
-  font-family: Arial, Helvetica, sans-serif;
+  overflow-x: hidden;
+  touch-action: pan-y;
+  overscroll-behavior-x: none;
 }
 
 body {
-  min-height: 100vh;
   background: #352735;
-  color: #ffffff;
+  color: #F4EDF2;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 13px;
 }
 
 .top-header {
   width: 100%;
-  min-height: 76px;
-  padding: 14px 18px;
+  height: 64px;
   background: #174A50;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  padding: 0 17px;
 }
 
 .brand {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 9px;
 }
 
-.brand-logo {
-  width: 43px;
-  height: 43px;
-  border-radius: 13px;
+.brand-mark {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: #FFFFFF;
+  color: #174A50;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #FFFFFF;
-  color: #174A50;
-  font-size: 25px;
+  font-size: 23px;
   font-weight: 900;
 }
 
 .brand-name {
-  font-size: 21px;
-  font-weight: 900;
-  letter-spacing: 1.5px;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: 1px;
 }
 
-.brand-name .game {
+.brand-name span:first-child {
   color: #FFFFFF;
 }
 
-.brand-name .zora {
+.brand-name span:last-child {
   color: #F04452;
 }
 
-.home-link {
+.header-links {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.header-links a {
   text-decoration: none;
   color: #FFFFFF;
-  font-size: 13px;
-  font-weight: 800;
-  letter-spacing: 1px;
-  padding: 11px 17px;
-  border: 1px solid rgba(255,255,255,.30);
-  border-radius: 30px;
-  background: rgba(255,255,255,.10);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .5px;
+  padding: 9px 12px;
+  border: 1px solid rgba(255,255,255,.35);
+  border-radius: 20px;
 }
 
-.page-content {
-  width: 100%;
-  min-height: calc(100vh - 76px);
-  padding: 35px 20px 45px;
-  background: #352735;
+.header-links a.active {
+  background: #FFFFFF;
+  color: #174A50;
 }
 
-.form-area {
+.page {
   width: 100%;
-  max-width: 440px;
+  max-width: 430px;
   margin: 0 auto;
+  padding: 23px 21px 22px;
 }
 
 .heading {
   text-align: center;
-  margin-bottom: 30px;
+  margin-bottom: 22px;
 }
 
 .heading h1 {
-  margin: 0 0 10px;
-  font-size: 29px;
-  font-weight: 900;
-  letter-spacing: 1.2px;
   color: #D9E2EC;
+  font-size: 23px;
+  font-weight: 800;
+  font-style: italic;
+  letter-spacing: 1.2px;
+  margin: 0 0 7px;
 }
 
 .heading p {
+  color: #BBAAB8;
+  font-size: 11px;
+  letter-spacing: .25px;
   margin: 0;
-  color: #eee0e8;
-  font-size: 14px;
-  line-height: 1.6;
 }
 
-.field {
-  margin-bottom: 19px;
+.form-group {
+  margin-bottom: 16px;
 }
 
-.field > label {
-  display: block;
-  margin-bottom: 9px;
-  color: #fff0f5;
-  font-size: 13px;
-  font-weight: 800;
-  letter-spacing: .5px;
-}
-
-.input-box {
-  width: 100%;
-  height: 54px;
-  border-radius: 13px;
-  background: #e9dfe5;
-  overflow: hidden;
-}
-
-.input-box input {
-  width: 100%;
-  height: 100%;
-  border: none;
-  border-radius: 13px;
-  outline: none;
-  padding: 0 15px;
-  background: #e9dfe5;
-  color: #28121e;
-  font-size: 15px;
-}
-
-.input-box input::placeholder {
-  color: #796875;
-}
-
-.input-box input:focus {
-  background: #f0e8ed;
-}
-
-.agree-area {
-  margin: 22px 0 17px;
-}
-
-.agree-label {
+.field-label {
   display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  color: #fff0f5;
-  font-size: 13px;
-  line-height: 1.7;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 8px;
+}
+
+.icon-box {
+  width: 35px;
+  height: 35px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: #174A50;
+}
+
+.icon-box svg {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.icon-mail {
+  color: #EA8B83;
+}
+
+.icon-lock {
+  color: #F0A6C8;
+  background: #49334C;
+}
+
+.icon-shield {
+  color: #72DDB6;
+  background: #174A43;
+}
+
+.icon-invite {
+  color: #75D8E8;
+}
+
+.label-text {
+  color: #E6DCE5;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .8px;
+}
+
+.field-input {
+  display: block;
+  width: 100%;
+  height: 46px;
+  border: 1px solid #6B5869;
+  border-radius: 11px;
+  outline: none;
+  background: #E9DFE5;
+  color: #28121E;
+  padding: 0 14px;
+  font-size: 16px;
+  font-family: Arial, Helvetica, sans-serif;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.field-input::placeholder {
+  color: #796875;
+  font-size: 12px;
+}
+
+.field-input:focus {
+  border-color: #F0E8ED;
+  background: #F0E8ED;
+}
+
+.password-wrap {
+  position: relative;
+}
+
+.password-wrap .field-input {
+  padding-right: 45px;
+}
+
+.show-password {
+  position: absolute;
+  right: 13px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: 0;
+  padding: 5px;
+  background: transparent;
+  color: #796875;
+  font-size: 11px;
   cursor: pointer;
 }
 
-.agree-label input {
-  width: 17px;
-  height: 17px;
-  margin: 2px 0 0;
-  accent-color: #159b65;
+.terms-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 18px 1px 18px;
+  color: #C8B9C5;
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.terms-row input {
+  width: 14px;
+  height: 14px;
+  margin: 1px 0 0;
+  accent-color: #159B65;
   flex-shrink: 0;
 }
 
-.agree-label a {
-  color: #ffb1cc;
-  text-decoration: underline;
+.terms-row a {
+  color: #75D8E8;
+  text-decoration: none;
 }
 
 .register-btn {
+  display: block;
   width: 100%;
-  height: 55px;
-  margin-top: 5px;
-  border: none;
-  border-radius: 14px;
-  background: linear-gradient(100deg, #159b65, #08784e);
-  color: #fff;
-  font-size: 16px;
-  font-weight: 900;
-  letter-spacing: 1px;
+  height: 48px;
+  border: 0;
+  border-radius: 12px;
+  background: linear-gradient(105deg, #159B65, #08784E);
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
   cursor: pointer;
 }
 
-.message {
-  min-height: 22px;
-  margin-top: 15px;
-  text-align: center;
-  font-size: 13px;
-  line-height: 1.5;
-  color: #ffe0eb;
+.register-btn:active {
+  opacity: .88;
 }
 
 .bottom-note {
-  margin-top: 25px;
   text-align: center;
-  color: #e1d0da;
-  font-size: 12px;
+  color: #BBAAB8;
+  font-size: 10px;
+  margin-top: 17px;
   line-height: 1.6;
 }
 
-@media (max-width: 420px) {
-  .page-content {
-    padding: 30px 17px 40px;
+.bottom-note a {
+  color: #75D8E8;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.message {
+  display: none;
+  margin: 0 0 14px;
+  padding: 10px 12px;
+  border-radius: 9px;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.message.error {
+  display: block;
+  color: #FFD0D0;
+  background: rgba(180, 55, 65, .18);
+  border: 1px solid rgba(240, 68, 82, .35);
+}
+
+.message.success {
+  display: block;
+  color: #B8F4D7;
+  background: rgba(21, 155, 101, .15);
+  border: 1px solid rgba(21, 155, 101, .35);
+}
+
+@media (max-width: 360px) {
+  .page {
+    padding-left: 17px;
+    padding-right: 17px;
   }
 
   .heading h1 {
-    font-size: 27px;
+    font-size: 21px;
+  }
+
+  .form-group {
+    margin-bottom: 13px;
+  }
+
+  .field-input {
+    height: 44px;
   }
 }
 </style>
@@ -229,151 +330,209 @@ body {
 
 <header class="top-header">
   <div class="brand">
-    <div class="brand-logo">G</div>
-
+    <div class="brand-mark">G</div>
     <div class="brand-name">
-      <span class="game">GAME</span><span class="zora">ZORA</span>
+      <span>GAME</span><span>ZORA</span>
     </div>
   </div>
 
-  <a class="home-link" href="./index.html">HOME</a>
+  <nav class="header-links">
+    <a href="login.html">LOGIN</a>
+    <a href="register.html" class="active">REGISTER</a>
+  </nav>
 </header>
 
-<main class="page-content">
-  <section class="form-area">
+<main class="page">
 
-    <div class="heading">
-      <h1>CREATE ACCOUNT</h1>
-      <p>Join GameZora and start your gaming journey.</p>
-    </div>
+  <div class="heading">
+    <h1>CREATE ACCOUNT</h1>
+    <p>Your gaming journey starts here.</p>
+  </div>
 
-    <form id="registerForm">
+  <div id="message" class="message"></div>
 
-      <div class="field">
-        <label for="identifier">PHONE NUMBER OR EMAIL</label>
-        <div class="input-box">
-          <input
-            type="text"
-            id="identifier"
-            placeholder="Enter phone number or email"
-            autocomplete="username"
-            required>
+  <form id="registerForm" autocomplete="on">
+
+    <!-- PHONE NUMBER OR EMAIL -->
+    <div class="form-group">
+      <div class="field-label">
+        <div class="icon-box icon-mail">
+          <svg viewBox="0 0 24 24">
+            <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+            <path d="m3 7 9 6 9-6"></path>
+          </svg>
         </div>
-      </div>
-
-      <div class="field">
-        <label for="password">NEW PASSWORD</label>
-        <div class="input-box">
-          <input
-            type="password"
-            id="password"
-            placeholder="Create your password"
-            minlength="6"
-            autocomplete="new-password"
-            required>
-        </div>
-      </div>
-
-      <div class="field">
-        <label for="confirmPassword">CONFIRM PASSWORD</label>
-        <div class="input-box">
-          <input
-            type="password"
-            id="confirmPassword"
-            placeholder="Enter password again"
-            minlength="6"
-            autocomplete="new-password"
-            required>
-        </div>
-      </div>
-
-      <div class="field">
-        <label for="inviteCode">INVITE CODE</label>
-        <div class="input-box">
-          <input
-            type="text"
-            id="inviteCode"
-            placeholder="Enter your invite code"
-            autocomplete="off"
-            required>
-        </div>
-      </div>
-
-      <div class="agree-area">
-        <label class="agree-label">
-          <input type="checkbox" id="agreeTerms" required>
-
-          <span>
-            I have read and agree to the
-            <a href="./terms.html">Terms &amp; Conditions</a>
-            and
-            <a href="./privacy.html">Privacy Policy</a>.
-          </span>
+        <label class="label-text" for="identifier">
+          PHONE NUMBER OR EMAIL
         </label>
       </div>
-
-      <button class="register-btn" type="submit">
-        CREATE ACCOUNT
-      </button>
-
-      <div class="message" id="message"></div>
-
-    </form>
-
-    <div class="bottom-note">
-      By creating an account, you agree to use GameZora responsibly.
+      <input
+        class="field-input"
+        id="identifier"
+        type="text"
+        placeholder="Enter phone number or email"
+        autocomplete="username"
+        required
+      >
     </div>
 
-  </section>
+    <!-- NEW PASSWORD -->
+    <div class="form-group">
+      <div class="field-label">
+        <div class="icon-box icon-lock">
+          <svg viewBox="0 0 24 24">
+            <rect x="4" y="10" width="16" height="11" rx="2"></rect>
+            <path d="M8 10V7a4 4 0 0 1 8 0v3"></path>
+            <path d="M12 14v3"></path>
+          </svg>
+        </div>
+        <label class="label-text" for="password">
+          NEW PASSWORD
+        </label>
+      </div>
+      <div class="password-wrap">
+        <input
+          class="field-input"
+          id="password"
+          type="password"
+          placeholder="Create a password"
+          autocomplete="new-password"
+          minlength="6"
+          required
+        >
+        <button class="show-password" type="button"
+          onclick="togglePassword('password', this)">SHOW</button>
+      </div>
+    </div>
+
+    <!-- CONFIRM PASSWORD -->
+    <div class="form-group">
+      <div class="field-label">
+        <div class="icon-box icon-shield">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"></path>
+            <path d="m9 12 2 2 4-4"></path>
+          </svg>
+        </div>
+        <label class="label-text" for="confirmPassword">
+          CONFIRM PASSWORD
+        </label>
+      </div>
+      <div class="password-wrap">
+        <input
+          class="field-input"
+          id="confirmPassword"
+          type="password"
+          placeholder="Enter password again"
+          autocomplete="new-password"
+          minlength="6"
+          required
+        >
+        <button class="show-password" type="button"
+          onclick="togglePassword('confirmPassword', this)">SHOW</button>
+      </div>
+    </div>
+
+    <!-- INVITE CODE -->
+    <div class="form-group">
+      <div class="field-label">
+        <div class="icon-box icon-invite">
+          <svg viewBox="0 0 24 24">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+            <circle cx="9" cy="7" r="4"></circle>
+            <path d="M19 8v6"></path>
+            <path d="M16 11h6"></path>
+          </svg>
+        </div>
+        <label class="label-text" for="inviteCode">
+          INVITE CODE
+        </label>
+      </div>
+      <input
+        class="field-input"
+        id="inviteCode"
+        type="text"
+        placeholder="Enter your invitation code"
+        autocomplete="off"
+        required
+      >
+    </div>
+
+    <div class="terms-row">
+      <input type="checkbox" id="agree" required>
+      <label for="agree">
+        I agree to the
+        <a href="terms.html">Terms & Conditions</a>
+        and
+        <a href="privacy.html">Privacy Policy</a>.
+      </label>
+    </div>
+
+    <button type="submit" class="register-btn">
+      REGISTER
+    </button>
+
+  </form>
+
+  <div class="bottom-note">
+    Already have an account?
+    <a href="login.html">LOGIN</a>
+  </div>
+
 </main>
 
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="./firebase.js"></script>
-<script src="./auth.js"></script>
-
 <script>
-const registerForm = document.getElementById("registerForm");
-const message = document.getElementById("message");
+function togglePassword(id, button) {
+  const field = document.getElementById(id);
 
-registerForm.addEventListener("submit", function(event) {
+  if (field.type === "password") {
+    field.type = "text";
+    button.textContent = "HIDE";
+  } else {
+    field.type = "password";
+    button.textContent = "SHOW";
+  }
+}
+
+function showMessage(text, type) {
+  const message = document.getElementById("message");
+  message.textContent = text;
+  message.className = "message " + type;
+}
+
+document.getElementById("registerForm").addEventListener("submit", function(event) {
   event.preventDefault();
 
   const identifier = document.getElementById("identifier").value.trim();
   const password = document.getElementById("password").value;
   const confirmPassword = document.getElementById("confirmPassword").value;
   const inviteCode = document.getElementById("inviteCode").value.trim();
-  const agreeTerms = document.getElementById("agreeTerms");
-
-  message.style.color = "#ffe0eb";
-
-  if (!agreeTerms.checked) {
-    message.textContent = "Please agree to the Terms & Conditions and Privacy Policy first.";
-    return;
-  }
+  const agree = document.getElementById("agree").checked;
 
   if (!identifier || !password || !confirmPassword || !inviteCode) {
-    message.textContent = "Please complete all fields.";
+    showMessage("Please complete all fields.", "error");
     return;
   }
 
   if (password.length < 6) {
-    message.textContent = "Password must be at least 6 characters.";
+    showMessage("Password must be at least 6 characters.", "error");
     return;
   }
 
   if (password !== confirmPassword) {
-    message.textContent = "Passwords do not match.";
+    showMessage("Your passwords do not match.", "error");
     return;
   }
 
-  if (!identifier.includes("@")) {
-    message.textContent = "Phone registration is not enabled yet. Please use your email address.";
+  if (!agree) {
+    showMessage("Please accept the Terms & Conditions.", "error");
     return;
   }
 
-  message.textContent = "Invite code verification is not configured yet. Registration is not submitted.";
+  showMessage(
+    "Registration is not active yet. Invite-code verification must first be connected to the GameZora admin system.",
+    "error"
+  );
 });
 </script>
 
