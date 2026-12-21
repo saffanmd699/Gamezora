@@ -4,9 +4,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#091827">
+<meta name="theme-color" content="#081727">
 
-<title>GameZora - Create Account</title>
+<title>GameZora - Register</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700;800&family=Orbitron:wght@500;600;700;800;900&display=swap" rel="stylesheet">
 
@@ -15,7 +15,7 @@
   box-sizing: border-box;
 }
 
-html, body {
+html,body {
   margin: 0 !important;
   padding: 0 !important;
   width: 100%;
@@ -23,28 +23,26 @@ html, body {
 }
 
 body {
-  font-family: 'Rajdhani', sans-serif;
-  color: #17283a;
+  font-family: 'Rajdhani',sans-serif;
+  color: #fff;
   background:
-    radial-gradient(ellipse at top, #1b3957 0%, transparent 55%),
-    linear-gradient(145deg,#071525,#10263d 55%,#071525);
+    radial-gradient(ellipse at 50% 0%,#1b4057 0%,transparent 55%),
+    linear-gradient(145deg,#071321,#102b40 50%,#071522);
   min-height: 100vh;
   overflow-x: hidden;
 }
 
-/* PREMIUM HEADER */
+/* HEADER */
 .register-header {
   width: 100%;
-  min-height: 78px;
-  padding: 10px 20px;
+  min-height: 76px;
+  padding: 10px 18px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: linear-gradient(110deg,#091827,#142d43,#091827);
-  border-bottom: 1px solid #c7a65a;
-  box-shadow: 0 5px 22px #0005;
-  position: relative;
-  z-index: 2;
+  background: linear-gradient(110deg,#071624,#153448,#071624);
+  border-bottom: 1px solid #c6a65c;
+  box-shadow: 0 5px 22px #0008;
 }
 
 .gz-logo {
@@ -64,35 +62,36 @@ body {
   font-family: Orbitron,sans-serif;
   font-size: 28px;
   font-weight: 900;
-  background: linear-gradient(145deg,#19bd83,#08764f);
-  border: 1px solid #8df5c6;
-  box-shadow: 0 0 14px #16bd8050;
+  background: linear-gradient(145deg,#20d49a,#08764f);
+  border: 1px solid #a0f5d0;
+  box-shadow: 0 0 15px #13d39455;
 }
 
 .logo-name {
-  color: #ffffff;
+  color: #fff;
   font-family: Orbitron,sans-serif;
   font-weight: 900;
   font-size: 19px;
 }
 
 .logo-name span {
-  color: #37d9a0;
+  color: #48e4ae;
 }
 
 .home-link {
   text-decoration: none;
-  color: #f1d99b;
+  color: #f5d995;
   font-family: Orbitron,sans-serif;
   font-size: 13px;
   font-weight: 800;
   padding: 11px 16px;
   border: 1px solid #c7a65a;
-  border-radius: 10px;
-  background: #182c40;
+  border-radius: 11px;
+  background: linear-gradient(135deg,#243b4d,#10283b);
+  box-shadow: 0 0 12px #d1ae5920;
 }
 
-/* REGISTER CARD */
+/* MAIN CARD */
 .register-wrap {
   width: 100%;
   max-width: 470px;
@@ -103,10 +102,12 @@ body {
 .register-card {
   width: 100%;
   padding: 30px 23px;
-  border-radius: 23px;
-  background: linear-gradient(155deg,#ffffff,#f3f7f9);
-  border: 1px solid #d7e0e7;
-  box-shadow: 0 15px 40px #0005;
+  border-radius: 22px;
+  background:
+    radial-gradient(circle at 100% 0%,#214d55 0%,transparent 35%),
+    linear-gradient(145deg,#142f49,#10283d 55%,#143b40);
+  border: 1px solid #4b9988;
+  box-shadow: 0 15px 40px #0009,0 0 20px #16b98a20;
   position: relative;
   overflow: hidden;
 }
@@ -114,11 +115,24 @@ body {
 .register-card::before {
   content: "";
   position: absolute;
-  height: 4px;
   top: 0;
   left: 0;
   width: 100%;
-  background: linear-gradient(90deg,#087d55,#d2ae60,#087d55);
+  height: 4px;
+  background: linear-gradient(90deg,#0ebc83,#e0bd70,#0ebc83);
+}
+
+.register-card::after {
+  content: "";
+  position: absolute;
+  width: 160px;
+  height: 160px;
+  top: -100px;
+  right: -70px;
+  background: #2bd8a322;
+  border-radius: 50%;
+  filter: blur(20px);
+  pointer-events: none;
 }
 
 /* TITLE */
@@ -128,18 +142,18 @@ body {
   font-family: Orbitron,sans-serif;
   font-size: 23px;
   font-weight: 900;
-  color: #12334a;
-  letter-spacing: .5px;
+  color: #75f3c1;
+  text-shadow: 0 0 15px #28e0a455;
 }
 
 .register-subtitle {
   text-align: center;
-  color: #697c8d;
+  color: #c3d5df;
   font-size: 16px;
   margin: 10px 0 27px;
 }
 
-/* INPUTS */
+/* FORM */
 .form-group {
   margin-bottom: 19px;
 }
@@ -147,76 +161,77 @@ body {
 .form-group label {
   display: block;
   margin-bottom: 8px;
-  color: #172d43;
+  color: #f1f7fc;
   font-weight: 800;
   font-size: 17px;
 }
 
 .form-group input {
   width: 100%;
-  height: 55px;
+  height: 54px;
   padding: 0 15px;
-  border: 1.5px solid #cbd6df;
+  border: 1.5px solid #52758b;
   border-radius: 12px;
   outline: none;
-  background: #ffffff;
-  color: #142c40;
+  background: linear-gradient(110deg,#091b2c,#10283a);
+  color: #fff;
   font-family: 'Rajdhani',sans-serif;
   font-size: 17px;
   transition: .2s;
 }
 
 .form-group input::placeholder {
-  color: #8997a4;
+  color: #a0b3c0;
 }
 
 .form-group input:focus {
-  border-color: #079765;
-  box-shadow: 0 0 0 3px #07976519;
+  border-color: #36e3a6;
+  box-shadow: 0 0 0 3px #36e3a625,0 0 13px #36e3a622;
 }
 
-/* INVITE CODE */
+/* INVITE */
 .invite-box {
   padding: 14px;
-  border: 1px solid #c9a653;
+  border: 1px solid #d5b15e;
   border-radius: 15px;
-  background: linear-gradient(135deg,#fffaf0,#f8f0dc);
-  box-shadow: inset 0 0 12px #c9a65312;
+  background: linear-gradient(135deg,#3c351f,#292d32);
+  box-shadow: inset 0 0 15px #e0bd7010;
 }
 
 .invite-box label {
-  color: #805c19;
+  color: #ffe1a0;
   font-weight: 900;
 }
 
 .invite-box input {
-  border-color: #c6a04a;
-  background: #ffffff;
-  color: #273447;
+  border-color: #c8a65a;
+  background: #142536;
+  color: #fff;
 }
 
 .invite-note {
   display: block;
-  color: #866b34;
+  color: #e8ce91;
   font-size: 13px;
   margin-top: 8px;
 }
 
-/* REGISTER BUTTON */
+/* BUTTON */
 .register-btn {
   width: 100%;
   height: 57px;
   margin-top: 8px;
-  border: 1px solid #79e8b7;
-  border-radius: 13px;
-  background: linear-gradient(110deg,#087c53,#12b77b,#087c53);
-  color: #ffffff;
+  border: 1px solid #9af5d0;
+  border-radius: 14px;
+  background: linear-gradient(110deg,#087c54,#13bd82,#087c54);
+  color: #fff;
   font-family: Orbitron,sans-serif;
   font-size: 15px;
   font-weight: 900;
   letter-spacing: 1px;
-  box-shadow: 0 6px 18px #087c5340;
+  box-shadow: 0 6px 20px #00c98a45;
   cursor: pointer;
+  transition: .2s;
 }
 
 .register-btn:active {
@@ -240,16 +255,16 @@ body {
 /* FOOTER */
 .register-footer {
   text-align: center;
-  color: #718397;
+  color: #a9c1cc;
   font-size: 12px;
   letter-spacing: 2px;
   margin-top: 23px;
 }
 
-/* MOBILE DESIGN */
-@media(max-width: 480px) {
+/* MOBILE */
+@media(max-width:480px) {
   .register-header {
-    padding: 10px 15px;
+    padding: 10px 14px;
   }
 
   .register-wrap {
@@ -274,7 +289,7 @@ body {
   }
 }
 
-@media(max-width: 360px) {
+@media(max-width:360px) {
   .register-card {
     padding: 25px 15px;
   }
@@ -288,7 +303,6 @@ body {
 
 <body>
 
-<!-- HEADER -->
 <header class="register-header">
 
   <a href="./index.html" class="gz-logo">
@@ -300,7 +314,6 @@ body {
 
 </header>
 
-<!-- REGISTER FORM -->
 <main class="register-wrap">
 
   <section class="register-card">
@@ -380,7 +393,7 @@ body {
 
 </main>
 
-<!-- FIREBASE -->
+<!-- FIREBASE SDK -->
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
@@ -388,7 +401,7 @@ body {
 <script src="./firebase.js"></script>
 <script src="./auth.js"></script>
 
-<!-- FORM VALIDATION -->
+<!-- REGISTRATION -->
 <script>
 const form = document.getElementById("registerForm");
 const message = document.getElementById("message");
@@ -401,24 +414,22 @@ function showMessage(text, success = false) {
   message.textContent = text;
 }
 
-form.addEventListener("submit", function(e) {
+form.addEventListener("submit", async function(e) {
 
   e.preventDefault();
 
-  const identifier =
-    document.getElementById("identifier").value.trim();
-
-  const password =
-    document.getElementById("password").value;
-
-  const confirmPassword =
-    document.getElementById("confirmPassword").value;
-
-  const inviteCode =
-    document.getElementById("inviteCode").value.trim();
+  const identifier = document.getElementById("identifier").value.trim();
+  const password = document.getElementById("password").value;
+  const confirmPassword = document.getElementById("confirmPassword").value;
+  const inviteCode = document.getElementById("inviteCode").value.trim();
 
   if (!identifier || !password || !confirmPassword || !inviteCode) {
     showMessage("সবগুলো ঘর পূরণ করুন।");
+    return;
+  }
+
+  if (!identifier.includes("@")) {
+    showMessage("এখন Email দিয়ে Registration করুন। Phone Registration Backend প্রয়োজন।");
     return;
   }
 
@@ -432,9 +443,21 @@ form.addEventListener("submit", function(e) {
     return;
   }
 
-  showMessage(
-    "Registration এখনো চালু হয়নি। Admin Backend ও Invite Code Verification তৈরি করতে হবে।"
-  );
+  button.disabled = true;
+  button.textContent = "PLEASE WAIT...";
+
+  try {
+
+    showMessage(
+      "নিরাপদ Invite Code যাচাই এখনো চালু হয়নি। Admin Backend তৈরি না হওয়া পর্যন্ত Registration বন্ধ আছে।"
+    );
+
+  } catch (error) {
+    showMessage(error.message);
+  } finally {
+    button.disabled = false;
+    button.textContent = "CREATE ACCOUNT";
+  }
 
 });
 </script>
