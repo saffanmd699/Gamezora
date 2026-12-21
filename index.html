@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,16 +9,19 @@
 <link rel="stylesheet" href="style.css">
 
 <style>
+/* GAME CARD BORDER RESET */
 .game-grid .game-card {
-  border: none !important;
-  outline: none !important;
-}
-.game-grid .game-card::before,
-.game-grid .game-card::after {
-  border: none !important;
-  outline: none !important;
+  border: none;
+  outline: none;
 }
 
+.game-grid .game-card::before,
+.game-grid .game-card::after {
+  border: none;
+  outline: none;
+}
+
+/* LOTTERY OPTIONS PANEL */
 .lottery-options-panel {
   width: 100%;
   display: grid;
@@ -27,8 +31,9 @@
   scroll-margin-top: 90px;
   box-sizing: border-box;
 }
+
 .lottery-options-panel[hidden] {
-  display: none !important;
+  display: none;
 }
 
 .lottery-section-heading {
@@ -42,6 +47,7 @@
   align-items: flex-start;
   gap: 4px;
 }
+
 .lottery-section-heading::before {
   content: "";
   display: inline-block;
@@ -51,6 +57,7 @@
   background: #f05b65;
   flex-shrink: 0;
 }
+
 .lottery-section-heading span {
   font-size: 11px;
   font-weight: 700;
@@ -77,6 +84,7 @@
   position: relative;
   box-shadow: 0 4px 12px rgba(240, 68, 103, 0.12);
 }
+
 .lottery-option-copy {
   display: flex;
   flex-direction: column;
@@ -87,18 +95,21 @@
   z-index: 2;
   margin-left: 8px;
 }
+
 .lottery-option-title {
   font-size: 19px;
   font-weight: 800;
   line-height: 1.2;
   margin-bottom: 5px;
 }
+
 .lottery-option-subtitle {
   font-size: 12px;
   font-weight: 600;
   line-height: 1.35;
   letter-spacing: 0.2px;
 }
+
 .lottery-option-art {
   width: 82px;
   height: 82px;
@@ -108,39 +119,56 @@
   filter: drop-shadow(0 4px 5px rgba(0,0,0,0.12));
 }
 
+/* LOTTERY ANIMATION */
 .lottery-options-panel.lottery-open {
   animation: lotterySlideUp 0.35s ease-out both;
 }
+
 @keyframes lotterySlideUp {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
+/* TABLET */
 @media (min-width: 600px) {
   .lottery-options-panel {
     grid-template-columns: repeat(2, 1fr);
   }
+
   .lottery-section-heading {
     grid-column: 1 / -1;
   }
 }
+
+/* SMALL MOBILE */
 @media (max-width: 380px) {
-  .lottery-option { padding: 8px 5px; }
+  .lottery-option {
+    padding: 8px 5px;
+  }
+
   .lottery-option-art {
     width: 82px;
     height: 82px;
   }
 }
+
+/* HERO BANNER */
 .showcase {
   width: 100%;
-  height: auto !important;
-  min-height: 0 !important;
-  padding: 0 !important;
+  height: auto;
+  min-height: 0;
+  padding: 0;
   margin: 0;
   display: block;
-  background: transparent !important;
-  border: none !important;
-  box-shadow: none !important;
+  background: transparent;
+  border: none;
+  box-shadow: none;
   border-radius: 20px;
   overflow: hidden;
   line-height: 0;
@@ -150,26 +178,21 @@
   display: block;
   width: 100%;
   height: auto;
-  margin: 0 !important;
+  margin: 0;
   border-radius: 20px;
-}
-
-}
-.gamezora-hero-image {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: 20px;
+  vertical-align: top;
 }
 </style>
 </head>
 
 <body>
+
 <header class="topbar">
   <a class="logo" href="#">
     <span class="gz-symbol"><span>G</span></span>
     <span class="logo-name">Game<span>Zora</span></span>
   </a>
+
   <div class="header-actions">
     <a href="#" class="top-auth-btn top-login">LOGIN</a>
     <a href="#" class="top-auth-btn top-register">REGISTER</a>
@@ -185,13 +208,16 @@
 </nav>
 
 <main>
+
 <section class="showcase" id="home">
-  <img src="./gamezora-hero.png"
-       alt="Welcome to GameZora"
-       class="gamezora-hero-image">
+  <img
+    src="./gamezora-hero.png"
+    alt="Welcome to GameZora"
+    class="gamezora-hero-image">
 </section>
 
 <section class="games-section" id="games">
+
 <div class="games-heading">
   <h2>POPULAR GAMES</h2>
   <span class="games-subtitle">CHOOSE YOUR GAME</span>
@@ -307,6 +333,7 @@
 </div>
 
 <div class="lottery-options-panel" id="lottery-options" hidden>
+
   <h2 class="lottery-section-heading">
     LOTTERY
     <span>WHERE LUCK MEETS EXCITEMENT</span>
@@ -356,22 +383,36 @@
     </span>
     <img src="./motorace.png" alt="MotoRace" class="lottery-option-art">
   </a>
+
 </div>
 </section>
 
 <section class="feature-list">
+
   <div class="feature-item" id="rewards">
     <div class="feature-symbol reward-symbol"></div>
-    <div><strong>Daily Rewards</strong><small>Play & Enjoy</small></div>
+    <div>
+      <strong>Daily Rewards</strong>
+      <small>Play & Enjoy</small>
+    </div>
   </div>
+
   <div class="feature-item" id="leaderboard">
     <div class="feature-symbol leaderboard-symbol"></div>
-    <div><strong>Leaderboard</strong><small>Discover Players</small></div>
+    <div>
+      <strong>Leaderboard</strong>
+      <small>Discover Players</small>
+    </div>
   </div>
+
   <div class="feature-item" id="support">
     <div class="feature-symbol security-symbol"></div>
-    <div><strong>Secure Platform</strong><small>Player Support</small></div>
+    <div>
+      <strong>Secure Platform</strong>
+      <small>Player Support</small>
+    </div>
   </div>
+
 </section>
 </main>
 
@@ -392,11 +433,26 @@
 </section>
 
 <nav class="bottom-nav">
-  <a href="#" class="bottom-nav-item active"><span class="bottom-icon">⌂</span><span>Home</span></a>
-  <a href="#" class="bottom-nav-item"><span class="bottom-icon">▤</span><span>Activity</span></a>
-  <a href="#" class="bottom-nav-item"><span class="bottom-icon">◇</span><span>Promotion</span></a>
-  <a href="#" class="bottom-nav-item"><span class="bottom-icon">▣</span><span>Wallet</span></a>
-  <a href="#" class="bottom-nav-item"><span class="bottom-icon">◉</span><span>Account</span></a>
+  <a href="#" class="bottom-nav-item active">
+    <span class="bottom-icon">⌂</span>
+    <span>Home</span>
+  </a>
+  <a href="#" class="bottom-nav-item">
+    <span class="bottom-icon">▤</span>
+    <span>Activity</span>
+  </a>
+  <a href="#" class="bottom-nav-item">
+    <span class="bottom-icon">◇</span>
+    <span>Promotion</span>
+  </a>
+  <a href="#" class="bottom-nav-item">
+    <span class="bottom-icon">▣</span>
+    <span>Wallet</span>
+  </a>
+  <a href="#" class="bottom-nav-item">
+    <span class="bottom-icon">◉</span>
+    <span>Account</span>
+  </a>
 </nav>
 
 <script>
@@ -405,23 +461,33 @@ const lotteryOptions = document.getElementById('lottery-options');
 
 lotteryTrigger.addEventListener('click', function(event) {
   event.preventDefault();
+
   const isOpening = lotteryOptions.hidden;
 
   if (isOpening) {
     lotteryOptions.hidden = false;
     lotteryOptions.classList.remove('lottery-open');
+
     void lotteryOptions.offsetWidth;
+
     lotteryOptions.classList.add('lottery-open');
 
     setTimeout(function() {
-      const top = lotteryOptions.getBoundingClientRect().top + window.scrollY - 90;
-      window.scrollTo({ top: top, behavior: 'smooth' });
+      const top = lotteryOptions.getBoundingClientRect().top
+        + window.scrollY - 90;
+
+      window.scrollTo({
+        top: top,
+        behavior: 'smooth'
+      });
     }, 50);
+
   } else {
     lotteryOptions.hidden = true;
     lotteryOptions.classList.remove('lottery-open');
   }
 });
 </script>
+
 </body>
 </html>
