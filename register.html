@@ -79,7 +79,8 @@ body {
   gap: 9px;
 }
 
-.header-links a {
+.header-links a,
+.header-links button {
   text-decoration: none;
   color: #FFFFFF;
   font-size: 10px;
@@ -88,9 +89,13 @@ body {
   padding: 9px 12px;
   border: 1px solid rgba(255,255,255,.35);
   border-radius: 20px;
+  background: transparent;
+  font-family: Arial, Helvetica, sans-serif;
+  cursor: pointer;
 }
 
-.header-links a.active {
+.header-links a.active,
+.header-links button.active {
   background: #FFFFFF;
   color: #174A50;
 }
@@ -347,7 +352,9 @@ body {
 
   <nav class="header-links">
     <a href="login.html">LOGIN</a>
-    <a href="register.html" class="active">REGISTER</a>
+    <button type="submit" form="registerForm" class="active">
+      REGISTER
+    </button>
   </nav>
 </header>
 
