@@ -4,8 +4,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#100b25">
-<title>GameZora | Create Account</title>
+<meta name="theme-color" content="#991B1B">
+<title>GameZora - Create Account</title>
 
 <style>
 * {
@@ -16,214 +16,151 @@
 
 body {
   min-height: 100vh;
-  padding: 22px 12px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+  padding: 14px 0;
   font-family: Arial, sans-serif;
-  color: #ffffff;
-  background:
-    radial-gradient(ellipse at 10% 10%, rgba(132,55,255,.30), transparent 40%),
-    radial-gradient(ellipse at 90% 80%, rgba(0,191,255,.20), transparent 40%),
-    linear-gradient(135deg, #0c0920, #17102f 50%, #0a1229);
-  overflow-x: hidden;
+  color: #27101c;
+  background: linear-gradient(145deg, #fff0f5, #f9dce8 45%, #fce7df);
 }
 
-.wrapper {
+.page {
   width: 100%;
-  max-width: 440px;
-  position: relative;
+  max-width: 480px;
+  margin: 0 auto;
 }
 
 .header {
+  width: 100%;
+  padding: 15px 17px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 19px;
-  padding: 0 5px;
+  background: linear-gradient(110deg, #991B1B, #DB2777 55%, #EC4899);
+  border-bottom: 3px solid #F97316;
 }
 
 .brand {
   display: flex;
   align-items: center;
-  gap: 11px;
+  gap: 10px;
 }
 
-.logo-icon {
+.logo {
   width: 43px;
   height: 43px;
   display: flex;
-  justify-content: center;
   align-items: center;
-  border-radius: 13px;
-  background: linear-gradient(145deg, #a855f7, #5634d8 55%, #2479ff);
-  box-shadow: 0 0 20px rgba(139,72,255,.45);
-  border: 1px solid rgba(255,255,255,.35);
-  color: white;
-  font-size: 25px;
+  justify-content: center;
+  border: 2px solid #ffffff;
+  border-radius: 12px;
+  color: #991B1B;
+  background: #ffffff;
+  font-size: 26px;
   font-weight: 900;
-  font-style: italic;
 }
 
 .brand-name {
+  color: #ffffff;
   font-size: 21px;
   font-weight: 900;
-  letter-spacing: 1.3px;
-  color: #ffffff;
-  text-shadow: 0 0 13px rgba(167,111,255,.7);
+  letter-spacing: 1px;
 }
 
 .brand-name span {
-  color: #bd8cff;
+  color: #ffe1a8;
 }
 
-.home-btn {
-  text-decoration: none;
-  color: #ffffff;
+.home {
+  padding: 10px 16px;
+  border: 1px solid #ffffff;
+  border-radius: 9px;
+  background: #ffffff;
+  color: #991B1B;
   font-size: 12px;
-  font-weight: 800;
-  letter-spacing: .8px;
-  padding: 10px 17px;
-  border: 1px solid rgba(177,137,255,.55);
-  border-radius: 30px;
-  background: rgba(102,62,180,.18);
-  box-shadow: 0 0 13px rgba(133,78,255,.15);
+  font-weight: 900;
+  text-decoration: none;
 }
 
 .card {
   width: 100%;
+  border: 2px solid #991B1B;
+  border-radius: 0 0 18px 18px;
   overflow: hidden;
-  position: relative;
-  border-radius: 22px;
-  border: 1px solid rgba(174,130,255,.65);
-  background: linear-gradient(150deg, #21163f, #17152f 48%, #111d39);
-  box-shadow:
-    0 0 12px rgba(151,91,255,.22),
-    0 18px 55px rgba(0,0,0,.48),
-    inset 0 1px 0 rgba(255,255,255,.10);
+  background: #fff8fa;
 }
 
-.card-top {
-  position: relative;
-  overflow: hidden;
-  padding: 24px 20px 21px;
+.card-heading {
+  padding: 23px 12px;
   text-align: center;
-  background:
-    radial-gradient(ellipse at 50% 0%, rgba(197,126,255,.42), transparent 70%),
-    linear-gradient(120deg, #46227b, #31216a 50%, #183c75);
-  border-bottom: 1px solid rgba(183,144,255,.38);
+  background: linear-gradient(115deg, #991B1B, #DB2777, #EC4899);
+  border-bottom: 4px solid #F97316;
 }
 
-.card-top::before {
-  content: "";
-  position: absolute;
-  width: 170px;
-  height: 170px;
-  border: 1px solid rgba(255,255,255,.10);
-  border-radius: 50%;
-  top: -110px;
-  right: -40px;
-}
-
-.card-top::after {
-  content: "";
-  position: absolute;
-  width: 120px;
-  height: 120px;
-  border: 1px solid rgba(255,255,255,.09);
-  border-radius: 50%;
-  bottom: -90px;
-  left: -30px;
-}
-
-.top-symbol {
-  width: 48px;
-  height: 48px;
-  margin: 0 auto 12px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  border-radius: 15px;
-  background: linear-gradient(145deg, #c58aff, #7850ff 60%, #347eff);
-  border: 1px solid rgba(255,255,255,.5);
-  box-shadow: 0 0 24px rgba(166,105,255,.65);
-  font-size: 25px;
-  font-weight: 900;
+.card-heading h1 {
   color: #ffffff;
-  position: relative;
-  z-index: 1;
-}
-
-.card-top h1 {
-  position: relative;
-  z-index: 1;
   font-size: 24px;
   font-weight: 900;
-  letter-spacing: .6px;
-  color: #ffffff;
-  text-shadow: 0 2px 12px rgba(0,0,0,.35);
+  letter-spacing: .5px;
 }
 
-.card-top p {
-  position: relative;
-  z-index: 1;
+.card-heading p {
   margin-top: 8px;
-  color: #e0d5ff;
-  font-size: 12px;
-  letter-spacing: .3px;
+  color: #fff0f5;
+  font-size: 13px;
 }
 
 .card-body {
-  padding: 24px 20px 22px;
-  background:
-    radial-gradient(ellipse at 100% 100%, rgba(47,100,190,.10), transparent 55%),
-    linear-gradient(160deg, #1b1834, #15172e 65%, #131d34);
+  padding: 22px 14px 25px;
+  background: linear-gradient(145deg, #fff8fa, #ffe9f0);
 }
 
 .field {
-  margin-bottom: 16px;
+  margin-bottom: 17px;
 }
 
 .field label {
   display: block;
   margin-bottom: 8px;
+  color: #6e142c;
   font-size: 13px;
-  font-weight: 700;
-  color: #e8e3ff;
+  font-weight: 800;
 }
 
-.input-wrap {
-  position: relative;
+.input-border {
+  padding: 2px;
+  border-radius: 11px;
+  background: linear-gradient(
+    90deg,
+    #EC4899 0%,
+    #F43F5E 16.6%,
+    #F97316 33.2%,
+    #991B1B 49.8%,
+    #DB2777 66.4%,
+    #8B5CF6 83%,
+    #2563EB 100%
+  );
 }
 
-.field input {
+.input-border input {
+  display: block;
   width: 100%;
   height: 49px;
-  padding: 0 15px;
-  border: 1px solid #514574;
-  border-radius: 11px;
+  padding: 0 14px;
+  border: none;
   outline: none;
-  color: #ffffff;
+  border-radius: 9px;
+  background: #ffffff;
+  color: #35101f;
   font-size: 14px;
-  background: linear-gradient(120deg, #17152d, #20203d);
-  box-shadow: inset 0 2px 7px rgba(0,0,0,.20);
-  transition: .2s ease;
+  font-weight: 600;
 }
 
-.field input::placeholder {
-  color: #9b94b7;
+.input-border input::placeholder {
+  color: #806572;
+  font-weight: 400;
 }
 
-.field input:focus {
-  border-color: #a978ff;
-  box-shadow:
-    0 0 0 3px rgba(157,105,255,.13),
-    0 0 15px rgba(157,105,255,.18);
-}
-
-.invite-field input {
-  border-color: #8265bd;
-  background: linear-gradient(120deg, #282044, #25203d);
+.input-border input:focus {
+  background: #fff4f7;
 }
 
 .register-btn {
@@ -231,53 +168,50 @@ body {
   height: 51px;
   margin-top: 7px;
   border: none;
-  border-radius: 12px;
+  border-radius: 11px;
   background: linear-gradient(135deg, #159b65, #08784e);
   color: #ffffff;
   font-size: 15px;
-  font-weight: 800;
+  font-weight: 900;
   letter-spacing: 1px;
   cursor: pointer;
-  box-shadow: 0 7px 20px rgba(8,120,78,.25);
-  transition: transform .2s;
 }
 
 .register-btn:active {
-  transform: scale(.98);
+  transform: scale(.99);
 }
 
 .message {
   display: none;
-  margin-top: 15px;
+  margin-top: 14px;
   padding: 12px;
-  border: 1px solid rgba(189,140,255,.35);
-  border-radius: 10px;
-  background: rgba(100,62,160,.17);
-  color: #e8d7ff;
+  border: 1px solid #DB2777;
+  border-radius: 9px;
+  background: #fff0f5;
+  color: #7f173c;
   font-size: 13px;
   line-height: 1.6;
   text-align: center;
 }
 
-.footer-text {
-  margin-top: 19px;
-  color: #8f89aa;
+.footer {
+  padding: 17px 8px;
+  color: #8c3656;
   text-align: center;
   font-size: 11px;
-  letter-spacing: .4px;
 }
 
-@media (max-width: 380px) {
+@media (min-width: 481px) {
   body {
-    padding: 17px 9px;
+    padding: 25px 12px;
   }
 
-  .card-body {
-    padding: 21px 16px;
+  .page {
+    max-width: 480px;
   }
 
-  .card-top {
-    padding: 21px 15px;
+  .card {
+    border-radius: 0 0 18px 18px;
   }
 }
 </style>
@@ -285,22 +219,21 @@ body {
 
 <body>
 
-<div class="wrapper">
+<div class="page">
 
-  <div class="header">
+  <header class="header">
     <div class="brand">
-      <div class="logo-icon">G</div>
+      <div class="logo">G</div>
       <div class="brand-name">GAME<span>ZORA</span></div>
     </div>
-    <a href="./index.html" class="home-btn">HOME</a>
-  </div>
+    <a href="./index.html" class="home">HOME</a>
+  </header>
 
-  <div class="card">
+  <main class="card">
 
-    <div class="card-top">
-      <div class="top-symbol">G</div>
+    <div class="card-heading">
       <h1>CREATE ACCOUNT</h1>
-      <p>Enter the GameZora world</p>
+      <p>Join GameZora and start your journey</p>
     </div>
 
     <div class="card-body">
@@ -309,41 +242,37 @@ body {
 
         <div class="field">
           <label for="identifier">Phone Number or Email</label>
-          <input
-            type="text"
-            id="identifier"
-            placeholder="Enter phone or email"
-            autocomplete="username"
-            required>
+          <div class="input-border">
+            <input type="text" id="identifier"
+              placeholder="Enter phone or email"
+              autocomplete="username" required>
+          </div>
         </div>
 
         <div class="field">
           <label for="password">New Password</label>
-          <input
-            type="password"
-            id="password"
-            placeholder="Create your password"
-            autocomplete="new-password"
-            required>
+          <div class="input-border">
+            <input type="password" id="password"
+              placeholder="Create your password"
+              autocomplete="new-password" required>
+          </div>
         </div>
 
         <div class="field">
           <label for="confirmPassword">Confirm Password</label>
-          <input
-            type="password"
-            id="confirmPassword"
-            placeholder="Confirm your password"
-            autocomplete="new-password"
-            required>
+          <div class="input-border">
+            <input type="password" id="confirmPassword"
+              placeholder="Confirm your password"
+              autocomplete="new-password" required>
+          </div>
         </div>
 
-        <div class="field invite-field">
+        <div class="field">
           <label for="inviteCode">Invite Code</label>
-          <input
-            type="text"
-            id="inviteCode"
-            placeholder="Enter your invite code"
-            required>
+          <div class="input-border">
+            <input type="text" id="inviteCode"
+              placeholder="Enter your invite code" required>
+          </div>
         </div>
 
         <button type="submit" class="register-btn" id="registerBtn">
@@ -355,9 +284,11 @@ body {
       </form>
 
     </div>
-  </div>
+  </main>
 
-  <p class="footer-text">© 2026 GAMEZORA • ALL RIGHTS RESERVED</p>
+  <footer class="footer">
+    © 2026 GAMEZORA • ALL RIGHTS RESERVED
+  </footer>
 
 </div>
 
@@ -387,8 +318,7 @@ form.addEventListener("submit", function(e) {
   }
 
   if (!identifier.includes("@")) {
-    message.textContent =
-      "Phone registration backend is not connected yet. Please use an email address for now.";
+    message.textContent = "Phone registration is not connected yet. Please use an email address.";
     return;
   }
 
