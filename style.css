@@ -142,7 +142,7 @@ background: linear-gradient(120deg, #176B3A, #006D77);
   width: 108px;
   min-width: 108px;
   font-size: 10px;
-  background: linear-gradient(110deg, #2400B8, #1A0DAB, #3520D5);
+  background: #FF8C00;
   border: 1px solid #2910B8;
   box-shadow: 0 3px 12px rgba(36,0,184,.40);
 }
