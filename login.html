@@ -1,1 +1,422 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffffff">
+<title>Login - GameZora</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700;800&family=Orbitron:wght@600;700;800&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  background: #f5f8f7;
+  font-family: 'Rajdhani', sans-serif;
+  color: #263247;
+  display: flex;
+  flex-direction: column;
+}
+
+header {
+  height: 68px;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 18px;
+  box-shadow: 0 2px 12px rgba(0,0,0,.07);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  text-decoration: none;
+}
+
+.gz-symbol {
+  width: 37px;
+  height: 37px;
+  border-radius: 11px;
+  background: linear-gradient(135deg,#087b50,#19bd82);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-family: Orbitron;
+  font-size: 23px;
+  font-weight: 800;
+}
+
+.logo-name {
+  font-family: Orbitron;
+  font-size: 19px;
+  font-weight: 800;
+  color: #263247;
+}
+
+.logo-name span {
+  color: #12965e;
+}
+
+.home-btn {
+  text-decoration: none;
+  background: #e8f7ef;
+  color: #087b50;
+  padding: 8px 15px;
+  border-radius: 20px;
+  font-weight: 800;
+  font-size: 14px;
+}
+
+main {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 30px 16px;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 410px;
+  background: #fff;
+  border-radius: 22px;
+  padding: 30px 24px;
+  box-shadow: 0 10px 35px rgba(0,70,45,.09);
+  border: 1px solid #e8f0eb;
+}
+
+.heading {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.heading h1 {
+  font-family: Orbitron;
+  font-size: 25px;
+  color: #087b50;
+  margin-bottom: 9px;
+}
+
+.heading p {
+  color: #84918b;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 16px;
+  font-weight: 800;
+  margin-bottom: 8px;
+  color: #34463d;
+}
+
+.form-group input {
+  width: 100%;
+  height: 52px;
+  padding: 0 15px;
+  border: 1.5px solid #dce9e1;
+  border-radius: 13px;
+  outline: none;
+  background: #fbfdfb;
+  font-family: Rajdhani;
+  font-size: 17px;
+  font-weight: 600;
+  color: #263247;
+}
+
+.form-group input:focus {
+  border-color: #119c65;
+  box-shadow: 0 0 0 3px rgba(17,156,101,.10);
+}
+
+.password-wrap {
+  position: relative;
+}
+
+.password-wrap input {
+  padding-right: 65px;
+}
+
+.show-password {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: none;
+  background: transparent;
+  color: #13885b;
+  font-family: Rajdhani;
+  font-weight: 800;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.forgot {
+  display: block;
+  text-align: right;
+  margin-top: -8px;
+  margin-bottom: 22px;
+  color: #10895a;
+  font-weight: 800;
+  font-size: 15px;
+  text-decoration: none;
+}
+
+.login-btn {
+  width: 100%;
+  height: 53px;
+  border: none;
+  border-radius: 13px;
+  background: linear-gradient(135deg,#087b50,#19ad72);
+  color: white;
+  font-family: Orbitron;
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 5px 15px rgba(8,123,80,.22);
+}
+
+.login-btn:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+}
+
+#message {
+  display: none;
+  margin-top: 17px;
+  padding: 11px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 700;
+  text-align: center;
+}
+
+#message.error {
+  display: block;
+  background: #fff0f0;
+  color: #c0392b;
+}
+
+#message.success {
+  display: block;
+  background: #eaf8ef;
+  color: #087b50;
+}
+
+footer {
+  text-align: center;
+  padding: 18px;
+  color: #929e97;
+  font-size: 13px;
+  font-weight: 600;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a href="./index.html" class="logo">
+    <span class="gz-symbol">G</span>
+    <span class="logo-name">Game<span>Zora</span></span>
+  </a>
+
+  <a href="./index.html" class="home-btn">HOME</a>
+</header>
+
+<main>
+  <section class="login-card">
+
+    <div class="heading">
+      <h1>WELCOME BACK</h1>
+      <p>Login to your GameZora account</p>
+    </div>
+
+    <form id="loginForm">
+
+      <div class="form-group">
+        <label for="identifier">Phone Number or Email</label>
+        <input
+          type="text"
+          id="identifier"
+          placeholder="Enter Phone Number or Email"
+          autocomplete="username"
+          required>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+
+        <div class="password-wrap">
+          <input
+            type="password"
+            id="password"
+            placeholder="Enter your password"
+            autocomplete="current-password"
+            required>
+
+          <button
+            type="button"
+            class="show-password"
+            onclick="togglePassword()">SHOW</button>
+        </div>
+      </div>
+
+      <a href="#" class="forgot" id="forgotPassword">
+        Forgot Password?
+      </a>
+
+      <button type="submit" class="login-btn" id="loginButton">
+        LOGIN
+      </button>
+
+      <div id="message"></div>
+
+    </form>
+  </section>
+</main>
+
+<footer>
+  © 2026 GameZora. All Rights Reserved.
+</footer>
+
+<!-- FIREBASE SDK -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+<!-- FIREBASE CONFIGURATION -->
+<script src="./firebase.js"></script>
+
+<!-- AUTHENTICATION FUNCTIONS -->
+<script src="./auth.js"></script>
+
+<script>
+function togglePassword() {
+  const field = document.getElementById("password");
+  const button = document.querySelector(".show-password");
+
+  if (field.type === "password") {
+    field.type = "text";
+    button.textContent = "HIDE";
+  } else {
+    field.type = "password";
+    button.textContent = "SHOW";
+  }
+}
+
+function showMessage(message, type) {
+  const box = document.getElementById("message");
+  box.textContent = message;
+  box.className = type;
+}
+
+function friendlyError(error) {
+  const code = error.code || "";
+
+  if (
+    code.includes("wrong-password") ||
+    code.includes("user-not-found") ||
+    code.includes("invalid-credential")
+  ) {
+    return "Email অথবা Password সঠিক নয়।";
+  }
+
+  if (code.includes("too-many-requests")) {
+    return "অনেকবার চেষ্টা হয়েছে। পরে আবার চেষ্টা করুন।";
+  }
+
+  if (code.includes("network-request-failed")) {
+    return "Internet connection পরীক্ষা করুন।";
+  }
+
+  return error.message || "Login করা যায়নি। আবার চেষ্টা করুন।";
+}
+
+document.getElementById("loginForm").addEventListener("submit",
+async function(e) {
+  e.preventDefault();
+
+  const identifier =
+    document.getElementById("identifier").value.trim();
+
+  const password =
+    document.getElementById("password").value;
+
+  const button =
+    document.getElementById("loginButton");
+
+  if (!identifier || !password) return;
+
+  button.disabled = true;
+  button.textContent = "PLEASE WAIT...";
+
+  try {
+    if (!identifier.includes("@")) {
+      throw new Error(
+        "Phone Number Login Backend এখনো চালু করা হয়নি।"
+      );
+    }
+
+    await loginUser(identifier, password);
+
+    showMessage("Login Successful!", "success");
+
+    setTimeout(function() {
+      window.location.href = "./index.html";
+    }, 700);
+
+  } catch (error) {
+    showMessage(friendlyError(error), "error");
+
+    button.disabled = false;
+    button.textContent = "LOGIN";
+  }
+});
+
+document.getElementById("forgotPassword").addEventListener(
+"click", async function(e) {
+  e.preventDefault();
+
+  const identifier =
+    document.getElementById("identifier").value.trim();
+
+  if (!identifier || !identifier.includes("@")) {
+    showMessage(
+      "Password Reset করতে Email Address লিখুন।",
+      "error"
+    );
+    return;
+  }
+
+  try {
+    await resetPassword(identifier);
+
+    showMessage(
+      "Password Reset Link আপনার Email-এ পাঠানো হয়েছে।",
+      "success"
+    );
+
+  } catch (error) {
+    showMessage(friendlyError(error), "error");
+  }
+});
+</script>
+
+</body>
+</html>
