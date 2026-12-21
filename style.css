@@ -164,7 +164,7 @@ background: linear-gradient(120deg, #176B3A, #006D77);
 }
 
 .topbar .header-actions .top-auth-btn.top-login {
-  background: linear-gradient(110deg, #2400B8, #1A0DAB, #3520D5) !important;
+  background: #FF8C00 !important;
   background-color: #1A0DAB !important;
   border: 1px solid #2400B8 !important;
   color: #ffffff !important;
