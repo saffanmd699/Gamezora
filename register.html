@@ -4,7 +4,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#071b24">
+<meta name="theme-color" content="#091827">
+
 <title>GameZora - Create Account</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700;800&family=Orbitron:wght@500;600;700;800;900&display=swap" rel="stylesheet">
@@ -17,29 +18,31 @@
 html, body {
   margin: 0 !important;
   padding: 0 !important;
+  width: 100%;
   min-height: 100%;
 }
 
 body {
   font-family: 'Rajdhani', sans-serif;
-  color: #eefcf5;
+  color: #17283a;
   background:
-    radial-gradient(ellipse at 50% 15%, #164b40 0%, transparent 48%),
-    linear-gradient(145deg,#071923,#0a272b 55%,#07151f);
+    radial-gradient(ellipse at top, #1b3957 0%, transparent 55%),
+    linear-gradient(145deg,#071525,#10263d 55%,#071525);
   min-height: 100vh;
   overflow-x: hidden;
 }
 
+/* PREMIUM HEADER */
 .register-header {
   width: 100%;
-  min-height: 82px;
-  padding: 12px 20px;
+  min-height: 78px;
+  padding: 10px 20px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: linear-gradient(110deg,#071c27,#103d36,#09232d);
-  border-bottom: 1px solid #28d99a55;
-  box-shadow: 0 5px 25px #0008, 0 2px 15px #00d78b22;
+  background: linear-gradient(110deg,#091827,#142d43,#091827);
+  border-bottom: 1px solid #c7a65a;
+  box-shadow: 0 5px 22px #0005;
   position: relative;
   z-index: 2;
 }
@@ -52,179 +55,167 @@ body {
 }
 
 .gz-symbol {
-  width: 48px;
-  height: 48px;
+  width: 46px;
+  height: 46px;
   display: grid;
   place-items: center;
-  border-radius: 15px;
-  color: white;
+  border-radius: 13px;
+  color: #fff;
   font-family: Orbitron,sans-serif;
-  font-size: 30px;
+  font-size: 28px;
   font-weight: 900;
-  background: linear-gradient(145deg,#19e69a,#00834f);
-  border: 1px solid #aaffd8;
-  box-shadow: 0 0 18px #00e89566;
+  background: linear-gradient(145deg,#19bd83,#08764f);
+  border: 1px solid #8df5c6;
+  box-shadow: 0 0 14px #16bd8050;
 }
 
 .logo-name {
-  color: #f4fff9;
+  color: #ffffff;
   font-family: Orbitron,sans-serif;
   font-weight: 900;
   font-size: 19px;
-  letter-spacing: -1px;
 }
 
 .logo-name span {
-  color: #21e69c;
+  color: #37d9a0;
 }
 
 .home-link {
   text-decoration: none;
-  color: #5fffc0;
+  color: #f1d99b;
   font-family: Orbitron,sans-serif;
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 800;
-  padding: 11px 15px;
-  border: 1px solid #27d99a88;
-  border-radius: 12px;
-  background: linear-gradient(135deg,#0d4638,#092b30);
-  box-shadow: 0 0 13px #00d78b22;
+  padding: 11px 16px;
+  border: 1px solid #c7a65a;
+  border-radius: 10px;
+  background: #182c40;
 }
 
+/* REGISTER CARD */
 .register-wrap {
   width: 100%;
   max-width: 470px;
-  margin: 32px auto;
-  padding: 14px;
-  position: relative;
+  margin: 20px auto 0;
+  padding: 0;
 }
 
 .register-card {
+  width: 100%;
+  padding: 30px 23px;
+  border-radius: 23px;
+  background: linear-gradient(155deg,#ffffff,#f3f7f9);
+  border: 1px solid #d7e0e7;
+  box-shadow: 0 15px 40px #0005;
   position: relative;
   overflow: hidden;
-  padding: 30px 23px 27px;
-  border-radius: 25px;
-  background: linear-gradient(150deg,#122f35,#10252e 55%,#102e2a);
-  border: 1px solid #35dca36b;
-  box-shadow:
-    0 15px 45px #0008,
-    0 0 22px #00d98b20,
-    inset 0 1px 0 #ffffff20;
 }
 
 .register-card::before {
   content: "";
   position: absolute;
+  height: 4px;
   top: 0;
-  left: 12%;
-  width: 76%;
-  height: 2px;
-  background: linear-gradient(90deg,transparent,#4affbd,transparent);
-  box-shadow: 0 0 15px #4affbd;
+  left: 0;
+  width: 100%;
+  background: linear-gradient(90deg,#087d55,#d2ae60,#087d55);
 }
 
-.register-card::after {
-  content: "";
-  position: absolute;
-  width: 190px;
-  height: 190px;
-  top: -120px;
-  right: -90px;
-  border-radius: 50%;
-  background: #00e89a20;
-  filter: blur(12px);
-  pointer-events: none;
-}
-
+/* TITLE */
 .register-title {
   text-align: center;
   margin: 0;
   font-family: Orbitron,sans-serif;
   font-size: 23px;
   font-weight: 900;
-  color: #5dffc0;
-  text-shadow: 0 0 15px #00e99b55;
+  color: #12334a;
+  letter-spacing: .5px;
 }
 
 .register-subtitle {
   text-align: center;
-  color: #a7c5bb;
+  color: #697c8d;
   font-size: 16px;
   margin: 10px 0 27px;
 }
 
+/* INPUTS */
 .form-group {
-  margin-bottom: 18px;
+  margin-bottom: 19px;
 }
 
 .form-group label {
   display: block;
   margin-bottom: 8px;
-  color: #effff7;
+  color: #172d43;
   font-weight: 800;
-  font-size: 16px;
+  font-size: 17px;
 }
 
 .form-group input {
   width: 100%;
-  height: 54px;
+  height: 55px;
   padding: 0 15px;
-  border: 1px solid #4a716c;
-  border-radius: 13px;
+  border: 1.5px solid #cbd6df;
+  border-radius: 12px;
   outline: none;
-  background: #071d25;
-  color: #ffffff;
+  background: #ffffff;
+  color: #142c40;
   font-family: 'Rajdhani',sans-serif;
   font-size: 17px;
   transition: .2s;
 }
 
 .form-group input::placeholder {
-  color: #829b99;
+  color: #8997a4;
 }
 
 .form-group input:focus {
-  border-color: #32f0a8;
-  box-shadow: 0 0 0 3px #00d98b20, 0 0 14px #00d98b30;
+  border-color: #079765;
+  box-shadow: 0 0 0 3px #07976519;
 }
 
+/* INVITE CODE */
 .invite-box {
-  padding: 13px;
-  border: 1px solid #d5ae49;
+  padding: 14px;
+  border: 1px solid #c9a653;
   border-radius: 15px;
-  background: linear-gradient(120deg,#382e19,#25291f);
-  box-shadow: inset 0 0 15px #d6a83d12;
+  background: linear-gradient(135deg,#fffaf0,#f8f0dc);
+  box-shadow: inset 0 0 12px #c9a65312;
 }
 
 .invite-box label {
-  color: #ffe09a;
+  color: #805c19;
+  font-weight: 900;
 }
 
 .invite-box input {
-  border-color: #c9a64c;
-  background: #171f20;
+  border-color: #c6a04a;
+  background: #ffffff;
+  color: #273447;
 }
 
 .invite-note {
   display: block;
-  color: #e7ca82;
+  color: #866b34;
   font-size: 13px;
   margin-top: 8px;
 }
 
+/* REGISTER BUTTON */
 .register-btn {
   width: 100%;
-  height: 56px;
+  height: 57px;
   margin-top: 8px;
-  border: 1px solid #8affcf;
-  border-radius: 15px;
-  background: linear-gradient(110deg,#00a96b,#14e99b,#07864e);
-  color: #032b1d;
+  border: 1px solid #79e8b7;
+  border-radius: 13px;
+  background: linear-gradient(110deg,#087c53,#12b77b,#087c53);
+  color: #ffffff;
   font-family: Orbitron,sans-serif;
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 900;
   letter-spacing: 1px;
-  box-shadow: 0 5px 20px #00df8a44;
+  box-shadow: 0 6px 18px #087c5340;
   cursor: pointer;
 }
 
@@ -236,6 +227,7 @@ body {
   opacity: .6;
 }
 
+/* MESSAGE */
 .message {
   display: none;
   padding: 12px;
@@ -245,26 +237,50 @@ body {
   text-align: center;
 }
 
+/* FOOTER */
 .register-footer {
   text-align: center;
-  color: #83a69a;
-  font-size: 13px;
+  color: #718397;
+  font-size: 12px;
   letter-spacing: 2px;
   margin-top: 23px;
 }
 
-@media(max-width:380px) {
+/* MOBILE DESIGN */
+@media(max-width: 480px) {
   .register-header {
-    padding: 10px 13px;
+    padding: 10px 15px;
   }
-  .logo-name {
-    font-size: 16px;
+
+  .register-wrap {
+    width: 100%;
+    max-width: none;
+    margin: 14px 0 0;
+    padding: 0;
   }
+
   .register-card {
-    padding: 25px 17px;
+    width: 100%;
+    border-radius: 17px 17px 0 0;
+    padding: 28px 19px;
   }
+
   .register-title {
-    font-size: 20px;
+    font-size: 21px;
+  }
+
+  .logo-name {
+    font-size: 17px;
+  }
+}
+
+@media(max-width: 360px) {
+  .register-card {
+    padding: 25px 15px;
+  }
+
+  .register-title {
+    font-size: 19px;
   }
 }
 </style>
@@ -272,20 +288,28 @@ body {
 
 <body>
 
+<!-- HEADER -->
 <header class="register-header">
+
   <a href="./index.html" class="gz-logo">
     <div class="gz-symbol">G</div>
     <div class="logo-name">Game<span>Zora</span></div>
   </a>
 
   <a href="./index.html" class="home-link">HOME</a>
+
 </header>
 
+<!-- REGISTER FORM -->
 <main class="register-wrap">
+
   <section class="register-card">
 
     <h1 class="register-title">CREATE ACCOUNT</h1>
-    <p class="register-subtitle">Join GameZora and Start Playing</p>
+
+    <p class="register-subtitle">
+      Join GameZora and Start Playing
+    </p>
 
     <form id="registerForm">
 
@@ -322,18 +346,25 @@ body {
       </div>
 
       <div class="form-group invite-box">
+
         <label>✦ INVITE CODE *</label>
+
         <input
           type="text"
           id="inviteCode"
           placeholder="Enter your invite code"
           required>
+
         <span class="invite-note">
           An invitation code is required to join GameZora.
         </span>
+
       </div>
 
-      <button type="submit" class="register-btn" id="registerBtn">
+      <button
+        type="submit"
+        class="register-btn"
+        id="registerBtn">
         CREATE ACCOUNT
       </button>
 
@@ -346,8 +377,10 @@ body {
     </div>
 
   </section>
+
 </main>
 
+<!-- FIREBASE -->
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
@@ -355,6 +388,7 @@ body {
 <script src="./firebase.js"></script>
 <script src="./auth.js"></script>
 
+<!-- FORM VALIDATION -->
 <script>
 const form = document.getElementById("registerForm");
 const message = document.getElementById("message");
@@ -362,18 +396,26 @@ const button = document.getElementById("registerBtn");
 
 function showMessage(text, success = false) {
   message.style.display = "block";
-  message.style.color = success ? "#8affc8" : "#ffaaaa";
-  message.style.background = success ? "#07583b" : "#542b2b";
+  message.style.color = success ? "#087c53" : "#b42318";
+  message.style.background = success ? "#e5f8ee" : "#fff0ef";
   message.textContent = text;
 }
 
 form.addEventListener("submit", function(e) {
+
   e.preventDefault();
 
-  const identifier = document.getElementById("identifier").value.trim();
-  const password = document.getElementById("password").value;
-  const confirmPassword = document.getElementById("confirmPassword").value;
-  const inviteCode = document.getElementById("inviteCode").value.trim();
+  const identifier =
+    document.getElementById("identifier").value.trim();
+
+  const password =
+    document.getElementById("password").value;
+
+  const confirmPassword =
+    document.getElementById("confirmPassword").value;
+
+  const inviteCode =
+    document.getElementById("inviteCode").value.trim();
 
   if (!identifier || !password || !confirmPassword || !inviteCode) {
     showMessage("সবগুলো ঘর পূরণ করুন।");
@@ -393,6 +435,7 @@ form.addEventListener("submit", function(e) {
   showMessage(
     "Registration এখনো চালু হয়নি। Admin Backend ও Invite Code Verification তৈরি করতে হবে।"
   );
+
 });
 </script>
 
