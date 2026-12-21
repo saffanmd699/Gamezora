@@ -61,7 +61,8 @@ button {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  background: #ffffff;
+
+background: linear-gradient(120deg, #176B3A, #006D77);
   border-bottom: 1px solid #edf0f3;
 }
 
