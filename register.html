@@ -1,1 +1,313 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffffff">
+<title>GameZora - Register</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700;800&family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #f4f7fb;
+  font-family: 'Rajdhani', sans-serif;
+  color: #263247;
+}
+
+.register-header {
+  height: 70px;
+  padding: 0 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #fff;
+  box-shadow: 0 2px 12px #00000010;
+}
+
+.gz-logo {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-family: Orbitron, sans-serif;
+  font-weight: 800;
+  font-size: 19px;
+}
+
+.gz-symbol {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  color: white;
+  background: linear-gradient(135deg,#00b86b,#087c48);
+  font-size: 24px;
+}
+
+.gz-logo span:last-child {
+  color: #079653;
+}
+
+.home-link {
+  text-decoration: none;
+  color: #07884e;
+  font-weight: 800;
+  font-size: 16px;
+}
+
+.register-wrap {
+  width: 100%;
+  max-width: 440px;
+  margin: 35px auto;
+  padding: 15px;
+}
+
+.register-card {
+  background: #fff;
+  border-radius: 22px;
+  padding: 28px 22px;
+  box-shadow: 0 8px 30px #122b4612;
+  border: 1px solid #e8edf3;
+}
+
+.register-title {
+  text-align: center;
+  font-family: Orbitron, sans-serif;
+  font-size: 22px;
+  font-weight: 800;
+  color: #087e4b;
+  margin: 0 0 8px;
+}
+
+.register-subtitle {
+  text-align: center;
+  color: #84909f;
+  margin: 0 0 25px;
+  font-size: 15px;
+}
+
+.form-group {
+  margin-bottom: 17px;
+}
+
+.form-group label {
+  display: block;
+  font-weight: 800;
+  font-size: 15px;
+  margin-bottom: 7px;
+}
+
+.form-group input {
+  width: 100%;
+  height: 49px;
+  padding: 0 14px;
+  border: 1.5px solid #dce4eb;
+  border-radius: 12px;
+  outline: none;
+  background: #fbfcfe;
+  font-family: inherit;
+  font-size: 16px;
+}
+
+.form-group input:focus {
+  border-color: #079653;
+  box-shadow: 0 0 0 3px #07965318;
+}
+
+.invite-input {
+  border-color: #d6a83d !important;
+  background: #fffdf5 !important;
+}
+
+.register-btn {
+  width: 100%;
+  height: 52px;
+  border: none;
+  border-radius: 13px;
+  background: linear-gradient(135deg,#08b96a,#087b48);
+  color: white;
+  font-family: Orbitron, sans-serif;
+  font-weight: 800;
+  font-size: 15px;
+  cursor: pointer;
+  margin-top: 5px;
+}
+
+.register-btn:disabled {
+  opacity: .65;
+}
+
+.message {
+  display: none;
+  padding: 12px;
+  margin-top: 15px;
+  border-radius: 10px;
+  font-size: 14px;
+  text-align: center;
+}
+
+.register-footer {
+  text-align: center;
+  color: #8b96a4;
+  font-size: 13px;
+  margin-top: 22px;
+}
+</style>
+</head>
+
+<body>
+
+<header class="register-header">
+  <a href="./index.html" style="text-decoration:none;color:inherit;">
+    <div class="gz-logo">
+      <div class="gz-symbol">G</div>
+      <div>Game<span>Zora</span></div>
+    </div>
+  </a>
+
+  <a href="./index.html" class="home-link">HOME</a>
+</header>
+
+<main class="register-wrap">
+
+  <section class="register-card">
+
+    <h1 class="register-title">CREATE ACCOUNT</h1>
+    <p class="register-subtitle">Join GameZora and start playing</p>
+
+    <form id="registerForm">
+
+      <div class="form-group">
+        <label>Phone Number or Email</label>
+        <input
+          type="text"
+          id="identifier"
+          placeholder="Enter phone number or email"
+          autocomplete="username"
+          required>
+      </div>
+
+      <div class="form-group">
+        <label>New Password</label>
+        <input
+          type="password"
+          id="password"
+          placeholder="Create password"
+          minlength="6"
+          autocomplete="new-password"
+          required>
+      </div>
+
+      <div class="form-group">
+        <label>Confirm Password</label>
+        <input
+          type="password"
+          id="confirmPassword"
+          placeholder="Confirm password"
+          minlength="6"
+          autocomplete="new-password"
+          required>
+      </div>
+
+      <div class="form-group">
+        <label>Invite Code *</label>
+        <input
+          type="text"
+          id="inviteCode"
+          class="invite-input"
+          placeholder="Enter your invite code"
+          required>
+      </div>
+
+      <button type="submit" class="register-btn" id="registerBtn">
+        REGISTER
+      </button>
+
+      <div class="message" id="message"></div>
+
+    </form>
+
+    <div class="register-footer">
+      GAMEZORA • PLAY EXPLORE ENJOY
+    </div>
+
+  </section>
+
+</main>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+<script src="./firebase.js"></script>
+<script src="./auth.js"></script>
+
+<script>
+const form = document.getElementById("registerForm");
+const message = document.getElementById("message");
+const button = document.getElementById("registerBtn");
+
+function showMessage(text, success = false) {
+  message.style.display = "block";
+  message.style.color = success ? "#087b48" : "#c0392b";
+  message.style.background = success ? "#e9fff3" : "#fff0f0";
+  message.textContent = text;
+}
+
+form.addEventListener("submit", async function(e) {
+  e.preventDefault();
+
+  const identifier = document.getElementById("identifier").value.trim();
+  const password = document.getElementById("password").value;
+  const confirmPassword = document.getElementById("confirmPassword").value;
+  const inviteCode = document.getElementById("inviteCode").value.trim();
+
+  if (!identifier || !password || !confirmPassword || !inviteCode) {
+    showMessage("সবগুলো ঘর পূরণ করুন।");
+    return;
+  }
+
+  if (password.length < 6) {
+    showMessage("Password কমপক্ষে ৬ অক্ষরের হতে হবে।");
+    return;
+  }
+
+  if (password !== confirmPassword) {
+    showMessage("দুটি Password মিলছে না।");
+    return;
+  }
+
+  if (!identifier.includes("@")) {
+    showMessage("Phone Number registration চালু করতে নিরাপদ Backend প্রয়োজন।");
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "PLEASE WAIT...";
+
+  try {
+    // Invite Code server verification এখনো যুক্ত হয়নি।
+    // Backend চালু না হওয়া পর্যন্ত registration বন্ধ থাকবে।
+    throw new Error("Invite Code verification এখনো চালু হয়নি। Admin Backend তৈরি হলে Registration চালু হবে।");
+
+  } catch (error) {
+    showMessage(error.message);
+  } finally {
+    button.disabled = false;
+    button.textContent = "REGISTER";
+  }
+});
+</script>
+
+</body>
+</html>
