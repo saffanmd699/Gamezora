@@ -55,7 +55,8 @@ function getRecaptchaVerifier() {
 }
 
 // CREATE ACCOUNT
-async function registerUser(identifier, password) {
+
+async function registerUser(identifier, password, referrerUid) {
   identifier = identifier.trim();
 
   if (isEmail(identifier)) {
@@ -79,14 +80,21 @@ async function registerUser(identifier, password) {
 
   const user = credential.user;
 
-  await db.collection("Users").doc(user.uid).set({
+    const userData = {
     uid: user.uid,
     email: email,
     name: email.split("@")[0],
     authType: "email",
     emailVerified: false,
+    referralCode: user.uid,
     createdAt: firebase.firestore.FieldValue.serverTimestamp()
-  });
+  };
+
+  if (referrerUid && referrerUid !== user.uid) {
+    userData.referredBy = referrerUid;
+  }
+
+  await db.collection("Users").doc(user.uid).set(userData);
 
   const actionCodeSettings = {
     url: new URL("login.html", window.location.href).href,
@@ -129,13 +137,20 @@ if (!otp || !/^\d{6}$/.test(otp.trim())) {
 
 await confirmation.confirm(otp.trim());
 
-    await db.collection("Users").doc(user.uid).set({
+        const userData = {
       uid: user.uid,
       phone: phone,
       authType: "phone",
       phoneVerified: true,
+      referralCode: user.uid,
       createdAt: firebase.firestore.FieldValue.serverTimestamp()
-    });
+    };
+
+    if (referrerUid && referrerUid !== user.uid) {
+      userData.referredBy = referrerUid;
+    }
+
+    await db.collection("Users").doc(user.uid).set(userData);
 
     await auth.signOut();
 
