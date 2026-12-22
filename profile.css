@@ -1,1 +1,315 @@
 
+@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700;800&family=Orbitron:wght@600;700;800&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  width: 100%;
+  min-height: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  background: #f5f8f7;
+  font-family: 'Rajdhani', sans-serif;
+  color: #263247;
+  padding-bottom: 25px;
+}
+
+.profile-header {
+  height: 64px;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 17px;
+  box-shadow: 0 2px 12px rgba(0,0,0,.07);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  text-decoration: none;
+}
+
+.gz-symbol {
+  width: 35px;
+  height: 35px;
+  border-radius: 10px;
+  background: linear-gradient(135deg,#087b50,#19bd82);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-family: Orbitron, sans-serif;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.logo-name {
+  font-family: Orbitron, sans-serif;
+  font-size: 17px;
+  font-weight: 800;
+  color: #263247;
+}
+
+.logo-name span {
+  color: #12965e;
+}
+
+.home-button {
+  text-decoration: none;
+  background: #087b50;
+  color: #fff;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.profile-container {
+  width: 100%;
+  max-width: 480px;
+  margin: 22px auto;
+  padding: 0 15px;
+}
+
+.profile-card,
+.referral-card,
+.members-card {
+  background: #fff;
+  border: 1px solid #e8f0eb;
+  border-radius: 18px;
+  padding: 20px;
+  margin-bottom: 16px;
+  box-shadow: 0 8px 25px rgba(0,70,45,.06);
+}
+
+.profile-card {
+  text-align: center;
+}
+
+.profile-avatar {
+  width: 76px;
+  height: 76px;
+  margin: 0 auto 12px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg,#087b50,#19bd82);
+  color: #fff;
+  font-family: Orbitron, sans-serif;
+  font-size: 30px;
+  font-weight: 800;
+}
+
+.profile-card h1 {
+  font-family: Orbitron, sans-serif;
+  font-size: 19px;
+  color: #087b50;
+  margin-bottom: 5px;
+  overflow-wrap: anywhere;
+}
+
+.profile-card p {
+  color: #84918b;
+  font-size: 13px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.account-status {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 6px 15px;
+  border-radius: 20px;
+  background: #e8f7ef;
+  color: #087b50;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.referral-card h2,
+.members-card h2 {
+  font-family: Orbitron, sans-serif;
+  color: #087b50;
+  font-size: 15px;
+  margin-bottom: 8px;
+}
+
+.section-description {
+  color: #84918b;
+  font-size: 13px;
+  margin-bottom: 18px;
+}
+
+.referral-item {
+  margin-bottom: 15px;
+}
+
+.referral-item label {
+  display: block;
+  color: #52645a;
+  font-size: 12px;
+  font-weight: 800;
+  margin-bottom: 6px;
+}
+
+.copy-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+
+.copy-row span,
+.copy-row input {
+  flex: 1;
+  min-width: 0;
+  height: 42px;
+  border: 1px solid #dce9e1;
+  border-radius: 9px;
+  background: #f8fbf9;
+  padding: 0 10px;
+  display: flex;
+  align-items: center;
+  color: #34463d;
+  font-family: Rajdhani, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  overflow: hidden;
+}
+
+.copy-row input {
+  outline: none;
+}
+
+.copy-row button {
+  height: 42px;
+  padding: 0 12px;
+  border: none;
+  border-radius: 9px;
+  background: #087b50;
+  color: #fff;
+  font-family: Rajdhani, sans-serif;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.referral-count {
+  margin-top: 18px;
+  padding: 15px;
+  border-radius: 12px;
+  background: #eaf8ef;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  color: #087b50;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.referral-count strong {
+  font-family: Orbitron, sans-serif;
+  font-size: 22px;
+}
+
+.empty-message {
+  text-align: center;
+  padding: 20px 5px;
+  color: #84918b;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.member-item {
+  padding: 12px 0;
+  border-bottom: 1px solid #edf2ee;
+}
+
+.member-item:last-child {
+  border-bottom: none;
+}
+
+.member-item strong {
+  display: block;
+  color: #34463d;
+  font-size: 14px;
+}
+
+.member-item span {
+  color: #84918b;
+  font-size: 12px;
+}
+
+.logout-button {
+  width: 100%;
+  height: 46px;
+  border: none;
+  border-radius: 11px;
+  background: #174a50;
+  color: #fff;
+  font-family: Orbitron, sans-serif;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+#profileMessage {
+  display: none;
+  margin-top: 12px;
+  padding: 10px;
+  border-radius: 9px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+#profileMessage.error {
+  display: block;
+  background: #fff0f0;
+  color: #c0392b;
+}
+
+#profileMessage.success {
+  display: block;
+  background: #eaf8ef;
+  color: #087b50;
+}
+
+footer {
+  text-align: center;
+  padding: 12px;
+  color: #929e97;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+@media (max-width: 360px) {
+  .profile-container {
+    padding: 0 12px;
+  }
+
+  .profile-card,
+  .referral-card,
+  .members-card {
+    padding: 16px;
+  }
+
+  .copy-row {
+    gap: 5px;
+  }
+
+  .copy-row button {
+    padding: 0 9px;
+  }
+}
