@@ -525,6 +525,12 @@ body {
 
 </main>
 
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="./firebase.js"></script>
+<script src="./auth.js"></script>
+
 <script>
 function goBack() {
   if (document.referrer && document.referrer !== window.location.href) {
@@ -568,6 +574,7 @@ function showMessage(text, type) {
   message.className = "message " + type;
 }
 
+
 document.getElementById("registerForm").addEventListener("submit", async function(event) {
   event.preventDefault();
 
@@ -609,38 +616,39 @@ document.getElementById("registerForm").addEventListener("submit", async functio
         headers: {
           "Content-Type": "application/json"
         },
-        body: JSON.stringify({
-          inviteCode: inviteCode
-        })
+        body: JSON.stringify({ inviteCode: inviteCode })
       }
     );
 
     const result = await response.json();
 
     if (!response.ok || result.success !== true) {
-      showMessage(
-        result.message || "Invalid invite code.",
-        "error"
-      );
-      return;
+      throw new Error(result.message || "Invalid invite code.");
     }
 
-    showMessage(
-      "Invite code verified successfully! Account creation connection is the next step.",
-      "success"
-    );
+    button.textContent = "CREATING ACCOUNT...";
+
+    const account = await registerUser(identifier, password);
+
+    showMessage(account.message, "success");
+
+    button.textContent = account.type === "email"
+      ? "CHECK YOUR EMAIL"
+      : "ACCOUNT CREATED";
 
   } catch (error) {
-    console.error("Invite verification error:", error);
+    console.error("Registration error:", error);
+
     showMessage(
-      "Unable to connect to GameZora server. Please try again.",
+      error.message || "Registration failed. Please try again.",
       "error"
     );
-  } finally {
+
     button.disabled = false;
     button.textContent = "REGISTER";
   }
 });
+
 </script>
 
 </body>
