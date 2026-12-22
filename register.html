@@ -630,11 +630,14 @@ document.getElementById("registerForm").addEventListener("submit", async functio
 
     const account = await registerUser(identifier, password);
 
-    showMessage(account.message, "success");
+    if (account.type === "email") {
+  alert("Registration successful! Gmail খুলে Verification Link Verify করুন। এরপর Login করুন।");
+  window.location.href = "login.html";
+  return;
+}
 
-    button.textContent = account.type === "email"
-      ? "CHECK YOUR EMAIL"
-      : "ACCOUNT CREATED";
+showMessage(account.message, "success");
+button.textContent = "ACCOUNT CREATED";
 
   } catch (error) {
     console.error("Registration error:", error);
