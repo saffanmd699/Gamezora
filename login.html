@@ -631,11 +631,7 @@ async function(e) {
   button.textContent = "PLEASE WAIT...";
 
   try {
-    if (!identifier.includes("@")) {
-      throw new Error(
-        "Phone Number Login Backend এখনো চালু করা হয়নি।"
-      );
-    }
+    
 
     await auth.setPersistence(
       remember
@@ -667,21 +663,18 @@ async function(e) {
   const identifier =
     document.getElementById("identifier").value.trim();
 
-  if (!identifier || !identifier.includes("@")) {
+  if (!identifier) {
     showMessage(
-      "Password Reset করতে Email Address লিখুন।",
+      "প্রথমে Email অথবা Phone Number লিখুন।",
       "error"
     );
     return;
   }
 
   try {
-    await resetPassword(identifier);
+    const result = await resetPassword(identifier);
 
-    showMessage(
-      "Password Reset Link আপনার Email-এ পাঠানো হয়েছে।",
-      "success"
-    );
+    showMessage(result, "success");
 
   } catch (error) {
     showMessage(friendlyError(error), "error");
