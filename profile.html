@@ -1,1 +1,120 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffffff">
+
+<title>My Profile - GameZora</title>
+
+<link rel="stylesheet" href="./profile.css">
+</head>
+
+<body>
+
+<header class="profile-header">
+  <a href="./index.html" class="logo">
+    <span class="gz-symbol">G</span>
+    <span class="logo-name">Game<span>Zora</span></span>
+  </a>
+
+  <a href="./index.html" class="home-button">HOME</a>
+</header>
+
+<main class="profile-container">
+
+  <section class="profile-card">
+
+    <div class="profile-avatar" id="profileAvatar">G</div>
+
+    <h1 id="profileName">Loading...</h1>
+    <p id="profileEmail">Please wait...</p>
+
+    <div class="account-status" id="accountStatus">
+      Loading Account...
+    </div>
+
+  </section>
+
+  <section class="referral-card">
+
+    <h2>MY REFERRAL</h2>
+    <p class="section-description">
+      Invite friends to join GameZora using your referral link.
+    </p>
+
+    <div class="referral-item">
+      <label>Your Referral ID</label>
+
+      <div class="copy-row">
+        <span id="referralId">Loading...</span>
+        <button type="button" id="copyReferralId">
+          COPY
+        </button>
+      </div>
+    </div>
+
+    <div class="referral-item">
+      <label>Your Referral Link</label>
+
+      <div class="copy-row">
+        <input
+          type="text"
+          id="referralLink"
+          readonly
+          value="Loading...">
+
+        <button type="button" id="copyReferralLink">
+          COPY
+        </button>
+      </div>
+    </div>
+
+    <div class="referral-count">
+      <span>Total Referred Members</span>
+      <strong id="referralCount">0</strong>
+    </div>
+
+  </section>
+
+  <section class="members-card">
+
+    <h2>REFERRED MEMBERS</h2>
+
+    <div id="referralMembers">
+      <p class="empty-message">
+        Loading referral members...
+      </p>
+    </div>
+
+  </section>
+
+  <button type="button" id="logoutButton" class="logout-button">
+    LOG OUT
+  </button>
+
+  <div id="profileMessage"></div>
+
+</main>
+
+<footer>
+  © 2026 GameZora. All Rights Reserved.
+</footer>
+
+<!-- FIREBASE SDK -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+<!-- FIREBASE CONFIGURATION -->
+<script src="./firebase.js"></script>
+
+<!-- AUTHENTICATION FUNCTIONS -->
+<script src="./auth.js"></script>
+
+<!-- PROFILE FUNCTIONS -->
+<script src="./profile.js"></script>
+
+</body>
+</html>
