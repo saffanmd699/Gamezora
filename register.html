@@ -568,7 +568,7 @@ function showMessage(text, type) {
   message.className = "message " + type;
 }
 
-document.getElementById("registerForm").addEventListener("submit", function(event) {
+document.getElementById("registerForm").addEventListener("submit", async function(event) {
   event.preventDefault();
 
   const identifier = document.getElementById("identifier").value.trim();
@@ -576,6 +576,7 @@ document.getElementById("registerForm").addEventListener("submit", function(even
   const confirmPassword = document.getElementById("confirmPassword").value;
   const inviteCode = document.getElementById("inviteCode").value.trim();
   const agree = document.getElementById("agree").checked;
+  const button = document.querySelector(".register-btn");
 
   if (!identifier || !password || !confirmPassword || !inviteCode) {
     showMessage("Please complete all fields.", "error");
@@ -597,10 +598,48 @@ document.getElementById("registerForm").addEventListener("submit", function(even
     return;
   }
 
-  showMessage(
-    "Registration is not active yet. Invite-code verification must first be connected to the GameZora admin system.",
-    "error"
-  );
+  button.disabled = true;
+  button.textContent = "VERIFYING INVITE CODE...";
+
+  try {
+    const response = await fetch(
+      "https://gamezora-backend.saffanmd699.workers.dev/check-invite",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          inviteCode: inviteCode
+        })
+      }
+    );
+
+    const result = await response.json();
+
+    if (!response.ok || result.success !== true) {
+      showMessage(
+        result.message || "Invalid invite code.",
+        "error"
+      );
+      return;
+    }
+
+    showMessage(
+      "Invite code verified successfully! Account creation connection is the next step.",
+      "success"
+    );
+
+  } catch (error) {
+    console.error("Invite verification error:", error);
+    showMessage(
+      "Unable to connect to GameZora server. Please try again.",
+      "error"
+    );
+  } finally {
+    button.disabled = false;
+    button.textContent = "REGISTER";
+  }
 });
 </script>
 
