@@ -104,24 +104,18 @@ async function registerUser(identifier, password) {
   try {
     const verifier = getRecaptchaVerifier();
 
-    const confirmation = await auth.signInWithPhoneNumber(
-      phone,
-      verifier
-    );
+const confirmation = await user.linkWithPhoneNumber(
+  phone,
+  verifier
+);
 
-    const otp = window.prompt("আপনার ফোনে আসা ৬ সংখ্যার OTP লিখুন:");
+const otp = window.prompt("আপনার ফোনে আসা ৬ সংখ্যার OTP লিখুন:");
 
-    if (!otp || !/^\d{6}$/.test(otp.trim())) {
-      throw new Error("সঠিক ৬ সংখ্যার OTP লিখুন।");
-    }
+if (!otp || !/^\d{6}$/.test(otp.trim())) {
+  throw new Error("সঠিক ৬ সংখ্যার OTP লিখুন।");
+}
 
-    const phoneCredential =
-      firebase.auth.PhoneAuthProvider.credential(
-        confirmation.verificationId,
-        otp.trim()
-      );
-
-    await user.linkWithCredential(phoneCredential);
+await confirmation.confirm(otp.trim());
 
     await db.collection("Users").doc(user.uid).set({
       uid: user.uid,
