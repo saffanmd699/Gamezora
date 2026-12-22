@@ -629,8 +629,8 @@ document.getElementById("registerForm").addEventListener("submit", async functio
 
     button.textContent = "CREATING ACCOUNT...";
 
-    const account = await registerUser(identifier, password);
-
+    const referrerUid = new URLSearchParams(window.location.search).get("ref");
+const account = await registerUser(identifier, password, referrerUid);
     if (account.type === "email") {
   alert("Registration successful! Gmail খুলে Verification Link Verify করুন। এরপর Login করুন।");
   window.location.href = "login.html";
