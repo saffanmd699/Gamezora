@@ -517,10 +517,10 @@
     <span class="bottom-icon">▣</span>
     <span>Wallet</span>
   </a>
-  <a href="#" class="bottom-nav-item">
-    <span class="bottom-icon">◉</span>
-    <span>Account</span>
-  </a>
+  <a href="#" class="bottom-nav-item" id="accountButton">
+  <span class="bottom-icon">◉</span>
+  <span>Account</span>
+</a>
 </nav>
 
 <script>
@@ -571,6 +571,11 @@ setInterval(function() {
   heroImage.src = heroImages[heroIndex];
 }, 10000);
 </script>
-
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="./firebase.js"></script>
+<script src="./auth.js"></script>
+<script src="./account.js"></script>
 </body>
 </html>
