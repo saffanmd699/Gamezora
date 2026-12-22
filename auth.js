@@ -1,13 +1,66 @@
 
 /* =====================================
-   GAMEZORA - FIREBASE AUTHENTICATION
+   GAMEZORA - EMAIL & PHONE AUTH
 ===================================== */
 
-// CREATE EMAIL ACCOUNT
-async function registerUser(email, password) {
-  email = email.trim().toLowerCase();
+function normalizePhone(value) {
+  let phone = String(value || "").trim().replace(/[\s()-]/g, "");
 
-  try {
+  if (/^01[3-9]\d{8}$/.test(phone)) {
+    phone = "+88" + phone;
+  } else if (/^8801[3-9]\d{8}$/.test(phone)) {
+    phone = "+" + phone;
+  }
+
+  if (!/^\+[1-9]\d{7,14}$/.test(phone)) {
+    throw new Error("সঠিক আন্তর্জাতিক ফরম্যাটে ফোন নম্বর লিখুন। বাংলাদেশে 01XXXXXXXXX লিখতে পারেন।");
+  }
+
+  return phone;
+}
+
+function isEmail(value) {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+}
+
+// Phone number-এর জন্য Firebase-এর অভ্যন্তরীণ login ID
+function phoneLoginEmail(phone) {
+  return "phone_" + phone.replace(/\D/g, "") + "@phone.gamezora.invalid";
+}
+
+function getRecaptchaVerifier() {
+  let container = document.getElementById("recaptcha-container");
+
+  if (!container) {
+    container = document.createElement("div");
+    container.id = "recaptcha-container";
+    container.style.position = "fixed";
+    container.style.left = "-10000px";
+    container.style.top = "0";
+    document.body.appendChild(container);
+  }
+
+  if (window.gzRecaptcha) {
+    try {
+      window.gzRecaptcha.clear();
+    } catch (e) {}
+  }
+
+  window.gzRecaptcha = new firebase.auth.RecaptchaVerifier(
+    "recaptcha-container",
+    { size: "invisible" }
+  );
+
+  return window.gzRecaptcha;
+}
+
+// CREATE ACCOUNT
+async function registerUser(identifier, password) {
+  identifier = identifier.trim();
+
+  if (isEmail(identifier)) {
+    const email = identifier.toLowerCase();
+
     const credential = await auth.createUserWithEmailAndPassword(
       email,
       password
@@ -15,90 +68,200 @@ async function registerUser(email, password) {
 
     const user = credential.user;
 
+    try {
+      await db.collection("Users").doc(user.uid).set({
+        uid: user.uid,
+        email: email,
+        name: email.split("@")[0],
+        authType: "email",
+        emailVerified: false,
+        createdAt: firebase.firestore.FieldValue.serverTimestamp()
+      });
+
+      await user.sendEmailVerification();
+      await auth.signOut();
+
+      return {
+        type: "email",
+        message: "অ্যাকাউন্ট তৈরি হয়েছে। আপনার Gmail Inbox থেকে Verification Link খুলুন।"
+      };
+    } catch (error) {
+      throw error;
+    }
+  }
+
+  // PHONE REGISTRATION
+  const phone = normalizePhone(identifier);
+  const internalEmail = phoneLoginEmail(phone);
+
+  const credential = await auth.createUserWithEmailAndPassword(
+    internalEmail,
+    password
+  );
+
+  const user = credential.user;
+
+  try {
+    const verifier = getRecaptchaVerifier();
+
+    const confirmation = await auth.signInWithPhoneNumber(
+      phone,
+      verifier
+    );
+
+    const otp = window.prompt("আপনার ফোনে আসা ৬ সংখ্যার OTP লিখুন:");
+
+    if (!otp || !/^\d{6}$/.test(otp.trim())) {
+      throw new Error("সঠিক ৬ সংখ্যার OTP লিখুন।");
+    }
+
+    const phoneCredential =
+      firebase.auth.PhoneAuthProvider.credential(
+        confirmation.verificationId,
+        otp.trim()
+      );
+
+    await user.linkWithCredential(phoneCredential);
+
     await db.collection("Users").doc(user.uid).set({
       uid: user.uid,
-      email: email,
-      name: email.split("@")[0],
-      emailVerified: false,
+      phone: phone,
+      authType: "phone",
+      phoneVerified: true,
       createdAt: firebase.firestore.FieldValue.serverTimestamp()
     });
 
-    await user.sendEmailVerification();
     await auth.signOut();
 
-    return true;
+    return {
+      type: "phone",
+      message: "ফোন নম্বর যাচাই হয়েছে। আপনার GameZora অ্যাকাউন্ট তৈরি হয়েছে। এখন ফোন নম্বর ও Password দিয়ে Login করুন।"
+    };
 
   } catch (error) {
-    console.error("Registration error:", error);
+    try {
+      if (auth.currentUser) {
+        await auth.currentUser.delete();
+      }
+    } catch (deleteError) {
+      console.error("Account cleanup error:", deleteError);
+    }
+
     throw error;
+  } finally {
+    if (window.gzRecaptcha) {
+      try {
+        window.gzRecaptcha.clear();
+      } catch (e) {}
+      window.gzRecaptcha = null;
+    }
   }
 }
 
 
-// LOGIN WITH EMAIL AND PASSWORD
-async function loginUser(email, password) {
-  email = email.trim().toLowerCase();
+// LOGIN WITH EMAIL OR PHONE
+async function loginUser(identifier, password) {
+  identifier = identifier.trim();
 
-  try {
-    const credential = await auth.signInWithEmailAndPassword(
-      email,
-      password
-    );
+  let loginId;
 
-    const user = credential.user;
+  if (isEmail(identifier)) {
+    loginId = identifier.toLowerCase();
+  } else {
+    const phone = normalizePhone(identifier);
+    loginId = phoneLoginEmail(phone);
+  }
 
+  const credential = await auth.signInWithEmailAndPassword(
+    loginId,
+    password
+  );
+
+  const user = credential.user;
+
+  if (isEmail(identifier)) {
     await user.reload();
-    await user.getIdToken(true);
 
     if (!user.emailVerified) {
       await auth.signOut();
       throw new Error(
-        "আপনার Email Verify হয়নি। Inbox থেকে Verification Link খুলুন।"
+        "আপনার Email Verify হয়নি। Gmail Inbox থেকে Verification Link খুলুন।"
       );
     }
-
-    await db.collection("Users").doc(user.uid).set({
-      email: email,
-      emailVerified: true,
-      lastLogin: firebase.firestore.FieldValue.serverTimestamp()
-    }, { merge: true });
-
-    return true;
-
-  } catch (error) {
-    console.error("Login error:", error);
-    throw error;
   }
+
+  await db.collection("Users").doc(user.uid).set({
+    lastLogin: firebase.firestore.FieldValue.serverTimestamp()
+  }, { merge: true });
+
+  return true;
 }
 
 
 // FORGOT PASSWORD
-async function resetPassword(email) {
-  email = email.trim().toLowerCase();
+async function resetPassword(identifier) {
+  identifier = identifier.trim();
 
-  if (!email) {
-    throw new Error("আপনার Email Address লিখুন।");
+  // EMAIL RESET
+  if (isEmail(identifier)) {
+    await auth.sendPasswordResetEmail(
+      identifier.toLowerCase()
+    );
+
+    return "আপনার Email-এ Password Reset Link পাঠানো হয়েছে।";
   }
 
-  try {
-    await auth.sendPasswordResetEmail(email);
-    return true;
+  // PHONE RESET WITH OTP
+  const phone = normalizePhone(identifier);
 
-  } catch (error) {
-    console.error("Password reset error:", error);
-    throw error;
+  const verifier = getRecaptchaVerifier();
+
+  try {
+    const confirmation = await auth.signInWithPhoneNumber(
+      phone,
+      verifier
+    );
+
+    const otp = window.prompt("আপনার ফোনে আসা ৬ সংখ্যার OTP লিখুন:");
+
+    if (!otp || !/^\d{6}$/.test(otp.trim())) {
+      throw new Error("সঠিক ৬ সংখ্যার OTP লিখুন।");
+    }
+
+    const phoneCredential =
+      firebase.auth.PhoneAuthProvider.credential(
+        confirmation.verificationId,
+        otp.trim()
+      );
+
+    const result = await auth.signInWithCredential(phoneCredential);
+
+    const newPassword = window.prompt(
+      "আপনার নতুন Password লিখুন (কমপক্ষে ৬ অক্ষর):"
+    );
+
+    if (!newPassword || newPassword.length < 6) {
+      throw new Error("Password কমপক্ষে ৬ অক্ষরের হতে হবে।");
+    }
+
+    await result.user.updatePassword(newPassword);
+    await auth.signOut();
+
+    return "আপনার Password সফলভাবে পরিবর্তন হয়েছে। এখন নতুন Password দিয়ে Login করুন।";
+
+  } finally {
+    if (window.gzRecaptcha) {
+      try {
+        window.gzRecaptcha.clear();
+      } catch (e) {}
+      window.gzRecaptcha = null;
+    }
   }
 }
 
 
 // LOGOUT
 async function logoutUser() {
-  try {
-    await auth.signOut();
-    return true;
-
-  } catch (error) {
-    console.error("Logout error:", error);
-    throw error;
-  }
+  await auth.signOut();
+  return true;
 }
