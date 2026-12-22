@@ -59,36 +59,48 @@ async function registerUser(identifier, password) {
   identifier = identifier.trim();
 
   if (isEmail(identifier)) {
-    const email = identifier.toLowerCase();
+  const email = identifier.toLowerCase();
 
-    const credential = await auth.createUserWithEmailAndPassword(
+  let credential;
+
+  try {
+    credential = await auth.createUserWithEmailAndPassword(
       email,
       password
     );
-
-    const user = credential.user;
-
-    try {
-      await db.collection("Users").doc(user.uid).set({
-        uid: user.uid,
-        email: email,
-        name: email.split("@")[0],
-        authType: "email",
-        emailVerified: false,
-        createdAt: firebase.firestore.FieldValue.serverTimestamp()
-      });
-
-      await user.sendEmailVerification();
-      await auth.signOut();
-
-      return {
-        type: "email",
-        message: "অ্যাকাউন্ট তৈরি হয়েছে। আপনার Gmail Inbox থেকে Verification Link খুলুন।"
-      };
-    } catch (error) {
-      throw error;
+  } catch (error) {
+    if (error.code === "auth/email-already-in-use") {
+      throw new Error(
+        "এই Gmail দিয়ে ইতিমধ্যে অ্যাকাউন্ট আছে। অনুগ্রহ করে Login করুন।"
+      );
     }
+    throw error;
   }
+
+  const user = credential.user;
+
+  await db.collection("Users").doc(user.uid).set({
+    uid: user.uid,
+    email: email,
+    name: email.split("@")[0],
+    authType: "email",
+    emailVerified: false,
+    createdAt: firebase.firestore.FieldValue.serverTimestamp()
+  });
+
+  const actionCodeSettings = {
+    url: new URL("login.html", window.location.href).href,
+    handleCodeInApp: false
+  };
+
+  await user.sendEmailVerification(actionCodeSettings);
+  await auth.signOut();
+
+  return {
+    type: "email",
+    message: "Registration successful! Gmail থেকে Verification Link খুলে Verify করুন। তারপর Login করুন।"
+  };
+}
 
   // PHONE REGISTRATION
   const phone = normalizePhone(identifier);
