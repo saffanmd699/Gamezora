@@ -3,9 +3,245 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<meta name="theme-color" content="#174A50">
+<meta name="theme-color" content="#0F766E">
 <title>My Wallet - GameZora</title>
 <link rel="stylesheet" href="./wallet.css">
+<style>
+  :root {
+    --gz-primary: #0F766E;
+    --gz-primary-dark: #115E59;
+    --gz-mint-bg: #ECFDF5;
+    --gz-border: #CBD5E1;
+    --gz-text: #0F172A;
+    --gz-muted: #64748B;
+  }
+
+  #walletModal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.62);
+    backdrop-filter: blur(4px);
+    align-items: flex-end;
+    justify-content: center;
+    padding: 0;
+    z-index: 999;
+  }
+
+  @media (min-width: 520px) {
+    #walletModal {
+      align-items: center;
+      padding: 16px;
+    }
+  }
+
+  .gz-sheet {
+    background: #FFFFFF;
+    color: var(--gz-text);
+    width: 100%;
+    max-width: 440px;
+    border-radius: 24px 24px 0 0;
+    padding: 14px 20px 22px;
+    max-height: 92vh;
+    overflow-y: auto;
+    box-shadow: 0 -12px 36px rgba(15, 23, 42, 0.25);
+    box-sizing: border-box;
+  }
+
+  @media (min-width: 520px) {
+    .gz-sheet {
+      border-radius: 22px;
+      padding: 18px 22px 22px;
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.32);
+    }
+  }
+
+  .gz-handle {
+    width: 42px;
+    height: 4px;
+    border-radius: 999px;
+    background: #CBD5E1;
+    margin: 0 auto 12px;
+  }
+
+  .gz-modal-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+  }
+
+  .gz-modal-title {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--gz-primary);
+    letter-spacing: -0.01em;
+  }
+
+  .gz-close-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 999px;
+    border: 1px solid #E2E8F0;
+    background: #F8FAFC;
+    color: var(--gz-primary);
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  .gz-bkash-box {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    background: linear-gradient(135deg, #ECFDF5 0%, #F0FDFA 100%);
+    border: 1px solid #99F6E4;
+    padding: 12px 14px;
+    border-radius: 14px;
+    margin-bottom: 14px;
+  }
+
+  .gz-bkash-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .gz-bkash-tag {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--gz-primary-dark);
+  }
+
+  .gz-bkash-num {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--gz-text);
+    letter-spacing: 0.02em;
+  }
+
+  #copyBkashBtn {
+    padding: 8px 14px;
+    border: 0;
+    border-radius: 10px;
+    background: var(--gz-primary);
+    color: #FFFFFF;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(15, 118, 110, 0.25);
+  }
+
+  .gz-quick-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .gz-chip {
+    padding: 8px 6px;
+    border-radius: 10px;
+    border: 1px solid #CCFBF1;
+    background: #F0FDFA;
+    color: var(--gz-primary-dark);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .gz-label {
+    display: block;
+    font-size: 12.5px;
+    font-weight: 700;
+    margin-bottom: 5px;
+    color: var(--gz-primary);
+  }
+
+  .gz-input {
+    width: 100%;
+    padding: 11px 12px;
+    margin-bottom: 12px;
+    border: 1.5px solid var(--gz-border);
+    border-radius: 12px;
+    font-size: 15px;
+    color: var(--gz-text);
+    background: #FFFFFF;
+    box-sizing: border-box;
+    outline: none;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+
+  .gz-input:focus,
+  .gz-phone-wrap:focus-within {
+    border-color: var(--gz-primary);
+    box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
+  }
+
+  .gz-phone-wrap {
+    display: flex;
+    align-items: center;
+    border: 1.5px solid var(--gz-border);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 12px;
+    background: #FFFFFF;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+
+  .gz-prefix {
+    padding: 11px 10px 11px 13px;
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--gz-primary);
+    background: #F1F5F9;
+    border-right: 1px solid #E2E8F0;
+    user-select: none;
+  }
+
+  .gz-phone-input {
+    flex: 1;
+    padding: 11px 12px;
+    border: 0;
+    background: transparent;
+    font-size: 15px;
+    color: var(--gz-text);
+    box-sizing: border-box;
+    outline: none;
+  }
+
+  .gz-submit-btn {
+    width: 100%;
+    padding: 13px;
+    border: 0;
+    border-radius: 13px;
+    background: linear-gradient(135deg, #0F766E 0%, #115E59 100%);
+    color: #FFFFFF;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(15, 118, 110, 0.28);
+  }
+
+  .gz-hint {
+    margin: 10px 0 0;
+    font-size: 12px;
+    color: var(--gz-muted);
+    text-align: center;
+  }
+
+  #walletModalMsg {
+    margin: 10px 0 0;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--gz-primary);
+    text-align: center;
+  }
+</style>
 </head>
 
 <body>
@@ -55,53 +291,87 @@
   GameZora © 2026
 </footer>
 
-<div id="walletModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);align-items:center;justify-content:center;padding:16px;z-index:999;">
-  <div style="background:#fff;color:#111827;width:100%;max-width:420px;border-radius:16px;padding:18px;max-height:90vh;overflow-y:auto;">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-      <h3 id="walletModalTitle" style="margin:0;font-size:20px;">Deposit</h3>
-      <button type="button" id="closeWalletModal" style="border:0;background:none;font-size:24px;cursor:pointer;">×</button>
+<div id="walletModal">
+  <div class="gz-sheet">
+    <div class="gz-handle"></div>
+    <div class="gz-modal-head">
+      <h3 id="walletModalTitle" class="gz-modal-title">Deposit</h3>
+      <button type="button" id="closeWalletModal" class="gz-close-btn" aria-label="Close">×</button>
     </div>
 
     <div id="depositForm">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;background:#f1f5f9;padding:10px;border-radius:8px;margin-bottom:12px;">
-        <span style="font-size:14px;">Admin bKash: <strong id="adminBkash">01354055665</strong></span>
-        <button type="button" id="copyBkashBtn" style="padding:6px 10px;border:0;border-radius:6px;background:#0f766e;color:#fff;font-weight:600;cursor:pointer;">Copy</button>
+      <div class="gz-bkash-box">
+        <div class="gz-bkash-meta">
+          <span class="gz-bkash-tag">Admin bKash (Send Money)</span>
+          <strong id="adminBkash" class="gz-bkash-num">01354055665</strong>
+        </div>
+        <button type="button" id="copyBkashBtn">Copy</button>
       </div>
 
-      <label for="depAmount" style="display:block;font-size:13px;font-weight:600;margin-bottom:4px;color:#334155;">Amount (BDT)</label>
-      <input id="depAmount" type="number" min="1" step="any" style="width:100%;padding:10px;margin-bottom:10px;border:1px solid #cbd5e1;border-radius:8px;box-sizing:border-box;">
-
-      <label for="depSender" style="display:block;font-size:13px;font-weight:600;margin-bottom:4px;color:#334155;">Sender bKash</label>
-      <div style="display:flex;align-items:center;border:1px solid #cbd5e1;border-radius:8px;overflow:hidden;margin-bottom:10px;background:#fff;">
-        <span style="padding:10px 0 10px 12px;font-size:14px;font-weight:700;color:#0f172a;user-select:none;">+88</span>
-        <input id="depSender" type="text" inputmode="numeric" maxlength="11" style="flex:1;padding:10px 10px 10px 6px;border:0;background:transparent;box-sizing:border-box;outline:none;">
+      <div class="gz-quick-row" data-target="depAmount">
+        <button type="button" class="gz-chip" data-amt="200">৳200</button>
+        <button type="button" class="gz-chip" data-amt="500">৳500</button>
+        <button type="button" class="gz-chip" data-amt="1000">৳1000</button>
+        <button type="button" class="gz-chip" data-amt="2000">৳2000</button>
       </div>
 
-      <label for="depTrx" style="display:block;font-size:13px;font-weight:600;margin-bottom:4px;color:#334155;">Transaction ID (TrxID)</label>
-      <input id="depTrx" type="text" style="width:100%;padding:10px;margin-bottom:14px;border:1px solid #cbd5e1;border-radius:8px;box-sizing:border-box;">
+      <label for="depAmount" class="gz-label">Amount (BDT)</label>
+      <input id="depAmount" class="gz-input" type="number" min="1" step="any">
 
-      <button type="button" id="submitDeposit" style="width:100%;padding:11px;border:0;border-radius:8px;background:#174A50;color:#fff;font-weight:700;cursor:pointer;">Submit Deposit</button>
+      <label for="depSender" class="gz-label">Sender bKash</label>
+      <div class="gz-phone-wrap">
+        <span class="gz-prefix">+88</span>
+        <input id="depSender" class="gz-phone-input" type="text" inputmode="numeric" maxlength="11">
+      </div>
+
+      <label for="depTrx" class="gz-label">Transaction ID (TrxID)</label>
+      <input id="depTrx" class="gz-input" type="text">
+
+      <button type="button" id="submitDeposit" class="gz-submit-btn">Submit Deposit</button>
+      <p class="gz-hint">Balance updates after admin verifies TrxID.</p>
     </div>
 
     <div id="withdrawForm" style="display:none;">
-      <label for="wdAmount" style="display:block;font-size:13px;font-weight:600;margin-bottom:4px;color:#334155;">Amount (BDT)</label>
-      <input id="wdAmount" type="number" min="1" step="any" style="width:100%;padding:10px;margin-bottom:10px;border:1px solid #cbd5e1;border-radius:8px;box-sizing:border-box;">
-
-      <label for="wdBkash" style="display:block;font-size:13px;font-weight:600;margin-bottom:4px;color:#334155;">bKash Number</label>
-      <div style="display:flex;align-items:center;border:1px solid #cbd5e1;border-radius:8px;overflow:hidden;margin-bottom:10px;background:#fff;">
-        <span style="padding:10px 0 10px 12px;font-size:14px;font-weight:700;color:#0f172a;user-select:none;">+88</span>
-        <input id="wdBkash" type="text" inputmode="numeric" maxlength="11" style="flex:1;padding:10px 10px 10px 6px;border:0;background:transparent;box-sizing:border-box;outline:none;">
+      <div class="gz-quick-row" data-target="wdAmount">
+        <button type="button" class="gz-chip" data-amt="200">৳200</button>
+        <button type="button" class="gz-chip" data-amt="500">৳500</button>
+        <button type="button" class="gz-chip" data-amt="1000">৳1000</button>
+        <button type="button" class="gz-chip" data-amt="2000">৳2000</button>
       </div>
 
-      <label for="wdPassword" style="display:block;font-size:13px;font-weight:600;margin-bottom:4px;color:#334155;">Account Password</label>
-      <input id="wdPassword" type="password" style="width:100%;padding:10px;margin-bottom:14px;border:1px solid #cbd5e1;border-radius:8px;box-sizing:border-box;">
+      <label for="wdAmount" class="gz-label">Amount (BDT)</label>
+      <input id="wdAmount" class="gz-input" type="number" min="1" step="any">
 
-      <button type="button" id="submitWithdraw" style="width:100%;padding:11px;border:0;border-radius:8px;background:#174A50;color:#fff;font-weight:700;cursor:pointer;">Submit Withdraw</button>
+      <label for="wdBkash" class="gz-label">bKash Number</label>
+      <div class="gz-phone-wrap">
+        <span class="gz-prefix">+88</span>
+        <input id="wdBkash" class="gz-phone-input" type="text" inputmode="numeric" maxlength="11">
+      </div>
+
+      <label for="wdPassword" class="gz-label">Account Password</label>
+      <input id="wdPassword" class="gz-input" type="password">
+
+      <button type="button" id="submitWithdraw" class="gz-submit-btn">Submit Withdraw</button>
+      <p class="gz-hint">Password re-authentication is required for security.</p>
     </div>
 
-    <p id="walletModalMsg" style="margin:10px 0 0;font-size:13px;color:#0f766e;"></p>
+    <p id="walletModalMsg"></p>
   </div>
 </div>
+
+<script>
+  document.addEventListener("click", function (e) {
+    const chip = e.target.closest(".gz-chip");
+    if (!chip) return;
+    const row = chip.closest(".gz-quick-row");
+    if (!row) return;
+    const input = document.getElementById(row.dataset.target);
+    if (input && chip.dataset.amt) {
+      input.value = chip.dataset.amt;
+      input.dispatchEvent(new Event("input", { bubbles: true }));
+    }
+  });
+</script>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
