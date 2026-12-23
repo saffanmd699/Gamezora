@@ -2,6 +2,8 @@
   "use strict";
 
   const FALLBACK_ADMIN_BKASH = "01354055665";
+  const DEFAULT_PHONE_TAIL = "1700000000";
+  const DEFAULT_TRX_PREFIX = "TRX-";
 
   function getApi() {
     return window.GameZoraWalletAPI || window.WalletAPI || null;
@@ -27,6 +29,23 @@
 
   function showMessage(message) {
     if (statusEl) statusEl.textContent = message;
+  }
+
+  function normalizeBdPhone(rawValue) {
+    let digits = String(rawValue || "").replace(/\D/g, "");
+    if (digits.startsWith("880")) {
+      digits = digits.slice(3);
+    }
+    if (digits.startsWith("0")) {
+      digits = digits.slice(1);
+    }
+    if (digits.length === 10 && digits.startsWith("1")) {
+      return "0" + digits;
+    }
+    if (digits.length === 11 && digits.startsWith("01")) {
+      return digits;
+    }
+    return "";
   }
 
   function showBalance(wallet) {
@@ -175,12 +194,12 @@
     modal.style.display = "flex";
 
     if (mode === "deposit") {
-      if (modalTitle) modalTitle.textContent = "Deposit";
+      if (modalTitle) modalTitle.textContent = "DEPOSIT";
       if (depositForm) depositForm.style.display = "block";
       if (withdrawForm) withdrawForm.style.display = "none";
       loadBkashNumber();
     } else {
-      if (modalTitle) modalTitle.textContent = "Withdraw";
+      if (modalTitle) modalTitle.textContent = "WITHDRAW";
       if (depositForm) depositForm.style.display = "none";
       if (withdrawForm) withdrawForm.style.display = "block";
     }
@@ -221,6 +240,13 @@
         temp.select();
         document.execCommand("copy");
         document.body.removeChild(temp);
+      }
+      if (copyBkashBtn) {
+        const prev = copyBkashBtn.textContent;
+        copyBkashBtn.textContent = "COPIED";
+        setTimeout(function () {
+          copyBkashBtn.textContent = prev || "COPY";
+        }, 1400);
       }
       setModalMsg("bKash number copied.", false);
     } catch (err) {
@@ -290,18 +316,35 @@
           return;
         }
 
+        const amountVal = Number(depAmount ? depAmount.value : 0);
+        const senderPhone = normalizeBdPhone(depSender ? depSender.value : "");
+        const trxVal = (depTrx ? depTrx.value : "").trim();
+
+        if (!amountVal || amountVal <= 0) {
+          setModalMsg("Please enter a valid deposit amount.", true);
+          return;
+        }
+        if (!senderPhone) {
+          setModalMsg("Please enter a valid 11-digit bKash number.", true);
+          return;
+        }
+        if (!trxVal || trxVal.toUpperCase() === "TRX-" || trxVal.length < 6) {
+          setModalMsg("ট্রানজেকশন আইডি ছাড়া টাকা জমা হবে না।", true);
+          return;
+        }
+
         setModalMsg("", false);
         submitDeposit.disabled = true;
         try {
           const res = await api.requestDeposit({
-            amount: depAmount ? depAmount.value : "",
-            senderNumber: depSender ? depSender.value.trim() : "",
-            trxId: depTrx ? depTrx.value.trim() : ""
+            amount: String(amountVal),
+            senderNumber: senderPhone,
+            trxId: trxVal
           });
           setModalMsg((res && res.message) || "Deposit submitted for admin approval.", false);
-          if (depAmount) depAmount.value = "";
-          if (depSender) depSender.value = "";
-          if (depTrx) depTrx.value = "";
+          if (depAmount) depAmount.value = "500";
+          if (depSender) depSender.value = DEFAULT_PHONE_TAIL;
+          if (depTrx) depTrx.value = DEFAULT_TRX_PREFIX;
           await loadWallet();
         } catch (err) {
           setModalMsg((err && err.message) || "Deposit failed.", true);
@@ -319,19 +362,35 @@
           return;
         }
 
+        const amountVal = Number(wdAmount ? wdAmount.value : 0);
+        const bkashPhone = normalizeBdPhone(wdBkash ? wdBkash.value : "");
+        const password = wdPassword ? wdPassword.value : "";
+
+        if (!amountVal || amountVal <= 0) {
+          setModalMsg("Please enter a valid withdraw amount.", true);
+          return;
+        }
+        if (!bkashPhone) {
+          setModalMsg("Please enter a valid 11-digit bKash number.", true);
+          return;
+        }
+        if (!password || password.replace(/•/g, "").trim() === "") {
+          setModalMsg("Please enter your account password.", true);
+          return;
+        }
+
         setModalMsg("", false);
         submitWithdraw.disabled = true;
         try {
-          const password = wdPassword ? wdPassword.value : "";
           await reauthCurrentUser(password);
 
           const res = await api.requestWithdraw({
-            amount: wdAmount ? wdAmount.value : "",
-            bkashNumber: wdBkash ? wdBkash.value.trim() : ""
+            amount: String(amountVal),
+            bkashNumber: bkashPhone
           });
           setModalMsg((res && res.message) || "Withdrawal submitted for review.", false);
-          if (wdAmount) wdAmount.value = "";
-          if (wdBkash) wdBkash.value = "";
+          if (wdAmount) wdAmount.value = "500";
+          if (wdBkash) wdBkash.value = DEFAULT_PHONE_TAIL;
           if (wdPassword) wdPassword.value = "";
           await loadWallet();
         } catch (err) {
