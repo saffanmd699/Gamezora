@@ -12,39 +12,42 @@
   function showBalance(amount) {
     const balance = document.querySelector(".wallet-card h1");
 
-    if (!balance || amount === undefined || amount === null) {
-      return;
-    }
+    if (!balance) return;
 
-    const paisa = Number(amount);
+    const value = Number(amount);
 
-    if (!Number.isFinite(paisa)) return;
+    if (!Number.isFinite(value)) return;
 
-    balance.textContent = "৳ " + (paisa / 100).toFixed(2);
+    balance.textContent = "৳ " + value.toFixed(2);
   }
 
-  async function loadWallet(user) {
+  async function loadWallet() {
     try {
       showMessage("Loading wallet information...");
 
-      if (!window.GameZoraWalletAPI) {
+      const api = window.GameZoraWalletAPI;
+
+      if (!api) {
         throw new Error("Wallet API is not loaded.");
       }
 
-      const result =
-        await window.GameZoraWalletAPI.getWalletInformation();
+      const result = await api.getWalletInformation();
 
       if (!result || result.success !== true || !result.wallet) {
         throw new Error("Wallet information is unavailable.");
       }
 
-      showBalance(result.wallet.available_balance_paisa);
+      showBalance(result.wallet.availableBalance);
 
-      showMessage("Wallet data: " + JSON.stringify(result));
+      showMessage(
+        "Currency: " + (result.wallet.currency || "BDT") +
+        " | Pending: ৳" +
+        Number(result.wallet.pendingBalance || 0).toFixed(2)
+      );
 
     } catch (error) {
       console.error("Wallet error:", error);
-      showMessage(error.message || "Unable to load wallet information.");
+      showMessage(error.message || "Unable to load wallet.");
     }
   }
 
@@ -67,7 +70,7 @@
         return;
       }
 
-      loadWallet(user);
+      loadWallet();
     });
   }
 
