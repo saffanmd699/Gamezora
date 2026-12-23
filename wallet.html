@@ -10,11 +10,14 @@
   :root {
     --gz-teal: #0F766E;
     --gz-teal-dark: #0D5C56;
-    --gz-emerald: #059669;
     --gz-ink: #0F172A;
     --gz-sub: #64748B;
     --gz-line: #E2E8F0;
     --gz-soft: #F8FAFC;
+  }
+
+  * {
+    box-sizing: border-box;
   }
 
   body {
@@ -25,9 +28,27 @@
   }
 
   .header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 16px;
     background: linear-gradient(135deg, #063F3A 0%, #0F766E 100%);
     color: #FFFFFF;
     box-shadow: 0 8px 24px rgba(6, 63, 58, 0.2);
+  }
+
+  .header .back {
+    color: #FFFFFF;
+    text-decoration: none;
+    font-size: 24px;
+    line-height: 1;
+    padding: 0 6px;
+  }
+
+  .header h2 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 800;
   }
 
   .container {
@@ -37,10 +58,8 @@
     display: flex;
     flex-direction: column;
     gap: 14px;
-    box-sizing: border-box;
   }
 
-  /* New Premium Hero Wallet Card */
   .wallet-card {
     position: relative;
     overflow: hidden;
@@ -64,11 +83,17 @@
     pointer-events: none;
   }
 
+  .wallet-card p {
+    margin: 0;
+  }
+
   .gz-card-top {
     display: flex;
     align-items: center;
     justify-content: space-between;
     margin-bottom: 10px;
+    font-size: 13px;
+    font-weight: 600;
   }
 
   .gz-card-chip {
@@ -89,7 +114,6 @@
   }
 
   .balance-status {
-    margin: 0;
     display: inline-flex;
     align-items: center;
     padding: 6px 12px;
@@ -99,7 +123,6 @@
     font-weight: 600;
   }
 
-  /* Quick Action Strip */
   .gz-action-panel {
     background: #FFFFFF;
     border-radius: 22px;
@@ -150,7 +173,6 @@
     border: 1px solid #99F6E4;
   }
 
-  /* Replaced Wallet Information with 3-step Deposit Guide */
   .section {
     background: #FFFFFF;
     border-radius: 22px;
@@ -197,7 +219,6 @@
     display: block;
   }
 
-  /* Recent Deposit History */
   .gz-badge-count {
     font-size: 11px;
     font-weight: 700;
@@ -231,24 +252,20 @@
     text-transform: uppercase;
   }
 
-  .gz-status.pending {
-    background: #FEF3C7;
-    color: #92400E;
-  }
-
-  .gz-status.approved {
-    background: #D1FAE5;
-    color: #065F46;
-  }
-
-  .gz-status.rejected {
-    background: #FEE2E2;
-    color: #991B1B;
-  }
+  .gz-status.pending { background: #FEF3C7; color: #92400E; }
+  .gz-status.approved { background: #D1FAE5; color: #065F46; }
+  .gz-status.rejected { background: #FEE2E2; color: #991B1B; }
 
   .empty,
   .tx-list {
     font-size: 13px;
+    color: var(--gz-sub);
+  }
+
+  .footer {
+    text-align: center;
+    padding: 8px 16px 24px;
+    font-size: 12px;
     color: var(--gz-sub);
   }
 
@@ -262,7 +279,7 @@
     align-items: center;
     justify-content: center;
     padding: 10px;
-    z-index: 999;
+    z-index: 9999;
   }
 
   .gz-card {
@@ -274,7 +291,6 @@
     padding: 14px 16px 16px;
     max-height: 94vh;
     overflow-y: auto;
-    box-sizing: border-box;
     border: 1px solid #E2E8F0;
     box-shadow: 0 26px 64px rgba(15, 23, 42, 0.34);
   }
@@ -473,7 +489,6 @@
     color: var(--gz-ink);
     font-size: 13.5px;
     font-weight: 600;
-    box-sizing: border-box;
     outline: none;
   }
 
@@ -487,7 +502,6 @@
     color: var(--gz-ink);
     font-size: 13.5px;
     font-weight: 600;
-    box-sizing: border-box;
     outline: none;
   }
 
@@ -736,5 +750,64 @@
 <script>
   document.addEventListener("click", function (e) {
     const chip = e.target.closest(".gz-chip");
-    if (!chip) return;
-    const
+    if (chip) {
+      const row = chip.closest(".gz-chips");
+      if (row) {
+        row.querySelectorAll(".gz-chip").forEach((btn) => btn.classList.remove("is-active"));
+        chip.classList.add("is-active");
+        const input = document.getElementById(row.dataset.target);
+        if (input && chip.dataset.amt) {
+          input.value = chip.dataset.amt;
+          input.dispatchEvent(new Event("input", { bubbles: true }));
+        }
+      }
+      return;
+    }
+
+    const modal = document.getElementById("walletModal");
+    if (!modal) return;
+
+    if (e.target.closest("#depositBtn")) {
+      document.getElementById("walletModalTitle").textContent = "DEPOSIT";
+      document.getElementById("depositForm").style.display = "block";
+      document.getElementById("withdrawForm").style.display = "none";
+      modal.style.display = "flex";
+      return;
+    }
+
+    if (e.target.closest("#withdrawBtn")) {
+      document.getElementById("walletModalTitle").textContent = "WITHDRAW";
+      document.getElementById("depositForm").style.display = "none";
+      document.getElementById("withdrawForm").style.display = "block";
+      modal.style.display = "flex";
+      return;
+    }
+
+    if (e.target.closest("#closeWalletModal") || e.target === modal) {
+      modal.style.display = "none";
+    }
+  });
+
+  const quickCopyBtn = document.getElementById("quickCopyBtn");
+  if (quickCopyBtn) {
+    quickCopyBtn.addEventListener("click", async function () {
+      const num = (document.getElementById("adminBkash")?.textContent || "01354055665").trim();
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(num);
+        }
+        quickCopyBtn.textContent = "Copied!";
+        setTimeout(() => { quickCopyBtn.textContent = "Copy bKash"; }, 1400);
+      } catch (_) {}
+    });
+  }
+</script>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="./firebase.js"></script>
+<script src="./wallet-api.js"></script>
+<script src="./wallet.js"></script>
+
+</body>
+</html>
