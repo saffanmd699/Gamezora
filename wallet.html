@@ -8,237 +8,264 @@
 <link rel="stylesheet" href="./wallet.css">
 <style>
   :root {
-    --gz-primary: #0F766E;
-    --gz-primary-dark: #115E59;
-    --gz-mint-bg: #ECFDF5;
-    --gz-border: #CBD5E1;
-    --gz-text: #0F172A;
-    --gz-muted: #64748B;
+    --gz-teal: #0F766E;
+    --gz-teal-dark: #115E59;
+    --gz-ink: #0F172A;
+    --gz-sub: #64748B;
+    --gz-line: #CBD5E1;
+    --gz-soft: #F8FAFC;
   }
 
   #walletModal {
     display: none;
     position: fixed;
     inset: 0;
-    background: rgba(15, 23, 42, 0.62);
+    background: rgba(15, 23, 42, 0.56);
     backdrop-filter: blur(4px);
-    align-items: flex-end;
+    align-items: center;
     justify-content: center;
-    padding: 0;
+    padding: 12px;
     z-index: 999;
   }
 
-  @media (min-width: 520px) {
-    #walletModal {
-      align-items: center;
-      padding: 16px;
-    }
-  }
-
-  .gz-sheet {
-    background: #FFFFFF;
-    color: var(--gz-text);
+  .gz-card {
     width: 100%;
-    max-width: 440px;
-    border-radius: 24px 24px 0 0;
-    padding: 14px 20px 22px;
+    max-width: 400px;
+    background: #FFFFFF;
+    color: var(--gz-ink);
+    border-radius: 20px;
+    padding: 14px 16px 16px;
     max-height: 92vh;
     overflow-y: auto;
-    box-shadow: 0 -12px 36px rgba(15, 23, 42, 0.25);
     box-sizing: border-box;
+    box-shadow: 0 22px 55px rgba(15, 23, 42, 0.28);
   }
 
-  @media (min-width: 520px) {
-    .gz-sheet {
-      border-radius: 22px;
-      padding: 18px 22px 22px;
-      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.32);
-    }
-  }
-
-  .gz-handle {
-    width: 42px;
-    height: 4px;
-    border-radius: 999px;
-    background: #CBD5E1;
-    margin: 0 auto 12px;
-  }
-
-  .gz-modal-head {
+  .gz-top {
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    margin-bottom: 14px;
+    justify-content: space-between;
+    margin-bottom: 10px;
   }
 
-  .gz-modal-title {
+  .gz-title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .gz-bkash-icon {
+    width: 26px;
+    height: 26px;
+    border-radius: 7px;
+    background: #E2136E;
+    color: #FFFFFF;
+    font-size: 13px;
+    font-weight: 900;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    letter-spacing: -0.04em;
+  }
+
+  .gz-title {
     margin: 0;
-    font-size: 20px;
+    font-size: 17px;
     font-weight: 800;
-    color: var(--gz-primary);
-    letter-spacing: -0.01em;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--gz-teal);
   }
 
-  .gz-close-btn {
-    width: 34px;
-    height: 34px;
-    border-radius: 999px;
+  .gz-x {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
     border: 1px solid #E2E8F0;
-    background: #F8FAFC;
-    color: var(--gz-primary);
-    font-size: 20px;
+    background: var(--gz-soft);
+    color: var(--gz-ink);
+    font-size: 18px;
     line-height: 1;
     cursor: pointer;
   }
 
-  .gz-bkash-box {
+  .gz-bkash {
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    gap: 10px;
-    background: linear-gradient(135deg, #ECFDF5 0%, #F0FDFA 100%);
+    justify-content: space-between;
+    gap: 8px;
+    padding: 9px 11px;
+    border-radius: 12px;
+    background: #F0FDFA;
     border: 1px solid #99F6E4;
-    padding: 12px 14px;
-    border-radius: 14px;
-    margin-bottom: 14px;
+    margin-bottom: 10px;
   }
 
-  .gz-bkash-meta {
+  .gz-bkash-head {
     display: flex;
-    flex-direction: column;
-    gap: 2px;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 2px;
   }
 
-  .gz-bkash-tag {
-    font-size: 11px;
-    font-weight: 700;
+  .gz-bkash-label {
+    font-size: 10px;
+    font-weight: 800;
     text-transform: uppercase;
     letter-spacing: 0.05em;
-    color: var(--gz-primary-dark);
+    color: var(--gz-teal-dark);
   }
 
-  .gz-bkash-num {
-    font-size: 16px;
+  .gz-send-badge {
+    font-size: 9.5px;
     font-weight: 800;
-    color: var(--gz-text);
-    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: #CCFBF1;
+    color: var(--gz-teal-dark);
+  }
+
+  .gz-bkash-val {
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--gz-ink);
+    letter-spacing: 0.03em;
   }
 
   #copyBkashBtn {
-    padding: 8px 14px;
+    padding: 6px 12px;
     border: 0;
-    border-radius: 10px;
-    background: var(--gz-primary);
+    border-radius: 8px;
+    background: var(--gz-teal);
     color: #FFFFFF;
-    font-size: 13px;
-    font-weight: 700;
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
     cursor: pointer;
-    box-shadow: 0 4px 12px rgba(15, 118, 110, 0.25);
+    flex-shrink: 0;
   }
 
-  .gz-quick-row {
+  .gz-chips-lbl {
+    display: block;
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--gz-teal);
+    margin-bottom: 5px;
+  }
+
+  .gz-chips {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 8px;
-    margin-bottom: 12px;
+    gap: 5px;
+    margin-bottom: 9px;
   }
 
   .gz-chip {
-    padding: 8px 6px;
-    border-radius: 10px;
-    border: 1px solid #CCFBF1;
-    background: #F0FDFA;
-    color: var(--gz-primary-dark);
-    font-size: 13px;
+    padding: 6px 4px;
+    border-radius: 8px;
+    border: 1px solid #CBD5E1;
+    background: #FFFFFF;
+    color: var(--gz-ink);
+    font-size: 12px;
     font-weight: 700;
     cursor: pointer;
   }
 
-  .gz-label {
-    display: block;
-    font-size: 12.5px;
-    font-weight: 700;
-    margin-bottom: 5px;
-    color: var(--gz-primary);
+  .gz-chip.is-active {
+    background: #CCFBF1;
+    border-color: var(--gz-teal);
+    color: var(--gz-teal-dark);
   }
 
-  .gz-input {
+  .gz-field {
+    margin-bottom: 8px;
+  }
+
+  .gz-lbl {
+    display: block;
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--gz-teal);
+    margin-bottom: 3px;
+  }
+
+  .gz-inp {
     width: 100%;
-    padding: 11px 12px;
-    margin-bottom: 12px;
-    border: 1.5px solid var(--gz-border);
-    border-radius: 12px;
-    font-size: 15px;
-    color: var(--gz-text);
-    background: #FFFFFF;
+    height: 38px;
+    padding: 0 10px;
+    border-radius: 9px;
+    border: 1px solid var(--gz-line);
+    background: var(--gz-soft);
+    color: var(--gz-ink);
+    font-size: 14px;
     box-sizing: border-box;
     outline: none;
-    transition: border-color 0.15s, box-shadow 0.15s;
   }
 
-  .gz-input:focus,
-  .gz-phone-wrap:focus-within {
-    border-color: var(--gz-primary);
-    box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
+  .gz-inp:focus {
+    background: #FFFFFF;
+    border-color: var(--gz-teal);
+    box-shadow: 0 0 0 2px rgba(15, 118, 110, 0.14);
   }
 
-  .gz-phone-wrap {
+  .gz-phone {
+    display: flex;
+    gap: 6px;
+  }
+
+  .gz-code {
+    height: 38px;
+    padding: 0 10px;
     display: flex;
     align-items: center;
-    border: 1.5px solid var(--gz-border);
-    border-radius: 12px;
-    overflow: hidden;
-    margin-bottom: 12px;
-    background: #FFFFFF;
-    transition: border-color 0.15s, box-shadow 0.15s;
-  }
-
-  .gz-prefix {
-    padding: 11px 10px 11px 13px;
-    font-size: 14px;
+    border-radius: 9px;
+    background: #E2E8F0;
+    color: var(--gz-teal-dark);
+    font-size: 13px;
     font-weight: 800;
-    color: var(--gz-primary);
-    background: #F1F5F9;
-    border-right: 1px solid #E2E8F0;
     user-select: none;
+    flex-shrink: 0;
   }
 
-  .gz-phone-input {
+  .gz-phone .gz-inp {
     flex: 1;
-    padding: 11px 12px;
-    border: 0;
-    background: transparent;
-    font-size: 15px;
-    color: var(--gz-text);
-    box-sizing: border-box;
-    outline: none;
   }
 
-  .gz-submit-btn {
+  .gz-btn {
     width: 100%;
-    padding: 13px;
+    height: 42px;
+    margin-top: 4px;
     border: 0;
-    border-radius: 13px;
-    background: linear-gradient(135deg, #0F766E 0%, #115E59 100%);
+    border-radius: 11px;
+    background: var(--gz-teal);
     color: #FFFFFF;
-    font-size: 15px;
+    font-size: 13px;
     font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
     cursor: pointer;
-    box-shadow: 0 8px 20px rgba(15, 118, 110, 0.28);
   }
 
-  .gz-hint {
-    margin: 10px 0 0;
-    font-size: 12px;
-    color: var(--gz-muted);
+  .gz-note {
+    margin: 7px 0 0;
+    font-size: 10.5px;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: var(--gz-sub);
     text-align: center;
   }
 
   #walletModalMsg {
-    margin: 10px 0 0;
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--gz-primary);
+    margin: 7px 0 0;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--gz-teal);
     text-align: center;
   }
 </style>
@@ -292,67 +319,92 @@
 </footer>
 
 <div id="walletModal">
-  <div class="gz-sheet">
-    <div class="gz-handle"></div>
-    <div class="gz-modal-head">
-      <h3 id="walletModalTitle" class="gz-modal-title">Deposit</h3>
-      <button type="button" id="closeWalletModal" class="gz-close-btn" aria-label="Close">×</button>
+  <div class="gz-card">
+    <div class="gz-top">
+      <div class="gz-title-wrap">
+        <span class="gz-bkash-icon" aria-hidden="true">b</span>
+        <h3 id="walletModalTitle" class="gz-title">DEPOSIT</h3>
+      </div>
+      <button type="button" id="closeWalletModal" class="gz-x" aria-label="Close">×</button>
     </div>
 
     <div id="depositForm">
-      <div class="gz-bkash-box">
-        <div class="gz-bkash-meta">
-          <span class="gz-bkash-tag">Admin bKash (Send Money)</span>
-          <strong id="adminBkash" class="gz-bkash-num">01354055665</strong>
+      <div class="gz-bkash">
+        <div>
+          <div class="gz-bkash-head">
+            <span class="gz-bkash-label">BKASH ACCOUNT NUMBER</span>
+            <span class="gz-send-badge">SEND MONEY</span>
+          </div>
+          <div id="adminBkash" class="gz-bkash-val">01354055665</div>
         </div>
-        <button type="button" id="copyBkashBtn">Copy</button>
+        <button type="button" id="copyBkashBtn">COPY</button>
       </div>
 
-      <div class="gz-quick-row" data-target="depAmount">
-        <button type="button" class="gz-chip" data-amt="200">৳200</button>
-        <button type="button" class="gz-chip" data-amt="500">৳500</button>
-        <button type="button" class="gz-chip" data-amt="1000">৳1000</button>
-        <button type="button" class="gz-chip" data-amt="2000">৳2000</button>
+      <span class="gz-chips-lbl">DEPOSIT AMOUNT</span>
+      <div class="gz-chips" data-target="depAmount">
+        <button type="button" class="gz-chip" data-amt="100">100</button>
+        <button type="button" class="gz-chip" data-amt="200">200</button>
+        <button type="button" class="gz-chip" data-amt="500">500</button>
+        <button type="button" class="gz-chip" data-amt="1000">1000</button>
+        <button type="button" class="gz-chip" data-amt="1500">1500</button>
+        <button type="button" class="gz-chip" data-amt="2000">2000</button>
+        <button type="button" class="gz-chip" data-amt="3000">3000</button>
       </div>
 
-      <label for="depAmount" class="gz-label">Amount (BDT)</label>
-      <input id="depAmount" class="gz-input" type="number" min="1" step="any">
-
-      <label for="depSender" class="gz-label">Sender bKash</label>
-      <div class="gz-phone-wrap">
-        <span class="gz-prefix">+88</span>
-        <input id="depSender" class="gz-phone-input" type="text" inputmode="numeric" maxlength="11">
+      <div class="gz-field">
+        <label for="depAmount" class="gz-lbl">AMOUNT (BDT)</label>
+        <input id="depAmount" class="gz-inp" type="number" min="1" step="any">
       </div>
 
-      <label for="depTrx" class="gz-label">Transaction ID (TrxID)</label>
-      <input id="depTrx" class="gz-input" type="text">
+      <div class="gz-field">
+        <label for="depSender" class="gz-lbl">SENDER BKASH</label>
+        <div class="gz-phone">
+          <span class="gz-code">+880</span>
+          <input id="depSender" class="gz-inp" type="text" inputmode="numeric" maxlength="10">
+        </div>
+      </div>
 
-      <button type="button" id="submitDeposit" class="gz-submit-btn">Submit Deposit</button>
-      <p class="gz-hint">Balance updates after admin verifies TrxID.</p>
+      <div class="gz-field">
+        <label for="depTrx" class="gz-lbl">TRANSACTION ID (TRXID)</label>
+        <input id="depTrx" class="gz-inp" type="text">
+      </div>
+
+      <button type="button" id="submitDeposit" class="gz-btn">SUBMIT DEPOSIT</button>
+      <p class="gz-note">BALANCE UPDATES AFTER ADMIN VERIFIES TRXID.</p>
     </div>
 
     <div id="withdrawForm" style="display:none;">
-      <div class="gz-quick-row" data-target="wdAmount">
-        <button type="button" class="gz-chip" data-amt="200">৳200</button>
-        <button type="button" class="gz-chip" data-amt="500">৳500</button>
-        <button type="button" class="gz-chip" data-amt="1000">৳1000</button>
-        <button type="button" class="gz-chip" data-amt="2000">৳2000</button>
+      <span class="gz-chips-lbl">WITHDRAW AMOUNT</span>
+      <div class="gz-chips" data-target="wdAmount">
+        <button type="button" class="gz-chip" data-amt="100">100</button>
+        <button type="button" class="gz-chip" data-amt="200">200</button>
+        <button type="button" class="gz-chip" data-amt="500">500</button>
+        <button type="button" class="gz-chip" data-amt="1000">1000</button>
+        <button type="button" class="gz-chip" data-amt="1500">1500</button>
+        <button type="button" class="gz-chip" data-amt="2000">2000</button>
+        <button type="button" class="gz-chip" data-amt="3000">3000</button>
       </div>
 
-      <label for="wdAmount" class="gz-label">Amount (BDT)</label>
-      <input id="wdAmount" class="gz-input" type="number" min="1" step="any">
-
-      <label for="wdBkash" class="gz-label">bKash Number</label>
-      <div class="gz-phone-wrap">
-        <span class="gz-prefix">+88</span>
-        <input id="wdBkash" class="gz-phone-input" type="text" inputmode="numeric" maxlength="11">
+      <div class="gz-field">
+        <label for="wdAmount" class="gz-lbl">AMOUNT (BDT)</label>
+        <input id="wdAmount" class="gz-inp" type="number" min="1" step="any">
       </div>
 
-      <label for="wdPassword" class="gz-label">Account Password</label>
-      <input id="wdPassword" class="gz-input" type="password">
+      <div class="gz-field">
+        <label for="wdBkash" class="gz-lbl">BKASH NUMBER</label>
+        <div class="gz-phone">
+          <span class="gz-code">+880</span>
+          <input id="wdBkash" class="gz-inp" type="text" inputmode="numeric" maxlength="10">
+        </div>
+      </div>
 
-      <button type="button" id="submitWithdraw" class="gz-submit-btn">Submit Withdraw</button>
-      <p class="gz-hint">Password re-authentication is required for security.</p>
+      <div class="gz-field">
+        <label for="wdPassword" class="gz-lbl">ACCOUNT PASSWORD</label>
+        <input id="wdPassword" class="gz-inp" type="password">
+      </div>
+
+      <button type="button" id="submitWithdraw" class="gz-btn">SUBMIT WITHDRAW</button>
+      <p class="gz-note">PASSWORD RE-AUTHENTICATION IS REQUIRED.</p>
     </div>
 
     <p id="walletModalMsg"></p>
@@ -363,8 +415,12 @@
   document.addEventListener("click", function (e) {
     const chip = e.target.closest(".gz-chip");
     if (!chip) return;
-    const row = chip.closest(".gz-quick-row");
+    const row = chip.closest(".gz-chips");
     if (!row) return;
+
+    row.querySelectorAll(".gz-chip").forEach((btn) => btn.classList.remove("is-active"));
+    chip.classList.add("is-active");
+
     const input = document.getElementById(row.dataset.target);
     if (input && chip.dataset.amt) {
       input.value = chip.dataset.amt;
