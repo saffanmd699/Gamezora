@@ -1,6 +1,8 @@
 (function () {
   "use strict";
 
+  const FALLBACK_ADMIN_BKASH = "01354055665";
+
   function getApi() {
     return window.GameZoraWalletAPI || window.WalletAPI || null;
   }
@@ -9,16 +11,18 @@
   const statusEl = document.querySelector(".balance-status");
 
   let modal, modalTitle, closeModalBtn, depositBtn, withdrawBtn;
-  let depositForm, withdrawForm, adminBkashEl, modalMsg;
+  let depositForm, withdrawForm, adminBkashEl, copyBkashBtn, modalMsg;
   let depAmount, depSender, depTrx, submitDeposit;
-  let wdAmount, wdBkash, submitWithdraw;
+  let wdAmount, wdBkash, wdPassword, submitWithdraw;
   let uiBound = false;
 
   let loginModal, loginEmail, loginPassword, loginSubmit, loginMsg;
   let authSignOutBusy = false;
 
-  function setModalMsg(text) {
-    if (modalMsg) modalMsg.textContent = text || "";
+  function setModalMsg(text, isError) {
+    if (!modalMsg) return;
+    modalMsg.textContent = text || "";
+    modalMsg.style.color = isError ? "#b91c1c" : "#0f766e";
   }
 
   function showMessage(message) {
@@ -167,7 +171,7 @@
 
   function openModal(mode) {
     if (!modal) return;
-    setModalMsg("");
+    setModalMsg("", false);
     modal.style.display = "flex";
 
     if (mode === "deposit") {
@@ -187,19 +191,54 @@
   }
 
   async function loadBkashNumber() {
-    const api = getApi();
     if (!adminBkashEl) return;
-    if (!api || typeof api.getWalletSettings !== "function") {
-      adminBkashEl.textContent = "Unavailable";
-      return;
-    }
-    adminBkashEl.textContent = "Loading...";
+    adminBkashEl.textContent = FALLBACK_ADMIN_BKASH;
+
+    const api = getApi();
+    if (!api || typeof api.getWalletSettings !== "function") return;
+
     try {
       const res = await api.getWalletSettings();
-      adminBkashEl.textContent = (res && res.bkashNumber) || "Not set";
+      if (res && res.bkashNumber) {
+        adminBkashEl.textContent = String(res.bkashNumber).trim();
+      }
     } catch (err) {
-      adminBkashEl.textContent = "Unavailable";
+      adminBkashEl.textContent = FALLBACK_ADMIN_BKASH;
     }
+  }
+
+  async function copyAdminBkash() {
+    const numberText = ((adminBkashEl && adminBkashEl.textContent) || FALLBACK_ADMIN_BKASH).trim();
+    if (!numberText) return;
+
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(numberText);
+      } else {
+        const temp = document.createElement("textarea");
+        temp.value = numberText;
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand("copy");
+        document.body.removeChild(temp);
+      }
+      setModalMsg("bKash number copied.", false);
+    } catch (err) {
+      setModalMsg("Could not copy number.", true);
+    }
+  }
+
+  async function reauthCurrentUser(password) {
+    const auth = firebase.auth();
+    const user = auth.currentUser;
+    if (!user || !user.email) {
+      throw new Error("Email account re-authentication unavailable.");
+    }
+    if (!password) {
+      throw new Error("Please enter your account password.");
+    }
+    const cred = firebase.auth.EmailAuthProvider.credential(user.email, password);
+    await user.reauthenticateWithCredential(cred);
   }
 
   function bindWalletUI() {
@@ -215,6 +254,7 @@
     depositForm = document.getElementById("depositForm");
     withdrawForm = document.getElementById("withdrawForm");
     adminBkashEl = document.getElementById("adminBkash");
+    copyBkashBtn = document.getElementById("copyBkashBtn");
     modalMsg = document.getElementById("walletModalMsg");
 
     depAmount = document.getElementById("depAmount");
@@ -224,11 +264,17 @@
 
     wdAmount = document.getElementById("wdAmount");
     wdBkash = document.getElementById("wdBkash");
+    wdPassword = document.getElementById("wdPassword");
     submitWithdraw = document.getElementById("submitWithdraw");
+
+    if (adminBkashEl) {
+      adminBkashEl.textContent = FALLBACK_ADMIN_BKASH;
+    }
 
     if (depositBtn) depositBtn.addEventListener("click", () => openModal("deposit"));
     if (withdrawBtn) withdrawBtn.addEventListener("click", () => openModal("withdraw"));
     if (closeModalBtn) closeModalBtn.addEventListener("click", closeModal);
+    if (copyBkashBtn) copyBkashBtn.addEventListener("click", copyAdminBkash);
 
     if (modal) {
       modal.addEventListener("click", (e) => {
@@ -240,11 +286,11 @@
       submitDeposit.addEventListener("click", async () => {
         const api = getApi();
         if (!api || typeof api.requestDeposit !== "function") {
-          setModalMsg("Wallet API is not loaded.");
+          setModalMsg("Wallet API is not loaded.", true);
           return;
         }
 
-        setModalMsg("");
+        setModalMsg("", false);
         submitDeposit.disabled = true;
         try {
           const res = await api.requestDeposit({
@@ -252,13 +298,13 @@
             senderNumber: depSender ? depSender.value.trim() : "",
             trxId: depTrx ? depTrx.value.trim() : ""
           });
-          setModalMsg((res && res.message) || "Deposit submitted.");
+          setModalMsg((res && res.message) || "Deposit submitted for admin approval.", false);
           if (depAmount) depAmount.value = "";
           if (depSender) depSender.value = "";
           if (depTrx) depTrx.value = "";
           await loadWallet();
         } catch (err) {
-          setModalMsg((err && err.message) || "Deposit failed.");
+          setModalMsg((err && err.message) || "Deposit failed.", true);
         } finally {
           submitDeposit.disabled = false;
         }
@@ -269,23 +315,27 @@
       submitWithdraw.addEventListener("click", async () => {
         const api = getApi();
         if (!api || typeof api.requestWithdraw !== "function") {
-          setModalMsg("Wallet API is not loaded.");
+          setModalMsg("Wallet API is not loaded.", true);
           return;
         }
 
-        setModalMsg("");
+        setModalMsg("", false);
         submitWithdraw.disabled = true;
         try {
+          const password = wdPassword ? wdPassword.value : "";
+          await reauthCurrentUser(password);
+
           const res = await api.requestWithdraw({
             amount: wdAmount ? wdAmount.value : "",
             bkashNumber: wdBkash ? wdBkash.value.trim() : ""
           });
-          setModalMsg((res && res.message) || "Withdrawal submitted.");
+          setModalMsg((res && res.message) || "Withdrawal submitted for review.", false);
           if (wdAmount) wdAmount.value = "";
           if (wdBkash) wdBkash.value = "";
+          if (wdPassword) wdPassword.value = "";
           await loadWallet();
         } catch (err) {
-          setModalMsg((err && err.message) || "Withdraw failed.");
+          setModalMsg((err && err.message) || "Withdraw failed.", true);
         } finally {
           submitWithdraw.disabled = false;
         }
