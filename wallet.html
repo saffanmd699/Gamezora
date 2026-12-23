@@ -30,7 +30,7 @@
 
   .gz-card {
     width: 100%;
-    max-width: 396px;
+    max-width: 398px;
     background: #FFFFFF;
     color: var(--gz-ink);
     border-radius: 20px;
@@ -54,16 +54,20 @@
     gap: 8px;
   }
 
-  .gz-bkash-logo {
-    width: 26px;
-    height: 26px;
-    border-radius: 7px;
-    background: linear-gradient(135deg, #E2136E 0%, #B80B56 100%);
+  .gz-bkash-badge {
     display: inline-flex;
     align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
+    gap: 4px;
+    padding: 4px 8px;
+    border-radius: 7px;
+    background: linear-gradient(135deg, #E2136E 0%, #C80A5F 100%);
+    color: #FFFFFF;
+    font-size: 12px;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: 0;
     box-shadow: 0 3px 8px rgba(226, 19, 110, 0.25);
+    flex-shrink: 0;
   }
 
   .gz-title {
@@ -193,7 +197,50 @@
     margin-bottom: 3px;
   }
 
+  .gz-fixed-box {
+    display: flex;
+    align-items: center;
+    height: 36px;
+    border-radius: 9px;
+    border: 1px solid var(--gz-line);
+    background: var(--gz-soft);
+    overflow: hidden;
+  }
+
+  .gz-fixed-box:focus-within {
+    background: #FFFFFF;
+    border-color: var(--gz-teal);
+    box-shadow: 0 0 0 2px rgba(15, 118, 110, 0.14);
+  }
+
+  .gz-tag {
+    padding: 0 9px;
+    height: 100%;
+    display: inline-flex;
+    align-items: center;
+    background: #E2E8F0;
+    color: var(--gz-teal-dark);
+    font-size: 11.5px;
+    font-weight: 800;
+    user-select: none;
+    white-space: nowrap;
+  }
+
   .gz-inp {
+    flex: 1;
+    width: 100%;
+    height: 36px;
+    padding: 0 10px;
+    border: 0;
+    background: transparent;
+    color: var(--gz-ink);
+    font-size: 13.5px;
+    font-weight: 600;
+    box-sizing: border-box;
+    outline: none;
+  }
+
+  .gz-inp-solo {
     width: 100%;
     height: 36px;
     padding: 0 10px;
@@ -207,7 +254,7 @@
     outline: none;
   }
 
-  .gz-inp:focus {
+  .gz-inp-solo:focus {
     background: #FFFFFF;
     border-color: var(--gz-teal);
     box-shadow: 0 0 0 2px rgba(15, 118, 110, 0.14);
@@ -238,16 +285,17 @@
     color: #991B1B;
     font-size: 11.5px;
     font-weight: 700;
-    line-height: 1.45;
+    line-height: 1.5;
     text-align: center;
   }
 
-  .gz-bn-sub {
-    display: block;
-    margin-top: 2px;
+  .gz-bn-list {
+    margin: 4px 0 0;
+    padding-left: 16px;
     color: #334155;
     font-size: 10.5px;
     font-weight: 600;
+    text-align: left;
   }
 
   #walletModalMsg {
@@ -311,9 +359,10 @@
   <div class="gz-card">
     <div class="gz-top">
       <div class="gz-title-wrap">
-        <span class="gz-bkash-logo" aria-hidden="true">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-            <path d="M4 17L12 7L15.5 11.5L19.5 6.5L21 15.5L13.5 13L4 17Z" fill="#FFFFFF"/>
+        <span class="gz-bkash-badge" aria-hidden="true">
+          <span>বিকাশ</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+            <path d="M3 17L11.5 6L15 11.5L21 5.5L18.5 13L22 15.5L13.5 14L3 17Z" fill="#FFFFFF"/>
           </svg>
         </span>
         <h3 id="walletModalTitle" class="gz-title">DEPOSIT</h3>
@@ -347,24 +396,34 @@
 
       <div class="gz-field">
         <label for="depAmount" class="gz-lbl">AMOUNT (BDT)</label>
-        <input id="depAmount" class="gz-inp" type="number" min="1" step="any" value="500">
+        <div class="gz-fixed-box">
+          <span class="gz-tag">BDT ৳</span>
+          <input id="depAmount" class="gz-inp" type="number" min="1" step="any" value="500">
+        </div>
       </div>
 
       <div class="gz-field">
         <label for="depSender" class="gz-lbl">SENDER BKASH</label>
-        <input id="depSender" class="gz-inp" type="tel" maxlength="14" value="+880">
+        <div class="gz-fixed-box">
+          <span class="gz-tag">BD +880</span>
+          <input id="depSender" class="gz-inp" type="tel" maxlength="10" value="1700000000">
+        </div>
       </div>
 
       <div class="gz-field">
         <label for="depTrx" class="gz-lbl">TRANSACTION ID (TRXID)</label>
-        <input id="depTrx" class="gz-inp" type="text" value="TRX-">
+        <input id="depTrx" class="gz-inp-solo" type="text" value="TRX-">
       </div>
 
       <button type="button" id="submitDeposit" class="gz-btn">SUBMIT DEPOSIT</button>
-      <p class="gz-bn-note">
+      <div class="gz-bn-note">
         ট্রানজেকশন আইডি ছাড়া টাকা জমা হবে না।
-        <span class="gz-bn-sub">সেন্ড মানি করার পর সঠিক TrxID ও নম্বর দিলে অ্যাডমিন যাচাই করে ব্যালেন্স যোগ করবে।</span>
-      </p>
+        <ul class="gz-bn-list">
+          <li>আগে উপরের নম্বরে Send Money সম্পন্ন করুন।</li>
+          <li>যে নম্বর থেকে টাকা পাঠিয়েছেন, সেই নম্বর ও সঠিক TrxID দিন।</li>
+          <li>ভুল বা নকল TrxID দিলে রিকোয়েস্ট বাতিল হতে পারে।</li>
+        </ul>
+      </div>
     </div>
 
     <div id="withdrawForm" style="display:none;">
@@ -382,24 +441,33 @@
 
       <div class="gz-field">
         <label for="wdAmount" class="gz-lbl">AMOUNT (BDT)</label>
-        <input id="wdAmount" class="gz-inp" type="number" min="1" step="any" value="500">
+        <div class="gz-fixed-box">
+          <span class="gz-tag">BDT ৳</span>
+          <input id="wdAmount" class="gz-inp" type="number" min="1" step="any" value="500">
+        </div>
       </div>
 
       <div class="gz-field">
         <label for="wdBkash" class="gz-lbl">BKASH NUMBER</label>
-        <input id="wdBkash" class="gz-inp" type="tel" maxlength="14" value="+880">
+        <div class="gz-fixed-box">
+          <span class="gz-tag">BD +880</span>
+          <input id="wdBkash" class="gz-inp" type="tel" maxlength="10" value="1700000000">
+        </div>
       </div>
 
       <div class="gz-field">
         <label for="wdPassword" class="gz-lbl">ACCOUNT PASSWORD</label>
-        <input id="wdPassword" class="gz-inp" type="password" value="••••••••">
+        <input id="wdPassword" class="gz-inp-solo" type="password" value="••••••••">
       </div>
 
       <button type="button" id="submitWithdraw" class="gz-btn">SUBMIT WITHDRAW</button>
-      <p class="gz-bn-note">
+      <div class="gz-bn-note">
         নিরাপত্তার জন্য অ্যাকাউন্ট পাসওয়ার্ড যাচাই বাধ্যতামূলক।
-        <span class="gz-bn-sub">সঠিক বিকাশ নম্বর দিলে নির্ধারিত সময়ে উইথড্র সম্পন্ন হবে।</span>
-      </p>
+        <ul class="gz-bn-list">
+          <li>নিজের সক্রিয় বিকাশ পার্সোনাল নম্বর দিন।</li>
+          <li>অ্যাডমিন যাচাইয়ের পর নির্ধারিত সময়ে টাকা পাঠানো হবে।</li>
+        </ul>
+      </div>
     </div>
 
     <p id="walletModalMsg"></p>
@@ -421,16 +489,6 @@
       input.value = chip.dataset.amt;
       input.dispatchEvent(new Event("input", { bubbles: true }));
     }
-  });
-
-  ["depSender", "wdBkash"].forEach(function (id) {
-    const el = document.getElementById(id);
-    if (!el) return;
-    el.addEventListener("input", function () {
-      if (!el.value.startsWith("+880")) {
-        el.value = "+880" + el.value.replace(/^\+?880?/, "");
-      }
-    });
   });
 </script>
 
