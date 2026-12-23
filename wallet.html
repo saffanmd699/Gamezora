@@ -55,6 +55,30 @@
 <footer class="footer">
   GameZora © 2026
 </footer>
+<div id="walletModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);align-items:center;justify-content:center;padding:16px;z-index:999;">
+  <div style="background:#fff;color:#111827;width:100%;max-width:420px;border-radius:16px;padding:18px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+      <h3 id="walletModalTitle" style="margin:0;font-size:20px;">Deposit</h3>
+      <button type="button" id="closeWalletModal" style="border:0;background:none;font-size:24px;cursor:pointer;">×</button>
+    </div>
+
+    <div id="depositForm">
+      <p style="margin:0 0 10px;font-size:14px;">Admin bKash: <strong id="adminBkash">Loading...</strong></p>
+      <input id="depAmount" type="number" placeholder="Amount (BDT)" style="width:100%;padding:10px;margin-bottom:8px;border:1px solid #cbd5e1;border-radius:8px;">
+      <input id="depSender" type="text" placeholder="Sender bKash (01XXXXXXXXX)" style="width:100%;padding:10px;margin-bottom:8px;border:1px solid #cbd5e1;border-radius:8px;">
+      <input id="depTrx" type="text" placeholder="Transaction ID (TrxID)" style="width:100%;padding:10px;margin-bottom:12px;border:1px solid #cbd5e1;border-radius:8px;">
+      <button type="button" id="submitDeposit" style="width:100%;padding:11px;border:0;border-radius:8px;background:#174A50;color:#fff;font-weight:700;cursor:pointer;">Submit Deposit</button>
+    </div>
+
+    <div id="withdrawForm" style="display:none;">
+      <input id="wdAmount" type="number" placeholder="Amount (BDT)" style="width:100%;padding:10px;margin-bottom:8px;border:1px solid #cbd5e1;border-radius:8px;">
+      <input id="wdBkash" type="text" placeholder="bKash Number (01XXXXXXXXX)" style="width:100%;padding:10px;margin-bottom:12px;border:1px solid #cbd5e1;border-radius:8px;">
+      <button type="button" id="submitWithdraw" style="width:100%;padding:11px;border:0;border-radius:8px;background:#174A50;color:#fff;font-weight:700;cursor:pointer;">Submit Withdraw</button>
+    </div>
+
+    <p id="walletModalMsg" style="margin:10px 0 0;font-size:13px;color:#0f766e;"></p>
+  </div>
+</div>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
