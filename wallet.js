@@ -1,8 +1,6 @@
 (function () {
   "use strict";
 
-  const LOGIN_PAGE = "./login.html";
-
   function getApi() {
     return window.GameZoraWalletAPI || window.WalletAPI || null;
   }
@@ -15,6 +13,9 @@
   let depAmount, depSender, depTrx, submitDeposit;
   let wdAmount, wdBkash, submitWithdraw;
   let uiBound = false;
+
+  let loginModal, loginEmail, loginPassword, loginSubmit, loginMsg;
+  let authSignOutBusy = false;
 
   function setModalMsg(text) {
     if (modalMsg) modalMsg.textContent = text || "";
@@ -87,6 +88,81 @@
       card.append(left, amount);
       target.appendChild(card);
     });
+  }
+
+  function ensureLoginModal() {
+    if (loginModal) return;
+
+    loginModal = document.createElement("div");
+    loginModal.id = "walletLoginModal";
+    loginModal.style.cssText =
+      "display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);align-items:center;justify-content:center;padding:16px;z-index:1000;";
+
+    const box = document.createElement("div");
+    box.style.cssText =
+      "background:#fff;color:#111827;width:100%;max-width:380px;border-radius:16px;padding:18px;";
+
+    const heading = document.createElement("h3");
+    heading.textContent = "Login to GameZora";
+    heading.style.cssText = "margin:0 0 10px;font-size:20px;";
+
+    const emailInput = document.createElement("input");
+    emailInput.id = "wlEmail";
+    emailInput.type = "email";
+    emailInput.placeholder = "Email";
+    emailInput.style.cssText =
+      "width:100%;padding:10px;margin-bottom:8px;border:1px solid #cbd5e1;border-radius:8px;box-sizing:border-box;";
+
+    const passInput = document.createElement("input");
+    passInput.id = "wlPassword";
+    passInput.type = "password";
+    passInput.placeholder = "Password";
+    passInput.style.cssText =
+      "width:100%;padding:10px;margin-bottom:12px;border:1px solid #cbd5e1;border-radius:8px;box-sizing:border-box;";
+
+    const submitBtn = document.createElement("button");
+    submitBtn.id = "wlSubmit";
+    submitBtn.type = "button";
+    submitBtn.textContent = "Login";
+    submitBtn.style.cssText =
+      "width:100%;padding:11px;border:0;border-radius:8px;background:#174A50;color:#fff;font-weight:700;cursor:pointer;";
+
+    const msgEl = document.createElement("p");
+    msgEl.id = "wlMsg";
+    msgEl.style.cssText = "margin:10px 0 0;font-size:13px;color:#b91c1c;";
+
+    box.append(heading, emailInput, passInput, submitBtn, msgEl);
+    loginModal.appendChild(box);
+    document.body.appendChild(loginModal);
+
+    loginEmail = emailInput;
+    loginPassword = passInput;
+    loginSubmit = submitBtn;
+    loginMsg = msgEl;
+
+    loginSubmit.addEventListener("click", async function () {
+      loginMsg.textContent = "";
+      loginSubmit.disabled = true;
+      try {
+        await firebase
+          .auth()
+          .signInWithEmailAndPassword(loginEmail.value.trim(), loginPassword.value);
+      } catch (err) {
+        loginMsg.textContent = (err && err.message) || "Login failed.";
+      } finally {
+        loginSubmit.disabled = false;
+      }
+    });
+  }
+
+  function showLoginModal(message) {
+    ensureLoginModal();
+    if (loginMsg) loginMsg.textContent = message || "";
+    loginModal.style.display = "flex";
+  }
+
+  function hideLoginModal() {
+    if (loginModal) loginModal.style.display = "none";
   }
 
   function openModal(mode) {
@@ -270,13 +346,10 @@
     }
 
     const auth = firebase.auth();
-    if (auth.currentUser === null && auth._isInitialized === false) {
-      // নিচের onAuthStateChanged প্রথম টিকের সাথে সাথেই ইউজার যাচাই করবে
-    }
-
     auth.onAuthStateChanged(function (user) {
       if (!user) {
-        window.location.replace(LOGIN_PAGE);
+        showMessage("Please login to continue.");
+        showLoginModal("");
         return;
       }
 
@@ -285,12 +358,16 @@
         !user.email.endsWith("@phone.gamezora.invalid") &&
         !user.emailVerified
       ) {
+        if (authSignOutBusy) return;
+        authSignOutBusy = true;
         auth.signOut().then(function () {
-          window.location.replace(LOGIN_PAGE);
+          authSignOutBusy = false;
+          showLoginModal("Please verify your email first.");
         });
         return;
       }
 
+      hideLoginModal();
       bindWalletUI();
       loadWallet();
     });
