@@ -1,0 +1,147 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#174A50">
+<title>Wallet - GameZora</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f3f6f5;
+  color: #263b38;
+}
+
+.header {
+  background: #174A50;
+  color: white;
+  padding: 19px 16px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.back {
+  color: white;
+  text-decoration: none;
+  font-size: 25px;
+}
+
+.header h2 {
+  font-size: 20px;
+}
+
+.container {
+  max-width: 500px;
+  margin: 22px auto;
+  padding: 0 15px;
+}
+
+.wallet-card {
+  background: linear-gradient(135deg, #087b50, #174A50);
+  color: white;
+  padding: 24px 20px;
+  border-radius: 15px;
+  box-shadow: 0 5px 16px rgba(0,0,0,0.12);
+}
+
+.wallet-card p {
+  font-size: 14px;
+  opacity: 0.9;
+}
+
+.wallet-card h1 {
+  font-size: 29px;
+  margin-top: 12px;
+}
+
+.section {
+  background: white;
+  margin-top: 20px;
+  padding: 20px;
+  border-radius: 13px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.section h3 {
+  font-size: 17px;
+  margin-bottom: 12px;
+}
+
+.notice {
+  background: #eef5f2;
+  border-left: 4px solid #087b50;
+  padding: 13px;
+  border-radius: 6px;
+  color: #36534b;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.empty {
+  text-align: center;
+  padding: 22px 10px;
+  color: #899591;
+  font-size: 14px;
+}
+
+.footer {
+  text-align: center;
+  color: #929c98;
+  font-size: 12px;
+  padding: 25px 10px;
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+  <a class="back" href="./index.html">‹</a>
+  <h2>My Wallet</h2>
+</header>
+
+<main class="container">
+
+  <section class="wallet-card">
+    <p>GameZora Service Wallet</p>
+    <h1>৳ — —</h1>
+    <p style="margin-top:10px;">
+      Balance information is not connected yet.
+    </p>
+  </section>
+
+  <section class="section">
+    <h3>Wallet Information</h3>
+    <div class="notice">
+      This wallet is intended only for legitimate,
+      non-gambling products and services.
+      Payment and balance features will be enabled
+      only after the lawful service-payment system
+      is configured and verified.
+    </div>
+  </section>
+
+  <section class="section">
+    <h3>Recent Transactions</h3>
+    <div class="empty">
+      No transaction records available.
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  GameZora © 2026
+</footer>
+
+</body>
+</html>
