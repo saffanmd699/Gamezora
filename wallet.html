@@ -16,12 +16,108 @@
     --gz-soft: #F8FAFC;
   }
 
+  /* Premium wallet page polish */
+  body {
+    background: #F1F5F9;
+    color: var(--gz-ink);
+  }
+
+  .header {
+    background: linear-gradient(135deg, #0D5C56 0%, #115E59 100%);
+    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.14);
+  }
+
+  .wallet-card {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #0B6B58 0%, #0F766E 54%, #134E4A 100%);
+    border-radius: 22px;
+    padding: 22px 20px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow: 0 18px 36px rgba(15, 118, 110, 0.25);
+  }
+
+  .wallet-card::after {
+    content: "";
+    position: absolute;
+    width: 190px;
+    height: 190px;
+    right: -55px;
+    top: -65px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.18) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .wallet-card h1 {
+    font-size: 34px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin: 6px 0 8px;
+  }
+
+  .balance-status {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.14);
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  .section {
+    background: #FFFFFF;
+    border-radius: 18px;
+    padding: 16px;
+    border: 1px solid #E2E8F0;
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.04);
+  }
+
+  .wallet-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  #depositBtn {
+    background: linear-gradient(135deg, #059669 0%, #047857 100%);
+    color: #FFFFFF;
+    border: 0;
+    border-radius: 13px;
+    padding: 13px 14px;
+    font-weight: 700;
+    box-shadow: 0 8px 18px rgba(5, 150, 105, 0.24);
+    cursor: pointer;
+  }
+
+  #withdrawBtn {
+    background: linear-gradient(135deg, #1E3A3A 0%, #113235 100%);
+    color: #FFFFFF;
+    border: 0;
+    border-radius: 13px;
+    padding: 13px 14px;
+    font-weight: 700;
+    box-shadow: 0 8px 18px rgba(17, 50, 53, 0.22);
+    cursor: pointer;
+  }
+
+  .notice {
+    border-left: 4px solid #059669;
+    background: #F0FDF4;
+    border-radius: 12px;
+    padding: 13px 14px;
+    color: #166534;
+    line-height: 1.55;
+  }
+
+  /* Modal */
   #walletModal {
     display: none;
     position: fixed;
     inset: 0;
     background: rgba(15, 23, 42, 0.58);
-    backdrop-filter: blur(4px);
+    backdrop-filter: blur(5px);
     align-items: center;
     justify-content: center;
     padding: 10px;
@@ -33,19 +129,20 @@
     max-width: 398px;
     background: #FFFFFF;
     color: var(--gz-ink);
-    border-radius: 20px;
-    padding: 13px 15px 15px;
+    border-radius: 22px;
+    padding: 14px 16px 16px;
     max-height: 94vh;
     overflow-y: auto;
     box-sizing: border-box;
-    box-shadow: 0 22px 55px rgba(15, 23, 42, 0.3);
+    border: 1px solid #E2E8F0;
+    box-shadow: 0 26px 64px rgba(15, 23, 42, 0.34);
   }
 
   .gz-top {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 9px;
+    margin-bottom: 10px;
   }
 
   .gz-title-wrap {
@@ -65,8 +162,7 @@
     font-size: 12px;
     font-weight: 800;
     line-height: 1;
-    letter-spacing: 0;
-    box-shadow: 0 3px 8px rgba(226, 19, 110, 0.25);
+    box-shadow: 0 3px 8px rgba(226, 19, 110, 0.28);
     flex-shrink: 0;
   }
 
@@ -96,9 +192,9 @@
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    padding: 8px 11px;
-    border-radius: 12px;
-    background: #F0FDFA;
+    padding: 9px 12px;
+    border-radius: 13px;
+    background: linear-gradient(135deg, #F0FDFA 0%, #ECFDF5 100%);
     border: 1px solid #99F6E4;
     margin-bottom: 9px;
   }
@@ -129,14 +225,14 @@
   }
 
   .gz-bkash-val {
-    font-size: 14.5px;
+    font-size: 15px;
     font-weight: 800;
     color: var(--gz-ink);
     letter-spacing: 0.03em;
   }
 
   #copyBkashBtn {
-    padding: 6px 11px;
+    padding: 6px 12px;
     border: 0;
     border-radius: 8px;
     background: var(--gz-teal);
@@ -197,6 +293,7 @@
     margin-bottom: 3px;
   }
 
+  /* Unified single-color input boxes without dark divider lines */
   .gz-fixed-box {
     display: flex;
     align-items: center;
@@ -214,13 +311,13 @@
   }
 
   .gz-tag {
-    padding: 0 9px;
+    padding: 0 0 0 10px;
     height: 100%;
     display: inline-flex;
     align-items: center;
-    background: #E2E8F0;
+    background: transparent;
     color: var(--gz-teal-dark);
-    font-size: 11.5px;
+    font-size: 12px;
     font-weight: 800;
     user-select: none;
     white-space: nowrap;
@@ -230,7 +327,7 @@
     flex: 1;
     width: 100%;
     height: 36px;
-    padding: 0 10px;
+    padding: 0 10px 0 6px;
     border: 0;
     background: transparent;
     color: var(--gz-ink);
@@ -262,7 +359,7 @@
 
   .gz-btn {
     width: 100%;
-    height: 40px;
+    height: 41px;
     margin-top: 4px;
     border: 0;
     border-radius: 11px;
@@ -273,7 +370,7 @@
     text-transform: uppercase;
     letter-spacing: 0.05em;
     cursor: pointer;
-    box-shadow: 0 8px 18px rgba(15, 118, 110, 0.24);
+    box-shadow: 0 8px 18px rgba(15, 118, 110, 0.25);
   }
 
   .gz-bn-note {
@@ -457,7 +554,7 @@
 
       <div class="gz-field">
         <label for="wdPassword" class="gz-lbl">ACCOUNT PASSWORD</label>
-        <input id="wdPassword" class="gz-inp-solo" type="password" value="••••••••">
+        <input id="wdPassword" class="gz-inp-solo" type="password" placeholder="••••••••">
       </div>
 
       <button type="button" id="submitWithdraw" class="gz-btn">SUBMIT WITHDRAW</button>
