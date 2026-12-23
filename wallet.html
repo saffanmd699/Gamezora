@@ -9,106 +9,247 @@
 <style>
   :root {
     --gz-teal: #0F766E;
-    --gz-teal-dark: #115E59;
+    --gz-teal-dark: #0D5C56;
+    --gz-emerald: #059669;
     --gz-ink: #0F172A;
     --gz-sub: #64748B;
-    --gz-line: #CBD5E1;
+    --gz-line: #E2E8F0;
     --gz-soft: #F8FAFC;
   }
 
-  /* Premium wallet page polish */
   body {
-    background: #F1F5F9;
+    margin: 0;
+    background: radial-gradient(circle at top, #E6F4F1 0%, #F1F5F9 55%, #E2E8F0 100%);
     color: var(--gz-ink);
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   }
 
   .header {
-    background: linear-gradient(135deg, #0D5C56 0%, #115E59 100%);
-    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.14);
+    background: linear-gradient(135deg, #063F3A 0%, #0F766E 100%);
+    color: #FFFFFF;
+    box-shadow: 0 8px 24px rgba(6, 63, 58, 0.2);
   }
 
+  .container {
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 16px 14px 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    box-sizing: border-box;
+  }
+
+  /* New Premium Hero Wallet Card */
   .wallet-card {
     position: relative;
     overflow: hidden;
-    background: linear-gradient(135deg, #0B6B58 0%, #0F766E 54%, #134E4A 100%);
-    border-radius: 22px;
+    background: linear-gradient(145deg, #042F2E 0%, #0F766E 58%, #10B981 135%);
+    color: #FFFFFF;
+    border-radius: 26px;
     padding: 22px 20px;
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    box-shadow: 0 18px 36px rgba(15, 118, 110, 0.25);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 22px 44px rgba(4, 47, 46, 0.28);
   }
 
-  .wallet-card::after {
+  .wallet-card::before {
     content: "";
     position: absolute;
-    width: 190px;
-    height: 190px;
-    right: -55px;
-    top: -65px;
+    width: 220px;
+    height: 220px;
+    right: -70px;
+    top: -85px;
     border-radius: 50%;
-    background: radial-gradient(circle, rgba(255, 255, 255, 0.18) 0%, transparent 70%);
+    background: rgba(255, 255, 255, 0.12);
     pointer-events: none;
   }
 
-  .wallet-card h1 {
-    font-size: 34px;
+  .gz-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+
+  .gz-card-chip {
+    font-size: 11px;
     font-weight: 800;
-    letter-spacing: -0.02em;
-    margin: 6px 0 8px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.16);
+  }
+
+  .wallet-card h1 {
+    margin: 4px 0 10px;
+    font-size: 36px;
+    font-weight: 900;
+    letter-spacing: -0.03em;
   }
 
   .balance-status {
+    margin: 0;
     display: inline-flex;
     align-items: center;
-    padding: 5px 11px;
+    padding: 6px 12px;
     border-radius: 999px;
-    background: rgba(255, 255, 255, 0.14);
+    background: rgba(0, 0, 0, 0.2);
     font-size: 12px;
     font-weight: 600;
   }
 
-  .section {
+  /* Quick Action Strip */
+  .gz-action-panel {
     background: #FFFFFF;
-    border-radius: 18px;
-    padding: 16px;
-    border: 1px solid #E2E8F0;
-    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.04);
+    border-radius: 22px;
+    padding: 12px;
+    border: 1px solid var(--gz-line);
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.05);
   }
 
   .wallet-actions {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 8px;
+  }
+
+  #depositBtn,
+  #withdrawBtn,
+  #quickCopyBtn {
+    border: 0;
+    border-radius: 15px;
+    padding: 12px 8px;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform 0.12s ease;
+  }
+
+  #depositBtn:active,
+  #withdrawBtn:active,
+  #quickCopyBtn:active {
+    transform: scale(0.97);
   }
 
   #depositBtn {
-    background: linear-gradient(135deg, #059669 0%, #047857 100%);
+    background: linear-gradient(135deg, #059669 0%, #0F766E 100%);
     color: #FFFFFF;
-    border: 0;
-    border-radius: 13px;
-    padding: 13px 14px;
-    font-weight: 700;
-    box-shadow: 0 8px 18px rgba(5, 150, 105, 0.24);
-    cursor: pointer;
+    box-shadow: 0 8px 18px rgba(5, 150, 105, 0.25);
   }
 
   #withdrawBtn {
-    background: linear-gradient(135deg, #1E3A3A 0%, #113235 100%);
+    background: #0F172A;
     color: #FFFFFF;
-    border: 0;
-    border-radius: 13px;
-    padding: 13px 14px;
-    font-weight: 700;
-    box-shadow: 0 8px 18px rgba(17, 50, 53, 0.22);
-    cursor: pointer;
+    box-shadow: 0 8px 18px rgba(15, 23, 42, 0.18);
   }
 
-  .notice {
-    border-left: 4px solid #059669;
-    background: #F0FDF4;
-    border-radius: 12px;
-    padding: 13px 14px;
-    color: #166534;
-    line-height: 1.55;
+  #quickCopyBtn {
+    background: #F0FDFA;
+    color: var(--gz-teal-dark);
+    border: 1px solid #99F6E4;
+  }
+
+  /* Replaced Wallet Information with 3-step Deposit Guide */
+  .section {
+    background: #FFFFFF;
+    border-radius: 22px;
+    padding: 16px;
+    border: 1px solid var(--gz-line);
+    box-shadow: 0 8px 22px rgba(15, 23, 42, 0.04);
+  }
+
+  .section h3 {
+    margin: 0 0 12px;
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--gz-ink);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .gz-steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+
+  .gz-step {
+    background: var(--gz-soft);
+    border: 1px solid var(--gz-line);
+    border-radius: 14px;
+    padding: 10px 8px;
+    text-align: center;
+  }
+
+  .gz-step strong {
+    display: block;
+    font-size: 12px;
+    color: var(--gz-teal);
+    margin-bottom: 3px;
+  }
+
+  .gz-step span {
+    font-size: 11px;
+    color: var(--gz-sub);
+    line-height: 1.35;
+    display: block;
+  }
+
+  /* Recent Deposit History */
+  .gz-badge-count {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--gz-teal-dark);
+    background: #CCFBF1;
+    padding: 3px 9px;
+    border-radius: 999px;
+  }
+
+  .deposit-history-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .gz-history-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 11px 12px;
+    border-radius: 14px;
+    background: var(--gz-soft);
+    border: 1px solid var(--gz-line);
+  }
+
+  .gz-status {
+    font-size: 11px;
+    font-weight: 800;
+    padding: 3px 8px;
+    border-radius: 999px;
+    text-transform: uppercase;
+  }
+
+  .gz-status.pending {
+    background: #FEF3C7;
+    color: #92400E;
+  }
+
+  .gz-status.approved {
+    background: #D1FAE5;
+    color: #065F46;
+  }
+
+  .gz-status.rejected {
+    background: #FEE2E2;
+    color: #991B1B;
+  }
+
+  .empty,
+  .tx-list {
+    font-size: 13px;
+    color: var(--gz-sub);
   }
 
   /* Modal */
@@ -293,13 +434,12 @@
     margin-bottom: 3px;
   }
 
-  /* Unified single-color input boxes without dark divider lines */
   .gz-fixed-box {
     display: flex;
     align-items: center;
     height: 36px;
     border-radius: 9px;
-    border: 1px solid var(--gz-line);
+    border: 1px solid #CBD5E1;
     background: var(--gz-soft);
     overflow: hidden;
   }
@@ -342,7 +482,7 @@
     height: 36px;
     padding: 0 10px;
     border-radius: 9px;
-    border: 1px solid var(--gz-line);
+    border: 1px solid #CBD5E1;
     background: var(--gz-soft);
     color: var(--gz-ink);
     font-size: 13.5px;
@@ -415,27 +555,49 @@
 <main class="container">
 
   <section class="wallet-card">
-    <p>GameZora Service Wallet</p>
+    <div class="gz-card-top">
+      <span>GameZora Service Wallet</span>
+      <span class="gz-card-chip">BDT</span>
+    </div>
     <h1>৳ — —</h1>
     <p class="balance-status">
       Balance information is not connected yet.
     </p>
   </section>
 
-  <section class="section">
+  <section class="gz-action-panel">
     <div class="wallet-actions">
       <button type="button" id="depositBtn">Deposit</button>
       <button type="button" id="withdrawBtn">Withdraw</button>
+      <button type="button" id="quickCopyBtn">Copy bKash</button>
     </div>
   </section>
 
   <section class="section">
-    <h3>Wallet Information</h3>
-    <div class="notice">
-      This wallet is intended only for legitimate,
-      non-gambling products and services.
-      Payments are limited to genuine clothing orders
-      and other lawful services.
+    <h3>Deposit Steps</h3>
+    <div class="gz-steps">
+      <div class="gz-step">
+        <strong>01 · Send</strong>
+        <span>01354055665 নম্বরে Send Money</span>
+      </div>
+      <div class="gz-step">
+        <strong>02 · Submit</strong>
+        <span>নম্বর ও TrxID দিয়ে জমা দিন</span>
+      </div>
+      <div class="gz-step">
+        <strong>03 · Verify</strong>
+        <span>অ্যাডমিন যাচাই শেষে ব্যালেন্স যোগ</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h3>
+      <span>Recent Deposit History</span>
+      <span id="depositHistoryCount" class="gz-badge-count">0</span>
+    </h3>
+    <div id="depositHistoryList" class="deposit-history-list">
+      <div class="empty">No deposit history yet.</div>
     </div>
   </section>
 
@@ -575,25 +737,4 @@
   document.addEventListener("click", function (e) {
     const chip = e.target.closest(".gz-chip");
     if (!chip) return;
-    const row = chip.closest(".gz-chips");
-    if (!row) return;
-
-    row.querySelectorAll(".gz-chip").forEach((btn) => btn.classList.remove("is-active"));
-    chip.classList.add("is-active");
-
-    const input = document.getElementById(row.dataset.target);
-    if (input && chip.dataset.amt) {
-      input.value = chip.dataset.amt;
-      input.dispatchEvent(new Event("input", { bubbles: true }));
-    }
-  });
-</script>
-
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-<script src="./firebase.js"></script>
-<script src="./wallet-api.js"></script>
-<script src="./wallet.js"></script>
-
-</body>
-</html>
+    const
