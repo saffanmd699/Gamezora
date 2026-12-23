@@ -5,9 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="theme-color" content="#174A50">
-
 <title>My Wallet - GameZora</title>
-
 <link rel="stylesheet" href="./wallet.css">
 </head>
 
@@ -22,30 +20,31 @@
 
   <section class="wallet-card">
     <p>GameZora Service Wallet</p>
-
     <h1>৳ — —</h1>
-
     <p class="balance-status">
       Balance information is not connected yet.
     </p>
   </section>
 
   <section class="section">
-    <h3>Wallet Information</h3>
+    <div class="wallet-actions">
+      <button type="button" id="depositBtn">Deposit</button>
+      <button type="button" id="withdrawBtn">Withdraw</button>
+    </div>
+  </section>
 
+  <section class="section">
+    <h3>Wallet Information</h3>
     <div class="notice">
       This wallet is intended only for legitimate,
       non-gambling products and services.
-
-      Payment and balance features will be enabled
-      after the lawful service-payment system is
-      configured and verified.
+      Payments are limited to genuine clothing orders
+      and other lawful services.
     </div>
   </section>
 
   <section class="section">
     <h3>Recent Transactions</h3>
-
     <div class="empty">
       No transaction records available.
     </div>
@@ -56,10 +55,12 @@
 <footer class="footer">
   GameZora © 2026
 </footer>
+
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="./firebase.js"></script>
-  <script src="./wallet-api.js"></script>
+<script src="./wallet-api.js"></script>
 <script src="./wallet.js"></script>
+
 </body>
 </html>
