@@ -69,6 +69,31 @@ body {
   margin-bottom: 12px;
 }
 
+.wallet-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.wallet-actions button {
+  flex: 1;
+  min-height: 48px;
+  border: none;
+  border-radius: 9px;
+  background: #087b50;
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.wallet-actions button:last-child {
+  background: #174A50;
+}
+
+.wallet-actions button:active {
+  opacity: 0.8;
+}
+
 .notice {
   background: #eef5f2;
   border-left: 4px solid #087b50;
