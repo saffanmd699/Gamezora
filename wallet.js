@@ -40,7 +40,7 @@
 
       showBalance(result.wallet.available_balance_paisa);
 
-      showMessage("Wallet information loaded successfully.");
+      showMessage("Wallet data: " + JSON.stringify(result));
 
     } catch (error) {
       console.error("Wallet error:", error);
