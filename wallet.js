@@ -1,121 +1,262 @@
-
 (function () {
   "use strict";
 
   const LOGIN_PAGE = "./login.html";
 
+  function getApi() {
+    return window.GameZoraWalletAPI || window.WalletAPI || null;
+  }
+
+  const balanceEl = document.querySelector(".wallet-card h1");
+  const statusEl = document.querySelector(".balance-status");
+
+  let modal, modalTitle, closeModalBtn, depositBtn, withdrawBtn;
+  let depositForm, withdrawForm, adminBkashEl, modalMsg;
+  let depAmount, depSender, depTrx, submitDeposit;
+  let wdAmount, wdBkash, submitWithdraw;
+  let uiBound = false;
+
+  function setModalMsg(text) {
+    if (modalMsg) modalMsg.textContent = text || "";
+  }
+
   function showMessage(message) {
-    const status = document.querySelector(".balance-status");
-    if (status) status.textContent = message;
+    if (statusEl) statusEl.textContent = message;
   }
 
   function showBalance(wallet) {
-    const balance = document.querySelector(".wallet-card h1");
-    if (!balance) return;
+    if (!balanceEl) return;
+    const amount =
+      wallet.availableBalance !== undefined
+        ? Number(wallet.availableBalance || 0)
+        : Number(wallet.available_balance_paisa || 0) / 100;
 
-    let amount = wallet.availableBalance;
+    balanceEl.textContent = "৳ " + amount.toFixed(2);
+  }
 
-    if (amount === undefined) {
-      amount = Number(wallet.available_balance_paisa || 0) / 100;
+  function getTransactionsTarget() {
+    const sections = document.querySelectorAll(".section");
+    for (const section of sections) {
+      const heading = section.querySelector("h3");
+      if (heading && heading.textContent.trim() === "Recent Transactions") {
+        return section.querySelector(".empty, .tx-list");
+      }
     }
-
-    balance.textContent = "৳ " + Number(amount || 0).toFixed(2);
+    return null;
   }
 
   function showTransactions(transactions) {
-    const sections = document.querySelectorAll(".section");
-
-    let target = null;
-
-    sections.forEach(function (section) {
-      const heading = section.querySelector("h3");
-
-      if (
-        heading &&
-        heading.textContent.trim() === "Recent Transactions"
-      ) {
-        target = section.querySelector(".empty");
-      }
-    });
-
+    const target = getTransactionsTarget();
     if (!target) return;
 
     target.replaceChildren();
 
     if (!Array.isArray(transactions) || transactions.length === 0) {
+      target.className = "empty";
       target.textContent = "No transaction records available.";
       return;
     }
 
+    target.className = "tx-list";
+
     transactions.forEach(function (item) {
       const card = document.createElement("div");
       card.className = "transaction-item";
+      card.style.cssText =
+        "display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #e5e7eb;";
 
+      const left = document.createElement("div");
       const title = document.createElement("strong");
       title.textContent = item.description || item.type || "Transaction";
 
-      const amount = document.createElement("p");
-      amount.textContent =
-        "৳ " + (Number(item.amount_paisa || 0) / 100).toFixed(2);
-
       const date = document.createElement("small");
-
-      const parsedDate = item.created_at
-        ? new Date(item.created_at)
-        : null;
-
+      date.style.cssText = "display:block;color:#6b7280;font-size:12px;";
+      const parsedDate = item.created_at ? new Date(item.created_at) : null;
       date.textContent =
         parsedDate && !isNaN(parsedDate.getTime())
           ? parsedDate.toLocaleString()
           : "Date unavailable";
 
-      card.append(title, amount, date);
+      left.append(title, date);
+
+      const paisa = Number(item.amount_paisa || 0);
+      const amount = document.createElement("span");
+      amount.style.fontWeight = "700";
+      amount.textContent = (paisa >= 0 ? "+" : "") + "৳ " + (paisa / 100).toFixed(2);
+
+      card.append(left, amount);
       target.appendChild(card);
     });
+  }
+
+  function openModal(mode) {
+    if (!modal) return;
+    setModalMsg("");
+    modal.style.display = "flex";
+
+    if (mode === "deposit") {
+      if (modalTitle) modalTitle.textContent = "Deposit";
+      if (depositForm) depositForm.style.display = "block";
+      if (withdrawForm) withdrawForm.style.display = "none";
+      loadBkashNumber();
+    } else {
+      if (modalTitle) modalTitle.textContent = "Withdraw";
+      if (depositForm) depositForm.style.display = "none";
+      if (withdrawForm) withdrawForm.style.display = "block";
+    }
+  }
+
+  function closeModal() {
+    if (modal) modal.style.display = "none";
+  }
+
+  async function loadBkashNumber() {
+    const api = getApi();
+    if (!adminBkashEl) return;
+    if (!api || typeof api.getWalletSettings !== "function") {
+      adminBkashEl.textContent = "Unavailable";
+      return;
+    }
+    adminBkashEl.textContent = "Loading...";
+    try {
+      const res = await api.getWalletSettings();
+      adminBkashEl.textContent = (res && res.bkashNumber) || "Not set";
+    } catch (err) {
+      adminBkashEl.textContent = "Unavailable";
+    }
+  }
+
+  function bindWalletUI() {
+    if (uiBound) return;
+    uiBound = true;
+
+    modal = document.getElementById("walletModal");
+    modalTitle = document.getElementById("walletModalTitle");
+    closeModalBtn = document.getElementById("closeWalletModal");
+    depositBtn = document.getElementById("depositBtn");
+    withdrawBtn = document.getElementById("withdrawBtn");
+
+    depositForm = document.getElementById("depositForm");
+    withdrawForm = document.getElementById("withdrawForm");
+    adminBkashEl = document.getElementById("adminBkash");
+    modalMsg = document.getElementById("walletModalMsg");
+
+    depAmount = document.getElementById("depAmount");
+    depSender = document.getElementById("depSender");
+    depTrx = document.getElementById("depTrx");
+    submitDeposit = document.getElementById("submitDeposit");
+
+    wdAmount = document.getElementById("wdAmount");
+    wdBkash = document.getElementById("wdBkash");
+    submitWithdraw = document.getElementById("submitWithdraw");
+
+    if (depositBtn) depositBtn.addEventListener("click", () => openModal("deposit"));
+    if (withdrawBtn) withdrawBtn.addEventListener("click", () => openModal("withdraw"));
+    if (closeModalBtn) closeModalBtn.addEventListener("click", closeModal);
+
+    if (modal) {
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) closeModal();
+      });
+    }
+
+    if (submitDeposit) {
+      submitDeposit.addEventListener("click", async () => {
+        const api = getApi();
+        if (!api || typeof api.requestDeposit !== "function") {
+          setModalMsg("Wallet API is not loaded.");
+          return;
+        }
+
+        setModalMsg("");
+        submitDeposit.disabled = true;
+        try {
+          const res = await api.requestDeposit({
+            amount: depAmount ? depAmount.value : "",
+            senderNumber: depSender ? depSender.value.trim() : "",
+            trxId: depTrx ? depTrx.value.trim() : ""
+          });
+          setModalMsg((res && res.message) || "Deposit submitted.");
+          if (depAmount) depAmount.value = "";
+          if (depSender) depSender.value = "";
+          if (depTrx) depTrx.value = "";
+          await loadWallet();
+        } catch (err) {
+          setModalMsg((err && err.message) || "Deposit failed.");
+        } finally {
+          submitDeposit.disabled = false;
+        }
+      });
+    }
+
+    if (submitWithdraw) {
+      submitWithdraw.addEventListener("click", async () => {
+        const api = getApi();
+        if (!api || typeof api.requestWithdraw !== "function") {
+          setModalMsg("Wallet API is not loaded.");
+          return;
+        }
+
+        setModalMsg("");
+        submitWithdraw.disabled = true;
+        try {
+          const res = await api.requestWithdraw({
+            amount: wdAmount ? wdAmount.value : "",
+            bkashNumber: wdBkash ? wdBkash.value.trim() : ""
+          });
+          setModalMsg((res && res.message) || "Withdrawal submitted.");
+          if (wdAmount) wdAmount.value = "";
+          if (wdBkash) wdBkash.value = "";
+          await loadWallet();
+        } catch (err) {
+          setModalMsg((err && err.message) || "Withdraw failed.");
+        } finally {
+          submitWithdraw.disabled = false;
+        }
+      });
+    }
   }
 
   async function loadWallet() {
     try {
       showMessage("Loading wallet information...");
 
-      const api = window.GameZoraWalletAPI;
-
-      if (!api) {
+      const api = getApi();
+      if (!api || typeof api.getWalletInformation !== "function") {
         throw new Error("Wallet API is not loaded.");
       }
 
       const result = await api.getWalletInformation();
-
       if (!result || result.success !== true || !result.wallet) {
         throw new Error("Wallet information is unavailable.");
       }
 
       const wallet = result.wallet;
-
       showBalance(wallet);
 
-      const pending = wallet.pendingBalance !== undefined
-        ? Number(wallet.pendingBalance || 0)
-        : Number(wallet.pending_balance_paisa || 0) / 100;
+      const pending =
+        wallet.pendingBalance !== undefined
+          ? Number(wallet.pendingBalance || 0)
+          : Number(wallet.pending_balance_paisa || 0) / 100;
 
       showMessage(
-        "Currency: " + (wallet.currency || "BDT") +
-        " | Pending: ৳" + pending.toFixed(2)
+        "Currency: " + (wallet.currency || "BDT") + " | Pending: ৳" + pending.toFixed(2)
       );
 
       try {
-        const transactionResult = await api.getWalletTransactions();
-
-        if (transactionResult.success === true) {
-          showTransactions(transactionResult.transactions);
-        } else {
-          showTransactions([]);
-        }
+        const transactionResult =
+          typeof api.getWalletTransactions === "function"
+            ? await api.getWalletTransactions()
+            : null;
+        showTransactions(
+          transactionResult && transactionResult.success === true
+            ? transactionResult.transactions
+            : []
+        );
       } catch (error) {
         console.error("Transaction error:", error);
         showTransactions([]);
       }
-
     } catch (error) {
       console.error("Wallet error:", error);
       showMessage(error.message || "Unable to load wallet.");
@@ -128,23 +269,32 @@
       return;
     }
 
-    firebase.auth().onAuthStateChanged(function (user) {
+    const auth = firebase.auth();
+    if (auth.currentUser === null && auth._isInitialized === false) {
+      // নিচের onAuthStateChanged প্রথম টিকের সাথে সাথেই ইউজার যাচাই করবে
+    }
+
+    auth.onAuthStateChanged(function (user) {
       if (!user) {
         window.location.replace(LOGIN_PAGE);
         return;
       }
 
-      if (user.email && !user.emailVerified) {
-        firebase.auth().signOut().then(function () {
+      if (
+        user.email &&
+        !user.email.endsWith("@phone.gamezora.invalid") &&
+        !user.emailVerified
+      ) {
+        auth.signOut().then(function () {
           window.location.replace(LOGIN_PAGE);
         });
         return;
       }
 
+      bindWalletUI();
       loadWallet();
     });
   }
 
   checkWalletAccess();
-
 })();
