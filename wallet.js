@@ -9,6 +9,16 @@
     return window.GameZoraWalletAPI || window.WalletAPI || null;
   }
 
+  function getAuth() {
+    if (window.auth && typeof window.auth.onAuthStateChanged === "function") {
+      return window.auth;
+    }
+    if (window.firebase && typeof window.firebase.auth === "function") {
+      return window.firebase.auth();
+    }
+    return null;
+  }
+
   const balanceEl = document.querySelector(".wallet-card h1");
   const statusEl = document.querySelector(".balance-status");
   const depositHistoryListEl = document.getElementById("depositHistoryList");
@@ -220,12 +230,15 @@
     loginMsg = msgEl;
 
     loginSubmit.addEventListener("click", async function () {
+      const auth = getAuth();
+      if (!auth) {
+        loginMsg.textContent = "Firebase Auth unavailable.";
+        return;
+      }
       loginMsg.textContent = "";
       loginSubmit.disabled = true;
       try {
-        await firebase
-          .auth()
-          .signInWithEmailAndPassword(loginEmail.value.trim(), loginPassword.value);
+        await auth.signInWithEmailAndPassword(loginEmail.value.trim(), loginPassword.value);
       } catch (err) {
         loginMsg.textContent = (err && err.message) || "Login failed.";
       } finally {
@@ -245,6 +258,11 @@
   }
 
   function openModal(mode) {
+    const auth = getAuth();
+    if (!auth || !auth.currentUser) {
+      showLoginModal("Please login first.");
+      return;
+    }
     if (!modal) return;
     setModalMsg("", false);
     modal.style.display = "flex";
@@ -311,8 +329,8 @@
   }
 
   async function reauthCurrentUser(password) {
-    const auth = firebase.auth();
-    const user = auth.currentUser;
+    const auth = getAuth();
+    const user = auth && auth.currentUser;
     if (!user || !user.email) {
       throw new Error("Email account re-authentication unavailable.");
     }
@@ -502,12 +520,14 @@
   }
 
   function checkWalletAccess() {
-    if (!window.firebase || !firebase.auth) {
+    const auth = getAuth();
+    if (!auth) {
       showMessage("Firebase Auth is not available.");
       return;
     }
 
-    const auth = firebase.auth();
+    bindWalletUI();
+
     auth.onAuthStateChanged(function (user) {
       if (!user) {
         showMessage("Please login to continue.");
@@ -516,10 +536,10 @@
       }
 
       hideLoginModal();
-      bindWalletUI();
       loadWallet();
     });
   }
 
+  window.GameZoraWallet = { reload: loadWallet };
   checkWalletAccess();
 })();
