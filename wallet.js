@@ -383,4 +383,143 @@
           return;
         }
         if (!trxVal || trxVal.toUpperCase() === "TRX-" || trxVal.length < 6) {
-          setModalMsg("ট্রানজেকশন আই
+          setModalMsg("ট্রানজেকশন আইডি ছাড়া টাকা জমা হবে না।", true);
+          return;
+        }
+
+        setModalMsg("", false);
+        submitDeposit.disabled = true;
+        try {
+          const res = await api.requestDeposit({
+            amount: String(amountVal),
+            senderNumber: senderPhone,
+            trxId: trxVal
+          });
+          setModalMsg((res && res.message) || "Deposit submitted for admin approval.", false);
+          if (depAmount) depAmount.value = "500";
+          if (depSender) depSender.value = DEFAULT_PHONE_TAIL;
+          if (depTrx) depTrx.value = DEFAULT_TRX_PREFIX;
+          await loadWallet();
+        } catch (err) {
+          setModalMsg((err && err.message) || "Deposit failed.", true);
+        } finally {
+          submitDeposit.disabled = false;
+        }
+      });
+    }
+
+    if (submitWithdraw) {
+      submitWithdraw.addEventListener("click", async () => {
+        const api = getApi();
+        if (!api || typeof api.requestWithdraw !== "function") {
+          setModalMsg("Wallet API is not loaded.", true);
+          return;
+        }
+
+        const amountVal = Number(wdAmount ? wdAmount.value : 0);
+        const bkashPhone = normalizeBdPhone(wdBkash ? wdBkash.value : "");
+        const password = wdPassword ? wdPassword.value : "";
+
+        if (!amountVal || amountVal <= 0) {
+          setModalMsg("Please enter a valid withdraw amount.", true);
+          return;
+        }
+        if (!bkashPhone) {
+          setModalMsg("Please enter a valid 11-digit bKash number.", true);
+          return;
+        }
+        if (!password || password.replace(/•/g, "").trim() === "") {
+          setModalMsg("Please enter your account password.", true);
+          return;
+        }
+
+        setModalMsg("", false);
+        submitWithdraw.disabled = true;
+        try {
+          await reauthCurrentUser(password);
+          const res = await api.requestWithdraw({
+            amount: String(amountVal),
+            bkashNumber: bkashPhone
+          });
+          setModalMsg((res && res.message) || "Withdrawal submitted for review.", false);
+          if (wdAmount) wdAmount.value = "500";
+          if (wdBkash) wdBkash.value = DEFAULT_PHONE_TAIL;
+          if (wdPassword) wdPassword.value = "";
+          await loadWallet();
+        } catch (err) {
+          setModalMsg((err && err.message) || "Withdraw failed.", true);
+        } finally {
+          submitWithdraw.disabled = false;
+        }
+      });
+    }
+  }
+
+  async function loadWallet() {
+    try {
+      showMessage("Loading wallet information...");
+
+      const api = getApi();
+      if (!api || typeof api.getWalletInformation !== "function") {
+        throw new Error("Wallet API is not loaded.");
+      }
+
+      const result = await api.getWalletInformation();
+      if (!result || result.success !== true || !result.wallet) {
+        throw new Error("Wallet information is unavailable.");
+      }
+
+      const wallet = result.wallet;
+      showBalance(wallet);
+
+      const pending =
+        wallet.pendingBalance !== undefined
+          ? Number(wallet.pendingBalance || 0)
+          : Number(wallet.pending_balance_paisa || 0) / 100;
+
+      showMessage(
+        "Currency: " + (wallet.currency || "BDT") + " | Pending: ৳" + pending.toFixed(2)
+      );
+
+      try {
+        const transactionResult =
+          typeof api.getWalletTransactions === "function"
+            ? await api.getWalletTransactions()
+            : null;
+        showTransactions(
+          transactionResult && transactionResult.success === true
+            ? transactionResult.transactions
+            : []
+        );
+      } catch (error) {
+        console.error("Transaction error:", error);
+        showTransactions([]);
+      }
+    } catch (error) {
+      console.error("Wallet error:", error);
+      showMessage(error.message || "Unable to load wallet.");
+    }
+  }
+
+  function checkWalletAccess() {
+    if (!window.firebase || !firebase.auth) {
+      showMessage("Firebase Auth is not available.");
+      return;
+    }
+
+    const auth = firebase.auth();
+    auth.onAuthStateChanged(function (user) {
+      if (!user) {
+        showMessage("Please login to continue.");
+        showLoginModal("");
+        return;
+      }
+
+      hideLoginModal();
+      bindWalletUI();
+      loadWallet();
+    });
+  }
+
+  checkWalletAccess();
+})();
