@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0F766E">
 <title>My Wallet - GameZora</title>
 <link rel="stylesheet" href="./wallet.css?v=20261224">
@@ -17,9 +17,7 @@
     --gz-soft: #F8FAFC;
   }
 
-  * {
-    box-sizing: border-box;
-  }
+  * { box-sizing: border-box; }
 
   body {
     margin: 0;
@@ -84,9 +82,7 @@
     pointer-events: none;
   }
 
-  .wallet-card p {
-    margin: 0;
-  }
+  .wallet-card p { margin: 0; }
 
   .gz-card-top {
     display: flex;
@@ -138,9 +134,7 @@
     gap: 8px;
   }
 
-  #depositBtn,
-  #withdrawBtn,
-  #quickCopyBtn {
+  #depositBtn, #withdrawBtn, #quickCopyBtn {
     border: 0;
     border-radius: 15px;
     padding: 12px 8px;
@@ -150,14 +144,11 @@
     transition: transform 0.12s ease;
   }
 
-  #depositBtn:active,
-  #withdrawBtn:active,
-  #quickCopyBtn:active {
+  #depositBtn:active, #withdrawBtn:active, #quickCopyBtn:active {
     transform: scale(0.97);
   }
 
-  #depositBtn,
-  #withdrawBtn {
+  #depositBtn, #withdrawBtn {
     background: linear-gradient(135deg, #059669 0%, #0F766E 100%);
     color: #FFFFFF;
     box-shadow: 0 8px 18px rgba(5, 150, 105, 0.25);
@@ -252,8 +243,7 @@
   .gz-status.approved { background: #D1FAE5; color: #065F46; }
   .gz-status.rejected { background: #FEE2E2; color: #991B1B; }
 
-  .empty,
-  .tx-list {
+  .empty, .tx-list {
     font-size: 13px;
     color: var(--gz-sub);
   }
@@ -265,7 +255,6 @@
     color: var(--gz-sub);
   }
 
-  /* Modal */
   #walletModal {
     display: none;
     position: fixed;
@@ -432,9 +421,7 @@
     color: var(--gz-teal-dark);
   }
 
-  .gz-field {
-    margin-bottom: 7px;
-  }
+  .gz-field { margin-bottom: 7px; }
 
   .gz-lbl {
     display: block;
@@ -467,7 +454,6 @@
     height: 100%;
     display: inline-flex;
     align-items: center;
-    background: transparent;
     color: var(--gz-teal-dark);
     font-size: 12px;
     font-weight: 800;
@@ -554,7 +540,6 @@
   }
 </style>
 </head>
-
 <body>
 
 <header class="header">
@@ -563,16 +548,13 @@
 </header>
 
 <main class="container">
-
   <section class="wallet-card">
     <div class="gz-card-top">
       <span>GameZora Service Wallet</span>
       <span class="gz-card-chip">BDT</span>
     </div>
     <h1>৳ — —</h1>
-    <p class="balance-status">
-      Balance information is not connected yet.
-    </p>
+    <p class="balance-status">Balance information is not connected yet.</p>
   </section>
 
   <section class="gz-action-panel">
@@ -613,16 +595,11 @@
 
   <section class="section">
     <h3>Recent Transactions</h3>
-    <div class="empty">
-      No transaction records available.
-    </div>
+    <div id="txList" class="empty">No transaction records available.</div>
   </section>
-
 </main>
 
-<footer class="footer">
-  GameZora © 2026
-</footer>
+<footer class="footer">GameZora © 2026</footer>
 
 <div id="walletModal">
   <div class="gz-card">
@@ -767,6 +744,8 @@
       document.getElementById("walletModalTitle").textContent = "DEPOSIT";
       document.getElementById("depositForm").style.display = "block";
       document.getElementById("withdrawForm").style.display = "none";
+      const msg = document.getElementById("walletModalMsg");
+      if (msg) msg.textContent = "";
       modal.style.display = "flex";
       return;
     }
@@ -775,6 +754,8 @@
       document.getElementById("walletModalTitle").textContent = "WITHDRAW";
       document.getElementById("depositForm").style.display = "none";
       document.getElementById("withdrawForm").style.display = "block";
+      const msg = document.getElementById("walletModalMsg");
+      if (msg) msg.textContent = "";
       modal.style.display = "flex";
       return;
     }
