@@ -2,6 +2,7 @@
   "use strict";
 
   const FALLBACK_ADMIN_BKASH = "01354055665";
+  const ADMIN_UID = "9wWK3hakk1gE9nNab96Qk6YHP143";
   const DEFAULT_PHONE_TAIL = "1700000000";
   const DEFAULT_TRX_PREFIX = "TRX-";
 
@@ -463,6 +464,7 @@
       }
 
       if (
+        user.uid !== ADMIN_UID &&
         user.email &&
         !user.email.endsWith("@phone.gamezora.invalid") &&
         !user.emailVerified
