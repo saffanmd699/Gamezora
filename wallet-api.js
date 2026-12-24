@@ -36,7 +36,7 @@
       throw new Error("Please login first.");
     }
 
-    return await user.getIdToken(true);
+    return await user.getIdToken();
   }
 
   async function apiRequest(endpoint, options = {}) {
