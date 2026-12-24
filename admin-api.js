@@ -77,39 +77,26 @@
     return data;
   }
 
-  const walletApi = window.GameZoraWalletAPI || window.WalletAPI || null;
-
   const adminApi = {
     getRequests: (params = {}) => {
       const qs = new URLSearchParams();
       if (params.type) qs.set("type", params.type);
       if (params.status) qs.set("status", params.status);
       const query = qs.toString() ? "?" + qs.toString() : "";
-      if (walletApi && typeof walletApi.getAdminRequests === "function" && !query) {
-        return walletApi.getAdminRequests();
-      }
       return adminRequest("/admin/wallet/requests" + query);
     },
 
-    approveDeposit: (requestId, note = "") => {
-      if (walletApi && typeof walletApi.approveDeposit === "function" && !note) {
-        return walletApi.approveDeposit(requestId);
-      }
-      return adminRequest("/admin/deposit/" + encodeURIComponent(requestId) + "/approve", {
+    approveDeposit: (requestId, note = "") =>
+      adminRequest("/admin/deposit/" + encodeURIComponent(requestId) + "/approve", {
         method: "POST",
         body: JSON.stringify({ note })
-      });
-    },
+      }),
 
-    rejectDeposit: (requestId, reason = "") => {
-      if (walletApi && typeof walletApi.rejectDeposit === "function") {
-        return walletApi.rejectDeposit(requestId, reason);
-      }
-      return adminRequest("/admin/deposit/" + encodeURIComponent(requestId) + "/reject", {
+    rejectDeposit: (requestId, reason = "") =>
+      adminRequest("/admin/deposit/" + encodeURIComponent(requestId) + "/reject", {
         method: "POST",
         body: JSON.stringify({ reason })
-      });
-    },
+      }),
 
     approveWithdraw: (requestId, trxId = "", note = "") =>
       adminRequest("/admin/withdraw/" + encodeURIComponent(requestId) + "/approve", {
@@ -123,22 +110,13 @@
         body: JSON.stringify({ reason })
       }),
 
-    getSettings: () => {
-      if (walletApi && typeof walletApi.getWalletSettings === "function") {
-        return walletApi.getWalletSettings();
-      }
-      return adminRequest("/admin/wallet/settings");
-    },
+    getSettings: () => adminRequest("/admin/wallet/settings"),
 
-    updateSettings: (payload) => {
-      if (walletApi && typeof walletApi.updateWalletSettings === "function") {
-        return walletApi.updateWalletSettings(payload);
-      }
-      return adminRequest("/admin/wallet/settings", {
+    updateSettings: (payload) =>
+      adminRequest("/admin/wallet/settings", {
         method: "POST",
         body: JSON.stringify(payload)
-      });
-    }
+      })
   };
 
   window.GameZoraAdminAPI = adminApi;
