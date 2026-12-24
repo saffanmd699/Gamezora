@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#0F766E">
+<title>Admin Panel - GameZora</title>
+<style>
+  :root {
+    --gz-teal: #0F766E;
+    --gz-teal-dark: #063F3A;
+    --gz-emerald: #059669;
+    --gz-ink: #0F172A;
+    --gz-sub: #64748B;
+    --gz-line: #E2E8F0;
+    --gz-soft: #F8FAFC;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: radial-gradient(circle at top, #E6F4F1 0%, #F1F5F9 60%, #E2E8F0 100%);
+    color: var(--gz-ink);
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 16px;
+    background: linear-gradient(135deg, #063F3A 0%, #0F766E 100%);
+    color: #FFFFFF;
+    box-shadow: 0 8px 24px rgba(6, 63, 58, 0.22);
+  }
+
+  .header-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .back {
+    color: #FFFFFF;
+    text-decoration: none;
+    font-size: 24px;
+    line-height: 1;
+    padding: 0 4px;
+  }
+
+  .header h2 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 800;
+  }
+
+  .logout-btn {
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    background: rgba(255, 255, 255, 0.14);
+    color: #FFFFFF;
+    padding: 7px 12px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .container {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 16px 14px 36px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .stat-card {
+    background: #FFFFFF;
+    border: 1px solid var(--gz-line);
+    border-radius: 18px;
+    padding: 14px;
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.04);
+  }
+
+  .stat-card small {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--gz-sub);
+    text-transform: uppercase;
+  }
+
+  .stat-card strong {
+    display: block;
+    margin-top: 4px;
+    font-size: 22px;
+    font-weight: 900;
+    color: var(--gz-teal-dark);
+  }
+
+  .card {
+    background: #FFFFFF;
+    border: 1px solid var(--gz-line);
+    border-radius: 20px;
+    padding: 16px;
+    box-shadow: 0 8px 22px rgba(15, 23, 42, 0.05);
+  }
+
+  .card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+  }
+
+  .card-head h3 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 800;
+  }
+
+  .tabs {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .tab {
+    border: 1px solid #CBD5E1;
+    background: #FFFFFF;
+    color: var(--gz-ink);
+    padding: 6px 11px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .tab.is-active {
+    background: #CCFBF1;
+    border-color: var(--gz-teal);
+    color: var(--gz-teal-dark);
+  }
+
+  .settings-row {
+    display: flex;
+    gap: 8px;
+  }
+
+  .inp {
+    flex: 1;
+    height: 40px;
+    padding: 0 12px;
+    border-radius: 11px;
+    border: 1px solid #CBD5E1;
+    background: var(--gz-soft);
+    font-size: 14px;
+    font-weight: 600;
+    outline: none;
+  }
+
+  .inp:focus {
+    background: #FFFFFF;
+    border-color: var(--gz-teal);
+  }
+
+  .btn {
+    border: 0;
+    border-radius: 11px;
+    padding: 0 14px;
+    height: 40px;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    color: #FFFFFF;
+    background: linear-gradient(135deg, #059669 0%, #0F766E 100%);
+  }
+
+  .req-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .req-item {
+    border: 1px solid var(--gz-line);
+    background: var(--gz-soft);
+    border-radius: 15px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .req-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .req-amt {
+    font-size: 16px;
+    font-weight: 900;
+    color: var(--gz-teal-dark);
+  }
+
+  .req-meta {
+    font-size: 12px;
+    color: var(--gz-sub);
+    line-height: 1.5;
+  }
+
+  .status {
+    font-size: 11px;
+    font-weight: 800;
+    padding: 3px 9px;
+    border-radius: 999px;
+    text-transform: uppercase;
+  }
+
+  .status.pending { background: #FEF3C7; color: #92400E; }
+  .status.approved { background: #D1FAE5; color: #065F46; }
+  .status.rejected { background: #FEE2E2; color: #991B1B; }
+
+  .req-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .btn-approve {
+    background: #059669;
+    color: #FFFFFF;
+    border: 0;
+    border-radius: 9px;
+    padding: 8px 13px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .btn-reject {
+    background: #DC2626;
+    color: #FFFFFF;
+    border: 0;
+    border-radius: 9px;
+    padding: 8px 13px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .btn-copy {
+    background: #E2E8F0;
+    color: var(--gz-ink);
+    border: 0;
+    border-radius: 9px;
+    padding: 8px 12px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .msg {
+    margin: 8px 0 0;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--gz-teal-dark);
+  }
+
+  .empty {
+    font-size: 13px;
+    color: var(--gz-sub);
+    text-align: center;
+    padding: 16px 8px;
+  }
+
+  #adminAuthModal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.72);
+    backdrop-filter: blur(5px);
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 9999;
+  }
+
+  .auth-box {
+    width: 100%;
+    max-width: 380px;
+    background: #FFFFFF;
+    border-radius: 20px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .auth-box h3 { margin: 0; font-size: 18px; color: var(--gz-teal-dark); }
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="header-left">
+    <a class="back" href="./wallet.html" aria-label="Back to Wallet">‹</a>
+    <h2>GameZora Admin</h2>
+  </div>
+  <button type="button" id="adminLogoutBtn" class="logout-btn">Logout</button>
+</header>
+
+<main class="container">
+  <section class="stats">
+    <div class="stat-card">
+      <small>Pending Deposits</small>
+      <strong id="statPendingDep">0</strong>
+    </div>
+    <div class="stat-card">
+      <small>Approved Deposits</small>
+      <strong id="statApprovedDep">৳0.00</strong>
+    </div>
+    <div class="stat-card">
+      <small>Pending Withdraws</small>
+      <strong id="statPendingWd">0</strong>
+    </div>
+    <div class="stat-card">
+      <small>Total Requests</small>
+      <strong id="statTotalReq">0</strong>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <h3>Admin bKash Number</h3>
+    </div>
+    <div class="settings-row">
+      <input id="adminBkashInput" class="inp" type="tel" maxlength="11" value="01354055665" placeholder="01XXXXXXXXX">
+      <button type="button" id="saveBkashBtn" class="btn">Save</button>
+    </div>
+    <p id="settingsMsg" class="msg"></p>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <h3>Wallet Requests</h3>
+      <div class="tabs">
+        <button type="button" class="tab is-active" data-filter="all">All</button>
+        <button type="button" class="tab" data-filter="deposit">Deposits</button>
+        <button type="button" class="tab" data-filter="withdraw">Withdraws</button>
+        <button type="button" class="tab" data-filter="pending">Pending</button>
+      </div>
+    </div>
+    <div id="adminRequestList" class="req-list">
+      <div class="empty">Loading requests...</div>
+    </div>
+    <p id="adminActionMsg" class="msg"></p>
+  </section>
+</main>
+
+<div id="adminAuthModal">
+  <div class="auth-box">
+    <h3>Admin Login</h3>
+    <input id="admEmail" class="inp" type="email" placeholder="Admin Email">
+    <input id="admPassword" class="inp" type="password" placeholder="Password">
+    <button type="button" id="admLoginBtn" class="btn">Login to Panel</button>
+    <p id="admAuthMsg" class="msg" style="color:#b91c1c;"></p>
+  </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="./firebase.js"></script>
+<script src="./wallet-api.js"></script>
+<script src="./admin.js"></script>
+</body>
+</html>
