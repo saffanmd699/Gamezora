@@ -3,44 +3,74 @@
 
   const API_BASE_URL = "https://gamezora-backend-v2.saffanmd699.workers.dev";
   const AUTH_WAIT_MS = 8000;
+  const REQUEST_TIMEOUT_MS = 12000;
 
-  async function getAuthToken() {
+  function getAuth() {
     if (!window.firebase || !firebase.auth) {
       throw new Error("Firebase Auth is not available.");
     }
+    return firebase.auth();
+  }
 
-    const auth = firebase.auth();
-    let user = auth.currentUser;
+  async function waitForUser() {
+    const auth = getAuth();
+    if (auth.currentUser) return auth.currentUser;
 
-    if (!user) {
-      user = await new Promise((resolve) => {
-        let settled = false;
-        const timer = setTimeout(() => {
-          if (settled) return;
-          settled = true;
-          unsub();
-          resolve(auth.currentUser || null);
-        }, AUTH_WAIT_MS);
+    return await new Promise((resolve) => {
+      let done = false;
+      const timer = setTimeout(() => {
+        if (done) return;
+        done = true;
+        unsub();
+        resolve(auth.currentUser || null);
+      }, AUTH_WAIT_MS);
 
-        const unsub = auth.onAuthStateChanged((u) => {
-          if (settled) return;
-          settled = true;
-          clearTimeout(timer);
-          unsub();
-          resolve(u);
-        });
+      const unsub = auth.onAuthStateChanged((user) => {
+        if (done) return;
+        done = true;
+        clearTimeout(timer);
+        unsub();
+        resolve(user || null);
       });
-    }
+    });
+  }
 
+  async function getAuthToken(forceRefresh = false) {
+    const user = await waitForUser();
     if (!user) {
       throw new Error("Admin login required.");
     }
-
-    return await user.getIdToken();
+    return await user.getIdToken(forceRefresh);
   }
 
-  async function adminRequest(endpoint, options = {}) {
-    const token = await getAuthToken();
+  async function fetchWithTimeout(url, options, timeoutMs = REQUEST_TIMEOUT_MS) {
+    const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+    const timer = controller ? setTimeout(() => controller.abort(), timeoutMs) : null;
+
+    try {
+      return await fetch(url, {
+        ...options,
+        signal: controller ? controller.signal : undefined
+      });
+    } finally {
+      if (timer) clearTimeout(timer);
+    }
+  }
+
+  async function parseResponse(response) {
+    const rawText = await response.text().catch(() => "");
+    if (!rawText) return {};
+    try {
+      return JSON.parse(rawText);
+    } catch (_) {
+      return { message: rawText.slice(0, 180) };
+    }
+  }
+
+  async function adminRequest(endpoint, options = {}, retryOnAuth = true) {
+    const forceRefresh = !retryOnAuth;
+    const token = await getAuthToken(forceRefresh);
+
     const headers = {
       Authorization: "Bearer " + token,
       Accept: "application/json",
@@ -48,21 +78,25 @@
       ...(options.headers || {})
     };
 
-    const response = await fetch(API_BASE_URL + endpoint, {
-      method: options.method || "GET",
-      headers,
-      body: options.body
-    });
-
-    const rawText = await response.text().catch(() => "");
-    let data = {};
-    if (rawText) {
-      try {
-        data = JSON.parse(rawText);
-      } catch (_) {
-        data = { message: rawText.slice(0, 160) };
+    let response;
+    try {
+      response = await fetchWithTimeout(API_BASE_URL + endpoint, {
+        method: options.method || "GET",
+        headers,
+        body: options.body
+      });
+    } catch (err) {
+      if (err && err.name === "AbortError") {
+        throw new Error("Admin server timed out. Please try again.");
       }
+      throw new Error("Network error while contacting admin API.");
     }
+
+    if (response.status === 401 && retryOnAuth) {
+      return adminRequest(endpoint, options, false);
+    }
+
+    const data = await parseResponse(response);
 
     if (!response.ok || data.success === false) {
       const fallback =
@@ -80,8 +114,8 @@
   const adminApi = {
     getRequests: (params = {}) => {
       const qs = new URLSearchParams();
-      if (params.type) qs.set("type", params.type);
-      if (params.status) qs.set("status", params.status);
+      if (params.type) qs.set("type", String(params.type).trim());
+      if (params.status) qs.set("status", String(params.status).trim());
       const query = qs.toString() ? "?" + qs.toString() : "";
       return adminRequest("/admin/wallet/requests" + query);
     },
