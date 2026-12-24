@@ -2,6 +2,7 @@
   "use strict";
 
   const API_BASE_URL = "https://gamezora-backend-v2.saffanmd699.workers.dev";
+  const ADMIN_UID = "9wWK3hakk1gE9nNab96Qk6YHP143";
   const AUTH_WAIT_MS = 8000;
 
   async function getAuthToken() {
@@ -33,7 +34,12 @@
     }
 
     if (!user) throw new Error("Please login first.");
-    if (user.email && !user.email.endsWith("@phone.gamezora.invalid") && !user.emailVerified) {
+    if (
+      user.uid !== ADMIN_UID &&
+      user.email &&
+      !user.email.endsWith("@phone.gamezora.invalid") &&
+      !user.emailVerified
+    ) {
       throw new Error("Please verify your email first.");
     }
 
