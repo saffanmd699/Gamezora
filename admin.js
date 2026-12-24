@@ -1,368 +1,392 @@
 (function () {
   "use strict";
 
-  const FALLBACK_BKASH = "01354055665";
-  const ADMIN_UID = "9wWK3hakk1gE9nNab96Qk6YHP143";
-  let currentFilter = "all";
-  let cachedItems = [];
-  let pollTimer = null;
+  const state = {
+    allItems: [],
+    pendingAction: null,
+    uiBound: false
+  };
 
-  function getAdminApi() {
+  function getApi() {
     return window.GameZoraAdminAPI || window.AdminAPI || null;
   }
 
-  function getWalletApi() {
-    return window.GameZoraWalletAPI || window.WalletAPI || null;
-  }
-
-  function showAuthModal(msg) {
-    const modal = document.getElementById("adminAuthModal");
-    const msgEl = document.getElementById("admAuthMsg");
-    if (msgEl) msgEl.textContent = msg || "";
-    if (modal) modal.style.display = "flex";
-  }
-
-  function hideAuthModal() {
-    const modal = document.getElementById("adminAuthModal");
-    if (modal) modal.style.display = "none";
-  }
-
-  function setActionMsg(text, isErr) {
-    const el = document.getElementById("adminActionMsg");
-    if (!el) return;
-    el.textContent = text || "";
-    el.style.color = isErr ? "#b91c1c" : "#065F46";
-  }
-
-  function setSettingsMsg(text, isErr) {
-    const el = document.getElementById("settingsMsg");
-    if (!el) return;
-    el.textContent = text || "";
-    el.style.color = isErr ? "#b91c1c" : "#065F46";
-  }
-
-  function toAmount(item) {
-    if (item.amount !== undefined && item.amount !== null) return Number(item.amount || 0);
-    return Math.abs(Number(item.amount_paisa || 0)) / 100;
-  }
-
-  function normalizeItem(raw, fallbackType) {
-    const data = raw || {};
-    const typeRaw = String(data.type || fallbackType || "deposit").toLowerCase();
-    const statusRaw = String(data.status || "pending").toLowerCase();
-    const normalizedStatus = statusRaw === "completed" ? "approved" : statusRaw;
-
+  function getEls() {
     return {
-      id: data.id || data.requestId || data.docId || "",
-      type: typeRaw,
-      status: normalizedStatus,
-      userId: data.userId || data.uid || data.user_id || "-",
-      phone: data.senderNumber || data.sender_number || data.bkashNumber || data.bkash_number || "-",
-      trxId: data.trxId || data.trx_id || "",
-      reason: data.rejectReason || data.reason || "",
-      amount: toAmount(data),
-      createdAt: data.created_at || data.createdAt || null
+      identity: document.getElementById("adminIdentity"),
+      status: document.getElementById("adminStatus"),
+      toast: document.getElementById("adminToast"),
+      list: document.getElementById("requestsList"),
+      search: document.getElementById("searchInput"),
+      typeFilter: document.getElementById("typeFilter"),
+      statusFilter: document.getElementById("statusFilter"),
+      refreshBtn: document.getElementById("refreshBtn"),
+      logoutBtn: document.getElementById("logoutBtn"),
+      bkashInput: document.getElementById("adminBkashInput"),
+      saveBkashBtn: document.getElementById("saveBkashBtn"),
+      kpiPending: document.getElementById("kpiPending"),
+      kpiApproved: document.getElementById("kpiApproved"),
+      kpiRejected: document.getElementById("kpiRejected"),
+      kpiVolume: document.getElementById("kpiVolume"),
+      loginModal: document.getElementById("adminLoginModal"),
+      adminEmail: document.getElementById("adminEmail"),
+      adminPassword: document.getElementById("adminPassword"),
+      adminLoginSubmit: document.getElementById("adminLoginSubmit"),
+      loginMsg: document.getElementById("loginMsg"),
+      actionModal: document.getElementById("actionModal"),
+      actionTitle: document.getElementById("actionModalTitle"),
+      actionSub: document.getElementById("actionModalSub"),
+      actionTrx: document.getElementById("actionTrxInput"),
+      actionNote: document.getElementById("actionNoteInput"),
+      actionCancel: document.getElementById("actionCancelBtn"),
+      actionConfirm: document.getElementById("actionConfirmBtn"),
+      actionErr: document.getElementById("actionErr")
     };
   }
 
-  function updateStats(items) {
-    const pendingDep = items.filter((i) => i.type.includes("deposit") && i.status === "pending").length;
-    const approvedDepAmt = items
-      .filter((i) => i.type.includes("deposit") && i.status === "approved")
-      .reduce((sum, i) => sum + i.amount, 0);
-    const pendingWd = items.filter((i) => i.type.includes("withdraw") && i.status === "pending").length;
+  function setToast(msg, isErr) {
+    const els = getEls();
+    if (!els.toast) return;
+    els.toast.textContent = msg || "";
+    els.toast.style.color = isErr ? "#B91C1C" : "#065F46";
+  }
 
-    const el1 = document.getElementById("statPendingDep");
-    const el2 = document.getElementById("statApprovedDep");
-    const el3 = document.getElementById("statPendingWd");
-    const el4 = document.getElementById("statTotalReq");
+  function itemAmount(item) {
+    if (item.amount !== undefined) return Number(item.amount || 0);
+    return Math.abs(Number(item.amount_paisa || 0) / 100);
+  }
 
-    if (el1) el1.textContent = String(pendingDep);
-    if (el2) el2.textContent = "৳" + approvedDepAmt.toFixed(2);
-    if (el3) el3.textContent = String(pendingWd);
-    if (el4) el4.textContent = String(items.length);
+  function updateKPIs(items) {
+    const els = getEls();
+    let pending = 0;
+    let approved = 0;
+    let rejected = 0;
+    let volume = 0;
+
+    items.forEach((it) => {
+      const st = String(it.status || "pending").toLowerCase();
+      if (st === "approved") {
+        approved++;
+        volume += itemAmount(it);
+      } else if (st === "rejected") {
+        rejected++;
+      } else {
+        pending++;
+      }
+    });
+
+    if (els.kpiPending) els.kpiPending.textContent = String(pending);
+    if (els.kpiApproved) els.kpiApproved.textContent = String(approved);
+    if (els.kpiRejected) els.kpiRejected.textContent = String(rejected);
+    if (els.kpiVolume) els.kpiVolume.textContent = "৳ " + volume.toFixed(2);
+  }
+
+  function openActionModal(action, type, id, item) {
+    const els = getEls();
+    if (!els.actionModal) return;
+
+    state.pendingAction = { action, type, id };
+    if (els.actionErr) els.actionErr.textContent = "";
+    if (els.actionNote) els.actionNote.value = "";
+    if (els.actionTrx) {
+      els.actionTrx.value = "";
+      els.actionTrx.style.display =
+        action === "approve" && type === "withdraw" ? "block" : "none";
+    }
+    if (els.actionTitle) {
+      els.actionTitle.textContent =
+        (action === "approve" ? "Approve " : "Reject ") + type.toUpperCase();
+    }
+    if (els.actionSub) {
+      els.actionSub.textContent = "Request #" + id + " · ৳ " + itemAmount(item).toFixed(2);
+    }
+    if (els.actionConfirm) {
+      els.actionConfirm.className =
+        "btn " + (action === "approve" ? "btn-approve" : "btn-reject");
+    }
+    els.actionModal.style.display = "flex";
+  }
+
+  function closeActionModal() {
+    const els = getEls();
+    state.pendingAction = null;
+    if (els.actionModal) els.actionModal.style.display = "none";
   }
 
   function renderList() {
-    const listEl = document.getElementById("adminRequestList");
-    if (!listEl) return;
+    const els = getEls();
+    if (!els.list) return;
 
-    const filtered = cachedItems.filter((item) => {
-      if (currentFilter === "deposit") return item.type.includes("deposit");
-      if (currentFilter === "withdraw") return item.type.includes("withdraw");
-      if (currentFilter === "pending") return item.status === "pending";
-      return true;
+    const q = (els.search && els.search.value ? els.search.value : "")
+      .trim()
+      .toLowerCase();
+
+    const filtered = state.allItems.filter((it) => {
+      if (!q) return true;
+      const hay = [
+        it.id,
+        it.request_id,
+        it.uid,
+        it.user_id,
+        it.sender_number,
+        it.senderNumber,
+        it.bkash_number,
+        it.bkashNumber,
+        it.trx_id,
+        it.trxId
+      ]
+        .filter(Boolean)
+        .join(" ")
+        .toLowerCase();
+      return hay.includes(q);
     });
 
-    listEl.replaceChildren();
-
-    if (filtered.length === 0) {
+    els.list.replaceChildren();
+    if (!filtered.length) {
       const empty = document.createElement("div");
-      empty.className = "empty";
-      empty.textContent = "No requests found for this filter.";
-      listEl.appendChild(empty);
+      empty.className = "req-meta";
+      empty.textContent = "No matching wallet requests.";
+      els.list.appendChild(empty);
       return;
     }
 
     filtered.forEach((item) => {
-      const box = document.createElement("div");
-      box.className = "req-item";
+      const id = item.id || item.request_id || "";
+      const type = String(item.type || "deposit").toLowerCase();
+      const status = String(item.status || "pending").toLowerCase();
+      const phone =
+        item.sender_number ||
+        item.senderNumber ||
+        item.bkash_number ||
+        item.bkashNumber ||
+        "-";
+      const trx = item.trx_id || item.trxId || "-";
+      const uid = item.uid || item.user_id || "-";
+
+      const card = document.createElement("div");
+      card.className = "req-card";
+
+      const main = document.createElement("div");
+      main.className = "req-main";
 
       const top = document.createElement("div");
       top.className = "req-top";
 
-      const left = document.createElement("div");
-      const amt = document.createElement("div");
-      amt.className = "req-amt";
-      amt.textContent =
-        (item.type.includes("withdraw") ? "Withdraw" : "Deposit") + " · ৳" + item.amount.toFixed(2);
+      const amt = document.createElement("span");
+      amt.className = "req-amount";
+      amt.textContent = "৳ " + itemAmount(item).toFixed(2);
+
+      const typeTag = document.createElement("span");
+      typeTag.className = "tag " + (type === "withdraw" ? "withdraw" : "deposit");
+      typeTag.textContent = type;
+
+      const stTag = document.createElement("span");
+      stTag.className =
+        "tag " + (["approved", "rejected"].includes(status) ? status : "pending");
+      stTag.textContent = status;
+
+      top.append(amt, typeTag, stTag);
 
       const meta = document.createElement("div");
       meta.className = "req-meta";
-      const lines = ["bKash: " + item.phone, "User: " + item.userId];
-      if (item.trxId) lines.push("TrxID: " + item.trxId);
-      if (item.reason) lines.push("Reason: " + item.reason);
-      meta.textContent = lines.join(" | ");
+      meta.textContent =
+        "UID: " + uid + " · Phone: " + phone + " · TrxID: " + trx + " · #" + id;
 
-      left.append(amt, meta);
+      main.append(top, meta);
+      card.appendChild(main);
 
-      const badge = document.createElement("span");
-      badge.className =
-        "status " + (["approved", "rejected"].includes(item.status) ? item.status : "pending");
-      badge.textContent = item.status;
+      if (status === "pending" && id) {
+        const actions = document.createElement("div");
+        actions.className = "req-actions";
 
-      top.append(left, badge);
-
-      const actions = document.createElement("div");
-      actions.className = "req-actions";
-
-      const copyBtn = document.createElement("button");
-      copyBtn.type = "button";
-      copyBtn.className = "btn-copy";
-      copyBtn.textContent = "Copy bKash";
-      copyBtn.addEventListener("click", async () => {
-        try {
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            await navigator.clipboard.writeText(item.phone);
-          }
-          setActionMsg("Copied " + item.phone, false);
-        } catch (_) {}
-      });
-      actions.appendChild(copyBtn);
-
-      if (item.status === "pending") {
         const approveBtn = document.createElement("button");
         approveBtn.type = "button";
-        approveBtn.className = "btn-approve";
+        approveBtn.className = "btn btn-approve";
         approveBtn.textContent = "Approve";
-        approveBtn.addEventListener("click", () => handleDecision(item, "approved"));
+        approveBtn.addEventListener("click", () =>
+          openActionModal("approve", type, id, item)
+        );
 
         const rejectBtn = document.createElement("button");
         rejectBtn.type = "button";
-        rejectBtn.className = "btn-reject";
+        rejectBtn.className = "btn btn-reject";
         rejectBtn.textContent = "Reject";
-        rejectBtn.addEventListener("click", () => handleDecision(item, "rejected"));
+        rejectBtn.addEventListener("click", () =>
+          openActionModal("reject", type, id, item)
+        );
 
         actions.append(approveBtn, rejectBtn);
+        card.appendChild(actions);
       }
 
-      box.append(top, actions);
-      listEl.appendChild(box);
+      els.list.appendChild(card);
     });
   }
 
-  async function handleDecision(item, decision) {
-    const adminApi = getAdminApi();
-    setActionMsg("", false);
+  async function loadConsole() {
+    const els = getEls();
+    const adminApi = getApi();
 
-    let reason = "";
-    let trxId = "";
-    if (decision === "rejected") {
-      reason =
-        window.prompt("Reject করার কারণ লিখুন (ঐচ্ছিক):", "TrxID / Payment mismatch") ||
-        "Rejected by admin";
-    } else if (item.type.includes("withdraw")) {
-      trxId = window.prompt("bKash TrxID লিখুন (ঐচ্ছিক):", "") || "";
-    }
-
-    try {
-      if (!adminApi) throw new Error("Admin API not loaded.");
-
-      if (item.type.includes("withdraw")) {
-        if (decision === "approved") {
-          await adminApi.approveWithdraw(item.id, trxId, "");
-        } else {
-          await adminApi.rejectWithdraw(item.id, reason);
-        }
-      } else {
-        if (decision === "approved") {
-          await adminApi.approveDeposit(item.id, "");
-        } else {
-          await adminApi.rejectDeposit(item.id, reason);
-        }
-      }
-
-      setActionMsg("Request " + decision + " successfully.", false);
-      await loadRequests(true);
-    } catch (err) {
-      setActionMsg((err && err.message) || "Action failed.", true);
-    }
-  }
-
-  async function loadRequests(silent) {
-    const adminApi = getAdminApi();
-    if (!adminApi || typeof adminApi.getRequests !== "function") {
-      if (!silent) setActionMsg("Admin API not loaded.", true);
+    if (!adminApi) {
+      if (els.status) els.status.textContent = "API unavailable";
       return;
     }
 
+    if (els.status) els.status.textContent = "Syncing...";
     try {
-      const res = await adminApi.getRequests();
-      const rawList = Array.isArray(res) ? res : res && Array.isArray(res.requests) ? res.requests : [];
-      const merged = rawList.map((r) => normalizeItem(r, r.type));
-
-      merged.sort((a, b) => {
-        const ta = Date.parse(a.createdAt || 0) || 0;
-        const tb = Date.parse(b.createdAt || 0) || 0;
-        return tb - ta;
+      const res = await adminApi.getRequests({
+        type: els.typeFilter ? els.typeFilter.value : "",
+        status: els.statusFilter ? els.statusFilter.value : ""
       });
-
-      cachedItems = merged;
-      updateStats(cachedItems);
+      const items = res.requests || res.items || [];
+      state.allItems = Array.isArray(items) ? items : [];
+      updateKPIs(state.allItems);
       renderList();
-      if (!silent) setActionMsg("", false);
+      if (els.status) els.status.textContent = state.allItems.length + " records";
+
+      if (typeof adminApi.getSettings === "function") {
+        const settings = await adminApi.getSettings().catch(() => null);
+        if (settings && settings.bkashNumber && els.bkashInput) {
+          els.bkashInput.value = settings.bkashNumber;
+        }
+      }
     } catch (err) {
-      const msg = (err && err.message) || "Failed to load requests.";
-      setActionMsg(msg, true);
-      const listEl = document.getElementById("adminRequestList");
-      if (listEl && cachedItems.length === 0) {
-        listEl.replaceChildren();
-        const errBox = document.createElement("div");
-        errBox.className = "empty";
-        errBox.textContent = msg;
-        listEl.appendChild(errBox);
-      }
+      if (els.status) els.status.textContent = "Error";
+      setToast((err && err.message) || "Failed to load requests.", true);
     }
   }
 
-  function startPollingRequests() {
-    stopPollingRequests();
-    loadRequests(false);
-    pollTimer = setInterval(() => loadRequests(true), 15000);
-  }
+  function bindUI() {
+    if (state.uiBound) return;
+    state.uiBound = true;
 
-  function stopPollingRequests() {
-    if (pollTimer) {
-      clearInterval(pollTimer);
-      pollTimer = null;
-    }
-  }
+    const els = getEls();
 
-  async function loadAdminSettings() {
-    const inp = document.getElementById("adminBkashInput");
-    if (inp) inp.value = FALLBACK_BKASH;
+    if (els.refreshBtn) els.refreshBtn.addEventListener("click", loadConsole);
+    if (els.typeFilter) els.typeFilter.addEventListener("change", loadConsole);
+    if (els.statusFilter) els.statusFilter.addEventListener("change", loadConsole);
+    if (els.search) els.search.addEventListener("input", renderList);
 
-    const adminApi = getAdminApi();
-    const walletApi = getWalletApi();
-
-    try {
-      const res =
-        adminApi && typeof adminApi.getSettings === "function"
-          ? await adminApi.getSettings()
-          : walletApi && typeof walletApi.getWalletSettings === "function"
-            ? await walletApi.getWalletSettings()
-            : null;
-      if (res && res.bkashNumber && inp) {
-        inp.value = String(res.bkashNumber).trim();
-      }
-    } catch (_) {}
-  }
-
-  async function isAdminUser(user) {
-    if (!user) return false;
-    if (user.uid === ADMIN_UID) return true;
-    try {
-      const token = await user.getIdTokenResult();
-      if (token && token.claims && token.claims.admin === true) return true;
-    } catch (_) {}
-    return false;
-  }
-
-  function bindEvents() {
-    document.querySelectorAll(".tab").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".tab").forEach((t) => t.classList.remove("is-active"));
-        btn.classList.add("is-active");
-        currentFilter = btn.dataset.filter || "all";
-        renderList();
+    if (els.logoutBtn) {
+      els.logoutBtn.addEventListener("click", async () => {
+        if (window.firebase && firebase.auth) {
+          await firebase.auth().signOut();
+        }
       });
-    });
+    }
 
-    const loginBtn = document.getElementById("admLoginBtn");
-    if (loginBtn) {
-      loginBtn.addEventListener("click", async () => {
-        const email = (document.getElementById("admEmail")?.value || "").trim();
-        const pass = document.getElementById("admPassword")?.value || "";
-        loginBtn.disabled = true;
+    if (els.actionCancel) els.actionCancel.addEventListener("click", closeActionModal);
+    if (els.actionModal) {
+      els.actionModal.addEventListener("click", (e) => {
+        if (e.target === els.actionModal) closeActionModal();
+      });
+    }
+
+    if (els.actionConfirm) {
+      els.actionConfirm.addEventListener("click", async () => {
+        const act = state.pendingAction;
+        const adminApi = getApi();
+        if (!act || !adminApi) return;
+
+        els.actionConfirm.disabled = true;
+        if (els.actionErr) els.actionErr.textContent = "";
+
+        const note = els.actionNote ? els.actionNote.value.trim() : "";
+        const trx = els.actionTrx ? els.actionTrx.value.trim() : "";
+
         try {
-          await firebase.auth().signInWithEmailAndPassword(email, pass);
+          if (act.type === "withdraw") {
+            if (act.action === "approve") {
+              await adminApi.approveWithdraw(act.id, trx, note);
+            } else {
+              await adminApi.rejectWithdraw(act.id, note || "Rejected by admin");
+            }
+          } else {
+            if (act.action === "approve") {
+              await adminApi.approveDeposit(act.id, note);
+            } else {
+              await adminApi.rejectDeposit(act.id, note || "Rejected by admin");
+            }
+          }
+          closeActionModal();
+          setToast("Request #" + act.id + " " + act.action + "d.", false);
+          await loadConsole();
         } catch (err) {
-          showAuthModal((err && err.message) || "Login failed.");
+          if (els.actionErr) {
+            els.actionErr.textContent = (err && err.message) || "Action failed.";
+          }
         } finally {
-          loginBtn.disabled = false;
+          els.actionConfirm.disabled = false;
         }
       });
     }
 
-    const logoutBtn = document.getElementById("adminLogoutBtn");
-    if (logoutBtn) {
-      logoutBtn.addEventListener("click", () => {
-        stopPollingRequests();
-        firebase.auth().signOut();
-      });
-    }
+    if (els.saveBkashBtn) {
+      els.saveBkashBtn.addEventListener("click", async () => {
+        const adminApi = getApi();
+        if (!adminApi || !els.bkashInput) return;
 
-    const saveBkashBtn = document.getElementById("saveBkashBtn");
-    if (saveBkashBtn) {
-      saveBkashBtn.addEventListener("click", async () => {
-        const val = (document.getElementById("adminBkashInput")?.value || "").replace(/\D/g, "");
-        if (!/^01[3-9]\d{8}$/.test(val)) {
-          setSettingsMsg("সঠিক ১১ ডিজিটের বিকাশ নম্বর দিন।", true);
+        const num = els.bkashInput.value.trim();
+        if (!/^01[3-9]\d{8}$/.test(num)) {
+          setToast("Enter a valid 11-digit bKash number.", true);
           return;
         }
-        const adminApi = getAdminApi();
-        if (!adminApi || typeof adminApi.updateSettings !== "function") {
-          setSettingsMsg("Admin API not loaded.", true);
-          return;
-        }
+
+        els.saveBkashBtn.disabled = true;
         try {
-          await adminApi.updateSettings({ bkashNumber: val });
-          setSettingsMsg("bKash নম্বর আপডেট হয়েছে: " + val, false);
+          await adminApi.updateSettings({ bkashNumber: num });
+          setToast("Settlement bKash number updated.", false);
         } catch (err) {
-          setSettingsMsg((err && err.message) || "Save failed.", true);
+          setToast((err && err.message) || "Update failed.", true);
+        } finally {
+          els.saveBkashBtn.disabled = false;
+        }
+      });
+    }
+
+    if (els.adminLoginSubmit) {
+      els.adminLoginSubmit.addEventListener("click", async () => {
+        if (els.loginMsg) els.loginMsg.textContent = "";
+        els.adminLoginSubmit.disabled = true;
+        try {
+          await firebase
+            .auth()
+            .signInWithEmailAndPassword(
+              els.adminEmail ? els.adminEmail.value.trim() : "",
+              els.adminPassword ? els.adminPassword.value : ""
+            );
+        } catch (err) {
+          if (els.loginMsg) {
+            els.loginMsg.textContent = (err && err.message) || "Login failed.";
+          }
+        } finally {
+          els.adminLoginSubmit.disabled = false;
         }
       });
     }
   }
 
-  bindEvents();
+  function initAdmin() {
+    bindUI();
+    const els = getEls();
 
-  if (window.firebase && firebase.auth) {
-    firebase.auth().onAuthStateChanged(async (user) => {
+    if (!window.firebase || !firebase.auth) {
+      if (els.status) els.status.textContent = "Firebase Auth unavailable";
+      return;
+    }
+
+    firebase.auth().onAuthStateChanged((user) => {
       if (!user) {
-        stopPollingRequests();
-        showAuthModal("Admin email ও password দিয়ে লগইন করুন।");
+        if (els.identity) els.identity.textContent = "Signed out";
+        if (els.status) els.status.textContent = "Login required";
+        if (els.loginModal) els.loginModal.style.display = "flex";
         return;
       }
-      const allowed = await isAdminUser(user);
-      if (!allowed) {
-        stopPollingRequests();
-        showAuthModal("এই অ্যাকাউন্টের Admin অনুমতি নেই।");
-        return;
-      }
-      hideAuthModal();
-      await loadAdminSettings();
-      startPollingRequests();
+      if (els.identity) els.identity.textContent = user.email || user.uid;
+      if (els.loginModal) els.loginModal.style.display = "none";
+      loadConsole();
     });
   }
+
+  initAdmin();
 })();
