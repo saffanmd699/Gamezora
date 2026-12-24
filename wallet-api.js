@@ -2,7 +2,6 @@
   "use strict";
 
   const API_BASE_URL = "https://gamezora-backend-v2.saffanmd699.workers.dev";
-  const ADMIN_UID = "9wWK3hakk1gE9nNab96Qk6YHP143";
   const AUTH_WAIT_MS = 8000;
 
   async function getAuthToken() {
@@ -33,17 +32,11 @@
       });
     }
 
-    if (!user) throw new Error("Please login first.");
-    if (
-      user.uid !== ADMIN_UID &&
-      user.email &&
-      !user.email.endsWith("@phone.gamezora.invalid") &&
-      !user.emailVerified
-    ) {
-      throw new Error("Please verify your email first.");
+    if (!user) {
+      throw new Error("Please login first.");
     }
 
-    return await user.getIdToken();
+    return await user.getIdToken(true);
   }
 
   async function apiRequest(endpoint, options = {}) {
@@ -67,7 +60,7 @@
       try {
         data = JSON.parse(rawText);
       } catch (_) {
-        data = { message: rawText.slice(0, 160) };
+        data = { message: rawText.slice(0, 180) };
       }
     }
 
@@ -85,7 +78,6 @@
   }
 
   const api = {
-    // User wallet endpoints
     getWalletInformation: () => apiRequest("/wallet"),
     getWalletTransactions: () => apiRequest("/wallet/transactions"),
     getWalletSettings: () => apiRequest("/wallet/settings"),
@@ -94,14 +86,30 @@
     requestWithdraw: (payload) =>
       apiRequest("/withdraw/request", { method: "POST", body: JSON.stringify(payload) }),
 
-    // Admin endpoints (match these paths with your Cloudflare Worker)
-    getAdminRequests: () => apiRequest("/admin/wallet/requests"),
-    approveDeposit: (requestId) =>
+    getAdminRequests: (params = {}) => {
+      const qs = new URLSearchParams();
+      if (params.type) qs.set("type", params.type);
+      if (params.status) qs.set("status", params.status);
+      const q = qs.toString() ? "?" + qs.toString() : "";
+      return apiRequest("/admin/wallet/requests" + q);
+    },
+    approveDeposit: (requestId, note = "") =>
       apiRequest("/admin/deposit/" + encodeURIComponent(requestId) + "/approve", {
-        method: "POST"
+        method: "POST",
+        body: JSON.stringify({ note })
       }),
     rejectDeposit: (requestId, reason = "") =>
       apiRequest("/admin/deposit/" + encodeURIComponent(requestId) + "/reject", {
+        method: "POST",
+        body: JSON.stringify({ reason })
+      }),
+    approveWithdraw: (requestId, trxId = "", note = "") =>
+      apiRequest("/admin/withdraw/" + encodeURIComponent(requestId) + "/approve", {
+        method: "POST",
+        body: JSON.stringify({ trxId, note })
+      }),
+    rejectWithdraw: (requestId, reason = "") =>
+      apiRequest("/admin/withdraw/" + encodeURIComponent(requestId) + "/reject", {
         method: "POST",
         body: JSON.stringify({ reason })
       }),
