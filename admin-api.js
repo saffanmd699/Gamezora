@@ -152,12 +152,15 @@
 
     getSettings: async () => {
       const res = await adminRequest("/admin/wallet/settings");
-      const bkashNumber = res.bkashNumber || res.bkash_number || "";
+      const src = res.settings || res.data || res;
+      const bkashNumber = src.bkashNumber || src.bkash_number || "";
       return { ...res, bkashNumber };
     },
 
     updateSettings: (payload = {}) => {
-      const bkashNumber = String(payload.bkashNumber || payload.bkash_number || "").trim();
+      const bkashNumber = String(payload.bkashNumber || payload.bkash_number || "")
+        .replace(/\D/g, "")
+        .slice(0, 11);
       return adminRequest("/admin/wallet/settings", {
         method: "POST",
         body: JSON.stringify({ ...payload, bkashNumber, bkash_number: bkashNumber })
