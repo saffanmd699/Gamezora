@@ -67,6 +67,12 @@
     }
   }
 
+  function requireId(requestId) {
+    const id = String(requestId || "").trim();
+    if (!id) throw new Error("Missing request ID.");
+    return encodeURIComponent(id);
+  }
+
   async function adminRequest(endpoint, options = {}, retryOnAuth = true) {
     const forceRefresh = !retryOnAuth;
     const token = await getAuthToken(forceRefresh);
@@ -121,36 +127,42 @@
     },
 
     approveDeposit: (requestId, note = "") =>
-      adminRequest("/admin/deposit/" + encodeURIComponent(requestId) + "/approve", {
+      adminRequest("/admin/deposit/" + requireId(requestId) + "/approve", {
         method: "POST",
         body: JSON.stringify({ note })
       }),
 
     rejectDeposit: (requestId, reason = "") =>
-      adminRequest("/admin/deposit/" + encodeURIComponent(requestId) + "/reject", {
+      adminRequest("/admin/deposit/" + requireId(requestId) + "/reject", {
         method: "POST",
         body: JSON.stringify({ reason })
       }),
 
     approveWithdraw: (requestId, trxId = "", note = "") =>
-      adminRequest("/admin/withdraw/" + encodeURIComponent(requestId) + "/approve", {
+      adminRequest("/admin/withdraw/" + requireId(requestId) + "/approve", {
         method: "POST",
         body: JSON.stringify({ trxId, note })
       }),
 
     rejectWithdraw: (requestId, reason = "") =>
-      adminRequest("/admin/withdraw/" + encodeURIComponent(requestId) + "/reject", {
+      adminRequest("/admin/withdraw/" + requireId(requestId) + "/reject", {
         method: "POST",
         body: JSON.stringify({ reason })
       }),
 
-    getSettings: () => adminRequest("/admin/wallet/settings"),
+    getSettings: async () => {
+      const res = await adminRequest("/admin/wallet/settings");
+      const bkashNumber = res.bkashNumber || res.bkash_number || "";
+      return { ...res, bkashNumber };
+    },
 
-    updateSettings: (payload) =>
-      adminRequest("/admin/wallet/settings", {
+    updateSettings: (payload = {}) => {
+      const bkashNumber = String(payload.bkashNumber || payload.bkash_number || "").trim();
+      return adminRequest("/admin/wallet/settings", {
         method: "POST",
-        body: JSON.stringify(payload)
-      })
+        body: JSON.stringify({ ...payload, bkashNumber, bkash_number: bkashNumber })
+      });
+    }
   };
 
   window.GameZoraAdminAPI = adminApi;
