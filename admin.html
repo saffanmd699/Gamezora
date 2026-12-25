@@ -3,35 +3,37 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#0F766E">
+<meta name="theme-color" content="#071316">
 <title>GameZora Admin · Wallet Control</title>
 <style>
   :root {
-    --gz-bg: #071316;
-    --gz-surface: #0D1E23;
-    --gz-card: #FFFFFF;
-    --gz-ink: #0F172A;
-    --gz-sub: #64748B;
-    --gz-line: #E2E8F0;
-    --gz-teal: #0F766E;
-    --gz-teal-dark: #063F3A;
-    --gz-mint: #10B981;
-    --gz-amber: #D97706;
-    --gz-red: #DC2626;
-    --gz-shadow: 0 14px 36px rgba(7, 19, 22, 0.08);
+    --bg: #061013;
+    --bg-2: #0B1B20;
+    --surface: rgba(15, 31, 36, 0.86);
+    --surface-solid: #0F1F24;
+    --card: rgba(19, 39, 45, 0.92);
+    --card-border: rgba(52, 211, 153, 0.16);
+    --ink: #F1F5F9;
+    --sub: #94A3B8;
+    --mint: #10B981;
+    --mint-bright: #34D399;
+    --gold: #FACC15;
+    --amber: #F59E0B;
+    --red: #F43F5E;
+    --shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
   }
 
   * { box-sizing: border-box; }
 
   body {
     margin: 0;
-    background:
-      radial-gradient(900px 320px at 10% -5%, rgba(16, 185, 129, 0.14), transparent 60%),
-      radial-gradient(700px 280px at 95% 0%, rgba(15, 118, 110, 0.14), transparent 55%),
-      #F1F5F9;
-    color: var(--gz-ink);
-    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     min-height: 100vh;
+    color: var(--ink);
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background:
+      radial-gradient(900px 420px at 12% -8%, rgba(16, 185, 129, 0.22), transparent 60%),
+      radial-gradient(760px 360px at 92% 4%, rgba(250, 204, 21, 0.12), transparent 55%),
+      linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%);
   }
 
   /* Topbar */
@@ -39,14 +41,13 @@
     position: sticky;
     top: 0;
     z-index: 50;
-    backdrop-filter: blur(14px);
-    background: linear-gradient(120deg, rgba(4, 47, 46, 0.94), rgba(15, 118, 110, 0.92));
-    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
-    color: #FFFFFF;
+    backdrop-filter: blur(16px);
+    background: rgba(6, 16, 19, 0.82);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   }
 
   .topbar-inner {
-    max-width: 1120px;
+    max-width: 1140px;
     margin: 0 auto;
     padding: 14px 18px;
     display: flex;
@@ -63,16 +64,16 @@
   }
 
   .brand-mark {
-    width: 38px;
-    height: 38px;
-    border-radius: 12px;
-    background: linear-gradient(135deg, #34D399, #0D9488);
-    display: grid;
-    place-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, var(--mint-bright), #0D9488);
+    color: #042F2E;
     font-weight: 900;
     font-size: 16px;
-    color: #042F2E;
-    box-shadow: 0 8px 20px rgba(16, 185, 129, 0.35);
+    display: grid;
+    place-items: center;
+    box-shadow: 0 10px 26px rgba(16, 185, 129, 0.35);
   }
 
   .brand h1 {
@@ -84,8 +85,8 @@
 
   .brand small {
     display: block;
-    font-size: 11.5px;
-    color: rgba(255, 255, 255, 0.78);
+    font-size: 12px;
+    color: var(--mint-bright);
   }
 
   .nav-actions {
@@ -106,22 +107,24 @@
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    transition: transform 0.12s ease, opacity 0.15s ease, box-shadow 0.15s ease;
+    transition: transform 0.12s ease, opacity 0.15s ease, filter 0.15s ease;
   }
 
   .btn:active { transform: scale(0.97); }
-  .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  .btn:hover:not(:disabled) { filter: brightness(1.06); }
 
   .btn-glass {
-    background: rgba(255, 255, 255, 0.14);
-    color: #FFFFFF;
-    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--ink);
+    border: 1px solid rgba(255, 255, 255, 0.14);
   }
 
   .btn-primary {
-    background: linear-gradient(135deg, #0D9488, #059669);
-    color: #FFFFFF;
-    box-shadow: 0 8px 20px rgba(5, 150, 105, 0.25);
+    background: linear-gradient(135deg, #10B981, #0D9488);
+    color: #042F2E;
+    font-weight: 800;
+    box-shadow: 0 10px 24px rgba(16, 185, 129, 0.25);
   }
 
   .btn-approve {
@@ -130,21 +133,30 @@
   }
 
   .btn-reject {
-    background: linear-gradient(135deg, #EF4444, #B91C1C);
+    background: linear-gradient(135deg, #F43F5E, #BE123C);
     color: #FFFFFF;
   }
 
   .btn-ghost {
-    background: #F1F5F9;
-    color: var(--gz-ink);
-    border: 1px solid var(--gz-line);
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--ink);
+    border: 1px solid rgba(255, 255, 255, 0.12);
   }
 
-  /* Layout */
+  .btn-mini {
+    padding: 4px 9px;
+    font-size: 11px;
+    border-radius: 8px;
+    background: rgba(52, 211, 153, 0.14);
+    color: var(--mint-bright);
+    border: 1px solid rgba(52, 211, 153, 0.28);
+  }
+
+  /* Main */
   .wrap {
-    max-width: 1120px;
+    max-width: 1140px;
     margin: 0 auto;
-    padding: 20px 16px 48px;
+    padding: 20px 16px 56px;
     display: flex;
     flex-direction: column;
     gap: 18px;
@@ -158,50 +170,50 @@
   }
 
   .kpi {
-    background: var(--gz-card);
-    border: 1px solid var(--gz-line);
-    border-radius: 18px;
-    padding: 16px;
-    box-shadow: var(--gz-shadow);
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 20px;
+    padding: 16px 18px;
+    box-shadow: var(--shadow);
     position: relative;
     overflow: hidden;
   }
 
-  .kpi::after {
+  .kpi::before {
     content: "";
     position: absolute;
-    inset: auto 0 0 0;
+    inset: 0 0 auto 0;
     height: 3px;
-    background: var(--accent, var(--gz-teal));
+    background: var(--accent, var(--mint));
   }
 
-  .kpi.pending { --accent: var(--gz-amber); }
-  .kpi.approved { --accent: var(--gz-mint); }
-  .kpi.rejected { --accent: var(--gz-red); }
-  .kpi.volume { --accent: var(--gz-teal); }
+  .kpi.pending { --accent: var(--amber); }
+  .kpi.approved { --accent: var(--mint-bright); }
+  .kpi.rejected { --accent: var(--red); }
+  .kpi.volume { --accent: var(--gold); }
 
   .kpi-label {
-    font-size: 11.5px;
+    font-size: 11px;
     font-weight: 800;
     text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: var(--gz-sub);
+    letter-spacing: 0.06em;
+    color: var(--sub);
   }
 
   .kpi-val {
-    margin-top: 6px;
-    font-size: 24px;
+    margin-top: 8px;
+    font-size: 25px;
     font-weight: 900;
     letter-spacing: -0.02em;
   }
 
   /* Panel */
   .panel {
-    background: var(--gz-card);
-    border: 1px solid var(--gz-line);
-    border-radius: 22px;
-    padding: 18px;
-    box-shadow: var(--gz-shadow);
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 24px;
+    padding: 20px;
+    box-shadow: var(--shadow);
   }
 
   .panel-head {
@@ -210,12 +222,12 @@
     gap: 12px;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 14px;
+    margin-bottom: 16px;
   }
 
   .panel-head h2 {
     margin: 0;
-    font-size: 16px;
+    font-size: 17px;
     font-weight: 800;
   }
 
@@ -230,62 +242,84 @@
     height: 40px;
     padding: 0 12px;
     border-radius: 12px;
-    border: 1px solid #CBD5E1;
-    background: #F8FAFC;
-    color: var(--gz-ink);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(6, 16, 19, 0.72);
+    color: var(--ink);
     font-size: 13px;
     font-weight: 600;
     outline: none;
   }
 
+  .input::placeholder { color: #64748B; }
   .input:focus, .select:focus {
-    background: #FFFFFF;
-    border-color: var(--gz-teal);
-    box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
+    border-color: var(--mint-bright);
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18);
   }
 
   .status-pill {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    padding: 6px 12px;
+    padding: 7px 12px;
     border-radius: 999px;
-    background: #F0FDFA;
-    border: 1px solid #99F6E4;
-    color: var(--gz-teal-dark);
+    background: rgba(16, 185, 129, 0.14);
+    border: 1px solid rgba(52, 211, 153, 0.35);
+    color: var(--mint-bright);
     font-size: 12px;
-    font-weight: 700;
+    font-weight: 800;
+  }
+
+  .status-pill.is-error {
+    background: rgba(244, 63, 94, 0.16);
+    border-color: rgba(244, 63, 94, 0.45);
+    color: #FDA4AF;
+  }
+
+  .diag-banner {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: 14px;
+    margin-bottom: 14px;
+    background: rgba(244, 63, 94, 0.12);
+    border: 1px solid rgba(244, 63, 94, 0.35);
+    color: #FECDD3;
+    font-size: 12.5px;
+    font-weight: 600;
   }
 
   /* Request Cards */
   .req-grid {
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 12px;
   }
 
   .req-card {
-    border: 1px solid var(--gz-line);
-    border-radius: 16px;
-    padding: 14px 16px;
-    background: #F8FAFC;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 18px;
+    padding: 16px;
+    background: rgba(6, 16, 19, 0.55);
     display: flex;
     flex-wrap: wrap;
-    gap: 12px;
+    gap: 14px;
     align-items: center;
     justify-content: space-between;
-    transition: border-color 0.15s ease, background 0.15s ease;
   }
 
   .req-card:hover {
-    background: #FFFFFF;
-    border-color: #99F6E4;
+    border-color: rgba(52, 211, 153, 0.35);
+    background: rgba(11, 27, 32, 0.85);
   }
 
   .req-main {
     display: flex;
     flex-direction: column;
-    gap: 5px;
+    gap: 8px;
+    min-width: 240px;
+    flex: 1;
   }
 
   .req-top {
@@ -296,37 +330,51 @@
   }
 
   .req-amount {
-    font-size: 16px;
+    font-size: 18px;
     font-weight: 900;
-    color: var(--gz-ink);
+    color: #FFFFFF;
   }
 
   .tag {
     font-size: 10.5px;
     font-weight: 800;
     text-transform: uppercase;
-    letter-spacing: 0.04em;
-    padding: 3px 9px;
+    letter-spacing: 0.05em;
+    padding: 4px 10px;
     border-radius: 999px;
   }
 
-  .tag.deposit { background: #E0F2FE; color: #075985; }
-  .tag.withdraw { background: #EDE9FE; color: #5B21B6; }
-  .tag.pending { background: #FEF3C7; color: #92400E; }
-  .tag.approved { background: #D1FAE5; color: #065F46; }
-  .tag.rejected { background: #FEE2E2; color: #991B1B; }
+  .tag.deposit { background: rgba(14, 165, 233, 0.18); color: #7DD3FC; }
+  .tag.withdraw { background: rgba(168, 85, 247, 0.2); color: #D8B4FE; }
+  .tag.pending { background: rgba(245, 158, 11, 0.2); color: #FDE68A; }
+  .tag.approved { background: rgba(16, 185, 129, 0.2); color: #6EE7B7; }
+  .tag.rejected { background: rgba(244, 63, 94, 0.2); color: #FDA4AF; }
+  .tag.dup { background: rgba(250, 204, 21, 0.2); color: #FEF08A; border: 1px solid rgba(250, 204, 21, 0.4); }
 
-  .req-meta {
-    font-size: 12px;
-    color: var(--gz-sub);
+  .req-chips {
     display: flex;
     flex-wrap: wrap;
-    gap: 10px;
+    gap: 8px;
+    align-items: center;
+    font-size: 12px;
+    color: var(--sub);
+  }
+
+  .meta-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 10px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: #E2E8F0;
   }
 
   .req-actions {
     display: flex;
     gap: 8px;
+    flex-wrap: wrap;
   }
 
   .toast {
@@ -341,7 +389,7 @@
     display: grid;
     grid-template-columns: 1fr auto;
     gap: 10px;
-    max-width: 520px;
+    max-width: 540px;
   }
 
   /* Modals */
@@ -349,8 +397,8 @@
     display: none;
     position: fixed;
     inset: 0;
-    background: rgba(7, 19, 22, 0.68);
-    backdrop-filter: blur(6px);
+    background: rgba(2, 8, 10, 0.78);
+    backdrop-filter: blur(8px);
     align-items: center;
     justify-content: center;
     padding: 16px;
@@ -359,14 +407,15 @@
 
   .modal-box {
     width: 100%;
-    max-width: 420px;
-    background: #FFFFFF;
+    max-width: 430px;
+    background: var(--surface-solid);
+    border: 1px solid var(--card-border);
     border-radius: 22px;
-    padding: 20px;
-    box-shadow: 0 28px 70px rgba(0, 0, 0, 0.35);
+    padding: 22px;
+    box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55);
     display: flex;
     flex-direction: column;
-    gap: 11px;
+    gap: 12px;
   }
 
   .modal-box h3 {
@@ -386,14 +435,14 @@
     margin: 0;
     font-size: 12.5px;
     font-weight: 700;
-    color: var(--gz-red);
+    color: #FDA4AF;
   }
 
-  @media (max-width: 820px) {
+  @media (max-width: 860px) {
     .kpi-grid { grid-template-columns: repeat(2, 1fr); }
   }
 
-  @media (max-width: 520px) {
+  @media (max-width: 540px) {
     .settings-grid { grid-template-columns: 1fr; }
   }
 </style>
@@ -410,7 +459,7 @@
       </div>
     </div>
     <div class="nav-actions">
-      <a class="btn btn-glass" href="./wallet.html?v=20261224">My Wallet</a>
+      <a class="btn btn-glass" href="./wallet.html?v=20261225">My Wallet</a>
       <button type="button" id="refreshBtn" class="btn btn-glass">Refresh</button>
       <button type="button" id="logoutBtn" class="btn btn-glass">Logout</button>
     </div>
@@ -439,7 +488,7 @@
 
   <section class="panel">
     <div class="panel-head">
-      <h2>Wallet Requests</h2>
+      <h2>Wallet Requests &amp; TrxID Verification</h2>
       <div class="controls">
         <input id="searchInput" class="input" type="search" placeholder="Search UID, phone, TrxID...">
         <select id="typeFilter" class="select" aria-label="Request Type">
@@ -457,8 +506,13 @@
       </div>
     </div>
 
+    <div id="diagBanner" class="diag-banner">
+      <span id="diagText">API check pending.</span>
+      <button type="button" id="diagRetryBtn" class="btn btn-mini">Retry</button>
+    </div>
+
     <div id="requestsList" class="req-grid">
-      <div class="req-meta">No requests loaded yet.</div>
+      <div class="req-chips">No requests loaded yet.</div>
     </div>
     <div id="adminToast" class="toast"></div>
   </section>
@@ -485,12 +539,12 @@
   </div>
 </div>
 
-<!-- Action Modal (Approve Withdraw / Reject Reason) -->
+<!-- Action Modal -->
 <div id="actionModal" class="overlay">
   <div class="modal-box">
     <h3 id="actionModalTitle">Confirm Action</h3>
-    <p id="actionModalSub" class="req-meta" style="margin:0;"></p>
-    <input id="actionTrxInput" class="input" type="text" placeholder="bKash TrxID (optional for withdraw)" style="display:none;">
+    <p id="actionModalSub" class="req-chips" style="margin:0;"></p>
+    <input id="actionTrxInput" class="input" type="text" placeholder="Enter bKash TrxID (for withdraw settlement)" style="display:none;">
     <input id="actionNoteInput" class="input" type="text" placeholder="Note or rejection reason">
     <div class="modal-actions">
       <button type="button" id="actionCancelBtn" class="btn btn-ghost">Cancel</button>
@@ -502,8 +556,8 @@
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-<script src="./firebase.js?v=20261224"></script>
-<script src="./admin-api.js?v=20261224"></script>
-<script src="./admin.js?v=20261224"></script>
+<script src="./firebase.js?v=20261225"></script>
+<script src="./admin-api.js?v=20261225"></script>
+<script src="./admin.js?v=20261225"></script>
 </body>
 </html>
