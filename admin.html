@@ -24,7 +24,14 @@
       radial-gradient(640px 260px at 55% 0%, rgba(16, 185, 129, 0.22), transparent 65%),
       radial-gradient(520px 240px at 15% 18%, rgba(37, 99, 235, 0.14), transparent 65%),
       linear-gradient(180deg, var(--bg-0) 0%, var(--bg-1) 55%, #040812 100%);
-    padding-bottom: 112px;
+    padding-bottom: 108px;
+  }
+
+  [data-gz-admin="true"] .ico {
+    width: 18px;
+    height: 18px;
+    display: block;
+    flex-shrink: 0;
   }
 
   [data-gz-admin="true"] .wrap {
@@ -55,17 +62,12 @@
     width: 44px;
     height: 44px;
     border-radius: 12px;
-    background: linear-gradient(160deg, #0b242a 0%, #06131c 100%);
-    border: 1.5px solid #059669;
+    background: linear-gradient(160deg, #0c262d 0%, #06121b 100%);
+    border: 1.5px solid #10b981;
     display: grid;
     place-items: center;
-    font-weight: 950;
-    font-size: 19px;
-    letter-spacing: -1px;
+    box-shadow: 0 0 14px rgba(16, 185, 129, 0.22);
   }
-
-  [data-gz-admin="true"] .brand-mark .g { color: #ffffff; }
-  [data-gz-admin="true"] .brand-mark .z { color: #dc2626; }
 
   [data-gz-admin="true"] .brand h1 {
     margin: 0;
@@ -74,7 +76,7 @@
     line-height: 1.05;
   }
 
-  [data-gz-admin="true"] .brand h1 .accent { color: #dc2626; }
+  [data-gz-admin="true"] .brand h1 .accent { color: #ef4444; }
 
   [data-gz-admin="true"] .brand small {
     display: block;
@@ -114,17 +116,15 @@
     width: 40px;
     height: 40px;
     border-radius: 50%;
-    border: 1.5px solid #d97706;
+    border: 1.5px solid #eab308;
     background: radial-gradient(circle at 30% 25%, #facc15, #92400e);
     color: #091223;
-    font-weight: 900;
-    font-size: 16px;
     cursor: pointer;
     display: grid;
     place-items: center;
   }
 
-  /* Super Admin Banner (Compact) */
+  /* Super Admin Banner */
   [data-gz-admin="true"] .admin-banner {
     border-radius: 13px;
     padding: 8px 12px;
@@ -149,13 +149,12 @@
     width: 38px;
     height: 38px;
     border-radius: 10px;
-    background: linear-gradient(180deg, #eab308 0%, #92400e 100%);
-    color: #1c1304;
+    background: linear-gradient(155deg, #271b07 0%, #140f06 100%);
+    border: 1px solid rgba(254, 240, 138, 0.55);
     display: grid;
     place-items: center;
-    font-size: 18px;
-    font-weight: 900;
     flex-shrink: 0;
+    box-shadow: 0 0 12px rgba(234, 179, 8, 0.25);
   }
 
   [data-gz-admin="true"] .admin-title {
@@ -183,7 +182,7 @@
     white-space: nowrap;
   }
 
-  /* 4 KPI Cards - Locked Compact Size + Exact Colors */
+  /* 4 KPI Cards - Locked Compact Size */
   [data-gz-admin="true"] .kpi-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -232,8 +231,6 @@
     border: 1px solid rgba(255, 255, 255, 0.16);
     display: grid;
     place-items: center;
-    font-size: 15px;
-    font-weight: 900;
     flex-shrink: 0;
   }
 
@@ -272,10 +269,10 @@
   [data-gz-admin="true"] .kpi.red .kpi-sub { color: #fca5a5; }
   [data-gz-admin="true"] .kpi-arrow { font-size: 15px; opacity: 0.85; }
 
-  /* Panels */
+  /* Panels - Compact & Slightly Smaller Text */
   [data-gz-admin="true"] .panel {
-    border-radius: 16px;
-    padding: 12px;
+    border-radius: 15px;
+    padding: 10px 11px;
     background: linear-gradient(180deg, #0c152e 0%, #060c1c 100%);
   }
 
@@ -287,12 +284,12 @@
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    margin-bottom: 9px;
+    margin-bottom: 7px;
   }
 
   [data-gz-admin="true"] .panel-head h2 {
     margin: 0;
-    font-size: 14.5px;
+    font-size: 13.5px;
     font-weight: 850;
     display: flex;
     align-items: center;
@@ -300,26 +297,29 @@
   }
 
   [data-gz-admin="true"] .view-all-btn {
-    padding: 6px 11px;
+    padding: 5px 10px;
     border-radius: 8px;
     border: 1px solid #9333ea;
     background: linear-gradient(90deg, #6d28d9 0%, #5b21b6 100%);
     color: #fff;
     font-weight: 800;
-    font-size: 12px;
+    font-size: 11px;
     cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
   }
 
   [data-gz-admin="true"] .input,
   [data-gz-admin="true"] .select {
     width: 100%;
-    height: 39px;
-    padding: 0 11px;
-    border-radius: 9px;
+    height: 35px;
+    padding: 0 10px;
+    border-radius: 8px;
     border: 1px solid rgba(148, 163, 184, 0.24);
     background: rgba(5, 11, 24, 0.94);
     color: #f8fafc;
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 600;
     outline: none;
   }
@@ -327,52 +327,52 @@
   [data-gz-admin="true"] .filter-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 8px;
-    margin-top: 8px;
+    gap: 7px;
+    margin-top: 7px;
   }
 
   [data-gz-admin="true"] .records-bar {
-    margin-top: 8px;
-    height: 36px;
-    padding: 0 11px;
-    border-radius: 9px;
+    margin-top: 7px;
+    height: 32px;
+    padding: 0 10px;
+    border-radius: 8px;
     border: 1px solid rgba(37, 99, 235, 0.35);
     background: rgba(8, 18, 38, 0.9);
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 7px;
     color: #cbd5e1;
     font-weight: 700;
-    font-size: 12.5px;
+    font-size: 11.5px;
   }
 
   [data-gz-admin="true"] .req-grid {
     display: flex;
     flex-direction: column;
-    gap: 8px;
-    margin-top: 9px;
+    gap: 7px;
+    margin-top: 8px;
   }
 
   [data-gz-admin="true"] .req-card {
     border: 1px solid rgba(148, 163, 184, 0.22);
-    border-radius: 10px;
-    padding: 10px 12px;
+    border-radius: 9px;
+    padding: 8px 10px;
     background: rgba(9, 19, 39, 0.95);
     display: flex;
-    gap: 10px;
+    gap: 8px;
     align-items: center;
     justify-content: space-between;
   }
 
-  [data-gz-admin="true"] .req-main { display: flex; flex-direction: column; gap: 3px; flex: 1; }
-  [data-gz-admin="true"] .req-top { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-  [data-gz-admin="true"] .req-amount { font-size: 15px; font-weight: 900; color: #eab308; }
+  [data-gz-admin="true"] .req-main { display: flex; flex-direction: column; gap: 2px; flex: 1; font-size: 11.5px; }
+  [data-gz-admin="true"] .req-top { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+  [data-gz-admin="true"] .req-amount { font-size: 13.5px; font-weight: 900; color: #eab308; }
 
   [data-gz-admin="true"] .tag {
-    font-size: 9.5px;
+    font-size: 9px;
     font-weight: 850;
     text-transform: uppercase;
-    padding: 2px 7px;
+    padding: 2px 6px;
     border-radius: 5px;
   }
 
@@ -383,13 +383,13 @@
   [data-gz-admin="true"] .tag.rejected { background: rgba(153, 27, 27, 0.55); color: #fecaca; }
   [data-gz-admin="true"] .tag.dup { background: rgba(159, 18, 57, 0.65); color: #ffe4e6; }
 
-  [data-gz-admin="true"] .req-actions { display: flex; flex-direction: column; gap: 5px; }
+  [data-gz-admin="true"] .req-actions { display: flex; flex-direction: column; gap: 4px; }
 
   [data-gz-admin="true"] .btn {
     border: 0;
-    border-radius: 8px;
-    padding: 7px 12px;
-    font-size: 12px;
+    border-radius: 7px;
+    padding: 6px 10px;
+    font-size: 11px;
     font-weight: 800;
     cursor: pointer;
   }
@@ -397,19 +397,19 @@
   [data-gz-admin="true"] .btn-approve { background: #15803d; color: #fff; }
   [data-gz-admin="true"] .btn-reject { background: #b91c1c; color: #fff; }
   [data-gz-admin="true"] .btn-mini {
-    padding: 2px 7px;
-    font-size: 10.5px;
+    padding: 2px 6px;
+    font-size: 10px;
     border-radius: 5px;
     background: rgba(30, 41, 59, 0.92);
     color: #fde047;
     border: 1px solid #a16207;
-    margin-left: 6px;
+    margin-left: 5px;
   }
 
   /* Settlement Box */
   [data-gz-admin="true"] .bkash-row {
     display: grid;
-    grid-template-columns: 118px 1fr;
+    grid-template-columns: 112px 1fr;
     gap: 8px;
     align-items: stretch;
   }
@@ -423,7 +423,7 @@
     justify-content: center;
     color: #ec4899;
     font-weight: 900;
-    font-size: 17px;
+    font-size: 16px;
   }
 
   [data-gz-admin="true"] .bkash-input-wrap {
@@ -450,26 +450,30 @@
     border: 0;
     background: transparent;
     color: #fff;
-    font-size: 15px;
+    font-size: 14.5px;
     font-weight: 850;
     padding-top: 11px;
     outline: none;
   }
 
   [data-gz-admin="true"] .save-bkash-btn {
-    margin-top: 9px;
+    margin-top: 8px;
     width: 100%;
-    height: 41px;
-    border-radius: 10px;
+    height: 39px;
+    border-radius: 9px;
     border: 1px solid #ca8a04;
     background: linear-gradient(180deg, #eab308 0%, #b45309 100%);
     color: #091223;
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 900;
     cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
   }
 
-  /* Bottom Nav */
+  /* Bottom Nav - Premium SVG Colors */
   [data-gz-admin="true"] .bottom-nav {
     position: fixed;
     left: 0;
@@ -501,7 +505,7 @@
   }
 
   [data-gz-admin="true"] .nav-item.active {
-    color: #eab308;
+    color: #fde047;
     transform: translateY(-7px);
   }
 
@@ -509,15 +513,15 @@
     width: 46px;
     height: 46px;
     border-radius: 50%;
-    background: linear-gradient(180deg, #eab308 0%, #92400e 100%);
+    background: linear-gradient(180deg, #facc15 0%, #92400e 100%);
     color: #091223;
     display: grid;
     place-items: center;
-    font-size: 20px;
-    border: 1.5px solid #facc15;
+    border: 1.5px solid #fef08a;
+    box-shadow: 0 0 18px rgba(250, 204, 21, 0.45);
   }
 
-  [data-gz-admin="true"] .toast { margin-top: 7px; font-size: 12px; font-weight: 750; min-height: 15px; }
+  [data-gz-admin="true"] .toast { margin-top: 6px; font-size: 11.5px; font-weight: 750; min-height: 14px; }
   [data-gz-admin="true"] .overlay {
     display: none;
     position: fixed;
@@ -545,12 +549,12 @@
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    padding: 8px 11px;
-    border-radius: 9px;
-    margin-top: 8px;
+    padding: 7px 10px;
+    border-radius: 8px;
+    margin-top: 7px;
     background: rgba(127, 29, 29, 0.45);
     color: #fecaca;
-    font-size: 12px;
+    font-size: 11.5px;
   }
 </style>
 </head>
@@ -558,7 +562,18 @@
 <div class="wrap">
   <header class="topbar">
     <div class="brand">
-      <div class="brand-mark"><span class="g">G</span><span class="z">Z</span></div>
+      <div class="brand-mark" aria-label="GameZora Logo">
+        <svg width="32" height="24" viewBox="0 0 40 28" fill="none">
+          <defs>
+            <linearGradient id="gzRed" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#ff5a5f"/>
+              <stop offset="100%" stop-color="#b91c1c"/>
+            </linearGradient>
+          </defs>
+          <path d="M18.2 6.5H10.5C6.8 6.5 4.5 9.2 4.5 14C4.5 18.8 6.8 21.5 10.5 21.5H17.5V14.8H11.8" stroke="#ffffff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M20.2 6.5H35.5L22.2 21.5H35.8" stroke="url(#gzRed)" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
       <div>
         <h1>Game<span class="accent">Zora</span></h1>
         <small>Admin Studio</small>
@@ -566,13 +581,29 @@
     </div>
     <div class="top-right">
       <span class="online-pill"><span class="online-dot"></span>Online</span>
-      <button type="button" id="logoutBtn" class="avatar-btn" title="Logout / Menu">👤</button>
+      <button type="button" id="logoutBtn" class="avatar-btn" title="Logout / Menu">
+        <svg class="ico" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 12a4.5 4.5 0 1 0-4.5-4.5A4.5 4.5 0 0 0 12 12Zm0 2.25c-4.2 0-7.5 2.1-7.5 4.65V20.5h15v-1.6c0-2.55-3.3-4.65-7.5-4.65Z"/>
+        </svg>
+      </button>
     </div>
   </header>
 
   <section class="admin-banner">
     <div class="admin-left">
-      <div class="crown-shield">♛</div>
+      <div class="crown-shield">
+        <svg class="ico" viewBox="0 0 24 24" fill="none">
+          <defs>
+            <linearGradient id="goldShield" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#fef08a"/>
+              <stop offset="55%" stop-color="#eab308"/>
+              <stop offset="100%" stop-color="#78350f"/>
+            </linearGradient>
+          </defs>
+          <path d="M12 2.2 19.6 5.6v6.2c0 5.2-3.2 9.5-7.6 11-4.4-1.5-7.6-5.8-7.6-11V5.6L12 2.2Z" fill="url(#goldShield)" stroke="#fef9c3" stroke-width="0.7"/>
+          <path d="m7.2 14.4-1-4.6 3.3 2 2.5-3.8 2.5 3.8 3.3-2-1 4.6H7.2Z" fill="#1c1304"/>
+        </svg>
+      </div>
       <div>
         <div class="admin-title">Super Admin</div>
         <div id="adminIdentity" class="admin-mail">admin@gamezora.com</div>
@@ -580,13 +611,19 @@
     </div>
     <div class="admin-meta">
       <span id="liveDate">Dec 25, 2026</span>
-      <span id="liveClock">10:51 PM</span>
+      <span id="liveClock">11:16 PM</span>
     </div>
   </section>
 
   <section class="kpi-grid">
     <div class="kpi blue" data-filter-status="pending">
-      <div class="kpi-icon">🕒</div>
+      <div class="kpi-icon">
+        <svg class="ico" viewBox="0 0 24 24" fill="none">
+          <circle cx="12" cy="12" r="9.2" fill="#1d4ed8" stroke="#93c5fd" stroke-width="1.4"/>
+          <circle cx="12" cy="12" r="6.8" fill="#0f172a" fill-opacity="0.35"/>
+          <path d="M12 7.4v5l3.3 2" stroke="#eff6ff" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+      </div>
       <div class="kpi-body">
         <div class="kpi-label">Pending Requests</div>
         <div id="kpiPending" class="kpi-val">0</div>
@@ -596,7 +633,12 @@
     </div>
 
     <div class="kpi green" data-filter-status="approved">
-      <div class="kpi-icon">✓</div>
+      <div class="kpi-icon">
+        <svg class="ico" viewBox="0 0 24 24" fill="none">
+          <circle cx="12" cy="12" r="9.2" fill="#059669" stroke="#6ee7b7" stroke-width="1.4"/>
+          <path d="m8.2 12.3 2.5 2.6 5.2-5.4" stroke="#ecfdf5" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
       <div class="kpi-body">
         <div class="kpi-label">Approved Today</div>
         <div id="kpiApproved" class="kpi-val">0</div>
@@ -606,7 +648,12 @@
     </div>
 
     <div class="kpi red" data-filter-status="rejected">
-      <div class="kpi-icon">✕</div>
+      <div class="kpi-icon">
+        <svg class="ico" viewBox="0 0 24 24" fill="none">
+          <circle cx="12" cy="12" r="9.2" fill="#dc2626" stroke="#fca5a5" stroke-width="1.4"/>
+          <path d="m9 9 6 6M15 9l-6 6" stroke="#fef2f2" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>
+      </div>
       <div class="kpi-body">
         <div class="kpi-label">Rejected Today</div>
         <div id="kpiRejected" class="kpi-val">0</div>
@@ -616,7 +663,19 @@
     </div>
 
     <div class="kpi gold" data-filter-status="">
-      <div class="kpi-icon">🪙</div>
+      <div class="kpi-icon">
+        <svg class="ico" viewBox="0 0 24 24" fill="none">
+          <defs>
+            <linearGradient id="coinGold" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#fef08a"/>
+              <stop offset="100%" stop-color="#ca8a04"/>
+            </linearGradient>
+          </defs>
+          <ellipse cx="12" cy="6.8" rx="7.6" ry="3.1" fill="url(#coinGold)"/>
+          <path d="M4.4 6.8v4.6c0 1.7 3.4 3.1 7.6 3.1s7.6-1.4 7.6-3.1V6.8" fill="#eab308" fill-opacity="0.72"/>
+          <path d="M4.4 11.4v5.2c0 1.7 3.4 3.1 7.6 3.1s7.6-1.4 7.6-3.1v-5.2" fill="#ca8a04" fill-opacity="0.85"/>
+        </svg>
+      </div>
       <div class="kpi-body">
         <div class="kpi-label">Total Volume</div>
         <div id="kpiVolume" class="kpi-val">৳ 0.00</div>
@@ -628,7 +687,12 @@
 
   <section class="panel purple">
     <div class="panel-head">
-      <h2>☰ Wallet Requests &amp; TrxID Verification</h2>
+      <h2>
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#c084fc" stroke-width="2.2">
+          <path d="M4 6h16M4 12h16M4 18h12" stroke-linecap="round"/>
+        </svg>
+        Wallet Requests &amp; TrxID Verification
+      </h2>
       <button type="button" id="refreshBtn" class="view-all-btn">View All →</button>
     </div>
 
@@ -648,7 +712,9 @@
     </div>
 
     <div class="records-bar">
-      <span>📄</span>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2.1">
+        <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5"/>
+      </svg>
       <span id="adminStatus">0 Records found</span>
     </div>
 
@@ -663,7 +729,13 @@
 
   <section class="panel teal">
     <div class="panel-head">
-      <h2>⚙ Settlement Settings</h2>
+      <h2>
+        <svg class="ico" viewBox="0 0 24 24" fill="none">
+          <circle cx="12" cy="12" r="3.2" fill="#fde047"/>
+          <path d="M12 2.8v2.4M12 18.8v2.4M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M2.8 12h2.4M18.8 12h2.4M4.9 19.1l1.7-1.7M17.4 6.6l1.7-1.7" stroke="#fbbf24" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+        Settlement Settings
+      </h2>
     </div>
     <div class="bkash-row">
       <div class="bkash-badge">bKash</div>
@@ -672,16 +744,54 @@
         <input id="adminBkashInput" type="tel" maxlength="11" placeholder="01354055665">
       </div>
     </div>
-    <button type="button" id="saveBkashBtn" class="save-bkash-btn">💾 Save bKash Number</button>
+    <button type="button" id="saveBkashBtn" class="save-bkash-btn">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+        <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2Z"/><path d="M17 21v-8H7v8M7 3v5h8"/>
+      </svg>
+      Save bKash Number
+    </button>
   </section>
 </div>
 
 <nav class="bottom-nav">
-  <a class="nav-item" href="./wallet.html?v=20261225"><span>👛</span><span>Wallet</span></a>
-  <button type="button" class="nav-item" id="navPlayersBtn"><span>👥</span><span>Players</span></button>
-  <button type="button" class="nav-item active" id="navDashBtn"><span class="nav-circle">🏠</span><span>Dashboard</span></button>
-  <button type="button" class="nav-item" id="navTxBtn"><span>📋</span><span>Transactions</span></button>
-  <button type="button" class="nav-item" id="navSettingsBtn"><span>⚙</span><span>Settings</span></button>
+  <a class="nav-item" data-nav="wallet" href="./wallet.html?v=20261226">
+    <svg class="ico" viewBox="0 0 24 24" fill="none">
+      <rect x="2.8" y="5.5" width="18.4" height="13.5" rx="3" fill="#0284c7" fill-opacity="0.28" stroke="#38bdf8" stroke-width="1.9"/>
+      <path d="M15.5 11.2h5.7v3.6h-5.7a1.8 1.8 0 0 1 0-3.6Z" fill="#7dd3fc"/>
+    </svg>
+    <span>Wallet</span>
+  </a>
+  <button type="button" class="nav-item" data-nav="players" id="navPlayersBtn">
+    <svg class="ico" viewBox="0 0 24 24" fill="none">
+      <circle cx="9.2" cy="8.5" r="3.2" fill="#c084fc"/>
+      <path d="M3.5 18.5c0-2.8 2.5-4.6 5.7-4.6s5.7 1.8 5.7 4.6" fill="#a855f7" fill-opacity="0.75"/>
+      <circle cx="16.8" cy="9.5" r="2.4" fill="#e9d5ff"/>
+      <path d="M15.6 14.3c2.4.3 4.4 1.8 4.9 4.2" stroke="#d8b4fe" stroke-width="1.8" stroke-linecap="round"/>
+    </svg>
+    <span>Players</span>
+  </button>
+  <button type="button" class="nav-item active" data-nav="dash" id="navDashBtn">
+    <span class="nav-circle">
+      <svg class="ico" viewBox="0 0 24 24" fill="none">
+        <path d="M12 3.4 3.2 10.6V20a1.2 1.2 0 0 0 1.2 1.2H9.6v-6.1h4.8v6.1h5.2A1.2 1.2 0 0 0 20.8 20v-9.4L12 3.4Z" fill="#1c1304"/>
+      </svg>
+    </span>
+    <span>Dashboard</span>
+  </button>
+  <button type="button" class="nav-item" data-nav="tx" id="navTxBtn">
+    <svg class="ico" viewBox="0 0 24 24" fill="none">
+      <rect x="4.5" y="3.5" width="15" height="17" rx="2.6" fill="#059669" fill-opacity="0.24" stroke="#34d399" stroke-width="1.9"/>
+      <path d="M8.5 9.2h7M8.5 13h7M8.5 16.8h4.5" stroke="#a7f3d0" stroke-width="1.9" stroke-linecap="round"/>
+    </svg>
+    <span>Transactions</span>
+  </button>
+  <button type="button" class="nav-item" data-nav="settings" id="navSettingsBtn">
+    <svg class="ico" viewBox="0 0 24 24" fill="none">
+      <circle cx="12" cy="12" r="3.2" fill="#fde047"/>
+      <path d="M12 2.8v2.4M12 18.8v2.4M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M2.8 12h2.4M18.8 12h2.4M4.9 19.1l1.7-1.7M17.4 6.6l1.7-1.7" stroke="#fbbf24" stroke-width="2.2" stroke-linecap="round"/>
+    </svg>
+    <span>Settings</span>
+  </button>
 </nav>
 
 <div id="adminLoginModal" class="overlay">
@@ -747,8 +857,8 @@
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-<script src="./firebase.js?v=20261225"></script>
-<script src="./admin-api.js?v=20261225"></script>
-<script src="./admin.js?v=20261225"></script>
+<script src="./firebase.js?v=20261226"></script>
+<script src="./admin-api.js?v=20261226"></script>
+<script src="./admin.js?v=20261226"></script>
 </body>
 </html>
