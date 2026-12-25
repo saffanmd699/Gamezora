@@ -167,57 +167,21 @@ function isAdminUser(user, env) {
   return false;
 }
 
-let schemaInitialized = false;
-
-async function ensureSchema(env) {
-  if (!env || !env.DB || schemaInitialized) return;
-  await env.DB.exec(`
-    CREATE TABLE IF NOT EXISTS wallets (
-      user_id TEXT PRIMARY KEY,
-      available_balance_paisa INTEGER NOT NULL DEFAULT 0,
-      pending_balance_paisa INTEGER NOT NULL DEFAULT 0,
-      currency TEXT NOT NULL DEFAULT 'BDT',
-      updated_at TEXT NOT NULL
-    );
-    CREATE TABLE IF NOT EXISTS transactions (
-      id TEXT PRIMARY KEY,
-      user_id TEXT NOT NULL,
-      type TEXT NOT NULL,
-      amount_paisa INTEGER NOT NULL,
-      status TEXT NOT NULL,
-      trx_id TEXT,
-      phone TEXT,
-      description TEXT,
-      note TEXT,
-      created_at TEXT NOT NULL
-    );
-    CREATE UNIQUE INDEX IF NOT EXISTS idx_transactions_deposit_trx
-      ON transactions(trx_id)
-      WHERE type = 'deposit' AND trx_id IS NOT NULL AND trx_id != '';
-    CREATE TABLE IF NOT EXISTS settings (
-      key TEXT PRIMARY KEY,
-      value TEXT NOT NULL
-    );
-  `);
-  schemaInitialized = true;
-}
-
 async function getBkashNumber(env) {
   if (env && env.DB) {
-    await ensureSchema(env);
-    const row = await env.DB.prepare("SELECT value FROM settings WHERE key = 'bkash_number'").first();
-    if (row && row.value) return String(row.value);
+    const row = await env.DB.prepare("SELECT bkash_number FROM wallet_settings WHERE id = 1").first();
+    if (row && row.bkash_number) return String(row.bkash_number);
   }
   return (env && env.ADMIN_BKASH) || DEFAULT_BKASH;
 }
 
 async function setBkashNumber(env, number) {
   if (env && env.DB) {
-    await ensureSchema(env);
+    const now = new Date().toISOString();
     await env.DB.prepare(
-      "INSERT INTO settings (key, value) VALUES ('bkash_number', ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value"
+      "INSERT INTO wallet_settings (id, bkash_number, updated_at) VALUES (1, ?, ?) ON CONFLICT(id) DO UPDATE SET bkash_number = excluded.bkash_number, updated_at = excluded.updated_at"
     )
-      .bind(number)
+      .bind(number, now)
       .run();
   }
 }
@@ -225,29 +189,32 @@ async function setBkashNumber(env, number) {
 async function getOrCreateWallet(env, userId) {
   const now = new Date().toISOString();
   if (env && env.DB) {
-    await ensureSchema(env);
-    let row = await env.DB.prepare("SELECT * FROM wallets WHERE user_id = ?").bind(userId).first();
+    let row = await env.DB.prepare(
+      "SELECT user_id, available_balance_paisa, pending_balance_paisa FROM wallets WHERE user_id = ?"
+    )
+      .bind(userId)
+      .first();
+
     if (!row) {
       await env.DB.prepare(
-        "INSERT INTO wallets (user_id, available_balance_paisa, pending_balance_paisa, currency, updated_at) VALUES (?, 0, 0, 'BDT', ?)"
+        "INSERT INTO wallets (user_id, available_balance_paisa, pending_balance_paisa, updated_at) VALUES (?, 0, 0, ?)"
       )
         .bind(userId, now)
         .run();
       row = {
         user_id: userId,
         available_balance_paisa: 0,
-        pending_balance_paisa: 0,
-        currency: "BDT",
-        updated_at: now
+        pending_balance_paisa: 0
       };
     }
+
     return {
       userId: row.user_id,
       available_balance_paisa: Number(row.available_balance_paisa || 0),
       pending_balance_paisa: Number(row.pending_balance_paisa || 0),
       availableBalance: Number(row.available_balance_paisa || 0) / 100,
       pendingBalance: Number(row.pending_balance_paisa || 0) / 100,
-      currency: row.currency || "BDT"
+      currency: "BDT"
     };
   }
 
@@ -263,33 +230,11 @@ async function getOrCreateWallet(env, userId) {
 
 async function listTransactions(env, userId) {
   if (!env || !env.DB) return [];
-  await ensureSchema(env);
   const res = await env.DB.prepare(
-    "SELECT * FROM transactions WHERE user_id = ? ORDER BY created_at DESC LIMIT 50"
+    "SELECT * FROM wallet_transactions WHERE user_id = ? ORDER BY created_at DESC LIMIT 50"
   )
     .bind(userId)
     .all();
-  return (res && res.results) || [];
-}
-
-async function listAdminRequests(env, typeFilter, statusFilter) {
-  if (!env || !env.DB) return [];
-  await ensureSchema(env);
-  let sql = "SELECT * FROM transactions WHERE type IN ('deposit', 'withdraw')";
-  const params = [];
-
-  if (typeFilter === "deposit" || typeFilter === "withdraw") {
-    sql += " AND type = ?";
-    params.push(typeFilter);
-  }
-  if (statusFilter) {
-    sql += " AND status = ?";
-    params.push(statusFilter);
-  }
-  sql += " ORDER BY created_at DESC LIMIT 100";
-
-  const stmt = env.DB.prepare(sql);
-  const res = params.length ? await stmt.bind(...params).all() : await stmt.all();
   return (res && res.results) || [];
 }
 
@@ -335,26 +280,17 @@ export default {
           return jsonResponse(request, env, { success: false, error: "Valid TrxID is required." }, 400);
         }
 
-        await ensureSchema(env);
         const id = crypto.randomUUID();
         const now = new Date().toISOString();
 
-        try {
-          await env.DB.batch([
-            env.DB.prepare(
-              "INSERT INTO transactions (id, user_id, type, amount_paisa, status, trx_id, phone, description, created_at) VALUES (?, ?, 'deposit', ?, 'pending', ?, ?, 'Deposit request', ?)"
-            ).bind(id, user.uid, paisa, trxId, sender, now),
-            env.DB.prepare(
-              "INSERT INTO wallets (user_id, available_balance_paisa, pending_balance_paisa, currency, updated_at) VALUES (?, 0, ?, 'BDT', ?) ON CONFLICT(user_id) DO UPDATE SET pending_balance_paisa = pending_balance_paisa + excluded.pending_balance_paisa, updated_at = excluded.updated_at"
-            ).bind(user.uid, paisa, now)
-          ]);
-        } catch (dbErr) {
-          const msg = String((dbErr && dbErr.message) || "");
-          if (msg.includes("UNIQUE")) {
-            return jsonResponse(request, env, { success: false, error: "Duplicate Transaction ID." }, 409);
-          }
-          throw dbErr;
-        }
+        await env.DB.batch([
+          env.DB.prepare(
+            "INSERT INTO wallet_transactions (id, user_id, type, amount_paisa, reference_id, description, created_at) VALUES (?, ?, 'deposit', ?, ?, ?, ?)"
+          ).bind(id, user.uid, paisa, trxId, `Deposit from ${sender} (pending)`, now),
+          env.DB.prepare(
+            "INSERT INTO wallets (user_id, available_balance_paisa, pending_balance_paisa, updated_at) VALUES (?, 0, ?, ?) ON CONFLICT(user_id) DO UPDATE SET pending_balance_paisa = pending_balance_paisa + excluded.pending_balance_paisa, updated_at = excluded.updated_at"
+          ).bind(user.uid, paisa, now)
+        ]);
 
         return jsonResponse(request, env, {
           success: true,
@@ -373,7 +309,6 @@ export default {
         if (!paisa) return jsonResponse(request, env, { success: false, error: "Invalid amount." }, 400);
         if (!bkash) return jsonResponse(request, env, { success: false, error: "Invalid bKash number." }, 400);
 
-        await ensureSchema(env);
         await getOrCreateWallet(env, user.uid);
 
         const id = crypto.randomUUID();
@@ -383,8 +318,8 @@ export default {
             "UPDATE wallets SET available_balance_paisa = available_balance_paisa - ?, pending_balance_paisa = pending_balance_paisa + ?, updated_at = ? WHERE user_id = ? AND available_balance_paisa >= ?"
           ).bind(paisa, paisa, now, user.uid, paisa),
           env.DB.prepare(
-            "INSERT INTO transactions (id, user_id, type, amount_paisa, status, phone, description, created_at) SELECT ?, ?, 'withdraw', ?, 'pending', ?, 'Withdraw request', ? WHERE EXISTS (SELECT 1 FROM wallets WHERE user_id = ? AND updated_at = ?)"
-          ).bind(id, user.uid, -paisa, bkash, now, user.uid, now)
+            "INSERT INTO wallet_transactions (id, user_id, type, amount_paisa, reference_id, description, created_at) SELECT ?, ?, 'withdraw', ?, ?, ?, ? WHERE EXISTS (SELECT 1 FROM wallets WHERE user_id = ? AND updated_at = ?)"
+          ).bind(id, user.uid, -paisa, bkash, `Withdraw to ${bkash} (pending)`, now, user.uid, now)
         ]);
 
         const walletChanges = (results[0] && results[0].meta && results[0].meta.changes) || 0;
@@ -402,17 +337,6 @@ export default {
         if (!isAdminUser(user, env)) {
           return jsonResponse(request, env, { success: false, error: "Admin permission denied." }, 403);
         }
-        if (!env || !env.DB) {
-          return jsonResponse(request, env, { success: false, error: "Database not configured." }, 503);
-        }
-
-        if (request.method === "GET" && path === "/admin/wallet/requests") {
-          const type = url.searchParams.get("type") || "";
-          const status = url.searchParams.get("status") || "";
-          const requests = await listAdminRequests(env, type, status);
-          return jsonResponse(request, env, { success: true, requests });
-        }
-
         if (request.method === "POST" && path === "/admin/wallet/settings") {
           const body = await request.json().catch(() => ({}));
           const bkash = normalizeBdPhone(body.bkashNumber || "");
@@ -421,125 +345,6 @@ export default {
           }
           await setBkashNumber(env, bkash);
           return jsonResponse(request, env, { success: true, bkashNumber: bkash });
-        }
-
-        const depApprove = path.match(/^\/admin\/deposit\/([^/]+)\/approve$/);
-        if (request.method === "POST" && depApprove) {
-          const id = decodeURIComponent(depApprove[1]);
-          const body = await request.json().catch(() => ({}));
-          const note = String(body.note || "").slice(0, 200);
-          const tx = await env.DB.prepare(
-            "SELECT * FROM transactions WHERE id = ? AND type = 'deposit'"
-          )
-            .bind(id)
-            .first();
-          if (!tx || tx.status !== "pending") {
-            return jsonResponse(request, env, { success: false, error: "Request not pending." }, 400);
-          }
-          const now = new Date().toISOString();
-          const results = await env.DB.batch([
-            env.DB.prepare(
-              "UPDATE transactions SET status = 'approved', note = ? WHERE id = ? AND status = 'pending'"
-            ).bind(note, id),
-            env.DB.prepare(
-              "UPDATE wallets SET available_balance_paisa = available_balance_paisa + ?, pending_balance_paisa = MAX(0, pending_balance_paisa - ?), updated_at = ? WHERE user_id = ? AND EXISTS (SELECT 1 FROM transactions WHERE id = ? AND status = 'approved')"
-            ).bind(tx.amount_paisa, tx.amount_paisa, now, tx.user_id, id)
-          ]);
-          const changes = (results[0] && results[0].meta && results[0].meta.changes) || 0;
-          if (changes === 0) {
-            return jsonResponse(request, env, { success: false, error: "Request already processed." }, 409);
-          }
-          return jsonResponse(request, env, { success: true });
-        }
-
-        const depReject = path.match(/^\/admin\/deposit\/([^/]+)\/reject$/);
-        if (request.method === "POST" && depReject) {
-          const id = decodeURIComponent(depReject[1]);
-          const body = await request.json().catch(() => ({}));
-          const reason = String(body.reason || "").slice(0, 200);
-          const tx = await env.DB.prepare(
-            "SELECT * FROM transactions WHERE id = ? AND type = 'deposit'"
-          )
-            .bind(id)
-            .first();
-          if (!tx || tx.status !== "pending") {
-            return jsonResponse(request, env, { success: false, error: "Request not pending." }, 400);
-          }
-          const now = new Date().toISOString();
-          const results = await env.DB.batch([
-            env.DB.prepare(
-              "UPDATE transactions SET status = 'rejected', note = ? WHERE id = ? AND status = 'pending'"
-            ).bind(reason, id),
-            env.DB.prepare(
-              "UPDATE wallets SET pending_balance_paisa = MAX(0, pending_balance_paisa - ?), updated_at = ? WHERE user_id = ? AND EXISTS (SELECT 1 FROM transactions WHERE id = ? AND status = 'rejected')"
-            ).bind(tx.amount_paisa, now, tx.user_id, id)
-          ]);
-          const changes = (results[0] && results[0].meta && results[0].meta.changes) || 0;
-          if (changes === 0) {
-            return jsonResponse(request, env, { success: false, error: "Request already processed." }, 409);
-          }
-          return jsonResponse(request, env, { success: true });
-        }
-
-        const wdApprove = path.match(/^\/admin\/withdraw\/([^/]+)\/approve$/);
-        if (request.method === "POST" && wdApprove) {
-          const id = decodeURIComponent(wdApprove[1]);
-          const body = await request.json().catch(() => ({}));
-          const trxId = String(body.trxId || "").trim().toUpperCase().slice(0, 64);
-          const note = String(body.note || "").slice(0, 200);
-          const tx = await env.DB.prepare(
-            "SELECT * FROM transactions WHERE id = ? AND type = 'withdraw'"
-          )
-            .bind(id)
-            .first();
-          if (!tx || tx.status !== "pending") {
-            return jsonResponse(request, env, { success: false, error: "Request not pending." }, 400);
-          }
-          const absPaisa = Math.abs(Number(tx.amount_paisa || 0));
-          const now = new Date().toISOString();
-          const results = await env.DB.batch([
-            env.DB.prepare(
-              "UPDATE transactions SET status = 'approved', trx_id = ?, note = ? WHERE id = ? AND status = 'pending'"
-            ).bind(trxId, note, id),
-            env.DB.prepare(
-              "UPDATE wallets SET pending_balance_paisa = MAX(0, pending_balance_paisa - ?), updated_at = ? WHERE user_id = ? AND EXISTS (SELECT 1 FROM transactions WHERE id = ? AND status = 'approved')"
-            ).bind(absPaisa, now, tx.user_id, id)
-          ]);
-          const changes = (results[0] && results[0].meta && results[0].meta.changes) || 0;
-          if (changes === 0) {
-            return jsonResponse(request, env, { success: false, error: "Request already processed." }, 409);
-          }
-          return jsonResponse(request, env, { success: true });
-        }
-
-        const wdReject = path.match(/^\/admin\/withdraw\/([^/]+)\/reject$/);
-        if (request.method === "POST" && wdReject) {
-          const id = decodeURIComponent(wdReject[1]);
-          const body = await request.json().catch(() => ({}));
-          const reason = String(body.reason || "").slice(0, 200);
-          const tx = await env.DB.prepare(
-            "SELECT * FROM transactions WHERE id = ? AND type = 'withdraw'"
-          )
-            .bind(id)
-            .first();
-          if (!tx || tx.status !== "pending") {
-            return jsonResponse(request, env, { success: false, error: "Request not pending." }, 400);
-          }
-          const absPaisa = Math.abs(Number(tx.amount_paisa || 0));
-          const now = new Date().toISOString();
-          const results = await env.DB.batch([
-            env.DB.prepare(
-              "UPDATE transactions SET status = 'rejected', note = ? WHERE id = ? AND status = 'pending'"
-            ).bind(reason, id),
-            env.DB.prepare(
-              "UPDATE wallets SET available_balance_paisa = available_balance_paisa + ?, pending_balance_paisa = MAX(0, pending_balance_paisa - ?), updated_at = ? WHERE user_id = ? AND EXISTS (SELECT 1 FROM transactions WHERE id = ? AND status = 'rejected')"
-            ).bind(absPaisa, absPaisa, now, tx.user_id, id)
-          ]);
-          const changes = (results[0] && results[0].meta && results[0].meta.changes) || 0;
-          if (changes === 0) {
-            return jsonResponse(request, env, { success: false, error: "Request already processed." }, 409);
-          }
-          return jsonResponse(request, env, { success: true });
         }
       }
 
