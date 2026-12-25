@@ -16,6 +16,9 @@
     return {
       identity: document.getElementById("adminIdentity"),
       status: document.getElementById("adminStatus"),
+      diagBanner: document.getElementById("diagBanner"),
+      diagText: document.getElementById("diagText"),
+      diagRetryBtn: document.getElementById("diagRetryBtn"),
       toast: document.getElementById("adminToast"),
       list: document.getElementById("requestsList"),
       search: document.getElementById("searchInput"),
@@ -26,8 +29,11 @@
       bkashInput: document.getElementById("adminBkashInput"),
       saveBkashBtn: document.getElementById("saveBkashBtn"),
       kpiPending: document.getElementById("kpiPending"),
+      kpiPendingAmt: document.getElementById("kpiPendingAmt"),
       kpiApproved: document.getElementById("kpiApproved"),
+      kpiApprovedAmt: document.getElementById("kpiApprovedAmt"),
       kpiRejected: document.getElementById("kpiRejected"),
+      kpiRejectedAmt: document.getElementById("kpiRejectedAmt"),
       kpiVolume: document.getElementById("kpiVolume"),
       loginModal: document.getElementById("adminLoginModal"),
       adminEmail: document.getElementById("adminEmail"),
@@ -45,11 +51,30 @@
     };
   }
 
+  function setDiag(msg) {
+    const els = getEls();
+    if (!els.diagBanner || !els.diagText) return;
+    if (!msg) {
+      els.diagBanner.style.display = "none";
+      els.diagText.textContent = "";
+      return;
+    }
+    els.diagText.textContent = msg;
+    els.diagBanner.style.display = "flex";
+  }
+
+  function setStatus(text, isError) {
+    const els = getEls();
+    if (!els.status) return;
+    els.status.textContent = text;
+    els.status.classList.toggle("is-error", Boolean(isError));
+  }
+
   function setToast(msg, isErr) {
     const els = getEls();
     if (!els.toast) return;
     els.toast.textContent = msg || "";
-    els.toast.style.color = isErr ? "#B91C1C" : "#065F46";
+    els.toast.style.color = isErr ? "#fda4af" : "#86efac";
   }
 
   function itemAmount(item) {
@@ -59,40 +84,86 @@
     return Math.abs(Number(item.amount_paisa || 0) / 100);
   }
 
+  function normalizeStatus(raw) {
+    const st = String(raw || "pending").toLowerCase();
+    if (st === "approved" || st === "completed" || st === "paid") return "approved";
+    if (st === "rejected" || st === "failed" || st === "cancelled") return "rejected";
+    return "pending";
+  }
+
+  function getTrxMap(items) {
+    const counts = new Map();
+    items.forEach((it) => {
+      const trx = String(it.trx_id || it.trxId || it.reference_id || "")
+        .trim()
+        .toUpperCase();
+      if (!trx) return;
+      counts.set(trx, (counts.get(trx) || 0) + 1);
+    });
+    return counts;
+  }
+
   function updateKPIs(items) {
     const els = getEls();
     let pending = 0;
     let approved = 0;
     let rejected = 0;
-    let volume = 0;
+    let pendingAmt = 0;
+    let approvedAmt = 0;
+    let rejectedAmt = 0;
 
     items.forEach((it) => {
-      const st = String(it.status || "pending").toLowerCase();
-      if (st === "approved" || st === "completed" || st === "paid") {
+      const st = normalizeStatus(it.status);
+      const amt = itemAmount(it);
+      if (st === "approved") {
         approved++;
-        volume += itemAmount(it);
-      } else if (st === "rejected" || st === "failed" || st === "cancelled") {
+        approvedAmt += amt;
+      } else if (st === "rejected") {
         rejected++;
+        rejectedAmt += amt;
       } else {
         pending++;
+        pendingAmt += amt;
       }
     });
 
     if (els.kpiPending) els.kpiPending.textContent = String(pending);
+    if (els.kpiPendingAmt) {
+      els.kpiPendingAmt.textContent = "৳ " + Math.round(pendingAmt).toLocaleString();
+    }
     if (els.kpiApproved) els.kpiApproved.textContent = String(approved);
+    if (els.kpiApprovedAmt) {
+      els.kpiApprovedAmt.textContent = "+৳ " + Math.round(approvedAmt).toLocaleString();
+    }
     if (els.kpiRejected) els.kpiRejected.textContent = String(rejected);
-    if (els.kpiVolume) els.kpiVolume.textContent = "৳ " + volume.toFixed(2);
+    if (els.kpiRejectedAmt) {
+      els.kpiRejectedAmt.textContent = "৳ " + Math.round(rejectedAmt).toLocaleString();
+    }
+    if (els.kpiVolume) els.kpiVolume.textContent = "৳ " + approvedAmt.toFixed(2);
   }
 
-  function openActionModal(action, type, id, item) {
+  function copyText(val, label) {
+    if (!val || val === "-") return;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(val).catch(() => {});
+    }
+    setToast((label || "Value") + " copied: " + val, false);
+  }
+
+  function openActionModal(action, type, id, item, isDupTrx) {
     const els = getEls();
     if (!els.actionModal) return;
 
     state.pendingAction = { action, type, id };
-    if (els.actionErr) els.actionErr.textContent = "";
+    if (els.actionErr) {
+      els.actionErr.textContent =
+        action === "approve" && isDupTrx
+          ? "Warning: This TrxID appears in multiple requests. Double-check before approving."
+          : "";
+    }
     if (els.actionNote) els.actionNote.value = "";
     if (els.actionTrx) {
-      els.actionTrx.value = "";
+      els.actionTrx.value = item.trx_id || item.trxId || "";
       els.actionTrx.style.display =
         action === "approve" && type === "withdraw" ? "block" : "none";
     }
@@ -101,7 +172,9 @@
         (action === "approve" ? "Approve " : "Reject ") + type.toUpperCase();
     }
     if (els.actionSub) {
-      els.actionSub.textContent = "Request #" + id + " · ৳ " + itemAmount(item).toFixed(2);
+      const trx = item.trx_id || item.trxId || "-";
+      els.actionSub.textContent =
+        "Request #" + id + " · ৳ " + itemAmount(item).toFixed(2) + " · TrxID: " + trx;
     }
     if (els.actionConfirm) {
       els.actionConfirm.className =
@@ -120,6 +193,7 @@
     const els = getEls();
     if (!els.list) return;
 
+    const trxCounts = getTrxMap(state.allItems);
     const q = (els.search && els.search.value ? els.search.value : "")
       .trim()
       .toLowerCase();
@@ -136,7 +210,8 @@
         it.bkash_number,
         it.bkashNumber,
         it.trx_id,
-        it.trxId
+        it.trxId,
+        it.reference_id
       ]
         .filter(Boolean)
         .join(" ")
@@ -147,7 +222,7 @@
     els.list.replaceChildren();
     if (!filtered.length) {
       const empty = document.createElement("div");
-      empty.className = "req-meta";
+      empty.className = "req-lines";
       empty.textContent = "No matching wallet requests.";
       els.list.appendChild(empty);
       return;
@@ -156,22 +231,16 @@
     filtered.forEach((item) => {
       const id = item.id || item.request_id || "";
       const type = String(item.type || "deposit").toLowerCase();
-      const rawStatus = String(item.status || "pending").toLowerCase();
-      const status =
-        rawStatus === "completed" || rawStatus === "paid"
-          ? "approved"
-          : rawStatus === "failed" || rawStatus === "cancelled"
-            ? "rejected"
-            : rawStatus;
-
+      const status = normalizeStatus(item.status);
       const phone =
         item.sender_number ||
         item.senderNumber ||
         item.bkash_number ||
         item.bkashNumber ||
         "-";
-      const trx = item.trx_id || item.trxId || "-";
+      const trx = String(item.trx_id || item.trxId || item.reference_id || "-").trim();
       const uid = item.uid || item.user_id || "-";
+      const isDupTrx = trx !== "-" && (trxCounts.get(trx.toUpperCase()) || 0) > 1;
 
       const card = document.createElement("div");
       card.className = "req-card";
@@ -191,18 +260,46 @@
       typeTag.textContent = type;
 
       const stTag = document.createElement("span");
-      stTag.className =
-        "tag " + (["approved", "rejected"].includes(status) ? status : "pending");
+      stTag.className = "tag " + status;
       stTag.textContent = status;
 
       top.append(amt, typeTag, stTag);
 
-      const meta = document.createElement("div");
-      meta.className = "req-meta";
-      meta.textContent =
-        "UID: " + uid + " · Phone: " + phone + " · TrxID: " + trx + " · #" + id;
+      if (isDupTrx) {
+        const dupTag = document.createElement("span");
+        dupTag.className = "tag dup";
+        dupTag.textContent = "Duplicate TrxID";
+        top.appendChild(dupTag);
+      }
 
-      main.append(top, meta);
+      const lines = document.createElement("div");
+      lines.className = "req-lines";
+
+      const line1 = document.createElement("div");
+      line1.className = "req-line";
+      line1.textContent = "UID: " + uid + (id ? " · #" + id : "");
+
+      const line2 = document.createElement("div");
+      line2.className = "req-line";
+      line2.textContent = "Phone: " + phone;
+
+      const line3 = document.createElement("div");
+      line3.className = "req-line";
+      const trxText = document.createElement("span");
+      trxText.textContent = "TrxID: " + trx;
+      line3.appendChild(trxText);
+
+      if (trx && trx !== "-") {
+        const copyBtn = document.createElement("button");
+        copyBtn.type = "button";
+        copyBtn.className = "btn btn-mini";
+        copyBtn.textContent = "Copy TrxID";
+        copyBtn.addEventListener("click", () => copyText(trx, "TrxID"));
+        line3.appendChild(copyBtn);
+      }
+
+      lines.append(line1, line2, line3);
+      main.append(top, lines);
       card.appendChild(main);
 
       if (status === "pending" && id) {
@@ -214,7 +311,7 @@
         approveBtn.className = "btn btn-approve";
         approveBtn.textContent = "Approve";
         approveBtn.addEventListener("click", () =>
-          openActionModal("approve", type, id, item)
+          openActionModal("approve", type, id, item, isDupTrx)
         );
 
         const rejectBtn = document.createElement("button");
@@ -222,7 +319,7 @@
         rejectBtn.className = "btn btn-reject";
         rejectBtn.textContent = "Reject";
         rejectBtn.addEventListener("click", () =>
-          openActionModal("reject", type, id, item)
+          openActionModal("reject", type, id, item, isDupTrx)
         );
 
         actions.append(approveBtn, rejectBtn);
@@ -239,12 +336,15 @@
     const seq = ++state.reqSeq;
 
     if (!adminApi || typeof adminApi.getRequests !== "function") {
-      if (els.status) els.status.textContent = "API unavailable";
+      setStatus("API unavailable", true);
+      setDiag("admin-api.js is missing or getRequests() is not defined.");
       setToast("admin-api.js is missing or getRequests() is not defined.", true);
       return;
     }
 
-    if (els.status) els.status.textContent = "Syncing...";
+    setStatus("Syncing...", false);
+    setDiag("");
+
     try {
       const res = await adminApi.getRequests({
         type: els.typeFilter ? els.typeFilter.value : "",
@@ -256,7 +356,7 @@
       state.allItems = Array.isArray(items) ? items : [];
       updateKPIs(state.allItems);
       renderList();
-      if (els.status) els.status.textContent = state.allItems.length + " records";
+      setStatus(state.allItems.length + " Records found", false);
       setToast("", false);
 
       if (typeof adminApi.getSettings === "function") {
@@ -268,8 +368,10 @@
       }
     } catch (err) {
       if (seq !== state.reqSeq) return;
-      if (els.status) els.status.textContent = "Error";
-      setToast((err && err.message) || "Failed to load requests.", true);
+      const msg = (err && err.message) || "Failed to load requests.";
+      setStatus("Error", true);
+      setDiag("GET /admin/wallet/requests -> " + msg);
+      setToast(msg, true);
     }
   }
 
@@ -304,6 +406,7 @@
     const els = getEls();
 
     if (els.refreshBtn) els.refreshBtn.addEventListener("click", loadConsole);
+    if (els.diagRetryBtn) els.diagRetryBtn.addEventListener("click", loadConsole);
     if (els.typeFilter) els.typeFilter.addEventListener("change", loadConsole);
     if (els.statusFilter) els.statusFilter.addEventListener("change", loadConsole);
     if (els.search) els.search.addEventListener("input", renderList);
@@ -400,7 +503,7 @@
     const els = getEls();
 
     if (!window.firebase || !firebase.auth) {
-      if (els.status) els.status.textContent = "Firebase Auth unavailable";
+      setStatus("Firebase Auth unavailable", true);
       return;
     }
 
@@ -410,7 +513,7 @@
         updateKPIs([]);
         renderList();
         if (els.identity) els.identity.textContent = "Signed out";
-        if (els.status) els.status.textContent = "Login required";
+        setStatus("Login required", false);
         if (els.loginModal) els.loginModal.style.display = "flex";
         return;
       }
