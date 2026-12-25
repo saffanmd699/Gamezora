@@ -3,17 +3,24 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#070d1d">
+<meta name="theme-color" content="#060d1c">
 <title>GameZora Admin · Wallet Control</title>
 <style id="gz-prism-theme">
   :root {
-    --gz-bg-1: #050a16;
-    --gz-bg-2: #0a1428;
-    --gz-ink: #f8fafc;
-    --gz-sub: #cbd5e1;
-    --gz-gold: #e6be4a;
-    --gz-reg-grad: linear-gradient(95deg, #e11d48 0%, #9333ea 52%, #2563eb 100%);
-    --gz-shadow: 0 18px 44px rgba(0, 0, 0, 0.58);
+    --navy-bg-1: #050a16;
+    --navy-bg-2: #0a162b;
+    --navy-card: #0c182f;
+    --navy-card-2: #091326;
+    --gold: #dfb856;
+    --gold-bright: #f3d57e;
+    --gold-dim: rgba(223, 184, 86, 0.34);
+    --ink: #f8fafc;
+    --muted: #cbd5e1;
+    --emerald: #2f855a;
+    --emerald-bg: rgba(47, 133, 90, 0.24);
+    --crimson: #8f2d38;
+    --crimson-bg: rgba(143, 45, 56, 0.26);
+    --shadow: 0 18px 42px rgba(0, 0, 0, 0.58);
   }
 
   * { box-sizing: border-box; }
@@ -21,33 +28,31 @@
   body[data-gz-admin="true"] {
     margin: 0;
     min-height: 100vh;
-    color: var(--gz-ink);
+    color: var(--ink);
     font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     background:
-      radial-gradient(760px 360px at 12% -6%, rgba(225, 29, 72, 0.22), transparent 60%),
-      radial-gradient(740px 360px at 90% 4%, rgba(37, 99, 235, 0.22), transparent 58%),
-      radial-gradient(820px 420px at 52% 106%, rgba(147, 51, 234, 0.22), transparent 62%),
-      linear-gradient(168deg, var(--gz-bg-1) 0%, var(--gz-bg-2) 56%, #060d1c 100%);
+      radial-gradient(760px 380px at 14% -4%, rgba(223, 184, 86, 0.16), transparent 60%),
+      radial-gradient(720px 360px at 90% 8%, rgba(29, 98, 115, 0.18), transparent 60%),
+      linear-gradient(175deg, var(--navy-bg-1) 0%, var(--navy-bg-2) 55%, #060c1a 100%);
   }
 
+  /* Header */
   [data-gz-admin="true"] .topbar {
     position: sticky;
     top: 0;
     z-index: 50;
-    backdrop-filter: blur(16px);
-    background:
-      linear-gradient(95deg, rgba(225, 29, 72, 0.16), rgba(147, 51, 234, 0.18), rgba(37, 99, 235, 0.18)),
-      rgba(6, 12, 26, 0.92);
-    border-bottom: 1px solid rgba(230, 190, 74, 0.24);
+    backdrop-filter: blur(14px);
+    background: rgba(6, 13, 28, 0.92);
+    border-bottom: 1px solid rgba(223, 184, 86, 0.22);
   }
 
   [data-gz-admin="true"] .topbar-inner {
-    max-width: 1140px;
+    max-width: 1120px;
     margin: 0 auto;
-    padding: 13px 18px;
+    padding: 12px 16px;
     display: flex;
     flex-wrap: wrap;
-    gap: 12px;
+    gap: 10px;
     align-items: center;
     justify-content: space-between;
   }
@@ -62,19 +67,18 @@
     width: 42px;
     height: 42px;
     border-radius: 10px;
-    background: var(--gz-reg-grad);
-    color: #ffffff;
+    background: linear-gradient(145deg, #f3d57e 0%, #c89a34 60%, #8c6419 100%);
+    color: #0b1324;
     font-weight: 900;
     font-size: 15px;
     display: grid;
     place-items: center;
-    border: 1px solid rgba(255, 255, 255, 0.22);
-    box-shadow: 0 8px 20px rgba(147, 51, 234, 0.35);
+    box-shadow: 0 0 18px rgba(223, 184, 86, 0.25);
   }
 
   [data-gz-admin="true"] .brand h1 {
     margin: 0;
-    font-size: 17px;
+    font-size: 16.5px;
     font-weight: 850;
     letter-spacing: -0.01em;
     color: #ffffff;
@@ -83,8 +87,8 @@
   [data-gz-admin="true"] .brand small {
     display: block;
     font-size: 12px;
-    color: #e6be4a;
-    font-weight: 600;
+    color: var(--muted);
+    font-weight: 500;
   }
 
   [data-gz-admin="true"] .nav-actions {
@@ -97,9 +101,9 @@
   [data-gz-admin="true"] .btn {
     border: 0;
     border-radius: 9px;
-    padding: 9px 14px;
+    padding: 8px 14px;
     font-size: 13px;
-    font-weight: 800;
+    font-weight: 700;
     cursor: pointer;
     text-decoration: none;
     display: inline-flex;
@@ -114,45 +118,51 @@
   [data-gz-admin="true"] .btn:hover:not(:disabled) { filter: brightness(1.08); }
 
   [data-gz-admin="true"] .btn-glass {
-    background: rgba(11, 22, 44, 0.88);
+    background: rgba(13, 25, 48, 0.9);
     color: #f8fafc;
-    border: 1px solid rgba(230, 190, 74, 0.32);
+    border: 1px solid rgba(223, 184, 86, 0.36);
   }
 
   [data-gz-admin="true"] .btn-primary {
-    background: var(--gz-reg-grad);
-    color: #ffffff;
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    box-shadow: 0 10px 24px rgba(147, 51, 234, 0.35);
+    background: linear-gradient(145deg, #ebd082 0%, #c99b38 100%);
+    color: #0b1324;
+    font-weight: 850;
+    box-shadow: 0 6px 18px rgba(201, 155, 56, 0.25);
   }
 
   [data-gz-admin="true"] .btn-approve {
-    background: linear-gradient(95deg, #059669 0%, #0284c7 100%);
-    color: #ffffff;
+    min-width: 112px;
+    padding: 10px 16px;
+    background: linear-gradient(180deg, #4b8f6d 0%, #376e53 100%);
+    color: #f0fdf4;
+    border: 1px solid rgba(134, 239, 172, 0.28);
   }
 
   [data-gz-admin="true"] .btn-reject {
-    background: linear-gradient(95deg, #be123c 0%, #7e22ce 100%);
-    color: #ffffff;
+    min-width: 112px;
+    padding: 10px 16px;
+    background: linear-gradient(180deg, #8e353f 0%, #6b232c 100%);
+    color: #fff1f2;
+    border: 1px solid rgba(253, 164, 175, 0.24);
   }
 
   [data-gz-admin="true"] .btn-ghost {
-    background: rgba(15, 23, 42, 0.85);
+    background: rgba(15, 28, 52, 0.85);
     color: #f8fafc;
     border: 1px solid rgba(255, 255, 255, 0.16);
   }
 
   [data-gz-admin="true"] .btn-mini {
-    padding: 4px 9px;
+    padding: 3px 9px;
     font-size: 11px;
     border-radius: 6px;
-    background: var(--gz-reg-grad);
-    color: #ffffff;
-    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(20, 34, 62, 0.92);
+    color: #e2e8f0;
+    border: 1px solid rgba(223, 184, 86, 0.32);
   }
 
   [data-gz-admin="true"] .wrap {
-    max-width: 1140px;
+    max-width: 1120px;
     margin: 0 auto;
     padding: 18px 16px 52px;
     display: flex;
@@ -160,54 +170,49 @@
     gap: 16px;
   }
 
+  /* KPI Grid matching reference */
   [data-gz-admin="true"] .kpi-grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(2, 1fr);
     gap: 12px;
   }
 
   [data-gz-admin="true"] .kpi {
     position: relative;
-    border-radius: 12px;
-    padding: 1.5px;
+    border-radius: 13px;
+    padding: 16px 18px;
     overflow: hidden;
-    box-shadow: var(--gz-shadow);
-    background: var(--card-border);
+    box-shadow: var(--shadow);
+    border: 1.5px solid var(--kpi-border, rgba(223, 184, 86, 0.45));
+    background: var(--kpi-bg, linear-gradient(135deg, #11203d 0%, #0a1428 100%));
   }
 
   [data-gz-admin="true"] .kpi[data-card="pending"] {
-    --card-border: linear-gradient(125deg, #e11d48, #9333ea 55%, #e6be4a);
-    --card-surface:
-      radial-gradient(circle at 12% 14%, rgba(225, 29, 72, 0.34), transparent 56%),
-      linear-gradient(160deg, #0b1428 0%, #111f3b 65%, #081020 100%);
+    --kpi-border: rgba(214, 178, 94, 0.62);
+    --kpi-bg:
+      radial-gradient(240px 140px at 95% 20%, rgba(168, 129, 54, 0.38), transparent 70%),
+      linear-gradient(125deg, #0d1a33 0%, #16243d 55%, #2b241d 100%);
   }
 
   [data-gz-admin="true"] .kpi[data-card="approved"] {
-    --card-border: linear-gradient(125deg, #10b981, #2563eb 55%, #9333ea);
-    --card-surface:
-      radial-gradient(circle at 14% 14%, rgba(16, 185, 129, 0.28), transparent 56%),
-      linear-gradient(160deg, #091829 0%, #0d2438 65%, #07101f 100%);
+    --kpi-border: rgba(92, 179, 142, 0.56);
+    --kpi-bg:
+      radial-gradient(240px 140px at 95% 25%, rgba(44, 142, 108, 0.42), transparent 70%),
+      linear-gradient(125deg, #0b1b30 0%, #0f2c3a 55%, #123e38 100%);
   }
 
   [data-gz-admin="true"] .kpi[data-card="rejected"] {
-    --card-border: linear-gradient(125deg, #be123c, #7e22ce 55%, #e11d48);
-    --card-surface:
-      radial-gradient(circle at 14% 14%, rgba(190, 18, 60, 0.34), transparent 56%),
-      linear-gradient(160deg, #160c22 0%, #231130 65%, #0b0918 100%);
+    --kpi-border: rgba(176, 86, 98, 0.58);
+    --kpi-bg:
+      radial-gradient(240px 140px at 95% 25%, rgba(145, 48, 62, 0.40), transparent 70%),
+      linear-gradient(125deg, #0e172c 0%, #1d1a33 55%, #341b29 100%);
   }
 
   [data-gz-admin="true"] .kpi[data-card="volume"] {
-    --card-border: linear-gradient(125deg, #e6be4a, #9333ea 52%, #2563eb);
-    --card-surface:
-      radial-gradient(circle at 14% 14%, rgba(230, 190, 74, 0.28), transparent 56%),
-      linear-gradient(160deg, #0d162c 0%, #15223e 65%, #080f1e 100%);
-  }
-
-  [data-gz-admin="true"] .kpi-inner {
-    height: 100%;
-    border-radius: 10.5px;
-    padding: 16px;
-    background: var(--card-surface);
+    --kpi-border: rgba(223, 184, 86, 0.65);
+    --kpi-bg:
+      radial-gradient(260px 150px at 90% 35%, rgba(212, 170, 72, 0.30), transparent 72%),
+      linear-gradient(125deg, #0c172c 0%, #13213b 58%, #26231e 100%);
   }
 
   [data-gz-admin="true"] .kpi-label {
@@ -215,50 +220,105 @@
     font-weight: 800;
     text-transform: uppercase;
     letter-spacing: 0.08em;
-    color: #cbd5e1;
+    color: #dbe4f0;
+  }
+
+  [data-gz-admin="true"] .kpi-row {
+    margin-top: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
   }
 
   [data-gz-admin="true"] .kpi-val {
-    margin-top: 8px;
-    font-size: 26px;
-    font-weight: 900;
+    font-size: 27px;
+    font-weight: 850;
     letter-spacing: -0.02em;
-    color: #ffffff;
+    line-height: 1.05;
   }
 
+  [data-gz-admin="true"] .kpi[data-card="pending"] .kpi-val { color: #e8be63; }
+  [data-gz-admin="true"] .kpi[data-card="approved"] .kpi-val { color: #54c496; }
+  [data-gz-admin="true"] .kpi[data-card="rejected"] .kpi-val { color: #d46572; }
+  [data-gz-admin="true"] .kpi[data-card="volume"] .kpi-val { color: #e9c974; }
+
+  [data-gz-admin="true"] .kpi-sub {
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 750;
+    white-space: nowrap;
+  }
+
+  [data-gz-admin="true"] .kpi[data-card="pending"] .kpi-sub {
+    background: rgba(120, 88, 28, 0.45);
+    color: #f3d57e;
+    border: 1px solid rgba(223, 184, 86, 0.35);
+  }
+
+  [data-gz-admin="true"] .kpi[data-card="approved"] .kpi-sub {
+    background: rgba(25, 92, 68, 0.48);
+    color: #7ee2b8;
+    border: 1px solid rgba(92, 179, 142, 0.35);
+  }
+
+  [data-gz-admin="true"] .kpi[data-card="rejected"] .kpi-sub {
+    background: rgba(108, 34, 44, 0.48);
+    color: #f39aa4;
+    border: 1px solid rgba(176, 86, 98, 0.35);
+  }
+
+  [data-gz-admin="true"] .kpi-trend {
+    color: #e9c974;
+    font-size: 20px;
+    font-weight: 800;
+    line-height: 1;
+  }
+
+  /* Panels */
   [data-gz-admin="true"] .panel {
     border-radius: 14px;
-    padding: 1.5px;
-    background: linear-gradient(125deg, rgba(225, 29, 72, 0.72), rgba(147, 51, 234, 0.72), rgba(37, 99, 235, 0.72), rgba(230, 190, 74, 0.65));
-    box-shadow: var(--gz-shadow);
-  }
-
-  [data-gz-admin="true"] .panel-inner {
-    border-radius: 12.5px;
     padding: 18px;
-    background:
-      radial-gradient(580px 220px at 8% 0%, rgba(225, 29, 72, 0.16), transparent 60%),
-      radial-gradient(580px 220px at 92% 0%, rgba(37, 99, 235, 0.16), transparent 60%),
-      linear-gradient(172deg, #081122 0%, #0d1a32 65%, #070e1c 100%);
+    background: linear-gradient(175deg, #0d1a33 0%, #091326 100%);
+    border: 1.5px solid rgba(223, 184, 86, 0.38);
+    box-shadow: var(--shadow);
   }
 
   [data-gz-admin="true"] .panel-head {
     display: flex;
     flex-wrap: wrap;
-    gap: 12px;
+    gap: 10px;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 14px;
+    margin-bottom: 12px;
   }
 
   [data-gz-admin="true"] .panel-head h2 {
     margin: 0;
-    font-size: 16.5px;
+    font-size: 17px;
     font-weight: 850;
     color: #ffffff;
   }
 
   [data-gz-admin="true"] .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    width: 100%;
+  }
+
+  [data-gz-admin="true"] .filter-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+  }
+
+  [data-gz-admin="true"] .filter-left {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
@@ -270,37 +330,38 @@
     height: 40px;
     padding: 0 12px;
     border-radius: 9px;
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    background: rgba(6, 12, 26, 0.9);
+    border: 1px solid rgba(148, 163, 184, 0.28);
+    background: rgba(8, 17, 36, 0.92);
     color: #f8fafc;
     font-size: 13px;
     font-weight: 600;
     outline: none;
   }
 
+  [data-gz-admin="true"] .input.search-wide { width: 100%; }
   [data-gz-admin="true"] .input::placeholder { color: #94a3b8; }
   [data-gz-admin="true"] .input:focus,
   [data-gz-admin="true"] .select:focus {
-    border-color: #9333ea;
-    box-shadow: 0 0 0 2px rgba(147, 51, 234, 0.35);
+    border-color: var(--gold);
+    box-shadow: 0 0 0 2px rgba(223, 184, 86, 0.22);
   }
 
   [data-gz-admin="true"] .status-pill {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    padding: 7px 12px;
+    padding: 6px 11px;
     border-radius: 8px;
-    background: rgba(16, 185, 129, 0.18);
-    border: 1px solid rgba(52, 211, 153, 0.42);
-    color: #a7f3d0;
+    background: rgba(15, 29, 55, 0.9);
+    border: 1px solid rgba(223, 184, 86, 0.25);
+    color: #cbd5e1;
     font-size: 12px;
-    font-weight: 800;
+    font-weight: 700;
   }
 
   [data-gz-admin="true"] .status-pill.is-error {
-    background: rgba(225, 29, 72, 0.24);
-    border-color: rgba(251, 113, 133, 0.5);
+    background: rgba(143, 45, 56, 0.35);
+    border-color: rgba(253, 164, 175, 0.45);
     color: #fecdd3;
   }
 
@@ -309,11 +370,11 @@
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    padding: 11px 14px;
+    padding: 10px 14px;
     border-radius: 9px;
     margin-bottom: 12px;
-    background: rgba(190, 18, 60, 0.25);
-    border: 1px solid rgba(251, 113, 133, 0.45);
+    background: rgba(143, 45, 56, 0.28);
+    border: 1px solid rgba(253, 164, 175, 0.4);
     color: #fecdd3;
     font-size: 12.5px;
     font-weight: 600;
@@ -322,19 +383,16 @@
   [data-gz-admin="true"] .req-grid {
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 12px;
   }
 
   [data-gz-admin="true"] .req-card {
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    border-radius: 10px;
-    padding: 14px 16px;
-    background:
-      linear-gradient(105deg, rgba(225, 29, 72, 0.12), rgba(147, 51, 234, 0.12), rgba(37, 99, 235, 0.12)),
-      rgba(7, 14, 28, 0.9);
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    border-radius: 12px;
+    padding: 16px;
+    background: linear-gradient(180deg, rgba(13, 26, 51, 0.94) 0%, rgba(9, 19, 38, 0.96) 100%);
     display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
+    gap: 14px;
     align-items: center;
     justify-content: space-between;
   }
@@ -342,8 +400,8 @@
   [data-gz-admin="true"] .req-main {
     display: flex;
     flex-direction: column;
-    gap: 7px;
-    min-width: 240px;
+    gap: 6px;
+    min-width: 210px;
     flex: 1;
   }
 
@@ -355,9 +413,9 @@
   }
 
   [data-gz-admin="true"] .req-amount {
-    font-size: 17px;
-    font-weight: 900;
-    color: #ffffff;
+    font-size: 18px;
+    font-weight: 850;
+    color: #e9c974;
   }
 
   [data-gz-admin="true"] .tag {
@@ -369,37 +427,33 @@
     border-radius: 6px;
   }
 
-  [data-gz-admin="true"] .tag.deposit { background: rgba(37, 99, 235, 0.28); color: #bfdbfe; }
-  [data-gz-admin="true"] .tag.withdraw { background: rgba(147, 51, 234, 0.30); color: #e9d5ff; }
-  [data-gz-admin="true"] .tag.pending { background: rgba(217, 119, 6, 0.28); color: #fde68a; }
-  [data-gz-admin="true"] .tag.approved { background: rgba(5, 150, 105, 0.28); color: #a7f3d0; }
-  [data-gz-admin="true"] .tag.rejected { background: rgba(225, 29, 72, 0.30); color: #fecdd3; }
-  [data-gz-admin="true"] .tag.dup { background: rgba(225, 29, 72, 0.36); color: #ffe4e6; border: 1px solid rgba(251, 113, 133, 0.5); }
+  [data-gz-admin="true"] .tag.deposit { background: rgba(30, 86, 118, 0.55); color: #bae6fd; }
+  [data-gz-admin="true"] .tag.withdraw { background: rgba(88, 52, 128, 0.55); color: #e9d5ff; }
+  [data-gz-admin="true"] .tag.pending { background: rgba(120, 88, 28, 0.55); color: #f3d57e; }
+  [data-gz-admin="true"] .tag.approved { background: rgba(25, 92, 68, 0.55); color: #86efac; }
+  [data-gz-admin="true"] .tag.rejected { background: rgba(108, 34, 44, 0.55); color: #fda4af; }
+  [data-gz-admin="true"] .tag.dup { background: rgba(143, 45, 56, 0.65); color: #ffe4e6; border: 1px solid rgba(251, 113, 133, 0.45); }
 
-  [data-gz-admin="true"] .req-chips {
+  [data-gz-admin="true"] .req-lines {
     display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    align-items: center;
-    font-size: 12px;
-    color: var(--gz-sub);
+    flex-direction: column;
+    gap: 4px;
+    font-size: 13px;
+    color: var(--muted);
   }
 
-  [data-gz-admin="true"] .meta-chip {
-    display: inline-flex;
+  [data-gz-admin="true"] .req-line {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
     align-items: center;
-    gap: 6px;
-    padding: 4px 9px;
-    border-radius: 7px;
-    background: rgba(15, 23, 42, 0.85);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    color: #e2e8f0;
   }
 
   [data-gz-admin="true"] .req-actions {
     display: flex;
+    flex-direction: column;
     gap: 8px;
-    flex-wrap: wrap;
+    flex-shrink: 0;
   }
 
   [data-gz-admin="true"] .toast {
@@ -412,15 +466,15 @@
   [data-gz-admin="true"] .settings-grid {
     display: grid;
     grid-template-columns: 1fr auto;
-    gap: 10px;
-    max-width: 540px;
+    gap: 12px;
+    align-items: center;
   }
 
   [data-gz-admin="true"] .overlay {
     display: none;
     position: fixed;
     inset: 0;
-    background: rgba(2, 6, 16, 0.82);
+    background: rgba(2, 6, 16, 0.84);
     backdrop-filter: blur(6px);
     align-items: center;
     justify-content: center;
@@ -431,9 +485,9 @@
   [data-gz-admin="true"] .modal-box {
     width: 100%;
     max-width: 430px;
-    background: #0c162b;
-    border: 1px solid rgba(147, 51, 234, 0.45);
-    border-radius: 12px;
+    background: #0c182f;
+    border: 1.5px solid rgba(223, 184, 86, 0.45);
+    border-radius: 13px;
     padding: 20px;
     box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72);
     display: flex;
@@ -445,7 +499,7 @@
     margin: 0;
     font-size: 17px;
     font-weight: 850;
-    color: #ffffff;
+    color: #f3d57e;
   }
 
   [data-gz-admin="true"] .modal-actions {
@@ -462,12 +516,22 @@
     color: #fda4af;
   }
 
-  @media (max-width: 860px) {
-    [data-gz-admin="true"] .kpi-grid { grid-template-columns: repeat(2, 1fr); }
-  }
-
-  @media (max-width: 540px) {
-    [data-gz-admin="true"] .settings-grid { grid-template-columns: 1fr; }
+  @media (max-width: 600px) {
+    [data-gz-admin="true"] .req-card {
+      flex-direction: column;
+      align-items: stretch;
+    }
+    [data-gz-admin="true"] .req-actions {
+      flex-direction: row;
+    }
+    [data-gz-admin="true"] .btn-approve,
+    [data-gz-admin="true"] .btn-reject {
+      flex: 1;
+      min-width: 0;
+    }
+    [data-gz-admin="true"] .settings-grid {
+      grid-template-columns: 1fr;
+    }
   }
 </style>
 </head>
@@ -479,7 +543,7 @@
       <div class="brand-mark">GZ</div>
       <div>
         <h1>GameZora Admin Studio</h1>
-        <small id="adminIdentity">Wallet &amp; Settlement Console</small>
+        <small id="adminIdentity">saffanmd699@gmail.com</small>
       </div>
     </div>
     <div class="nav-actions">
@@ -493,37 +557,46 @@
 <main class="wrap">
   <section class="kpi-grid">
     <div class="kpi" data-card="pending">
-      <div class="kpi-inner">
-        <div class="kpi-label">Pending</div>
+      <div class="kpi-label">Pending</div>
+      <div class="kpi-row">
         <div id="kpiPending" class="kpi-val">0</div>
+        <span id="kpiPendingAmt" class="kpi-sub">৳ 0</span>
       </div>
     </div>
+
     <div class="kpi" data-card="approved">
-      <div class="kpi-inner">
-        <div class="kpi-label">Approved</div>
+      <div class="kpi-label">Approved</div>
+      <div class="kpi-row">
         <div id="kpiApproved" class="kpi-val">0</div>
+        <span id="kpiApprovedAmt" class="kpi-sub">+৳ 0</span>
       </div>
     </div>
+
     <div class="kpi" data-card="rejected">
-      <div class="kpi-inner">
-        <div class="kpi-label">Rejected</div>
+      <div class="kpi-label">Rejected</div>
+      <div class="kpi-row">
         <div id="kpiRejected" class="kpi-val">0</div>
+        <span id="kpiRejectedAmt" class="kpi-sub">৳ 0</span>
       </div>
     </div>
+
     <div class="kpi" data-card="volume">
-      <div class="kpi-inner">
-        <div class="kpi-label">Total Volume</div>
+      <div class="kpi-label">Total Volume</div>
+      <div class="kpi-row">
         <div id="kpiVolume" class="kpi-val">৳ 0.00</div>
+        <span class="kpi-trend">↗</span>
       </div>
     </div>
   </section>
 
   <section class="panel">
-    <div class="panel-inner">
-      <div class="panel-head">
-        <h2>Wallet Requests &amp; TrxID Verification</h2>
-        <div class="controls">
-          <input id="searchInput" class="input" type="search" placeholder="Search UID, phone, TrxID...">
+    <div class="panel-head">
+      <h2>Wallet Requests &amp; TrxID Verification</h2>
+    </div>
+    <div class="controls">
+      <input id="searchInput" class="input search-wide" type="search" placeholder="Search UID, phone, TrxID...">
+      <div class="filter-row">
+        <div class="filter-left">
           <select id="typeFilter" class="select" aria-label="Request Type">
             <option value="">All Types</option>
             <option value="deposit">Deposit</option>
@@ -535,31 +608,29 @@
             <option value="approved">Approved</option>
             <option value="rejected">Rejected</option>
           </select>
-          <span id="adminStatus" class="status-pill">Connecting...</span>
         </div>
+        <span id="adminStatus" class="status-pill">0 Records found</span>
       </div>
-
-      <div id="diagBanner" class="diag-banner">
-        <span id="diagText">API check pending.</span>
-        <button type="button" id="diagRetryBtn" class="btn btn-mini">Retry</button>
-      </div>
-
-      <div id="requestsList" class="req-grid">
-        <div class="req-chips">No requests loaded yet.</div>
-      </div>
-      <div id="adminToast" class="toast"></div>
     </div>
+
+    <div id="diagBanner" class="diag-banner">
+      <span id="diagText">API check pending.</span>
+      <button type="button" id="diagRetryBtn" class="btn btn-mini">Retry</button>
+    </div>
+
+    <div id="requestsList" class="req-grid" style="margin-top:12px;">
+      <div class="req-lines">No requests loaded yet.</div>
+    </div>
+    <div id="adminToast" class="toast"></div>
   </section>
 
   <section class="panel">
-    <div class="panel-inner">
-      <div class="panel-head">
-        <h2>Settlement Settings</h2>
-      </div>
-      <div class="settings-grid">
-        <input id="adminBkashInput" class="input" type="tel" maxlength="11" placeholder="01354055665">
-        <button type="button" id="saveBkashBtn" class="btn btn-primary">Save bKash Number</button>
-      </div>
+    <div class="panel-head">
+      <h2>Settlement Settings</h2>
+    </div>
+    <div class="settings-grid">
+      <input id="adminBkashInput" class="input" type="tel" maxlength="11" placeholder="01354055665">
+      <button type="button" id="saveBkashBtn" class="btn btn-primary">Save bKash Number</button>
     </div>
   </section>
 </main>
@@ -577,7 +648,7 @@
 <div id="actionModal" class="overlay">
   <div class="modal-box">
     <h3 id="actionModalTitle">Confirm Action</h3>
-    <p id="actionModalSub" class="req-chips" style="margin:0;"></p>
+    <p id="actionModalSub" class="req-lines" style="margin:0;"></p>
     <input id="actionTrxInput" class="input" type="text" placeholder="Enter bKash TrxID (for withdraw settlement)" style="display:none;">
     <input id="actionNoteInput" class="input" type="text" placeholder="Note or rejection reason">
     <div class="modal-actions">
