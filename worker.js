@@ -238,6 +238,135 @@ async function listTransactions(env, userId) {
   return (res && res.results) || [];
 }
 
+async function listAdminRequests(env, type = "", status = "") {
+  if (!env || !env.DB) return [];
+  const t = String(type || "").trim().toLowerCase();
+  const st = String(status || "").trim().toLowerCase();
+
+  const depSql = `
+    SELECT id, user_id, user_id AS uid, 'deposit' AS type, amount_paisa,
+           CAST(amount_paisa AS REAL) / 100.0 AS amount,
+           sender_number, trx_id, status, created_at, reviewed_at
+    FROM deposit_requests
+  `;
+  const wdSql = `
+    SELECT id, user_id, user_id AS uid, 'withdraw' AS type, amount_paisa,
+           CAST(amount_paisa AS REAL) / 100.0 AS amount,
+           bkash_number, '' AS trx_id, status, created_at, reviewed_at
+    FROM withdrawal_requests
+  `;
+
+  let sql = "";
+  if (t === "deposit") sql = `SELECT * FROM (${depSql}) r WHERE 1=1`;
+  else if (t === "withdraw") sql = `SELECT * FROM (${wdSql}) r WHERE 1=1`;
+  else sql = `SELECT * FROM (${depSql} UNION ALL ${wdSql}) r WHERE 1=1`;
+
+  const binds = [];
+  if (st) {
+    sql += " AND LOWER(status) = ?";
+    binds.push(st);
+  }
+  sql += " ORDER BY created_at DESC LIMIT 200";
+
+  const res = await env.DB.prepare(sql).bind(...binds).all();
+  return (res && res.results) || [];
+}
+
+async function handleAdminDeposit(request, env, reqId, action) {
+  const row = await env.DB.prepare("SELECT * FROM deposit_requests WHERE id = ?").bind(reqId).first();
+  if (!row) return jsonResponse(request, env, { success: false, error: "Deposit request not found." }, 404);
+  if (String(row.status).toLowerCase() !== "pending") {
+    return jsonResponse(request, env, { success: false, error: "Request already processed." }, 409);
+  }
+
+  const now = new Date().toISOString();
+  const nextStatus = action === "approve" ? "approved" : "rejected";
+  const amountPaisa = Number(row.amount_paisa || 0);
+  const userId = row.user_id;
+
+  const stmts = [
+    env.DB.prepare("UPDATE deposit_requests SET status = ?, reviewed_at = ? WHERE id = ?")
+      .bind(nextStatus, now, reqId)
+  ];
+
+  if (action === "approve") {
+    stmts.push(
+      env.DB.prepare(
+        `INSERT INTO wallets (user_id, available_balance_paisa, pending_balance_paisa, updated_at)
+         VALUES (?, ?, 0, ?)
+         ON CONFLICT(user_id) DO UPDATE SET
+           available_balance_paisa = available_balance_paisa + excluded.available_balance_paisa,
+           pending_balance_paisa = MAX(0, pending_balance_paisa - excluded.available_balance_paisa),
+           updated_at = excluded.updated_at`
+      ).bind(userId, amountPaisa, now)
+    );
+    stmts.push(
+      env.DB.prepare(
+        `INSERT OR IGNORE INTO wallet_transactions (id, user_id, type, amount_paisa, reference_id, description, created_at)
+         VALUES (?, ?, 'deposit', ?, ?, ?, ?)`
+      ).bind(`tx_dep_${reqId}`, userId, amountPaisa, row.trx_id || reqId, `Deposit approved (${row.trx_id || reqId})`, now)
+    );
+  } else {
+    stmts.push(
+      env.DB.prepare(
+        `UPDATE wallets
+         SET pending_balance_paisa = MAX(0, pending_balance_paisa - ?), updated_at = ?
+         WHERE user_id = ?`
+      ).bind(amountPaisa, now, userId)
+    );
+  }
+
+  await env.DB.batch(stmts);
+  return jsonResponse(request, env, { success: true, id: reqId, status: nextStatus });
+}
+
+async function handleAdminWithdraw(request, env, reqId, action) {
+  const row = await env.DB.prepare("SELECT * FROM withdrawal_requests WHERE id = ?").bind(reqId).first();
+  if (!row) return jsonResponse(request, env, { success: false, error: "Withdraw request not found." }, 404);
+  if (String(row.status).toLowerCase() !== "pending") {
+    return jsonResponse(request, env, { success: false, error: "Request already processed." }, 409);
+  }
+
+  const now = new Date().toISOString();
+  const nextStatus = action === "approve" ? "approved" : "rejected";
+  const amountPaisa = Number(row.amount_paisa || 0);
+  const userId = row.user_id;
+
+  const stmts = [
+    env.DB.prepare("UPDATE withdrawal_requests SET status = ?, reviewed_at = ? WHERE id = ?")
+      .bind(nextStatus, now, reqId)
+  ];
+
+  if (action === "approve") {
+    stmts.push(
+      env.DB.prepare(
+        `UPDATE wallets
+         SET pending_balance_paisa = MAX(0, pending_balance_paisa - ?), updated_at = ?
+         WHERE user_id = ?`
+      ).bind(amountPaisa, now, userId)
+    );
+    stmts.push(
+      env.DB.prepare(
+        `INSERT OR IGNORE INTO wallet_transactions (id, user_id, type, amount_paisa, reference_id, description, created_at)
+         VALUES (?, ?, 'withdraw', ?, ?, ?, ?)`
+      ).bind(`tx_wd_${reqId}`, userId, -Math.abs(amountPaisa), reqId, `Withdraw approved to ${row.bkash_number || ""}`, now)
+    );
+  } else {
+    stmts.push(
+      env.DB.prepare(
+        `UPDATE wallets
+         SET available_balance_paisa = available_balance_paisa + ?,
+             pending_balance_paisa = MAX(0, pending_balance_paisa - ?),
+             updated_at = ?
+         WHERE user_id = ?`
+      ).bind(amountPaisa, amountPaisa, now, userId)
+    );
+  }
+
+  await env.DB.batch(stmts);
+  return jsonResponse(request, env, { success: true, id: reqId, status: nextStatus });
+}
+
 export default {
   async fetch(request, env) {
     if (request.method === "OPTIONS") {
@@ -285,17 +414,17 @@ export default {
 
         await env.DB.batch([
           env.DB.prepare(
+            "INSERT INTO deposit_requests (id, user_id, amount_paisa, sender_number, trx_id, status, created_at) VALUES (?, ?, ?, ?, ?, 'pending', ?)"
+          ).bind(id, user.uid, paisa, sender, trxId, now),
+          env.DB.prepare(
             "INSERT INTO wallet_transactions (id, user_id, type, amount_paisa, reference_id, description, created_at) VALUES (?, ?, 'deposit', ?, ?, ?, ?)"
-          ).bind(id, user.uid, paisa, trxId, `Deposit from ${sender} (pending)`, now),
+          ).bind(`tx_${id}`, user.uid, paisa, trxId, `Deposit from ${sender} (pending)`, now),
           env.DB.prepare(
             "INSERT INTO wallets (user_id, available_balance_paisa, pending_balance_paisa, updated_at) VALUES (?, 0, ?, ?) ON CONFLICT(user_id) DO UPDATE SET pending_balance_paisa = pending_balance_paisa + excluded.pending_balance_paisa, updated_at = excluded.updated_at"
           ).bind(user.uid, paisa, now)
         ]);
 
-        return jsonResponse(request, env, {
-          success: true,
-          message: "Deposit submitted for admin approval."
-        });
+        return jsonResponse(request, env, { success: true, id, message: "Deposit submitted for admin approval." });
       }
 
       if (request.method === "POST" && path === "/withdraw/request") {
@@ -318,8 +447,11 @@ export default {
             "UPDATE wallets SET available_balance_paisa = available_balance_paisa - ?, pending_balance_paisa = pending_balance_paisa + ?, updated_at = ? WHERE user_id = ? AND available_balance_paisa >= ?"
           ).bind(paisa, paisa, now, user.uid, paisa),
           env.DB.prepare(
+            "INSERT INTO withdrawal_requests (id, user_id, amount_paisa, bkash_number, status, created_at) SELECT ?, ?, ?, ?, 'pending', ? WHERE EXISTS (SELECT 1 FROM wallets WHERE user_id = ? AND updated_at = ?)"
+          ).bind(id, user.uid, paisa, bkash, now, user.uid, now),
+          env.DB.prepare(
             "INSERT INTO wallet_transactions (id, user_id, type, amount_paisa, reference_id, description, created_at) SELECT ?, ?, 'withdraw', ?, ?, ?, ? WHERE EXISTS (SELECT 1 FROM wallets WHERE user_id = ? AND updated_at = ?)"
-          ).bind(id, user.uid, -paisa, bkash, `Withdraw to ${bkash} (pending)`, now, user.uid, now)
+          ).bind(`tx_${id}`, user.uid, -paisa, bkash, `Withdraw to ${bkash} (pending)`, now, user.uid, now)
         ]);
 
         const walletChanges = (results[0] && results[0].meta && results[0].meta.changes) || 0;
@@ -327,16 +459,26 @@ export default {
           return jsonResponse(request, env, { success: false, error: "Insufficient balance." }, 400);
         }
 
-        return jsonResponse(request, env, {
-          success: true,
-          message: "Withdrawal submitted for review."
-        });
+        return jsonResponse(request, env, { success: true, id, message: "Withdrawal submitted for review." });
       }
 
       if (path.startsWith("/admin/")) {
         if (!isAdminUser(user, env)) {
           return jsonResponse(request, env, { success: false, error: "Admin permission denied." }, 403);
         }
+
+        if (request.method === "GET" && path === "/admin/wallet/requests") {
+          const type = url.searchParams.get("type") || "";
+          const status = url.searchParams.get("status") || "";
+          const requests = await listAdminRequests(env, type, status);
+          return jsonResponse(request, env, { success: true, requests });
+        }
+
+        if (request.method === "GET" && path === "/admin/wallet/settings") {
+          const bkashNumber = await getBkashNumber(env);
+          return jsonResponse(request, env, { success: true, bkashNumber });
+        }
+
         if (request.method === "POST" && path === "/admin/wallet/settings") {
           const body = await request.json().catch(() => ({}));
           const bkash = normalizeBdPhone(body.bkashNumber || "");
@@ -345,6 +487,16 @@ export default {
           }
           await setBkashNumber(env, bkash);
           return jsonResponse(request, env, { success: true, bkashNumber: bkash });
+        }
+
+        const depMatch = path.match(/^\/admin\/deposit\/([^/]+)\/(approve|reject)$/);
+        if (request.method === "POST" && depMatch) {
+          return await handleAdminDeposit(request, env, decodeURIComponent(depMatch[1]), depMatch[2]);
+        }
+
+        const wdMatch = path.match(/^\/admin\/withdraw\/([^/]+)\/(approve|reject)$/);
+        if (request.method === "POST" && wdMatch) {
+          return await handleAdminWithdraw(request, env, decodeURIComponent(wdMatch[1]), wdMatch[2]);
         }
       }
 
