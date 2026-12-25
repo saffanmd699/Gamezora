@@ -24,7 +24,7 @@
       radial-gradient(640px 260px at 55% 0%, rgba(16, 185, 129, 0.22), transparent 65%),
       radial-gradient(520px 240px at 15% 18%, rgba(37, 99, 235, 0.14), transparent 65%),
       linear-gradient(180deg, var(--bg-0) 0%, var(--bg-1) 55%, #040812 100%);
-    padding-bottom: 108px;
+    padding-bottom: 112px;
   }
 
   [data-gz-admin="true"] .ico {
@@ -103,6 +103,7 @@
     color: #34d399;
     font-weight: 800;
     font-size: 12px;
+    white-space: nowrap;
   }
 
   [data-gz-admin="true"] .online-dot {
@@ -122,6 +123,7 @@
     cursor: pointer;
     display: grid;
     place-items: center;
+    flex-shrink: 0;
   }
 
   /* Super Admin Banner */
@@ -269,7 +271,7 @@
   [data-gz-admin="true"] .kpi.red .kpi-sub { color: #fca5a5; }
   [data-gz-admin="true"] .kpi-arrow { font-size: 15px; opacity: 0.85; }
 
-  /* Panels - Compact & Slightly Smaller Text */
+  /* Panels */
   [data-gz-admin="true"] .panel {
     border-radius: 15px;
     padding: 10px 11px;
@@ -294,10 +296,11 @@
     display: flex;
     align-items: center;
     gap: 7px;
+    min-width: 0;
   }
 
   [data-gz-admin="true"] .view-all-btn {
-    padding: 5px 10px;
+    padding: 6px 11px;
     border-radius: 8px;
     border: 1px solid #9333ea;
     background: linear-gradient(90deg, #6d28d9 0%, #5b21b6 100%);
@@ -308,6 +311,8 @@
     display: inline-flex;
     align-items: center;
     gap: 4px;
+    white-space: nowrap;
+    flex-shrink: 0;
   }
 
   [data-gz-admin="true"] .input,
@@ -459,7 +464,7 @@
   [data-gz-admin="true"] .save-bkash-btn {
     margin-top: 8px;
     width: 100%;
-    height: 39px;
+    height: 40px;
     border-radius: 9px;
     border: 1px solid #ca8a04;
     background: linear-gradient(180deg, #eab308 0%, #b45309 100%);
@@ -473,7 +478,7 @@
     gap: 7px;
   }
 
-  /* Bottom Nav - Premium SVG Colors */
+  /* Bottom Nav */
   [data-gz-admin="true"] .bottom-nav {
     position: fixed;
     left: 0;
@@ -611,7 +616,7 @@
     </div>
     <div class="admin-meta">
       <span id="liveDate">Dec 25, 2026</span>
-      <span id="liveClock">11:16 PM</span>
+      <span id="liveClock">11:29 PM</span>
     </div>
   </section>
 
@@ -625,7 +630,7 @@
         </svg>
       </div>
       <div class="kpi-body">
-        <div class="kpi-label">Pending Requests</div>
+        <div class="kpi-label">Pending</div>
         <div id="kpiPending" class="kpi-val">0</div>
         <div id="kpiPendingAmt" class="kpi-sub">↑ +0 today</div>
       </div>
