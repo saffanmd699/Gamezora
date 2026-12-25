@@ -197,9 +197,16 @@
     const q = (els.search && els.search.value ? els.search.value : "")
       .trim()
       .toLowerCase();
+    const typeVal = (els.typeFilter && els.typeFilter.value ? els.typeFilter.value : "").toLowerCase();
+    const statusVal = (els.statusFilter && els.statusFilter.value ? els.statusFilter.value : "").toLowerCase();
 
     const filtered = state.allItems.filter((it) => {
+      const type = String(it.type || "deposit").toLowerCase();
+      const status = normalizeStatus(it.status);
+      if (typeVal && type !== typeVal) return false;
+      if (statusVal && status !== statusVal) return false;
       if (!q) return true;
+
       const hay = [
         it.id,
         it.request_id,
@@ -219,7 +226,9 @@
       return hay.includes(q);
     });
 
+    setStatus(filtered.length + " Records found", false);
     els.list.replaceChildren();
+
     if (!filtered.length) {
       const empty = document.createElement("div");
       empty.className = "req-lines";
@@ -356,7 +365,6 @@
       state.allItems = Array.isArray(items) ? items : [];
       updateKPIs(state.allItems);
       renderList();
-      setStatus(state.allItems.length + " Records found", false);
       setToast("", false);
 
       if (typeof adminApi.getSettings === "function") {
@@ -373,6 +381,14 @@
       setDiag("GET /admin/wallet/requests -> " + msg);
       setToast(msg, true);
     }
+  }
+
+  function resetAndLoadAll() {
+    const els = getEls();
+    if (els.search) els.search.value = "";
+    if (els.typeFilter) els.typeFilter.value = "";
+    if (els.statusFilter) els.statusFilter.value = "";
+    loadConsole();
   }
 
   async function submitLogin() {
@@ -405,7 +421,7 @@
 
     const els = getEls();
 
-    if (els.refreshBtn) els.refreshBtn.addEventListener("click", loadConsole);
+    if (els.refreshBtn) els.refreshBtn.addEventListener("click", resetAndLoadAll);
     if (els.diagRetryBtn) els.diagRetryBtn.addEventListener("click", loadConsole);
     if (els.typeFilter) els.typeFilter.addEventListener("change", loadConsole);
     if (els.statusFilter) els.statusFilter.addEventListener("change", loadConsole);
@@ -470,7 +486,8 @@
         const adminApi = getApi();
         if (!adminApi || !els.bkashInput) return;
 
-        const num = els.bkashInput.value.trim();
+        const num = els.bkashInput.value.replace(/\D/g, "").slice(0, 11);
+        els.bkashInput.value = num;
         if (!/^01[3-9]\d{8}$/.test(num)) {
           setToast("Enter a valid 11-digit bKash number.", true);
           return;
