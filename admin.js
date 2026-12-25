@@ -4,7 +4,8 @@
   const state = {
     allItems: [],
     pendingAction: null,
-    uiBound: false
+    uiBound: false,
+    reqSeq: 0
   };
 
   function getApi() {
@@ -52,7 +53,9 @@
   }
 
   function itemAmount(item) {
-    if (item.amount !== undefined) return Number(item.amount || 0);
+    if (item.amount !== undefined && item.amount !== null && item.amount !== "") {
+      return Number(item.amount) || 0;
+    }
     return Math.abs(Number(item.amount_paisa || 0) / 100);
   }
 
@@ -65,10 +68,10 @@
 
     items.forEach((it) => {
       const st = String(it.status || "pending").toLowerCase();
-      if (st === "approved") {
+      if (st === "approved" || st === "completed" || st === "paid") {
         approved++;
         volume += itemAmount(it);
-      } else if (st === "rejected") {
+      } else if (st === "rejected" || st === "failed" || st === "cancelled") {
         rejected++;
       } else {
         pending++;
@@ -153,7 +156,14 @@
     filtered.forEach((item) => {
       const id = item.id || item.request_id || "";
       const type = String(item.type || "deposit").toLowerCase();
-      const status = String(item.status || "pending").toLowerCase();
+      const rawStatus = String(item.status || "pending").toLowerCase();
+      const status =
+        rawStatus === "completed" || rawStatus === "paid"
+          ? "approved"
+          : rawStatus === "failed" || rawStatus === "cancelled"
+            ? "rejected"
+            : rawStatus;
+
       const phone =
         item.sender_number ||
         item.senderNumber ||
@@ -226,9 +236,11 @@
   async function loadConsole() {
     const els = getEls();
     const adminApi = getApi();
+    const seq = ++state.reqSeq;
 
-    if (!adminApi) {
+    if (!adminApi || typeof adminApi.getRequests !== "function") {
       if (els.status) els.status.textContent = "API unavailable";
+      setToast("admin-api.js is missing or getRequests() is not defined.", true);
       return;
     }
 
@@ -238,21 +250,50 @@
         type: els.typeFilter ? els.typeFilter.value : "",
         status: els.statusFilter ? els.statusFilter.value : ""
       });
-      const items = res.requests || res.items || [];
+      if (seq !== state.reqSeq) return;
+
+      const items = (res && (res.requests || res.items || res.data)) || [];
       state.allItems = Array.isArray(items) ? items : [];
       updateKPIs(state.allItems);
       renderList();
       if (els.status) els.status.textContent = state.allItems.length + " records";
+      setToast("", false);
 
       if (typeof adminApi.getSettings === "function") {
         const settings = await adminApi.getSettings().catch(() => null);
-        if (settings && settings.bkashNumber && els.bkashInput) {
-          els.bkashInput.value = settings.bkashNumber;
+        const bkash = settings && (settings.bkashNumber || settings.bkash_number);
+        if (bkash && els.bkashInput && document.activeElement !== els.bkashInput) {
+          els.bkashInput.value = bkash;
         }
       }
     } catch (err) {
+      if (seq !== state.reqSeq) return;
       if (els.status) els.status.textContent = "Error";
       setToast((err && err.message) || "Failed to load requests.", true);
+    }
+  }
+
+  async function submitLogin() {
+    const els = getEls();
+    if (els.loginMsg) els.loginMsg.textContent = "";
+    if (!els.adminLoginSubmit) return;
+
+    const email = els.adminEmail ? els.adminEmail.value.trim() : "";
+    const password = els.adminPassword ? els.adminPassword.value : "";
+    if (!email || !password) {
+      if (els.loginMsg) els.loginMsg.textContent = "Email and password are required.";
+      return;
+    }
+
+    els.adminLoginSubmit.disabled = true;
+    try {
+      await firebase.auth().signInWithEmailAndPassword(email, password);
+    } catch (err) {
+      if (els.loginMsg) {
+        els.loginMsg.textContent = (err && err.message) || "Login failed.";
+      }
+    } finally {
+      els.adminLoginSubmit.disabled = false;
     }
   }
 
@@ -345,23 +386,11 @@
     }
 
     if (els.adminLoginSubmit) {
-      els.adminLoginSubmit.addEventListener("click", async () => {
-        if (els.loginMsg) els.loginMsg.textContent = "";
-        els.adminLoginSubmit.disabled = true;
-        try {
-          await firebase
-            .auth()
-            .signInWithEmailAndPassword(
-              els.adminEmail ? els.adminEmail.value.trim() : "",
-              els.adminPassword ? els.adminPassword.value : ""
-            );
-        } catch (err) {
-          if (els.loginMsg) {
-            els.loginMsg.textContent = (err && err.message) || "Login failed.";
-          }
-        } finally {
-          els.adminLoginSubmit.disabled = false;
-        }
+      els.adminLoginSubmit.addEventListener("click", submitLogin);
+    }
+    if (els.adminPassword) {
+      els.adminPassword.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") submitLogin();
       });
     }
   }
@@ -377,6 +406,9 @@
 
     firebase.auth().onAuthStateChanged((user) => {
       if (!user) {
+        state.allItems = [];
+        updateKPIs([]);
+        renderList();
         if (els.identity) els.identity.textContent = "Signed out";
         if (els.status) els.status.textContent = "Login required";
         if (els.loginModal) els.loginModal.style.display = "flex";
