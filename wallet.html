@@ -88,7 +88,7 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 10px;
+    margin-bottom: 14px;
     font-size: 13px;
     font-weight: 600;
   }
@@ -103,11 +103,41 @@
     background: rgba(255, 255, 255, 0.16);
   }
 
+  .gz-split-bal {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .gz-bal-box {
+    padding: 12px 14px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+  }
+
+  .gz-bal-box.bonus {
+    text-align: right;
+    background: rgba(4, 47, 36, 0.34);
+    border-color: rgba(253, 224, 71, 0.45);
+  }
+
+  .gz-bal-label {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    opacity: 0.88;
+    margin-bottom: 4px;
+  }
+
   .wallet-card h1 {
-    margin: 4px 0 10px;
-    font-size: 36px;
+    margin: 0;
+    font-size: 24px;
     font-weight: 900;
-    letter-spacing: -0.03em;
+    letter-spacing: -0.02em;
   }
 
   .balance-status {
@@ -206,6 +236,49 @@
     display: block;
   }
 
+  .gz-history-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .gz-hist-card {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px;
+    border-radius: 18px;
+    background: #FFFFFF;
+    border: 1.5px solid var(--gz-line);
+    cursor: pointer;
+    text-align: left;
+  }
+
+  .gz-hist-card.is-active {
+    border-color: var(--gz-emerald);
+    background: #ECFDF5;
+  }
+
+  .gz-hist-ico {
+    width: 40px;
+    height: 40px;
+    border-radius: 13px;
+    display: grid;
+    place-items: center;
+    color: #FFFFFF;
+    font-size: 17px;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+
+  .gz-hist-ico.tx { background: linear-gradient(135deg, #10B981, #059669); }
+  .gz-hist-ico.dep { background: linear-gradient(135deg, #FB7185, #E11D48); }
+  .gz-hist-ico.wd { background: linear-gradient(135deg, #FBBF24, #D97706); }
+  .gz-hist-ico.gm { background: linear-gradient(135deg, #60A5FA, #2563EB); }
+
+  .gz-hist-meta strong { display: block; font-size: 13px; color: var(--gz-ink); }
+  .gz-hist-meta small { display: block; font-size: 11px; color: var(--gz-sub); }
+
   .gz-badge-count {
     font-size: 11px;
     font-weight: 700;
@@ -248,6 +321,46 @@
     color: var(--gz-sub);
   }
 
+  .gz-menu-list { padding: 6px 14px; }
+  .gz-menu-row {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 13px 2px;
+    border: 0;
+    border-bottom: 1px solid #F1F5F9;
+    background: transparent;
+    cursor: pointer;
+    font-size: 14px;
+    color: var(--gz-ink);
+  }
+  .gz-menu-row:last-child { border-bottom: 0; }
+  .gz-menu-left, .gz-menu-right { display: flex; align-items: center; gap: 10px; }
+  .gz-mini-ico {
+    width: 32px; height: 32px; border-radius: 10px;
+    display: grid; place-items: center; background: #FEF9C3; font-size: 15px;
+  }
+  .gz-red-pill {
+    background: #EF4444; color: #FFFFFF; font-size: 11px;
+    font-weight: 700; padding: 2px 8px; border-radius: 999px;
+  }
+
+  .gz-service-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+  .gz-srv-btn {
+    border: 0; background: transparent; cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; gap: 6px;
+    font-size: 12px; color: #334155; padding: 6px 4px;
+  }
+  .gz-srv-ico {
+    width: 44px; height: 44px; border-radius: 14px;
+    background: #FEF9C3; display: grid; place-items: center; font-size: 19px;
+  }
+
   .footer {
     text-align: center;
     padding: 8px 16px 24px;
@@ -268,276 +381,47 @@
   }
 
   .gz-card {
-    width: 100%;
-    max-width: 398px;
-    background: #FFFFFF;
-    color: var(--gz-ink);
-    border-radius: 22px;
-    padding: 14px 16px 16px;
-    max-height: 94vh;
-    overflow-y: auto;
-    border: 1px solid #E2E8F0;
-    box-shadow: 0 26px 64px rgba(15, 23, 42, 0.34);
+    width: 100%; max-width: 398px; background: #FFFFFF; color: var(--gz-ink);
+    border-radius: 22px; padding: 14px 16px 16px; max-height: 94vh; overflow-y: auto;
+    border: 1px solid #E2E8F0; box-shadow: 0 26px 64px rgba(15, 23, 42, 0.34);
   }
-
-  .gz-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 10px;
-  }
-
-  .gz-title-wrap {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-
+  .gz-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+  .gz-title-wrap { display: flex; align-items: center; gap: 8px; }
   .gz-bkash-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    padding: 4px 8px;
-    border-radius: 7px;
-    background: linear-gradient(135deg, #E2136E 0%, #C80A5F 100%);
-    color: #FFFFFF;
-    font-size: 12px;
-    font-weight: 800;
-    line-height: 1;
-    box-shadow: 0 3px 8px rgba(226, 19, 110, 0.28);
-    flex-shrink: 0;
+    display: inline-flex; align-items: center; gap: 4px; padding: 4px 8px; border-radius: 7px;
+    background: linear-gradient(135deg, #E2136E 0%, #C80A5F 100%); color: #FFFFFF;
+    font-size: 12px; font-weight: 800; line-height: 1;
   }
-
-  .gz-title {
-    margin: 0;
-    font-size: 16.5px;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    color: var(--gz-teal);
-  }
-
+  .gz-title { margin: 0; font-size: 16.5px; font-weight: 800; text-transform: uppercase; color: var(--gz-teal); }
   .gz-x {
-    width: 28px;
-    height: 28px;
-    border-radius: 50%;
-    border: 1px solid #E2E8F0;
-    background: var(--gz-soft);
-    color: var(--gz-ink);
-    font-size: 18px;
-    line-height: 1;
-    cursor: pointer;
+    width: 28px; height: 28px; border-radius: 50%; border: 1px solid #E2E8F0;
+    background: var(--gz-soft); color: var(--gz-ink); font-size: 18px; cursor: pointer;
   }
-
   .gz-bkash {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    padding: 9px 12px;
-    border-radius: 13px;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 9px 12px; border-radius: 13px;
     background: linear-gradient(135deg, #F0FDFA 0%, #ECFDF5 100%);
-    border: 1px solid #99F6E4;
-    margin-bottom: 9px;
+    border: 1px solid #99F6E4; margin-bottom: 9px;
   }
-
-  .gz-bkash-head {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    margin-bottom: 1px;
-  }
-
-  .gz-bkash-label {
-    font-size: 10px;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    color: var(--gz-teal-dark);
-  }
-
-  .gz-send-badge {
-    font-size: 9px;
-    font-weight: 800;
-    text-transform: uppercase;
-    padding: 1px 6px;
-    border-radius: 999px;
-    background: #CCFBF1;
-    color: var(--gz-teal-dark);
-  }
-
-  .gz-bkash-val {
-    font-size: 15px;
-    font-weight: 800;
-    color: var(--gz-ink);
-    letter-spacing: 0.03em;
-  }
-
-  #copyBkashBtn {
-    padding: 6px 12px;
-    border: 0;
-    border-radius: 8px;
-    background: var(--gz-teal);
-    color: #FFFFFF;
-    font-size: 11px;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    cursor: pointer;
-    flex-shrink: 0;
-  }
-
-  .gz-chips-lbl {
-    display: block;
-    font-size: 10.5px;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    color: var(--gz-teal);
-    margin-bottom: 4px;
-  }
-
-  .gz-chips {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 5px;
-    margin-bottom: 8px;
-  }
-
-  .gz-chip {
-    padding: 5.5px 4px;
-    border-radius: 8px;
-    border: 1px solid #CBD5E1;
-    background: #FFFFFF;
-    color: var(--gz-ink);
-    font-size: 11.5px;
-    font-weight: 700;
-    cursor: pointer;
-  }
-
-  .gz-chip.is-active {
-    background: #CCFBF1;
-    border-color: var(--gz-teal);
-    color: var(--gz-teal-dark);
-  }
-
+  .gz-bkash-head { display: flex; align-items: center; gap: 6px; margin-bottom: 1px; }
+  .gz-bkash-label { font-size: 10px; font-weight: 800; color: var(--gz-teal-dark); }
+  .gz-send-badge { font-size: 9px; font-weight: 800; padding: 1px 6px; border-radius: 999px; background: #CCFBF1; color: var(--gz-teal-dark); }
+  .gz-bkash-val { font-size: 15px; font-weight: 800; color: var(--gz-ink); }
+  #copyBkashBtn { padding: 6px 12px; border: 0; border-radius: 8px; background: var(--gz-teal); color: #FFFFFF; font-size: 11px; font-weight: 800; cursor: pointer; }
+  .gz-chips-lbl { display: block; font-size: 10.5px; font-weight: 800; color: var(--gz-teal); margin-bottom: 4px; }
+  .gz-chips { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; margin-bottom: 8px; }
+  .gz-chip { padding: 5.5px 4px; border-radius: 8px; border: 1px solid #CBD5E1; background: #FFFFFF; color: var(--gz-ink); font-size: 11.5px; font-weight: 700; cursor: pointer; }
+  .gz-chip.is-active { background: #CCFBF1; border-color: var(--gz-teal); color: var(--gz-teal-dark); }
   .gz-field { margin-bottom: 7px; }
-
-  .gz-lbl {
-    display: block;
-    font-size: 10.5px;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    color: var(--gz-teal);
-    margin-bottom: 3px;
-  }
-
-  .gz-fixed-box {
-    display: flex;
-    align-items: center;
-    height: 36px;
-    border-radius: 9px;
-    border: 1px solid #CBD5E1;
-    background: var(--gz-soft);
-    overflow: hidden;
-  }
-
-  .gz-fixed-box:focus-within {
-    background: #FFFFFF;
-    border-color: var(--gz-teal);
-    box-shadow: 0 0 0 2px rgba(15, 118, 110, 0.14);
-  }
-
-  .gz-tag {
-    padding: 0 0 0 10px;
-    height: 100%;
-    display: inline-flex;
-    align-items: center;
-    color: var(--gz-teal-dark);
-    font-size: 12px;
-    font-weight: 800;
-    user-select: none;
-    white-space: nowrap;
-  }
-
-  .gz-inp {
-    flex: 1;
-    width: 100%;
-    height: 36px;
-    padding: 0 10px 0 6px;
-    border: 0;
-    background: transparent;
-    color: var(--gz-ink);
-    font-size: 13.5px;
-    font-weight: 600;
-    outline: none;
-  }
-
-  .gz-inp-solo {
-    width: 100%;
-    height: 36px;
-    padding: 0 10px;
-    border-radius: 9px;
-    border: 1px solid #CBD5E1;
-    background: var(--gz-soft);
-    color: var(--gz-ink);
-    font-size: 13.5px;
-    font-weight: 600;
-    outline: none;
-  }
-
-  .gz-inp-solo:focus {
-    background: #FFFFFF;
-    border-color: var(--gz-teal);
-    box-shadow: 0 0 0 2px rgba(15, 118, 110, 0.14);
-  }
-
-  .gz-btn {
-    width: 100%;
-    height: 41px;
-    margin-top: 4px;
-    border: 0;
-    border-radius: 11px;
-    background: linear-gradient(135deg, #0F766E 0%, #115E59 100%);
-    color: #FFFFFF;
-    font-size: 12.5px;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    cursor: pointer;
-    box-shadow: 0 8px 18px rgba(15, 118, 110, 0.25);
-  }
-
-  .gz-bn-note {
-    margin: 8px 0 0;
-    padding: 8px 10px;
-    border-radius: 10px;
-    background: #FEF2F2;
-    border: 1px solid #FECACA;
-    color: #991B1B;
-    font-size: 11.5px;
-    font-weight: 700;
-    line-height: 1.5;
-    text-align: center;
-  }
-
-  .gz-bn-list {
-    margin: 4px 0 0;
-    padding-left: 16px;
-    color: #334155;
-    font-size: 10.5px;
-    font-weight: 600;
-    text-align: left;
-  }
-
-  #walletModalMsg {
-    margin: 6px 0 0;
-    font-size: 11.5px;
-    font-weight: 700;
-    color: var(--gz-teal);
-    text-align: center;
-  }
+  .gz-lbl { display: block; font-size: 10.5px; font-weight: 800; color: var(--gz-teal); margin-bottom: 3px; }
+  .gz-fixed-box { display: flex; align-items: center; height: 36px; border-radius: 9px; border: 1px solid #CBD5E1; background: var(--gz-soft); overflow: hidden; }
+  .gz-tag { padding: 0 0 0 10px; color: var(--gz-teal-dark); font-size: 12px; font-weight: 800; white-space: nowrap; }
+  .gz-inp { flex: 1; width: 100%; height: 36px; padding: 0 10px 0 6px; border: 0; background: transparent; color: var(--gz-ink); font-size: 13.5px; font-weight: 600; outline: none; }
+  .gz-inp-solo { width: 100%; height: 36px; padding: 0 10px; border-radius: 9px; border: 1px solid #CBD5E1; background: var(--gz-soft); color: var(--gz-ink); font-size: 13.5px; font-weight: 600; outline: none; }
+  .gz-btn { width: 100%; height: 41px; margin-top: 4px; border: 0; border-radius: 11px; background: linear-gradient(135deg, #0F766E 0%, #115E59 100%); color: #FFFFFF; font-size: 12.5px; font-weight: 800; cursor: pointer; }
+  .gz-bn-note { margin: 8px 0 0; padding: 8px 10px; border-radius: 10px; background: #FEF2F2; border: 1px solid #FECACA; color: #991B1B; font-size: 11.5px; font-weight: 700; text-align: center; }
+  .gz-bn-list { margin: 4px 0 0; padding-left: 16px; color: #334155; font-size: 10.5px; font-weight: 600; text-align: left; }
+  #walletModalMsg { margin: 6px 0 0; font-size: 11.5px; font-weight: 700; color: var(--gz-teal); text-align: center; }
 </style>
 </head>
 <body>
@@ -553,8 +437,19 @@
       <span>GameZora Service Wallet</span>
       <span class="gz-card-chip">BDT</span>
     </div>
-    <h1>৳ — —</h1>
-    <p class="balance-status">Balance information is not connected yet.</p>
+
+    <div class="gz-split-bal">
+      <div class="gz-bal-box">
+        <span class="gz-bal-label">Main Balance</span>
+        <h1 id="mainBalance">৳0.00</h1>
+      </div>
+      <div class="gz-bal-box bonus">
+        <span class="gz-bal-label">Bonus Balance</span>
+        <h1 id="bonusBalance">৳0.00</h1>
+      </div>
+    </div>
+
+    <p class="balance-status">Currency: BDT | Pending: <span id="pendingBalance">৳0.00</span></p>
   </section>
 
   <section class="gz-action-panel">
@@ -583,9 +478,40 @@
     </div>
   </section>
 
+  <section class="gz-history-grid">
+    <button type="button" class="gz-hist-card is-active" data-history-type="all">
+      <span class="gz-hist-ico tx">⇄</span>
+      <span class="gz-hist-meta">
+        <strong>Transaction</strong>
+        <small>My transaction history</small>
+      </span>
+    </button>
+    <button type="button" class="gz-hist-card" data-history-type="deposit">
+      <span class="gz-hist-ico dep">⚑</span>
+      <span class="gz-hist-meta">
+        <strong>Deposit</strong>
+        <small>My deposit history</small>
+      </span>
+    </button>
+    <button type="button" class="gz-hist-card" data-history-type="withdraw">
+      <span class="gz-hist-ico wd">◫</span>
+      <span class="gz-hist-meta">
+        <strong>Withdraw</strong>
+        <small>My withdraw history</small>
+      </span>
+    </button>
+    <button type="button" class="gz-hist-card" data-history-type="game">
+      <span class="gz-hist-ico gm">☰</span>
+      <span class="gz-hist-meta">
+        <strong>Game History</strong>
+        <small>My game history</small>
+      </span>
+    </button>
+  </section>
+
   <section class="section">
     <h3>
-      <span>Recent Deposit History</span>
+      <span id="historySectionTitle">Recent Deposit History</span>
       <span id="depositHistoryCount" class="gz-badge-count">0</span>
     </h3>
     <div id="depositHistoryList" class="deposit-history-list">
@@ -596,6 +522,37 @@
   <section class="section">
     <h3>Recent Transactions</h3>
     <div id="txList" class="empty">No transaction records available.</div>
+  </section>
+
+  <section class="section gz-menu-list">
+    <button type="button" class="gz-menu-row" id="notifRow">
+      <span class="gz-menu-left"><span class="gz-mini-ico">✉</span><span>Notification</span></span>
+      <span class="gz-menu-right"><span class="gz-red-pill" id="notifBadge">0</span><span>›</span></span>
+    </button>
+    <button type="button" class="gz-menu-row" id="giftsRow">
+      <span class="gz-menu-left"><span class="gz-mini-ico">🎁</span><span>Gifts & Bonus</span></span>
+      <span class="gz-menu-right"><span>›</span></span>
+    </button>
+    <button type="button" class="gz-menu-row" id="couponsRow">
+      <span class="gz-menu-left"><span class="gz-mini-ico">🎟</span><span>My Top-Up Coupons</span></span>
+      <span class="gz-menu-right"><span>›</span></span>
+    </button>
+    <button type="button" class="gz-menu-row" id="statsRow">
+      <span class="gz-menu-left"><span class="gz-mini-ico">📊</span><span>Game statistics</span></span>
+      <span class="gz-menu-right"><span>›</span></span>
+    </button>
+  </section>
+
+  <section class="section">
+    <h3>Service center</h3>
+    <div class="gz-service-grid">
+      <button type="button" class="gz-srv-btn" id="srvSettings"><span class="gz-srv-ico">⚙</span><span>Settings</span></button>
+      <button type="button" class="gz-srv-btn" id="srvFeedback"><span class="gz-srv-ico">📝</span><span>Feedback</span></button>
+      <button type="button" class="gz-srv-btn" id="srvAnnounce"><span class="gz-srv-ico">📢</span><span>Announcement</span></button>
+      <button type="button" class="gz-srv-btn" id="srvSupport"><span class="gz-srv-ico">💬</span><span>Customer Service</span></button>
+      <button type="button" class="gz-srv-btn" id="srvGuide"><span class="gz-srv-ico">📘</span><span>Beginner's Guide</span></button>
+      <button type="button" class="gz-srv-btn" id="srvAbout"><span class="gz-srv-ico">📦</span><span>About us</span></button>
+    </div>
   </section>
 </main>
 
@@ -737,9 +694,25 @@
       return;
     }
 
+    const histCard = e.target.closest(".gz-hist-card");
+    if (histCard) {
+      document.querySelectorAll(".gz-hist-card").forEach((c) => c.classList.remove("is-active"));
+      histCard.classList.add("is-active");
+      const type = histCard.dataset.historyType || "all";
+      const titles = {
+        all: "Recent Transaction History",
+        deposit: "Recent Deposit History",
+        withdraw: "Recent Withdraw History",
+        game: "Recent Game History"
+      };
+      const titleEl = document.getElementById("historySectionTitle");
+      if (titleEl) titleEl.textContent = titles[type] || "Recent History";
+      document.dispatchEvent(new CustomEvent("gz:history-filter", { detail: { type } }));
+      return;
+    }
+
     const modal = document.getElementById("walletModal");
     if (!modal) return;
-
     if (e.target.closest("#closeWalletModal") || e.target === modal) {
       modal.style.display = "none";
     }
