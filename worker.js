@@ -256,17 +256,18 @@ async function listAdminRequests(env, type = "", status = "") {
     FROM withdrawal_requests
   `;
 
-  let sql = "";
-  if (t === "deposit") sql = `SELECT * FROM (${depSql}) r WHERE 1=1`;
-  else if (t === "withdraw") sql = `SELECT * FROM (${wdSql}) r WHERE 1=1`;
-  else sql = `SELECT * FROM (${depSql} UNION ALL ${wdSql}) r WHERE 1=1`;
+  let base = "";
+  if (t === "deposit") base = depSql;
+  else if (t === "withdraw") base = wdSql;
+  else base = `${depSql} UNION ALL ${wdSql}`;
 
+  let sql = `SELECT * FROM (${base}) r WHERE 1=1`;
   const binds = [];
   if (st) {
-    sql += " AND LOWER(status) = ?";
+    sql += " AND LOWER(COALESCE(status, 'pending')) = ?";
     binds.push(st);
   }
-  sql += " ORDER BY created_at DESC LIMIT 200";
+  sql += " ORDER BY COALESCE(created_at, '') DESC LIMIT 200";
 
   const res = await env.DB.prepare(sql).bind(...binds).all();
   return (res && res.results) || [];
@@ -278,6 +279,9 @@ async function handleAdminDeposit(request, env, reqId, action) {
   if (String(row.status).toLowerCase() !== "pending") {
     return jsonResponse(request, env, { success: false, error: "Request already processed." }, 409);
   }
+
+  const body = await request.json().catch(() => ({}));
+  const note = String(body.note || body.reason || "").trim();
 
   const now = new Date().toISOString();
   const nextStatus = action === "approve" ? "approved" : "rejected";
@@ -304,7 +308,14 @@ async function handleAdminDeposit(request, env, reqId, action) {
       env.DB.prepare(
         `INSERT OR IGNORE INTO wallet_transactions (id, user_id, type, amount_paisa, reference_id, description, created_at)
          VALUES (?, ?, 'deposit', ?, ?, ?, ?)`
-      ).bind(`tx_dep_${reqId}`, userId, amountPaisa, row.trx_id || reqId, `Deposit approved (${row.trx_id || reqId})`, now)
+      ).bind(
+        `tx_dep_${reqId}`,
+        userId,
+        amountPaisa,
+        row.trx_id || reqId,
+        `Deposit approved (${row.trx_id || reqId})${note ? " - " + note : ""}`,
+        now
+      )
     );
   } else {
     stmts.push(
@@ -326,6 +337,10 @@ async function handleAdminWithdraw(request, env, reqId, action) {
   if (String(row.status).toLowerCase() !== "pending") {
     return jsonResponse(request, env, { success: false, error: "Request already processed." }, 409);
   }
+
+  const body = await request.json().catch(() => ({}));
+  const trxId = String(body.trxId || body.trx_id || "").trim().toUpperCase();
+  const note = String(body.note || body.reason || "").trim();
 
   const now = new Date().toISOString();
   const nextStatus = action === "approve" ? "approved" : "rejected";
@@ -349,7 +364,14 @@ async function handleAdminWithdraw(request, env, reqId, action) {
       env.DB.prepare(
         `INSERT OR IGNORE INTO wallet_transactions (id, user_id, type, amount_paisa, reference_id, description, created_at)
          VALUES (?, ?, 'withdraw', ?, ?, ?, ?)`
-      ).bind(`tx_wd_${reqId}`, userId, -Math.abs(amountPaisa), reqId, `Withdraw approved to ${row.bkash_number || ""}`, now)
+      ).bind(
+        `tx_wd_${reqId}`,
+        userId,
+        -Math.abs(amountPaisa),
+        trxId || reqId,
+        `Withdraw approved to ${row.bkash_number || ""}${trxId ? " · TrxID: " + trxId : ""}${note ? " - " + note : ""}`,
+        now
+      )
     );
   } else {
     stmts.push(
@@ -407,6 +429,15 @@ export default {
         if (!sender) return jsonResponse(request, env, { success: false, error: "Invalid sender bKash number." }, 400);
         if (!trxId || trxId.length < 6) {
           return jsonResponse(request, env, { success: false, error: "Valid TrxID is required." }, 400);
+        }
+
+        const dup = await env.DB.prepare(
+          "SELECT id FROM deposit_requests WHERE UPPER(trx_id) = ? LIMIT 1"
+        )
+          .bind(trxId)
+          .first();
+        if (dup) {
+          return jsonResponse(request, env, { success: false, error: "Duplicate TrxID already submitted." }, 409);
         }
 
         const id = crypto.randomUUID();
@@ -481,7 +512,7 @@ export default {
 
         if (request.method === "POST" && path === "/admin/wallet/settings") {
           const body = await request.json().catch(() => ({}));
-          const bkash = normalizeBdPhone(body.bkashNumber || "");
+          const bkash = normalizeBdPhone(body.bkashNumber || body.bkash_number || "");
           if (!bkash) {
             return jsonResponse(request, env, { success: false, error: "Invalid bKash number." }, 400);
           }
