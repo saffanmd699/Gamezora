@@ -10,7 +10,7 @@
     --gz-bg-1: #070611;
     --gz-bg-2: #110b24;
     --gz-ink: #F8FAFC;
-    --gz-sub: #CBD5E1;
+    --gz-sub: #E2E8F0;
     --gz-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
   }
 
@@ -22,20 +22,21 @@
     color: var(--gz-ink);
     font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     background:
-      radial-gradient(760px 380px at 8% -4%, rgba(255, 45, 120, 0.26), transparent 60%),
-      radial-gradient(720px 360px at 92% 2%, rgba(0, 212, 255, 0.24), transparent 58%),
-      radial-gradient(820px 420px at 52% 105%, rgba(168, 85, 247, 0.24), transparent 62%),
+      radial-gradient(760px 380px at 8% -4%, rgba(255, 45, 120, 0.28), transparent 60%),
+      radial-gradient(720px 360px at 92% 2%, rgba(0, 212, 255, 0.26), transparent 58%),
+      radial-gradient(820px 420px at 52% 105%, rgba(168, 85, 247, 0.26), transparent 62%),
       linear-gradient(165deg, var(--gz-bg-1) 0%, var(--gz-bg-2) 55%, #071722 100%);
   }
 
-  /* Topbar */
   [data-gz-admin="true"] .topbar {
     position: sticky;
     top: 0;
     z-index: 50;
     backdrop-filter: blur(18px);
-    background: linear-gradient(90deg, rgba(255, 46, 126, 0.16), rgba(124, 58, 237, 0.18), rgba(0, 212, 255, 0.16)), rgba(8, 7, 18, 0.86);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    background:
+      linear-gradient(90deg, rgba(255, 46, 126, 0.2), rgba(124, 58, 237, 0.22), rgba(0, 212, 255, 0.2)),
+      rgba(8, 7, 18, 0.88);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.16);
   }
 
   [data-gz-admin="true"] .topbar-inner {
@@ -59,7 +60,7 @@
     width: 44px;
     height: 44px;
     border-radius: 15px;
-    background: conic-gradient(from 120deg, #ff2a5f, #ff4fd8, #7c3aed, #00d4ff, #10b981, #facc15, #ff2a5f);
+    background: conic-gradient(from 120deg, #ff5a5f, #ff1e9e, #7b2cbf, #1d4ed8, #00f0ff, #84cc16, #ff9e00, #ff5a5f);
     color: #070611;
     font-weight: 900;
     font-size: 16px;
@@ -108,38 +109,38 @@
   [data-gz-admin="true"] .btn:hover:not(:disabled) { filter: brightness(1.1); }
 
   [data-gz-admin="true"] .btn-glass {
-    background: rgba(255, 255, 255, 0.09);
+    background: rgba(255, 255, 255, 0.1);
     color: #FFFFFF;
-    border: 1px solid rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.22);
   }
 
   [data-gz-admin="true"] .btn-primary {
-    background: linear-gradient(115deg, #ff2a5f, #ec4899, #8b5cf6, #06b6d4, #10b981);
+    background: linear-gradient(115deg, #ff5a5f, #ff1e9e, #7b2cbf, #1d4ed8, #00f0ff, #84cc16, #ff9e00);
     color: #FFFFFF;
     box-shadow: 0 10px 26px rgba(236, 72, 153, 0.35);
   }
 
   [data-gz-admin="true"] .btn-approve {
-    background: linear-gradient(120deg, #10b981, #06b6d4, #3b82f6);
+    background: linear-gradient(120deg, #10b981, #00f0ff, #1d4ed8);
     color: #FFFFFF;
   }
 
   [data-gz-admin="true"] .btn-reject {
-    background: linear-gradient(120deg, #f43f5e, #e11d48, #9333ea);
+    background: linear-gradient(120deg, #ff5a5f, #e11d48, #7b2cbf);
     color: #FFFFFF;
   }
 
   [data-gz-admin="true"] .btn-ghost {
     background: rgba(255, 255, 255, 0.08);
     color: #F8FAFC;
-    border: 1px solid rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.18);
   }
 
   [data-gz-admin="true"] .btn-mini {
     padding: 4px 9px;
     font-size: 11px;
     border-radius: 8px;
-    background: linear-gradient(120deg, rgba(255, 42, 95, 0.28), rgba(0, 212, 255, 0.28));
+    background: linear-gradient(120deg, rgba(255, 90, 95, 0.32), rgba(0, 240, 255, 0.32));
     color: #FFFFFF;
     border: 1px solid rgba(255, 255, 255, 0.25);
   }
@@ -153,7 +154,6 @@
     gap: 18px;
   }
 
-  /* 12-Color Prism KPI Cards */
   [data-gz-admin="true"] .kpi-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -170,39 +170,39 @@
   }
 
   [data-gz-admin="true"] .kpi[data-card="pending"] {
-    --prism-ring: conic-gradient(from 0deg, #ff2a5f, #ff4fd8, #c084fc, #6366f1, #00d4ff, #2dd4bf, #34d399, #a3e635, #facc15, #fb923c, #f43f5e, #ff2a5f);
+    --prism-ring: conic-gradient(from 0deg, #ff5a5f, #ff1e9e, #7b2cbf, #1d4ed8, #00f0ff, #84cc16, #ff9e00, #ff2a5f, #a855f7, #38bdf8, #34d399, #facc15, #ff5a5f);
     --prism-aura:
-      radial-gradient(circle at 12% 14%, rgba(255, 42, 95, 0.42), transparent 46%),
-      radial-gradient(circle at 86% 18%, rgba(0, 212, 255, 0.36), transparent 48%),
-      radial-gradient(circle at 75% 88%, rgba(250, 204, 21, 0.34), transparent 50%),
-      radial-gradient(circle at 22% 86%, rgba(168, 85, 247, 0.38), transparent 52%);
+      radial-gradient(circle at 12% 14%, rgba(255, 90, 95, 0.45), transparent 48%),
+      radial-gradient(circle at 86% 18%, rgba(0, 240, 255, 0.40), transparent 50%),
+      radial-gradient(circle at 75% 88%, rgba(255, 158, 0, 0.38), transparent 52%),
+      radial-gradient(circle at 22% 86%, rgba(123, 44, 191, 0.42), transparent 54%);
   }
 
   [data-gz-admin="true"] .kpi[data-card="approved"] {
-    --prism-ring: conic-gradient(from 65deg, #00f5d4, #00bbf9, #3b82f6, #8b5cf6, #ec4899, #ff2a5f, #ff7b00, #fde047, #4ade80, #14b8a6, #38bdf8, #00f5d4);
+    --prism-ring: conic-gradient(from 65deg, #00f0ff, #84cc16, #1d4ed8, #7b2cbf, #ff1e9e, #ff5a5f, #ff9e00, #fde047, #4ade80, #14b8a6, #38bdf8, #00f0ff);
     --prism-aura:
-      radial-gradient(circle at 15% 18%, rgba(0, 245, 212, 0.38), transparent 48%),
-      radial-gradient(circle at 84% 20%, rgba(236, 72, 153, 0.35), transparent 46%),
-      radial-gradient(circle at 78% 84%, rgba(59, 130, 246, 0.36), transparent 50%),
-      radial-gradient(circle at 24% 84%, rgba(250, 204, 21, 0.30), transparent 52%);
+      radial-gradient(circle at 15% 18%, rgba(0, 240, 255, 0.42), transparent 50%),
+      radial-gradient(circle at 84% 20%, rgba(255, 30, 158, 0.38), transparent 48%),
+      radial-gradient(circle at 78% 84%, rgba(29, 78, 216, 0.40), transparent 52%),
+      radial-gradient(circle at 24% 84%, rgba(132, 204, 22, 0.36), transparent 54%);
   }
 
   [data-gz-admin="true"] .kpi[data-card="rejected"] {
-    --prism-ring: conic-gradient(from 135deg, #ff1e56, #ff6b6b, #ff9f1c, #ffbf69, #ec4899, #a855f7, #3b82f6, #06b6d4, #10b981, #eab308, #f43f5e, #ff1e56);
+    --prism-ring: conic-gradient(from 135deg, #ff1e9e, #ff5a5f, #ff9e00, #84cc16, #00f0ff, #1d4ed8, #7b2cbf, #ec4899, #eab308, #f43f5e, #ff1e9e);
     --prism-aura:
-      radial-gradient(circle at 14% 16%, rgba(255, 30, 86, 0.44), transparent 48%),
-      radial-gradient(circle at 86% 22%, rgba(168, 85, 247, 0.36), transparent 48%),
-      radial-gradient(circle at 76% 86%, rgba(6, 182, 212, 0.32), transparent 50%),
-      radial-gradient(circle at 20% 85%, rgba(255, 159, 28, 0.34), transparent 52%);
+      radial-gradient(circle at 14% 16%, rgba(255, 30, 158, 0.46), transparent 50%),
+      radial-gradient(circle at 86% 22%, rgba(123, 44, 191, 0.40), transparent 50%),
+      radial-gradient(circle at 76% 86%, rgba(0, 240, 255, 0.36), transparent 52%),
+      radial-gradient(circle at 20% 85%, rgba(255, 90, 95, 0.38), transparent 54%);
   }
 
   [data-gz-admin="true"] .kpi[data-card="volume"] {
-    --prism-ring: conic-gradient(from 210deg, #fde047, #fb7185, #f43f5e, #d946ef, #7c3aed, #2563eb, #00d4ff, #2dd4bf, #22c55e, #a3e635, #f59e0b, #fde047);
+    --prism-ring: conic-gradient(from 210deg, #ff9e00, #84cc16, #00f0ff, #1d4ed8, #7b2cbf, #ff1e9e, #ff5a5f, #fde047, #22c55e, #38bdf8, #ff9e00);
     --prism-aura:
-      radial-gradient(circle at 16% 16%, rgba(253, 224, 71, 0.38), transparent 48%),
-      radial-gradient(circle at 85% 20%, rgba(217, 70, 239, 0.36), transparent 48%),
-      radial-gradient(circle at 78% 85%, rgba(0, 212, 255, 0.35), transparent 50%),
-      radial-gradient(circle at 22% 85%, rgba(34, 197, 94, 0.32), transparent 52%);
+      radial-gradient(circle at 16% 16%, rgba(255, 158, 0, 0.42), transparent 50%),
+      radial-gradient(circle at 85% 20%, rgba(255, 30, 158, 0.40), transparent 50%),
+      radial-gradient(circle at 78% 85%, rgba(29, 78, 216, 0.38), transparent 52%),
+      radial-gradient(circle at 22% 85%, rgba(132, 204, 22, 0.36), transparent 54%);
   }
 
   [data-gz-admin="true"] .kpi-inner {
@@ -211,8 +211,19 @@
     height: 100%;
     border-radius: 22px;
     padding: 18px;
-    background: var(--prism-aura), linear-gradient(155deg, rgba(13, 12, 29, 0.92), rgba(10, 21, 36, 0.94));
-    backdrop-filter: blur(14px);
+    background:
+      linear-gradient(180deg, rgba(8, 10, 24, 0.22), rgba(8, 10, 24, 0.40)),
+      radial-gradient(circle at 12% 14%, rgba(255, 90, 95, 0.55), transparent 50%),
+      radial-gradient(circle at 86% 16%, rgba(255, 30, 158, 0.50), transparent 50%),
+      radial-gradient(circle at 52% 8%, rgba(123, 44, 191, 0.46), transparent 52%),
+      radial-gradient(circle at 90% 62%, rgba(29, 78, 216, 0.48), transparent 52%),
+      radial-gradient(circle at 74% 90%, rgba(0, 240, 255, 0.48), transparent 52%),
+      radial-gradient(circle at 28% 88%, rgba(132, 204, 22, 0.42), transparent 54%),
+      radial-gradient(circle at 10% 58%, rgba(255, 158, 0, 0.48), transparent 52%),
+      var(--prism-aura),
+      var(--prism-ring);
+    background-blend-mode: normal, screen, screen, screen, screen, screen, screen, screen, screen, normal;
+    backdrop-filter: blur(18px) saturate(1.42);
   }
 
   [data-gz-admin="true"] .kpi-label {
@@ -220,8 +231,8 @@
     font-weight: 900;
     text-transform: uppercase;
     letter-spacing: 0.08em;
-    color: #F8FAFC;
-    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+    color: #FFFFFF;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.65);
   }
 
   [data-gz-admin="true"] .kpi-val {
@@ -229,18 +240,20 @@
     font-size: 27px;
     font-weight: 950;
     letter-spacing: -0.02em;
-    background: linear-gradient(90deg, #ffffff 0%, #fce7f3 35%, #bae6fd 70%, #fef08a 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+    color: #FFFFFF;
+    text-shadow: 0 4px 18px rgba(0, 0, 0, 0.55);
   }
 
-  /* Multi-Color Prism Panels */
   [data-gz-admin="true"] .panel {
     position: relative;
     border-radius: 26px;
     padding: 2px;
-    background: conic-gradient(from 40deg, #ff2a5f, #ff4fd8, #a855f7, #3b82f6, #00d4ff, #10b981, #eab308, #fb7185, #c084fc, #38bdf8, #34d399, #ff2a5f);
+    background: conic-gradient(
+      from 40deg,
+      #ff5a5f, #ff1e9e, #7b2cbf, #1d4ed8, #00f0ff,
+      #84cc16, #ff9e00, #ff2a5f, #a855f7, #38bdf8,
+      #34d399, #facc15, #ff5a5f
+    );
     box-shadow: var(--gz-shadow);
   }
 
@@ -248,10 +261,21 @@
     border-radius: 24px;
     padding: 20px;
     background:
-      radial-gradient(640px 240px at 10% 0%, rgba(255, 42, 95, 0.16), transparent 60%),
-      radial-gradient(600px 240px at 92% 10%, rgba(0, 212, 255, 0.16), transparent 60%),
-      radial-gradient(620px 260px at 50% 100%, rgba(168, 85, 247, 0.16), transparent 65%),
-      rgba(10, 12, 28, 0.94);
+      linear-gradient(180deg, rgba(9, 11, 26, 0.34), rgba(9, 11, 26, 0.54)),
+      radial-gradient(circle at 10% 12%, rgba(255, 90, 95, 0.52), transparent 50%),
+      radial-gradient(circle at 38% 6%, rgba(255, 30, 158, 0.46), transparent 52%),
+      radial-gradient(circle at 68% 10%, rgba(123, 44, 191, 0.48), transparent 52%),
+      radial-gradient(circle at 92% 28%, rgba(29, 78, 216, 0.48), transparent 52%),
+      radial-gradient(circle at 86% 85%, rgba(0, 240, 255, 0.44), transparent 55%),
+      radial-gradient(circle at 46% 94%, rgba(132, 204, 22, 0.38), transparent 55%),
+      radial-gradient(circle at 14% 82%, rgba(255, 158, 0, 0.46), transparent 55%),
+      conic-gradient(
+        from 40deg,
+        #ff5a5f, #ff1e9e, #7b2cbf, #1d4ed8, #00f0ff,
+        #84cc16, #ff9e00, #ff2a5f, #a855f7, #38bdf8,
+        #34d399, #facc15, #ff5a5f
+      );
+    backdrop-filter: blur(18px) saturate(1.38);
   }
 
   [data-gz-admin="true"] .panel-head {
@@ -281,19 +305,19 @@
     height: 40px;
     padding: 0 12px;
     border-radius: 13px;
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    background: rgba(8, 10, 24, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: rgba(8, 10, 24, 0.78);
     color: #FFFFFF;
     font-size: 13px;
     font-weight: 600;
     outline: none;
   }
 
-  [data-gz-admin="true"] .input::placeholder { color: #94A3B8; }
+  [data-gz-admin="true"] .input::placeholder { color: #CBD5E1; }
   [data-gz-admin="true"] .input:focus,
   [data-gz-admin="true"] .select:focus {
-    border-color: #38bdf8;
-    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.24);
+    border-color: #00f0ff;
+    box-shadow: 0 0 0 3px rgba(0, 240, 255, 0.25);
   }
 
   [data-gz-admin="true"] .status-pill {
@@ -302,16 +326,16 @@
     gap: 6px;
     padding: 7px 13px;
     border-radius: 999px;
-    background: linear-gradient(120deg, rgba(16, 185, 129, 0.28), rgba(0, 212, 255, 0.26));
-    border: 1px solid rgba(110, 231, 183, 0.45);
-    color: #A7F3D0;
+    background: linear-gradient(120deg, rgba(16, 185, 129, 0.34), rgba(0, 240, 255, 0.30));
+    border: 1px solid rgba(110, 231, 183, 0.5);
+    color: #ECFDF5;
     font-size: 12px;
     font-weight: 800;
   }
 
   [data-gz-admin="true"] .status-pill.is-error {
-    background: rgba(244, 63, 94, 0.24);
-    border-color: rgba(253, 164, 175, 0.5);
+    background: rgba(244, 63, 94, 0.3);
+    border-color: rgba(253, 164, 175, 0.55);
     color: #FECDD3;
   }
 
@@ -323,8 +347,8 @@
     padding: 12px 14px;
     border-radius: 14px;
     margin-bottom: 14px;
-    background: rgba(244, 63, 94, 0.16);
-    border: 1px solid rgba(244, 63, 94, 0.4);
+    background: rgba(244, 63, 94, 0.2);
+    border: 1px solid rgba(244, 63, 94, 0.45);
     color: #FECDD3;
     font-size: 12.5px;
     font-weight: 600;
@@ -337,12 +361,21 @@
   }
 
   [data-gz-admin="true"] .req-card {
-    border: 1px solid rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.26);
     border-radius: 18px;
     padding: 16px;
     background:
-      linear-gradient(120deg, rgba(255, 42, 95, 0.12), rgba(139, 92, 246, 0.12), rgba(0, 212, 255, 0.12)),
-      rgba(9, 12, 28, 0.86);
+      linear-gradient(
+        125deg,
+        rgba(255, 90, 95, 0.34),
+        rgba(255, 30, 158, 0.30),
+        rgba(123, 44, 191, 0.32),
+        rgba(29, 78, 216, 0.32),
+        rgba(0, 240, 255, 0.30),
+        rgba(132, 204, 22, 0.26),
+        rgba(255, 158, 0, 0.30)
+      ),
+      rgba(9, 12, 28, 0.45);
     display: flex;
     flex-wrap: wrap;
     gap: 14px;
@@ -380,12 +413,12 @@
     border-radius: 999px;
   }
 
-  [data-gz-admin="true"] .tag.deposit { background: rgba(0, 212, 255, 0.24); color: #BAE6FD; }
-  [data-gz-admin="true"] .tag.withdraw { background: rgba(217, 70, 239, 0.25); color: #F5D0FE; }
-  [data-gz-admin="true"] .tag.pending { background: rgba(250, 204, 21, 0.24); color: #FEF08A; }
-  [data-gz-admin="true"] .tag.approved { background: rgba(16, 185, 129, 0.25); color: #A7F3D0; }
-  [data-gz-admin="true"] .tag.rejected { background: rgba(244, 63, 94, 0.26); color: #FECDD3; }
-  [data-gz-admin="true"] .tag.dup { background: rgba(251, 146, 60, 0.28); color: #FED7AA; border: 1px solid rgba(251, 146, 60, 0.5); }
+  [data-gz-admin="true"] .tag.deposit { background: rgba(0, 240, 255, 0.26); color: #E0F2FE; }
+  [data-gz-admin="true"] .tag.withdraw { background: rgba(255, 30, 158, 0.28); color: #FCE7F3; }
+  [data-gz-admin="true"] .tag.pending { background: rgba(255, 158, 0, 0.30); color: #FEF08A; }
+  [data-gz-admin="true"] .tag.approved { background: rgba(132, 204, 22, 0.30); color: #ECFCCB; }
+  [data-gz-admin="true"] .tag.rejected { background: rgba(255, 90, 95, 0.32); color: #FFE4E6; }
+  [data-gz-admin="true"] .tag.dup { background: rgba(123, 44, 191, 0.36); color: #F3E8FF; border: 1px solid rgba(255, 255, 255, 0.35); }
 
   [data-gz-admin="true"] .req-chips {
     display: flex;
@@ -402,9 +435,9 @@
     gap: 6px;
     padding: 5px 10px;
     border-radius: 10px;
-    background: rgba(255, 255, 255, 0.07);
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    color: #F1F5F9;
+    background: rgba(8, 10, 24, 0.62);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    color: #F8FAFC;
   }
 
   [data-gz-admin="true"] .req-actions {
@@ -443,7 +476,7 @@
     width: 100%;
     max-width: 430px;
     background: #101329;
-    border: 1px solid rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.22);
     border-radius: 22px;
     padding: 22px;
     box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65);
@@ -613,7 +646,12 @@
         styleEl.textContent = lockedCss;
       }
     });
-    guard.observe(document.documentElement, { attributes: true, subtree: true, childList: true, characterData: true });
+    guard.observe(document.documentElement, {
+      attributes: true,
+      subtree: true,
+      childList: true,
+      characterData: true
+    });
   })();
 </script>
 
