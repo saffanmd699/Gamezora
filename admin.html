@@ -3,50 +3,42 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#071316">
+<meta name="theme-color" content="#090714">
 <title>GameZora Admin · Wallet Control</title>
-<style>
+<style id="gz-prism-theme">
   :root {
-    --bg: #061013;
-    --bg-2: #0B1B20;
-    --surface: rgba(15, 31, 36, 0.86);
-    --surface-solid: #0F1F24;
-    --card: rgba(19, 39, 45, 0.92);
-    --card-border: rgba(52, 211, 153, 0.16);
-    --ink: #F1F5F9;
-    --sub: #94A3B8;
-    --mint: #10B981;
-    --mint-bright: #34D399;
-    --gold: #FACC15;
-    --amber: #F59E0B;
-    --red: #F43F5E;
-    --shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    --gz-bg-1: #070611;
+    --gz-bg-2: #110b24;
+    --gz-ink: #F8FAFC;
+    --gz-sub: #CBD5E1;
+    --gz-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
   }
 
   * { box-sizing: border-box; }
 
-  body {
+  body[data-gz-admin="true"] {
     margin: 0;
     min-height: 100vh;
-    color: var(--ink);
+    color: var(--gz-ink);
     font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     background:
-      radial-gradient(900px 420px at 12% -8%, rgba(16, 185, 129, 0.22), transparent 60%),
-      radial-gradient(760px 360px at 92% 4%, rgba(250, 204, 21, 0.12), transparent 55%),
-      linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%);
+      radial-gradient(760px 380px at 8% -4%, rgba(255, 45, 120, 0.26), transparent 60%),
+      radial-gradient(720px 360px at 92% 2%, rgba(0, 212, 255, 0.24), transparent 58%),
+      radial-gradient(820px 420px at 52% 105%, rgba(168, 85, 247, 0.24), transparent 62%),
+      linear-gradient(165deg, var(--gz-bg-1) 0%, var(--gz-bg-2) 55%, #071722 100%);
   }
 
   /* Topbar */
-  .topbar {
+  [data-gz-admin="true"] .topbar {
     position: sticky;
     top: 0;
     z-index: 50;
-    backdrop-filter: blur(16px);
-    background: rgba(6, 16, 19, 0.82);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(18px);
+    background: linear-gradient(90deg, rgba(255, 46, 126, 0.16), rgba(124, 58, 237, 0.18), rgba(0, 212, 255, 0.16)), rgba(8, 7, 18, 0.86);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
   }
 
-  .topbar-inner {
+  [data-gz-admin="true"] .topbar-inner {
     max-width: 1140px;
     margin: 0 auto;
     padding: 14px 18px;
@@ -57,103 +49,102 @@
     justify-content: space-between;
   }
 
-  .brand {
+  [data-gz-admin="true"] .brand {
     display: flex;
     align-items: center;
     gap: 12px;
   }
 
-  .brand-mark {
-    width: 42px;
-    height: 42px;
-    border-radius: 14px;
-    background: linear-gradient(135deg, var(--mint-bright), #0D9488);
-    color: #042F2E;
+  [data-gz-admin="true"] .brand-mark {
+    width: 44px;
+    height: 44px;
+    border-radius: 15px;
+    background: conic-gradient(from 120deg, #ff2a5f, #ff4fd8, #7c3aed, #00d4ff, #10b981, #facc15, #ff2a5f);
+    color: #070611;
     font-weight: 900;
     font-size: 16px;
     display: grid;
     place-items: center;
-    box-shadow: 0 10px 26px rgba(16, 185, 129, 0.35);
+    box-shadow: 0 0 28px rgba(255, 79, 216, 0.45);
   }
 
-  .brand h1 {
+  [data-gz-admin="true"] .brand h1 {
     margin: 0;
     font-size: 17px;
-    font-weight: 800;
+    font-weight: 900;
     letter-spacing: -0.01em;
   }
 
-  .brand small {
+  [data-gz-admin="true"] .brand small {
     display: block;
     font-size: 12px;
-    color: var(--mint-bright);
+    color: #7dd3fc;
+    font-weight: 600;
   }
 
-  .nav-actions {
+  [data-gz-admin="true"] .nav-actions {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
     align-items: center;
   }
 
-  .btn {
+  [data-gz-admin="true"] .btn {
     border: 0;
-    border-radius: 12px;
+    border-radius: 13px;
     padding: 9px 14px;
     font-size: 13px;
-    font-weight: 700;
+    font-weight: 800;
     cursor: pointer;
     text-decoration: none;
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    transition: transform 0.12s ease, opacity 0.15s ease, filter 0.15s ease;
+    transition: transform 0.14s ease, filter 0.16s ease;
   }
 
-  .btn:active { transform: scale(0.97); }
-  .btn:disabled { opacity: 0.5; cursor: not-allowed; }
-  .btn:hover:not(:disabled) { filter: brightness(1.06); }
+  [data-gz-admin="true"] .btn:active { transform: scale(0.97); }
+  [data-gz-admin="true"] .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  [data-gz-admin="true"] .btn:hover:not(:disabled) { filter: brightness(1.1); }
 
-  .btn-glass {
+  [data-gz-admin="true"] .btn-glass {
+    background: rgba(255, 255, 255, 0.09);
+    color: #FFFFFF;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  [data-gz-admin="true"] .btn-primary {
+    background: linear-gradient(115deg, #ff2a5f, #ec4899, #8b5cf6, #06b6d4, #10b981);
+    color: #FFFFFF;
+    box-shadow: 0 10px 26px rgba(236, 72, 153, 0.35);
+  }
+
+  [data-gz-admin="true"] .btn-approve {
+    background: linear-gradient(120deg, #10b981, #06b6d4, #3b82f6);
+    color: #FFFFFF;
+  }
+
+  [data-gz-admin="true"] .btn-reject {
+    background: linear-gradient(120deg, #f43f5e, #e11d48, #9333ea);
+    color: #FFFFFF;
+  }
+
+  [data-gz-admin="true"] .btn-ghost {
     background: rgba(255, 255, 255, 0.08);
-    color: var(--ink);
-    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: #F8FAFC;
+    border: 1px solid rgba(255, 255, 255, 0.16);
   }
 
-  .btn-primary {
-    background: linear-gradient(135deg, #10B981, #0D9488);
-    color: #042F2E;
-    font-weight: 800;
-    box-shadow: 0 10px 24px rgba(16, 185, 129, 0.25);
-  }
-
-  .btn-approve {
-    background: linear-gradient(135deg, #10B981, #059669);
-    color: #FFFFFF;
-  }
-
-  .btn-reject {
-    background: linear-gradient(135deg, #F43F5E, #BE123C);
-    color: #FFFFFF;
-  }
-
-  .btn-ghost {
-    background: rgba(255, 255, 255, 0.06);
-    color: var(--ink);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-  }
-
-  .btn-mini {
+  [data-gz-admin="true"] .btn-mini {
     padding: 4px 9px;
     font-size: 11px;
     border-radius: 8px;
-    background: rgba(52, 211, 153, 0.14);
-    color: var(--mint-bright);
-    border: 1px solid rgba(52, 211, 153, 0.28);
+    background: linear-gradient(120deg, rgba(255, 42, 95, 0.28), rgba(0, 212, 255, 0.28));
+    color: #FFFFFF;
+    border: 1px solid rgba(255, 255, 255, 0.25);
   }
 
-  /* Main */
-  .wrap {
+  [data-gz-admin="true"] .wrap {
     max-width: 1140px;
     margin: 0 auto;
     padding: 20px 16px 56px;
@@ -162,61 +153,108 @@
     gap: 18px;
   }
 
-  /* KPI Grid */
-  .kpi-grid {
+  /* 12-Color Prism KPI Cards */
+  [data-gz-admin="true"] .kpi-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 12px;
+    gap: 14px;
   }
 
-  .kpi {
-    background: var(--card);
-    border: 1px solid var(--card-border);
-    border-radius: 20px;
-    padding: 16px 18px;
-    box-shadow: var(--shadow);
+  [data-gz-admin="true"] .kpi {
     position: relative;
+    border-radius: 24px;
+    padding: 2px;
     overflow: hidden;
+    box-shadow: var(--gz-shadow);
+    background: var(--prism-ring);
   }
 
-  .kpi::before {
-    content: "";
-    position: absolute;
-    inset: 0 0 auto 0;
-    height: 3px;
-    background: var(--accent, var(--mint));
+  [data-gz-admin="true"] .kpi[data-card="pending"] {
+    --prism-ring: conic-gradient(from 0deg, #ff2a5f, #ff4fd8, #c084fc, #6366f1, #00d4ff, #2dd4bf, #34d399, #a3e635, #facc15, #fb923c, #f43f5e, #ff2a5f);
+    --prism-aura:
+      radial-gradient(circle at 12% 14%, rgba(255, 42, 95, 0.42), transparent 46%),
+      radial-gradient(circle at 86% 18%, rgba(0, 212, 255, 0.36), transparent 48%),
+      radial-gradient(circle at 75% 88%, rgba(250, 204, 21, 0.34), transparent 50%),
+      radial-gradient(circle at 22% 86%, rgba(168, 85, 247, 0.38), transparent 52%);
   }
 
-  .kpi.pending { --accent: var(--amber); }
-  .kpi.approved { --accent: var(--mint-bright); }
-  .kpi.rejected { --accent: var(--red); }
-  .kpi.volume { --accent: var(--gold); }
+  [data-gz-admin="true"] .kpi[data-card="approved"] {
+    --prism-ring: conic-gradient(from 65deg, #00f5d4, #00bbf9, #3b82f6, #8b5cf6, #ec4899, #ff2a5f, #ff7b00, #fde047, #4ade80, #14b8a6, #38bdf8, #00f5d4);
+    --prism-aura:
+      radial-gradient(circle at 15% 18%, rgba(0, 245, 212, 0.38), transparent 48%),
+      radial-gradient(circle at 84% 20%, rgba(236, 72, 153, 0.35), transparent 46%),
+      radial-gradient(circle at 78% 84%, rgba(59, 130, 246, 0.36), transparent 50%),
+      radial-gradient(circle at 24% 84%, rgba(250, 204, 21, 0.30), transparent 52%);
+  }
 
-  .kpi-label {
+  [data-gz-admin="true"] .kpi[data-card="rejected"] {
+    --prism-ring: conic-gradient(from 135deg, #ff1e56, #ff6b6b, #ff9f1c, #ffbf69, #ec4899, #a855f7, #3b82f6, #06b6d4, #10b981, #eab308, #f43f5e, #ff1e56);
+    --prism-aura:
+      radial-gradient(circle at 14% 16%, rgba(255, 30, 86, 0.44), transparent 48%),
+      radial-gradient(circle at 86% 22%, rgba(168, 85, 247, 0.36), transparent 48%),
+      radial-gradient(circle at 76% 86%, rgba(6, 182, 212, 0.32), transparent 50%),
+      radial-gradient(circle at 20% 85%, rgba(255, 159, 28, 0.34), transparent 52%);
+  }
+
+  [data-gz-admin="true"] .kpi[data-card="volume"] {
+    --prism-ring: conic-gradient(from 210deg, #fde047, #fb7185, #f43f5e, #d946ef, #7c3aed, #2563eb, #00d4ff, #2dd4bf, #22c55e, #a3e635, #f59e0b, #fde047);
+    --prism-aura:
+      radial-gradient(circle at 16% 16%, rgba(253, 224, 71, 0.38), transparent 48%),
+      radial-gradient(circle at 85% 20%, rgba(217, 70, 239, 0.36), transparent 48%),
+      radial-gradient(circle at 78% 85%, rgba(0, 212, 255, 0.35), transparent 50%),
+      radial-gradient(circle at 22% 85%, rgba(34, 197, 94, 0.32), transparent 52%);
+  }
+
+  [data-gz-admin="true"] .kpi-inner {
+    position: relative;
+    z-index: 1;
+    height: 100%;
+    border-radius: 22px;
+    padding: 18px;
+    background: var(--prism-aura), linear-gradient(155deg, rgba(13, 12, 29, 0.92), rgba(10, 21, 36, 0.94));
+    backdrop-filter: blur(14px);
+  }
+
+  [data-gz-admin="true"] .kpi-label {
     font-size: 11px;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: var(--sub);
-  }
-
-  .kpi-val {
-    margin-top: 8px;
-    font-size: 25px;
     font-weight: 900;
-    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #F8FAFC;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
   }
 
-  /* Panel */
-  .panel {
-    background: var(--card);
-    border: 1px solid var(--card-border);
+  [data-gz-admin="true"] .kpi-val {
+    margin-top: 8px;
+    font-size: 27px;
+    font-weight: 950;
+    letter-spacing: -0.02em;
+    background: linear-gradient(90deg, #ffffff 0%, #fce7f3 35%, #bae6fd 70%, #fef08a 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Multi-Color Prism Panels */
+  [data-gz-admin="true"] .panel {
+    position: relative;
+    border-radius: 26px;
+    padding: 2px;
+    background: conic-gradient(from 40deg, #ff2a5f, #ff4fd8, #a855f7, #3b82f6, #00d4ff, #10b981, #eab308, #fb7185, #c084fc, #38bdf8, #34d399, #ff2a5f);
+    box-shadow: var(--gz-shadow);
+  }
+
+  [data-gz-admin="true"] .panel-inner {
     border-radius: 24px;
     padding: 20px;
-    box-shadow: var(--shadow);
+    background:
+      radial-gradient(640px 240px at 10% 0%, rgba(255, 42, 95, 0.16), transparent 60%),
+      radial-gradient(600px 240px at 92% 10%, rgba(0, 212, 255, 0.16), transparent 60%),
+      radial-gradient(620px 260px at 50% 100%, rgba(168, 85, 247, 0.16), transparent 65%),
+      rgba(10, 12, 28, 0.94);
   }
 
-  .panel-head {
+  [data-gz-admin="true"] .panel-head {
     display: flex;
     flex-wrap: wrap;
     gap: 12px;
@@ -225,57 +263,59 @@
     margin-bottom: 16px;
   }
 
-  .panel-head h2 {
+  [data-gz-admin="true"] .panel-head h2 {
     margin: 0;
     font-size: 17px;
-    font-weight: 800;
+    font-weight: 900;
   }
 
-  .controls {
+  [data-gz-admin="true"] .controls {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
     align-items: center;
   }
 
-  .input, .select {
+  [data-gz-admin="true"] .input,
+  [data-gz-admin="true"] .select {
     height: 40px;
     padding: 0 12px;
-    border-radius: 12px;
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    background: rgba(6, 16, 19, 0.72);
-    color: var(--ink);
+    border-radius: 13px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(8, 10, 24, 0.85);
+    color: #FFFFFF;
     font-size: 13px;
     font-weight: 600;
     outline: none;
   }
 
-  .input::placeholder { color: #64748B; }
-  .input:focus, .select:focus {
-    border-color: var(--mint-bright);
-    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18);
+  [data-gz-admin="true"] .input::placeholder { color: #94A3B8; }
+  [data-gz-admin="true"] .input:focus,
+  [data-gz-admin="true"] .select:focus {
+    border-color: #38bdf8;
+    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.24);
   }
 
-  .status-pill {
+  [data-gz-admin="true"] .status-pill {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    padding: 7px 12px;
+    padding: 7px 13px;
     border-radius: 999px;
-    background: rgba(16, 185, 129, 0.14);
-    border: 1px solid rgba(52, 211, 153, 0.35);
-    color: var(--mint-bright);
+    background: linear-gradient(120deg, rgba(16, 185, 129, 0.28), rgba(0, 212, 255, 0.26));
+    border: 1px solid rgba(110, 231, 183, 0.45);
+    color: #A7F3D0;
     font-size: 12px;
     font-weight: 800;
   }
 
-  .status-pill.is-error {
-    background: rgba(244, 63, 94, 0.16);
-    border-color: rgba(244, 63, 94, 0.45);
-    color: #FDA4AF;
+  [data-gz-admin="true"] .status-pill.is-error {
+    background: rgba(244, 63, 94, 0.24);
+    border-color: rgba(253, 164, 175, 0.5);
+    color: #FECDD3;
   }
 
-  .diag-banner {
+  [data-gz-admin="true"] .diag-banner {
     display: none;
     align-items: center;
     justify-content: space-between;
@@ -283,25 +323,26 @@
     padding: 12px 14px;
     border-radius: 14px;
     margin-bottom: 14px;
-    background: rgba(244, 63, 94, 0.12);
-    border: 1px solid rgba(244, 63, 94, 0.35);
+    background: rgba(244, 63, 94, 0.16);
+    border: 1px solid rgba(244, 63, 94, 0.4);
     color: #FECDD3;
     font-size: 12.5px;
     font-weight: 600;
   }
 
-  /* Request Cards */
-  .req-grid {
+  [data-gz-admin="true"] .req-grid {
     display: flex;
     flex-direction: column;
     gap: 12px;
   }
 
-  .req-card {
-    border: 1px solid rgba(255, 255, 255, 0.1);
+  [data-gz-admin="true"] .req-card {
+    border: 1px solid rgba(255, 255, 255, 0.14);
     border-radius: 18px;
     padding: 16px;
-    background: rgba(6, 16, 19, 0.55);
+    background:
+      linear-gradient(120deg, rgba(255, 42, 95, 0.12), rgba(139, 92, 246, 0.12), rgba(0, 212, 255, 0.12)),
+      rgba(9, 12, 28, 0.86);
     display: flex;
     flex-wrap: wrap;
     gap: 14px;
@@ -309,12 +350,7 @@
     justify-content: space-between;
   }
 
-  .req-card:hover {
-    border-color: rgba(52, 211, 153, 0.35);
-    background: rgba(11, 27, 32, 0.85);
-  }
-
-  .req-main {
+  [data-gz-admin="true"] .req-main {
     display: flex;
     flex-direction: column;
     gap: 8px;
@@ -322,20 +358,20 @@
     flex: 1;
   }
 
-  .req-top {
+  [data-gz-admin="true"] .req-top {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
     align-items: center;
   }
 
-  .req-amount {
+  [data-gz-admin="true"] .req-amount {
     font-size: 18px;
     font-weight: 900;
     color: #FFFFFF;
   }
 
-  .tag {
+  [data-gz-admin="true"] .tag {
     font-size: 10.5px;
     font-weight: 800;
     text-transform: uppercase;
@@ -344,60 +380,58 @@
     border-radius: 999px;
   }
 
-  .tag.deposit { background: rgba(14, 165, 233, 0.18); color: #7DD3FC; }
-  .tag.withdraw { background: rgba(168, 85, 247, 0.2); color: #D8B4FE; }
-  .tag.pending { background: rgba(245, 158, 11, 0.2); color: #FDE68A; }
-  .tag.approved { background: rgba(16, 185, 129, 0.2); color: #6EE7B7; }
-  .tag.rejected { background: rgba(244, 63, 94, 0.2); color: #FDA4AF; }
-  .tag.dup { background: rgba(250, 204, 21, 0.2); color: #FEF08A; border: 1px solid rgba(250, 204, 21, 0.4); }
+  [data-gz-admin="true"] .tag.deposit { background: rgba(0, 212, 255, 0.24); color: #BAE6FD; }
+  [data-gz-admin="true"] .tag.withdraw { background: rgba(217, 70, 239, 0.25); color: #F5D0FE; }
+  [data-gz-admin="true"] .tag.pending { background: rgba(250, 204, 21, 0.24); color: #FEF08A; }
+  [data-gz-admin="true"] .tag.approved { background: rgba(16, 185, 129, 0.25); color: #A7F3D0; }
+  [data-gz-admin="true"] .tag.rejected { background: rgba(244, 63, 94, 0.26); color: #FECDD3; }
+  [data-gz-admin="true"] .tag.dup { background: rgba(251, 146, 60, 0.28); color: #FED7AA; border: 1px solid rgba(251, 146, 60, 0.5); }
 
-  .req-chips {
+  [data-gz-admin="true"] .req-chips {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
     align-items: center;
     font-size: 12px;
-    color: var(--sub);
+    color: var(--gz-sub);
   }
 
-  .meta-chip {
+  [data-gz-admin="true"] .meta-chip {
     display: inline-flex;
     align-items: center;
     gap: 6px;
     padding: 5px 10px;
     border-radius: 10px;
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    color: #E2E8F0;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: #F1F5F9;
   }
 
-  .req-actions {
+  [data-gz-admin="true"] .req-actions {
     display: flex;
     gap: 8px;
     flex-wrap: wrap;
   }
 
-  .toast {
+  [data-gz-admin="true"] .toast {
     margin-top: 12px;
     font-size: 13px;
     font-weight: 700;
     min-height: 18px;
   }
 
-  /* Settings */
-  .settings-grid {
+  [data-gz-admin="true"] .settings-grid {
     display: grid;
     grid-template-columns: 1fr auto;
     gap: 10px;
     max-width: 540px;
   }
 
-  /* Modals */
-  .overlay {
+  [data-gz-admin="true"] .overlay {
     display: none;
     position: fixed;
     inset: 0;
-    background: rgba(2, 8, 10, 0.78);
+    background: rgba(3, 5, 14, 0.8);
     backdrop-filter: blur(8px);
     align-items: center;
     justify-content: center;
@@ -405,33 +439,33 @@
     z-index: 9999;
   }
 
-  .modal-box {
+  [data-gz-admin="true"] .modal-box {
     width: 100%;
     max-width: 430px;
-    background: var(--surface-solid);
-    border: 1px solid var(--card-border);
+    background: #101329;
+    border: 1px solid rgba(255, 255, 255, 0.2);
     border-radius: 22px;
     padding: 22px;
-    box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55);
+    box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65);
     display: flex;
     flex-direction: column;
     gap: 12px;
   }
 
-  .modal-box h3 {
+  [data-gz-admin="true"] .modal-box h3 {
     margin: 0;
     font-size: 18px;
     font-weight: 800;
   }
 
-  .modal-actions {
+  [data-gz-admin="true"] .modal-actions {
     display: flex;
     gap: 8px;
     justify-content: flex-end;
     margin-top: 4px;
   }
 
-  .err-text {
+  [data-gz-admin="true"] .err-text {
     margin: 0;
     font-size: 12.5px;
     font-weight: 700;
@@ -439,15 +473,15 @@
   }
 
   @media (max-width: 860px) {
-    .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    [data-gz-admin="true"] .kpi-grid { grid-template-columns: repeat(2, 1fr); }
   }
 
   @media (max-width: 540px) {
-    .settings-grid { grid-template-columns: 1fr; }
+    [data-gz-admin="true"] .settings-grid { grid-template-columns: 1fr; }
   }
 </style>
 </head>
-<body>
+<body data-gz-admin="true" data-gz-lock="true">
 
 <header class="topbar">
   <div class="topbar-inner">
@@ -468,67 +502,78 @@
 
 <main class="wrap">
   <section class="kpi-grid">
-    <div class="kpi pending">
-      <div class="kpi-label">Pending</div>
-      <div id="kpiPending" class="kpi-val">0</div>
-    </div>
-    <div class="kpi approved">
-      <div class="kpi-label">Approved</div>
-      <div id="kpiApproved" class="kpi-val">0</div>
-    </div>
-    <div class="kpi rejected">
-      <div class="kpi-label">Rejected</div>
-      <div id="kpiRejected" class="kpi-val">0</div>
-    </div>
-    <div class="kpi volume">
-      <div class="kpi-label">Total Volume</div>
-      <div id="kpiVolume" class="kpi-val">৳ 0.00</div>
-    </div>
-  </section>
-
-  <section class="panel">
-    <div class="panel-head">
-      <h2>Wallet Requests &amp; TrxID Verification</h2>
-      <div class="controls">
-        <input id="searchInput" class="input" type="search" placeholder="Search UID, phone, TrxID...">
-        <select id="typeFilter" class="select" aria-label="Request Type">
-          <option value="">All Types</option>
-          <option value="deposit">Deposit</option>
-          <option value="withdraw">Withdraw</option>
-        </select>
-        <select id="statusFilter" class="select" aria-label="Request Status">
-          <option value="">All Status</option>
-          <option value="pending">Pending</option>
-          <option value="approved">Approved</option>
-          <option value="rejected">Rejected</option>
-        </select>
-        <span id="adminStatus" class="status-pill">Connecting...</span>
+    <div class="kpi" data-card="pending">
+      <div class="kpi-inner">
+        <div class="kpi-label">Pending</div>
+        <div id="kpiPending" class="kpi-val">0</div>
       </div>
     </div>
-
-    <div id="diagBanner" class="diag-banner">
-      <span id="diagText">API check pending.</span>
-      <button type="button" id="diagRetryBtn" class="btn btn-mini">Retry</button>
+    <div class="kpi" data-card="approved">
+      <div class="kpi-inner">
+        <div class="kpi-label">Approved</div>
+        <div id="kpiApproved" class="kpi-val">0</div>
+      </div>
     </div>
-
-    <div id="requestsList" class="req-grid">
-      <div class="req-chips">No requests loaded yet.</div>
+    <div class="kpi" data-card="rejected">
+      <div class="kpi-inner">
+        <div class="kpi-label">Rejected</div>
+        <div id="kpiRejected" class="kpi-val">0</div>
+      </div>
     </div>
-    <div id="adminToast" class="toast"></div>
+    <div class="kpi" data-card="volume">
+      <div class="kpi-inner">
+        <div class="kpi-label">Total Volume</div>
+        <div id="kpiVolume" class="kpi-val">৳ 0.00</div>
+      </div>
+    </div>
   </section>
 
   <section class="panel">
-    <div class="panel-head">
-      <h2>Settlement Settings</h2>
+    <div class="panel-inner">
+      <div class="panel-head">
+        <h2>Wallet Requests &amp; TrxID Verification</h2>
+        <div class="controls">
+          <input id="searchInput" class="input" type="search" placeholder="Search UID, phone, TrxID...">
+          <select id="typeFilter" class="select" aria-label="Request Type">
+            <option value="">All Types</option>
+            <option value="deposit">Deposit</option>
+            <option value="withdraw">Withdraw</option>
+          </select>
+          <select id="statusFilter" class="select" aria-label="Request Status">
+            <option value="">All Status</option>
+            <option value="pending">Pending</option>
+            <option value="approved">Approved</option>
+            <option value="rejected">Rejected</option>
+          </select>
+          <span id="adminStatus" class="status-pill">Connecting...</span>
+        </div>
+      </div>
+
+      <div id="diagBanner" class="diag-banner">
+        <span id="diagText">API check pending.</span>
+        <button type="button" id="diagRetryBtn" class="btn btn-mini">Retry</button>
+      </div>
+
+      <div id="requestsList" class="req-grid">
+        <div class="req-chips">No requests loaded yet.</div>
+      </div>
+      <div id="adminToast" class="toast"></div>
     </div>
-    <div class="settings-grid">
-      <input id="adminBkashInput" class="input" type="tel" maxlength="11" placeholder="01354055665">
-      <button type="button" id="saveBkashBtn" class="btn btn-primary">Save bKash Number</button>
+  </section>
+
+  <section class="panel">
+    <div class="panel-inner">
+      <div class="panel-head">
+        <h2>Settlement Settings</h2>
+      </div>
+      <div class="settings-grid">
+        <input id="adminBkashInput" class="input" type="tel" maxlength="11" placeholder="01354055665">
+        <button type="button" id="saveBkashBtn" class="btn btn-primary">Save bKash Number</button>
+      </div>
     </div>
   </section>
 </main>
 
-<!-- Auth Modal -->
 <div id="adminLoginModal" class="overlay">
   <div class="modal-box">
     <h3>Admin Sign In</h3>
@@ -539,7 +584,6 @@
   </div>
 </div>
 
-<!-- Action Modal -->
 <div id="actionModal" class="overlay">
   <div class="modal-box">
     <h3 id="actionModalTitle">Confirm Action</h3>
@@ -553,6 +597,25 @@
     <p id="actionErr" class="err-text"></p>
   </div>
 </div>
+
+<script>
+  (function () {
+    const styleEl = document.getElementById("gz-prism-theme");
+    const lockedCss = styleEl ? styleEl.textContent : "";
+    const guard = new MutationObserver(() => {
+      if (!document.body.hasAttribute("data-gz-admin")) {
+        document.body.setAttribute("data-gz-admin", "true");
+      }
+      if (!document.body.hasAttribute("data-gz-lock")) {
+        document.body.setAttribute("data-gz-lock", "true");
+      }
+      if (styleEl && styleEl.textContent !== lockedCss) {
+        styleEl.textContent = lockedCss;
+      }
+    });
+    guard.observe(document.documentElement, { attributes: true, subtree: true, childList: true, characterData: true });
+  })();
+</script>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
