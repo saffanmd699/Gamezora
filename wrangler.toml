@@ -5,7 +5,7 @@ compatibility_date = "2026-01-01"
 [[d1_databases]]
 binding = "DB"
 database_name = "gamezora-db"
-database_id = "YOUR_D1_DATABASE_ID"
+database_id = "aaf434b5-0342-48c6-9252-4f1b4103414a"
 
 [vars]
 ADMIN_EMAILS = "saffanmd699@gmail.com"
