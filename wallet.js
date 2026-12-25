@@ -5,6 +5,13 @@
     bkashNumber: "01354055665"
   };
 
+  const titles = {
+    all: "Recent Transaction History",
+    deposit: "Recent Deposit History",
+    withdraw: "Recent Withdraw History",
+    game: "Recent Game History"
+  };
+
   function formatBdt(paisa) {
     const val = Number(paisa || 0) / 100;
     return `৳${val.toFixed(2)}`;
@@ -31,6 +38,7 @@
     const bonusEl = document.getElementById("bonusBalance");
     const pendingEl = document.getElementById("pendingBalance");
     const adminBkashEl = document.getElementById("adminBkash");
+    const notifBadgeEl = document.getElementById("notifBadge");
 
     if (mainEl) {
       mainEl.textContent = formatBdt(wallet.available_balance_paisa ?? wallet.balance_paisa ?? 0);
@@ -45,13 +53,21 @@
       state.bkashNumber = String(data.bkashNumber || data.bkash_number).trim();
       if (adminBkashEl) adminBkashEl.textContent = state.bkashNumber;
     }
+    if (notifBadgeEl && typeof data.unread_notifications === "number") {
+      notifBadgeEl.textContent = String(data.unread_notifications);
+      notifBadgeEl.style.display = data.unread_notifications > 0 ? "inline-flex" : "none";
+    }
   }
 
   function renderHistory() {
     const listEl = document.getElementById("depositHistoryList");
     const countEl = document.getElementById("depositHistoryCount");
-    const txListEl = document.getElementById("txList");
+    const titleEl = document.getElementById("historySectionTitle");
     if (!listEl || !countEl) return;
+
+    if (titleEl) {
+      titleEl.textContent = titles[state.historyType] || titles.all;
+    }
 
     const filtered = state.transactions.filter((tx) => {
       if (state.historyType === "all") return true;
@@ -62,39 +78,34 @@
 
     if (!filtered.length) {
       listEl.innerHTML = `<div class="empty">No history records yet.</div>`;
-    } else {
-      listEl.innerHTML = filtered
-        .map((tx) => {
-          const type = inferType(tx);
-          const status = inferStatus(tx);
-          const ref = tx.reference_id || tx.trx_id || tx.id || "";
-          const sign = type === "withdraw" ? "-" : "+";
-          const amount = formatBdt(Math.abs(Number(tx.amount_paisa || 0)));
-          const time = tx.created_at ? new Date(tx.created_at).toLocaleString() : "";
+      return;
+    }
 
-          return `
-            <div class="gz-history-item" data-type="${type}">
-              <div>
-                <strong>${type.toUpperCase()}</strong>
-                <div class="empty" style="padding:2px 0 0;text-align:left;font-size:11px;">
-                  ${ref ? `Ref: ${ref}` : ""}${time ? ` • ${time}` : ""}
-                </div>
-              </div>
-              <div style="text-align:right;">
-                <div style="font-weight:800;font-size:13px;">${sign}${amount}</div>
-                <span class="gz-status ${status}">${status}</span>
+    listEl.innerHTML = filtered
+      .map((tx) => {
+        const type = inferType(tx);
+        const status = inferStatus(tx);
+        const ref = tx.reference_id || tx.trx_id || tx.id || "";
+        const sign = type === "withdraw" ? "-" : "+";
+        const amount = formatBdt(Math.abs(Number(tx.amount_paisa || 0)));
+        const time = tx.created_at ? new Date(tx.created_at).toLocaleString() : "";
+
+        return `
+          <div class="gz-history-item" data-type="${type}">
+            <div>
+              <strong>${type.toUpperCase()}</strong>
+              <div style="opacity:0.8;font-size:11px;margin-top:2px;">
+                ${ref ? `Ref: ${ref}` : ""}${time ? ` • ${time}` : ""}
               </div>
             </div>
-          `;
-        })
-        .join("");
-    }
-
-    if (txListEl) {
-      txListEl.textContent = state.transactions.length
-        ? `Total records: ${state.transactions.length}`
-        : "No transaction records available.";
-    }
+            <div style="text-align:right;">
+              <div style="font-weight:800;font-size:13px;">${sign}${amount}</div>
+              <span class="gz-status ${status}">${status}</span>
+            </div>
+          </div>
+        `;
+      })
+      .join("");
   }
 
   function openModal(mode) {
@@ -106,15 +117,10 @@
     if (!modal) return;
 
     if (msg) msg.textContent = "";
-    if (mode === "withdraw") {
-      if (title) title.textContent = "WITHDRAW";
-      if (depForm) depForm.style.display = "none";
-      if (wdForm) wdForm.style.display = "block";
-    } else {
-      if (title) title.textContent = "DEPOSIT";
-      if (depForm) depForm.style.display = "block";
-      if (wdForm) wdForm.style.display = "none";
-    }
+    const isWithdraw = mode === "withdraw";
+    if (title) title.textContent = isWithdraw ? "WITHDRAW" : "DEPOSIT";
+    if (depForm) depForm.style.display = isWithdraw ? "none" : "block";
+    if (wdForm) wdForm.style.display = isWithdraw ? "block" : "none";
     modal.style.display = "flex";
   }
 
@@ -145,12 +151,21 @@
       return;
     }
 
-    const menuOrSrv = e.target.closest("#notifRow, #giftsRow, #couponsRow, #statsRow, #srvSettings, #srvFeedback, #srvAnnounce, #srvSupport, #srvGuide, #srvAbout");
+    const menuOrSrv = e.target.closest(
+      "#notifRow, #giftsRow, #couponsRow, #statsRow, #srvSettings, #srvFeedback, #srvAnnounce, #srvSupport, #srvGuide, #srvAbout"
+    );
     if (menuOrSrv) {
       const label = menuOrSrv.textContent.trim().split("\n")[0];
-      const txListEl = document.getElementById("txList");
-      if (txListEl) txListEl.textContent = `${label} — Coming soon.`;
+      const msg = document.getElementById("walletModalMsg");
+      if (msg && document.getElementById("walletModal")?.style.display === "flex") {
+        msg.textContent = `${label} — Coming soon.`;
+      }
     }
+  });
+
+  document.addEventListener("gz:history-filter", (e) => {
+    state.historyType = e.detail?.type || "all";
+    renderHistory();
   });
 
   document.addEventListener("gz:wallet-loaded", (e) => {
