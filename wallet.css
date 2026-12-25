@@ -332,11 +332,11 @@ body {
   border-radius: 999px;
 }
 
-/* Clean History Card (Matches Menu & Service Sections) */
+/* History Card with Service Icon Cream-Yellow (#FEF9C3) */
 #historyCard {
-  background: #FFFFFF;
-  border: 1px solid var(--gz-line);
-  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.04);
+  background: #FEF9C3;
+  border: 1.5px solid #FDE047;
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.05);
 }
 
 #historyCard::before {
@@ -348,16 +348,16 @@ body {
 }
 
 #historyCard .gz-badge-count {
-  background: #FEF9C3;
+  background: #FFFFFF;
   color: #713F12;
-  border: 1px solid #FDE047;
+  border: 1px solid #FACC15;
   font-weight: 800;
 }
 
 #historyCard .empty {
-  color: var(--gz-sub);
-  background: var(--gz-soft);
-  border: 1px dashed var(--gz-line);
+  color: #57534E;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px dashed rgba(202, 138, 4, 0.45);
   border-radius: 14px;
 }
 
@@ -376,6 +376,12 @@ body {
   border-radius: 14px;
   background: var(--gz-soft);
   border: 1px solid var(--gz-line);
+  color: var(--gz-ink);
+}
+
+#historyCard .gz-history-item {
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid #FDE047;
   color: var(--gz-ink);
 }
 
