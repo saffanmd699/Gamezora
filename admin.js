@@ -423,7 +423,12 @@
 
   async function refreshTopCards() {
     const adminApi = getApi();
-    if (!adminApi || typeof adminApi.getOverview !== "function") return;
+    const toast = document.getElementById("lockToast");
+    if (!adminApi || typeof adminApi.getOverview !== "function") {
+      if (toast) toast.textContent = "getOverview() API পাওয়া যায়নি।";
+      return;
+    }
+    if (toast) toast.textContent = "Syncing stats...";
     try {
       const d = await adminApi.getOverview();
       setT("kpiTotalUsers", String(d.counts?.total_users ?? 0));
@@ -434,7 +439,10 @@
       setT("kpiWithdrawCountSub", `${d.withdrawals?.approved_withdrawals ?? 0} approved`);
       setT("kpiPlayersBalance", fmt(d.balances?.players_balance_paisa));
       setT("kpiNetFlowSub", `Net ${fmt(d.totals?.net_flow_paisa)}`);
-    } catch (_) {}
+      if (toast) toast.textContent = "Stats synced.";
+    } catch (e) {
+      if (toast) toast.textContent = "Sync failed: " + ((e && e.message) || "Unknown error");
+    }
   }
 
   function bindUI() {
