@@ -3,6 +3,7 @@
 
   const state = {
     allItems: [],
+    usersById: new Map(),
     pendingAction: null,
     uiBound: false,
     reqSeq: 0,
@@ -439,6 +440,33 @@
     if (el) el.textContent = v;
   };
 
+  function applySelectedUserToInputs() {
+    const sel = document.getElementById("lockUserSelect");
+    const uidInput = document.getElementById("lockUidInput");
+    const devInput = document.getElementById("lockDeviceInput");
+    if (!sel) return;
+
+    const uid = String(sel.value || "").trim();
+    const chosen = sel.options[sel.selectedIndex] || null;
+    const record = uid ? state.usersById.get(uid) : null;
+    const deviceId =
+      (record && (record.device_id || record.deviceId)) ||
+      (chosen && chosen.dataset ? chosen.dataset.deviceId : "") ||
+      "";
+
+    if (uidInput) uidInput.value = uid;
+    if (devInput) devInput.value = deviceId;
+
+    if (uid) {
+      setLockToast(
+        deviceId
+          ? `Selected ${uid.slice(0, 8)} · Device filled.`
+          : `Selected ${uid.slice(0, 8)} (no Device ID).`,
+        false
+      );
+    }
+  }
+
   async function refreshTopCards() {
     const adminApi = getApi();
     if (!adminApi || typeof adminApi.getOverview !== "function") {
@@ -475,8 +503,6 @@
   async function loadUsersForLockPanel() {
     const adminApi = getApi();
     const sel = document.getElementById("lockUserSelect");
-    const uidInput = document.getElementById("lockUidInput");
-    const devInput = document.getElementById("lockDeviceInput");
     if (!sel || !adminApi || typeof adminApi.getUsers !== "function") {
       return { ok: false, reason: "missing_api" };
     }
@@ -488,31 +514,29 @@
       const users = (res && (res.users || res.items || res.data)) || [];
       const prevVal = sel.value;
 
+      state.usersById.clear();
       sel.replaceChildren(new Option("Select user (auto-load)...", ""));
+
       users.forEach((u) => {
-        const uid = u.uid || u.user_id || u.id || "";
+        const uid = String(u.uid || u.user_id || u.id || "").trim();
         if (!uid) return;
+        const deviceId = String(u.device_id || u.deviceId || "").trim();
+        state.usersById.set(uid, { ...u, uid, device_id: deviceId });
+
         const label = [u.email || u.phone || "User", uid.slice(0, 8), u.status || ""]
           .filter(Boolean)
           .join(" · ");
         const opt = new Option(label, uid);
-        opt.dataset.deviceId = u.device_id || u.deviceId || "";
+        opt.dataset.deviceId = deviceId;
         sel.appendChild(opt);
       });
 
-      if (prevVal && [...sel.options].some((o) => o.value === prevVal)) {
+      if (prevVal && state.usersById.has(prevVal)) {
         sel.value = prevVal;
+        applySelectedUserToInputs();
       }
 
-      sel.onchange = () => {
-        const chosen = sel.options[sel.selectedIndex];
-        if (uidInput) uidInput.value = sel.value || "";
-        if (devInput && chosen) {
-          devInput.value = chosen.dataset.deviceId || "";
-        }
-      };
-
-      return { ok: true, count: users.length };
+      return { ok: true, count: state.usersById.size };
     } catch (e) {
       const msg = String((e && e.message) || "error");
       const isNotFound = msg.toLowerCase().includes("not found") || msg.includes("404");
@@ -553,6 +577,12 @@
     if (els.typeFilter) els.typeFilter.addEventListener("change", loadConsole);
     if (els.statusFilter) els.statusFilter.addEventListener("change", loadConsole);
     if (els.search) els.search.addEventListener("input", renderList);
+
+    const lockSel = document.getElementById("lockUserSelect");
+    if (lockSel) {
+      lockSel.addEventListener("change", applySelectedUserToInputs);
+      lockSel.addEventListener("input", applySelectedUserToInputs);
+    }
 
     document.getElementById("syncStatsBtn")?.addEventListener("click", syncAllLockPanel);
 
