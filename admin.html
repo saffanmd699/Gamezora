@@ -280,7 +280,6 @@
 
   [data-gz-admin="true"] .panel.purple { border: 1.5px solid #7e22ce; }
   [data-gz-admin="true"] .panel.teal { border: 1.5px solid #0d9488; }
-  [data-gz-admin="true"] .panel.amber { border: 1.5px solid #ca8a04; }
 
   [data-gz-admin="true"] .panel-head {
     display: flex;
@@ -410,7 +409,6 @@
     color: #fde047;
     border: 1px solid #a16207;
     margin-left: 5px;
-    cursor: pointer;
   }
 
   /* Settlement Box */
@@ -478,62 +476,6 @@
     align-items: center;
     justify-content: center;
     gap: 7px;
-  }
-
-  /* Added Control Ledger Styles (Scoped inside .panel.amber) */
-  [data-gz-admin="true"] .ctrl-owner-box {
-    border: 1px solid rgba(234, 179, 8, 0.45);
-    background: rgba(26, 20, 10, 0.65);
-    border-radius: 10px;
-    padding: 8px 10px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-    font-size: 11.5px;
-  }
-
-  [data-gz-admin="true"] .ctrl-mini-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 7px;
-    margin-top: 7px;
-  }
-
-  [data-gz-admin="true"] .ctrl-stat {
-    border: 1px solid rgba(148, 163, 184, 0.22);
-    background: rgba(7, 15, 34, 0.9);
-    border-radius: 9px;
-    padding: 7px 9px;
-  }
-
-  [data-gz-admin="true"] .ctrl-stat small { color: #94a3b8; font-size: 10px; display: block; }
-  [data-gz-admin="true"] .ctrl-stat strong { font-size: 14px; font-weight: 900; }
-
-  [data-gz-admin="true"] .ctrl-form-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 7px;
-    margin-top: 7px;
-  }
-
-  [data-gz-admin="true"] .ctrl-list {
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-    margin-top: 7px;
-    font-size: 11px;
-  }
-
-  [data-gz-admin="true"] .ctrl-item {
-    border: 1px solid rgba(148, 163, 184, 0.2);
-    background: rgba(5, 11, 24, 0.9);
-    border-radius: 8px;
-    padding: 6px 8px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 6px;
   }
 
   /* Bottom Nav */
@@ -682,4 +624,246 @@
     <div class="kpi blue" data-filter-status="pending">
       <div class="kpi-icon">
         <svg class="ico" viewBox="0 0 24 24" fill="none">
-          <circle cx="12" cy="12" r="9.2" fill="#
+          <circle cx="12" cy="12" r="9.2" fill="#1d4ed8" stroke="#93c5fd" stroke-width="1.4"/>
+          <circle cx="12" cy="12" r="6.8" fill="#0f172a" fill-opacity="0.35"/>
+          <path d="M12 7.4v5l3.3 2" stroke="#eff6ff" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="kpi-body">
+        <div class="kpi-label">Pending</div>
+        <div id="kpiPending" class="kpi-val">0</div>
+        <div id="kpiPendingAmt" class="kpi-sub">↑ +0 today</div>
+      </div>
+      <div class="kpi-arrow">›</div>
+    </div>
+
+    <div class="kpi green" data-filter-status="approved">
+      <div class="kpi-icon">
+        <svg class="ico" viewBox="0 0 24 24" fill="none">
+          <circle cx="12" cy="12" r="9.2" fill="#059669" stroke="#6ee7b7" stroke-width="1.4"/>
+          <path d="m8.2 12.3 2.5 2.6 5.2-5.4" stroke="#ecfdf5" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="kpi-body">
+        <div class="kpi-label">Approved Today</div>
+        <div id="kpiApproved" class="kpi-val">0</div>
+        <div id="kpiApprovedAmt" class="kpi-sub">↑ +৳ 0</div>
+      </div>
+      <div class="kpi-arrow">›</div>
+    </div>
+
+    <div class="kpi red" data-filter-status="rejected">
+      <div class="kpi-icon">
+        <svg class="ico" viewBox="0 0 24 24" fill="none">
+          <circle cx="12" cy="12" r="9.2" fill="#dc2626" stroke="#fca5a5" stroke-width="1.4"/>
+          <path d="m9 9 6 6M15 9l-6 6" stroke="#fef2f2" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="kpi-body">
+        <div class="kpi-label">Rejected Today</div>
+        <div id="kpiRejected" class="kpi-val">0</div>
+        <div id="kpiRejectedAmt" class="kpi-sub">↑ +0 today</div>
+      </div>
+      <div class="kpi-arrow">›</div>
+    </div>
+
+    <div class="kpi gold" data-filter-status="">
+      <div class="kpi-icon">
+        <svg class="ico" viewBox="0 0 24 24" fill="none">
+          <defs>
+            <linearGradient id="coinGold" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#fef08a"/>
+              <stop offset="100%" stop-color="#ca8a04"/>
+            </linearGradient>
+          </defs>
+          <ellipse cx="12" cy="6.8" rx="7.6" ry="3.1" fill="url(#coinGold)"/>
+          <path d="M4.4 6.8v4.6c0 1.7 3.4 3.1 7.6 3.1s7.6-1.4 7.6-3.1V6.8" fill="#eab308" fill-opacity="0.72"/>
+          <path d="M4.4 11.4v5.2c0 1.7 3.4 3.1 7.6 3.1s7.6-1.4 7.6-3.1v-5.2" fill="#ca8a04" fill-opacity="0.85"/>
+        </svg>
+      </div>
+      <div class="kpi-body">
+        <div class="kpi-label">Total Volume</div>
+        <div id="kpiVolume" class="kpi-val">৳ 0.00</div>
+        <div class="kpi-sub">↑ Live</div>
+      </div>
+      <div class="kpi-arrow">›</div>
+    </div>
+  </section>
+
+  <section class="panel purple">
+    <div class="panel-head">
+      <h2>
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#c084fc" stroke-width="2.2">
+          <path d="M4 6h16M4 12h16M4 18h12" stroke-linecap="round"/>
+        </svg>
+        Wallet Requests &amp; TrxID Verification
+      </h2>
+      <button type="button" id="refreshBtn" class="view-all-btn">View All →</button>
+    </div>
+
+    <input id="searchInput" class="input" type="search" placeholder="Search UID, phone, TrxID...">
+    <div class="filter-grid">
+      <select id="typeFilter" class="select" aria-label="Request Type">
+        <option value="">All Types</option>
+        <option value="deposit">Deposit</option>
+        <option value="withdraw">Withdraw</option>
+      </select>
+      <select id="statusFilter" class="select" aria-label="Request Status">
+        <option value="">All Status</option>
+        <option value="pending">Pending</option>
+        <option value="approved">Approved</option>
+        <option value="rejected">Rejected</option>
+      </select>
+    </div>
+
+    <div class="records-bar">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2.1">
+        <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5"/>
+      </svg>
+      <span id="adminStatus">0 Records found</span>
+    </div>
+
+    <div id="diagBanner" class="diag-banner">
+      <span id="diagText">API check pending.</span>
+      <button type="button" id="diagRetryBtn" class="btn-mini">Retry</button>
+    </div>
+
+    <div id="requestsList" class="req-grid"></div>
+    <div id="adminToast" class="toast"></div>
+  </section>
+
+  <section class="panel teal">
+    <div class="panel-head">
+      <h2>
+        <svg class="ico" viewBox="0 0 24 24" fill="none">
+          <circle cx="12" cy="12" r="3.2" fill="#fde047"/>
+          <path d="M12 2.8v2.4M12 18.8v2.4M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M2.8 12h2.4M18.8 12h2.4M4.9 19.1l1.7-1.7M17.4 6.6l1.7-1.7" stroke="#fbbf24" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+        Settlement Settings
+      </h2>
+    </div>
+    <div class="bkash-row">
+      <div class="bkash-badge">bKash</div>
+      <div class="bkash-input-wrap">
+        <span class="bkash-label">bKash Number</span>
+        <input id="adminBkashInput" type="tel" maxlength="11" placeholder="01354055665">
+      </div>
+    </div>
+    <button type="button" id="saveBkashBtn" class="save-bkash-btn">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+        <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2Z"/><path d="M17 21v-8H7v8M7 3v5h8"/>
+      </svg>
+      Save bKash Number
+    </button>
+  </section>
+</div>
+
+<nav class="bottom-nav">
+  <a class="nav-item" data-nav="wallet" href="./wallet.html?v=20261226">
+    <svg class="ico" viewBox="0 0 24 24" fill="none">
+      <rect x="2.8" y="5.5" width="18.4" height="13.5" rx="3" fill="#0284c7" fill-opacity="0.28" stroke="#38bdf8" stroke-width="1.9"/>
+      <path d="M15.5 11.2h5.7v3.6h-5.7a1.8 1.8 0 0 1 0-3.6Z" fill="#7dd3fc"/>
+    </svg>
+    <span>Wallet</span>
+  </a>
+  <button type="button" class="nav-item" data-nav="players" id="navPlayersBtn">
+    <svg class="ico" viewBox="0 0 24 24" fill="none">
+      <circle cx="9.2" cy="8.5" r="3.2" fill="#c084fc"/>
+      <path d="M3.5 18.5c0-2.8 2.5-4.6 5.7-4.6s5.7 1.8 5.7 4.6" fill="#a855f7" fill-opacity="0.75"/>
+      <circle cx="16.8" cy="9.5" r="2.4" fill="#e9d5ff"/>
+      <path d="M15.6 14.3c2.4.3 4.4 1.8 4.9 4.2" stroke="#d8b4fe" stroke-width="1.8" stroke-linecap="round"/>
+    </svg>
+    <span>Players</span>
+  </button>
+  <button type="button" class="nav-item active" data-nav="dash" id="navDashBtn">
+    <span class="nav-circle">
+      <svg class="ico" viewBox="0 0 24 24" fill="none">
+        <path d="M12 3.4 3.2 10.6V20a1.2 1.2 0 0 0 1.2 1.2H9.6v-6.1h4.8v6.1h5.2A1.2 1.2 0 0 0 20.8 20v-9.4L12 3.4Z" fill="#1c1304"/>
+      </svg>
+    </span>
+    <span>Dashboard</span>
+  </button>
+  <button type="button" class="nav-item" data-nav="tx" id="navTxBtn">
+    <svg class="ico" viewBox="0 0 24 24" fill="none">
+      <rect x="4.5" y="3.5" width="15" height="17" rx="2.6" fill="#059669" fill-opacity="0.24" stroke="#34d399" stroke-width="1.9"/>
+      <path d="M8.5 9.2h7M8.5 13h7M8.5 16.8h4.5" stroke="#a7f3d0" stroke-width="1.9" stroke-linecap="round"/>
+    </svg>
+    <span>Transactions</span>
+  </button>
+  <button type="button" class="nav-item" data-nav="settings" id="navSettingsBtn">
+    <svg class="ico" viewBox="0 0 24 24" fill="none">
+      <circle cx="12" cy="12" r="3.2" fill="#fde047"/>
+      <path d="M12 2.8v2.4M12 18.8v2.4M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M2.8 12h2.4M18.8 12h2.4M4.9 19.1l1.7-1.7M17.4 6.6l1.7-1.7" stroke="#fbbf24" stroke-width="2.2" stroke-linecap="round"/>
+    </svg>
+    <span>Settings</span>
+  </button>
+</nav>
+
+<div id="adminLoginModal" class="overlay">
+  <div class="modal-box">
+    <h3>Admin Sign In</h3>
+    <input id="adminEmail" class="input" type="email" placeholder="Admin email">
+    <input id="adminPassword" class="input" type="password" placeholder="Password">
+    <button type="button" id="adminLoginSubmit" class="save-bkash-btn" style="margin-top:0;">Continue to Console</button>
+    <p id="loginMsg" style="color:#fecaca;font-size:12px;margin:0;"></p>
+  </div>
+</div>
+
+<div id="actionModal" class="overlay">
+  <div class="modal-box">
+    <h3 id="actionModalTitle">Confirm Action</h3>
+    <p id="actionModalSub" style="color:#cbd5e1;font-size:12.5px;margin:0;"></p>
+    <input id="actionTrxInput" class="input" type="text" placeholder="Enter bKash TrxID (for withdraw settlement)" style="display:none;">
+    <input id="actionNoteInput" class="input" type="text" placeholder="Note or rejection reason">
+    <div class="modal-actions">
+      <button type="button" id="actionCancelBtn" class="btn" style="background:#334155;color:#fff;">Cancel</button>
+      <button type="button" id="actionConfirmBtn" class="btn btn-approve">Confirm</button>
+    </div>
+    <p id="actionErr" style="color:#fecaca;font-size:12px;margin:0;"></p>
+  </div>
+</div>
+
+<script>
+  (function () {
+    const d = document.getElementById("liveDate");
+    const t = document.getElementById("liveClock");
+    const tick = () => {
+      const now = new Date();
+      if (d) d.textContent = now.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+      if (t) t.textContent = now.toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit" });
+    };
+    tick();
+    setInterval(tick, 30000);
+
+    document.querySelectorAll(".kpi[data-filter-status]").forEach((card) => {
+      card.addEventListener("click", () => {
+        const sel = document.getElementById("statusFilter");
+        if (!sel) return;
+        sel.value = card.getAttribute("data-filter-status") || "";
+        sel.dispatchEvent(new Event("change"));
+        document.querySelector(".panel.purple")?.scrollIntoView({ behavior: "smooth" });
+      });
+    });
+
+    document.getElementById("navSettingsBtn")?.addEventListener("click", () => {
+      document.querySelector(".panel.teal")?.scrollIntoView({ behavior: "smooth" });
+    });
+    document.getElementById("navDashBtn")?.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+    document.getElementById("navTxBtn")?.addEventListener("click", () => {
+      document.querySelector(".panel.purple")?.scrollIntoView({ behavior: "smooth" });
+    });
+    document.getElementById("navPlayersBtn")?.addEventListener("click", () => {
+      document.getElementById("searchInput")?.focus();
+    });
+  })();
+</script>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="./firebase.js?v=20261226"></script>
+<script src="./admin-api.js?v=20261226"></script>
+<script src="./admin.js?v=20261226"></script>
+</body>
+</html>
