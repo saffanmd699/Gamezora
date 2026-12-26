@@ -767,11 +767,15 @@
     <div id="requestsList" class="req-grid"></div>
     <div id="adminToast" class="toast"></div>
   </section>
+
   <section class="lock-panel" id="lockControlPanel">
     <div class="panel-head">
       <h2>Account Lock / Unlock</h2>
       <button type="button" id="syncStatsBtn" class="view-all-btn">Sync</button>
     </div>
+    <select id="lockUserSelect" class="select" style="margin-bottom:7px;">
+      <option value="">Select user (auto-load)...</option>
+    </select>
     <div class="lock-grid">
       <input id="lockUidInput" class="input" type="text" placeholder="User UID">
       <select id="lockActionSelect" class="select">
@@ -814,7 +818,7 @@
 </div>
 
 <nav class="bottom-nav">
-  <a class="nav-item" data-nav="wallet" href="./wallet.html?v=20261226">
+  <a class="nav-item" data-nav="wallet" href="./wallet.html?v=20261226_5">
     <svg class="ico" viewBox="0 0 24 24" fill="none">
       <rect x="2.8" y="5.5" width="18.4" height="13.5" rx="3" fill="#0284c7" fill-opacity="0.28" stroke="#38bdf8" stroke-width="1.9"/>
       <path d="M15.5 11.2h5.7v3.6h-5.7a1.8 1.8 0 0 1 0-3.6Z" fill="#7dd3fc"/>
@@ -917,8 +921,8 @@
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-<script src="./firebase.js?v=20261226"></script>
-<script src="./admin-api.js?v=20261226"></script>
-<script src="./admin.js?v=20261226"></script>
+<script src="./firebase.js?v=20261226_5"></script>
+<script src="./admin-api.js?v=20261226_5"></script>
+<script src="./admin.js?v=20261226_5"></script>
 </body>
 </html>
