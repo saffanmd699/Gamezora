@@ -429,7 +429,7 @@
       setT("kpiTotalUsers", String(d.counts?.total_users ?? 0));
       setT("kpiActiveLockedSub", `Active ${d.counts?.active_users ?? 0} · Locked ${d.counts?.locked_users ?? 0}`);
       setT("kpiOwnerProfit", fmt(d.personal_wallet?.available_balance_paisa));
-      setT("kpiOwnerUidSub", d.owner_uid ? `UID: ${String(d.owner_uid).slice(0, 10)}...` : "Owner Wallet");
+      setT("kpiOwnerUidSub", d.owner_uid ? `UID: ${String(d.owner_uid).slice(0, 8)}` : "Owner Wallet");
       setT("kpiTotalWithdraw", fmt(d.totals?.total_withdraw_paisa ?? d.withdrawals?.approved_withdraw_paisa));
       setT("kpiWithdrawCountSub", `${d.withdrawals?.approved_withdrawals ?? 0} approved`);
       setT("kpiPlayersBalance", fmt(d.balances?.players_balance_paisa));
