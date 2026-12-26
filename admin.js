@@ -415,6 +415,28 @@
     }
   }
 
+  const fmt = (p) => "৳ " + (Number(p || 0) / 100).toFixed(2);
+  const setT = (id, v) => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = v;
+  };
+
+  async function refreshTopCards() {
+    const adminApi = getApi();
+    if (!adminApi || typeof adminApi.getOverview !== "function") return;
+    try {
+      const d = await adminApi.getOverview();
+      setT("kpiTotalUsers", String(d.counts?.total_users ?? 0));
+      setT("kpiActiveLockedSub", `Active ${d.counts?.active_users ?? 0} · Locked ${d.counts?.locked_users ?? 0}`);
+      setT("kpiOwnerProfit", fmt(d.personal_wallet?.available_balance_paisa));
+      setT("kpiOwnerUidSub", d.owner_uid ? `UID: ${String(d.owner_uid).slice(0, 10)}...` : "Owner Wallet");
+      setT("kpiTotalWithdraw", fmt(d.totals?.total_withdraw_paisa ?? d.withdrawals?.approved_withdraw_paisa));
+      setT("kpiWithdrawCountSub", `${d.withdrawals?.approved_withdrawals ?? 0} approved`);
+      setT("kpiPlayersBalance", fmt(d.balances?.players_balance_paisa));
+      setT("kpiNetFlowSub", `Net ${fmt(d.totals?.net_flow_paisa)}`);
+    } catch (_) {}
+  }
+
   function bindUI() {
     if (state.uiBound) return;
     state.uiBound = true;
@@ -426,6 +448,35 @@
     if (els.typeFilter) els.typeFilter.addEventListener("change", loadConsole);
     if (els.statusFilter) els.statusFilter.addEventListener("change", loadConsole);
     if (els.search) els.search.addEventListener("input", renderList);
+
+    document.getElementById("syncStatsBtn")?.addEventListener("click", refreshTopCards);
+    document.getElementById("lockApplyBtn")?.addEventListener("click", async () => {
+      const adminApi = getApi();
+      const toast = document.getElementById("lockToast");
+      const user_id = document.getElementById("lockUidInput")?.value.trim() || "";
+      const device_id = document.getElementById("lockDeviceInput")?.value.trim() || "";
+      const reason = document.getElementById("lockReasonInput")?.value.trim() || "";
+      const action = document.getElementById("lockActionSelect")?.value || "lock";
+      if (!user_id) {
+        if (toast) toast.textContent = "User UID দিন।";
+        return;
+      }
+      if ((action === "lock" || action === "block") && !reason) {
+        if (toast) toast.textContent = "Lock/Block-এর কারণ দিন।";
+        return;
+      }
+      if (!adminApi || typeof adminApi.setUserStatus !== "function") {
+        if (toast) toast.textContent = "Admin API ready নয়।";
+        return;
+      }
+      try {
+        const res = await adminApi.setUserStatus({ user_id, device_id, action, reason });
+        if (toast) toast.textContent = `Done: ${user_id} -> ${res.status || action}`;
+        refreshTopCards();
+      } catch (e) {
+        if (toast) toast.textContent = e.message || "Failed";
+      }
+    });
 
     if (els.logoutBtn) {
       els.logoutBtn.addEventListener("click", async () => {
@@ -471,6 +522,7 @@
           closeActionModal();
           setToast("Request #" + act.id + " " + act.action + "d.", false);
           await loadConsole();
+          refreshTopCards();
         } catch (err) {
           if (els.actionErr) {
             els.actionErr.textContent = (err && err.message) || "Action failed.";
@@ -537,6 +589,7 @@
       if (els.identity) els.identity.textContent = user.email || user.uid;
       if (els.loginModal) els.loginModal.style.display = "none";
       loadConsole();
+      refreshTopCards();
     });
   }
 
