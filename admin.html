@@ -190,6 +190,11 @@
     grid-template-columns: repeat(2, 1fr);
     gap: 8px;
   }
+  [data-gz-admin="true"] .kpi-grid-top { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  [data-gz-admin="true"] .kpi.indigo { background: linear-gradient(125deg, #4f46e5 0%, #312e81 62%, #1e1b4b 100%); border: 1.5px solid #6366f1; }
+  [data-gz-admin="true"] .kpi.cyan { background: linear-gradient(125deg, #0891b2 0%, #164e63 62%, #083344 100%); border: 1.5px solid #06b6d4; }
+  [data-gz-admin="true"] .lock-panel { border-radius: 15px; padding: 10px 11px; background: linear-gradient(180deg, #0c152e 0%, #060c1c 100%); border: 1.5px solid #ca8a04; }
+  [data-gz-admin="true"] .lock-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 7px; }
 
   [data-gz-admin="true"] .kpi {
     border-radius: 13px;
@@ -619,6 +624,36 @@
       <span id="liveClock">11:29 PM</span>
     </div>
   </section>
+  <section class="kpi-grid-top">
+    <div class="kpi indigo" id="cardTotalUsers">
+      <div class="kpi-body">
+        <div class="kpi-label">Total Users</div>
+        <div id="kpiTotalUsers" class="kpi-val">0</div>
+        <div id="kpiActiveLockedSub" class="kpi-sub">Active 0 · Locked 0</div>
+      </div>
+    </div>
+    <div class="kpi gold" id="cardOwnerProfit">
+      <div class="kpi-body">
+        <div class="kpi-label">Personal Profit / Balance</div>
+        <div id="kpiOwnerProfit" class="kpi-val">৳ 0.00</div>
+        <div id="kpiOwnerUidSub" class="kpi-sub">Owner Wallet</div>
+      </div>
+    </div>
+    <div class="kpi red" id="cardTotalWithdraw">
+      <div class="kpi-body">
+        <div class="kpi-label">Total User Withdraw</div>
+        <div id="kpiTotalWithdraw" class="kpi-val">৳ 0.00</div>
+        <div id="kpiWithdrawCountSub" class="kpi-sub">Approved Payouts</div>
+      </div>
+    </div>
+    <div class="kpi cyan" id="cardPlayersBalance">
+      <div class="kpi-body">
+        <div class="kpi-label">Users Remaining Balance</div>
+        <div id="kpiPlayersBalance" class="kpi-val">৳ 0.00</div>
+        <div id="kpiNetFlowSub" class="kpi-sub">After Deposits &amp; WD</div>
+      </div>
+    </div>
+  </section>
 
   <section class="kpi-grid">
     <div class="kpi blue" data-filter-status="pending">
@@ -730,6 +765,25 @@
 
     <div id="requestsList" class="req-grid"></div>
     <div id="adminToast" class="toast"></div>
+  </section>
+  <section class="lock-panel" id="lockControlPanel">
+    <div class="panel-head">
+      <h2>Account Lock / Unlock</h2>
+      <button type="button" id="syncStatsBtn" class="view-all-btn">Sync</button>
+    </div>
+    <div class="lock-grid">
+      <input id="lockUidInput" class="input" type="text" placeholder="User UID">
+      <select id="lockActionSelect" class="select">
+        <option value="lock">Lock Account</option>
+        <option value="unlock">Unlock Account</option>
+        <option value="block">Block (User + Device)</option>
+        <option value="unblock">Unblock</option>
+      </select>
+    </div>
+    <input id="lockDeviceInput" class="input" type="text" placeholder="Device ID (optional)" style="margin-top:7px;">
+    <input id="lockReasonInput" class="input" type="text" placeholder="Reason (Lock/Block)" style="margin-top:7px;">
+    <button type="button" id="lockApplyBtn" class="save-bkash-btn">Apply Lock / Unlock</button>
+    <div id="lockToast" class="toast"></div>
   </section>
 
   <section class="panel teal">
