@@ -170,6 +170,13 @@
     // Added for Admin Control Ledger
     getOverview: () => adminRequest("/admin/overview"),
 
+    getUsers: (params = {}) => {
+      const qs = new URLSearchParams();
+      if (params.limit) qs.set("limit", String(params.limit));
+      const query = qs.toString() ? "?" + qs.toString() : "";
+      return adminRequest("/admin/users" + query);
+    },
+
     setUserStatus: (payload = {}) =>
       adminRequest("/admin/users/status", {
         method: "POST",
