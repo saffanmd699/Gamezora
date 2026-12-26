@@ -1,4 +1,4 @@
-Const DEFAULT_ALLOWED_ORIGINS = [
+const DEFAULT_ALLOWED_ORIGINS = [
   "https://saffanmd699.github.io",
   "https://nmd699.github.io",
   "http://localhost:3000",
@@ -273,6 +273,130 @@ async function listAdminRequests(env, type = "", status = "") {
   return (res && res.results) || [];
 }
 
+async function ensureUserLocksTable(env) {
+  if (!env || !env.DB) return;
+  await env.DB.prepare(
+    `CREATE TABLE IF NOT EXISTS user_locks (
+      user_id TEXT PRIMARY KEY,
+      device_id TEXT DEFAULT '',
+      status TEXT NOT NULL DEFAULT 'active',
+      reason TEXT DEFAULT '',
+      updated_at TEXT NOT NULL
+    )`
+  ).run();
+}
+
+async function listAdminUsers(env, limit = 150) {
+  if (!env || !env.DB) return [];
+  const safeLimit = Math.min(Math.max(Number(limit) || 150, 1), 300);
+
+  try {
+    await ensureUserLocksTable(env);
+    const res = await env.DB.prepare(
+      `SELECT DISTINCT u.user_id AS uid,
+              COALESCE(l.device_id, '') AS device_id,
+              COALESCE(l.status, 'active') AS status,
+              COALESCE(l.reason, '') AS reason
+       FROM (
+         SELECT user_id FROM wallets
+         UNION
+         SELECT user_id FROM deposit_requests
+         UNION
+         SELECT user_id FROM withdrawal_requests
+       ) u
+       LEFT JOIN user_locks l ON l.user_id = u.user_id
+       WHERE u.user_id IS NOT NULL AND u.user_id != ''
+       ORDER BY u.user_id ASC
+       LIMIT ?`
+    )
+      .bind(safeLimit)
+      .all();
+    return (res && res.results) || [];
+  } catch (_) {
+    const res = await env.DB.prepare(
+      "SELECT user_id AS uid, '' AS device_id, 'active' AS status FROM wallets LIMIT ?"
+    )
+      .bind(safeLimit)
+      .all();
+    return (res && res.results) || [];
+  }
+}
+
+async function getAdminOverview(env, adminUser) {
+  const empty = {
+    owner_uid: adminUser.uid,
+    counts: { total_users: 0, active_users: 0, locked_users: 0 },
+    personal_wallet: { available_balance_paisa: 0 },
+    withdrawals: { approved_withdrawals: 0, approved_withdraw_paisa: 0 },
+    balances: { players_balance_paisa: 0 },
+    totals: { total_withdraw_paisa: 0, net_flow_paisa: 0 }
+  };
+  if (!env || !env.DB) return empty;
+
+  await ensureUserLocksTable(env);
+
+  const usersRow = await env.DB.prepare(
+    `SELECT COUNT(*) AS total_users
+     FROM (
+       SELECT user_id FROM wallets
+       UNION
+       SELECT user_id FROM deposit_requests
+       UNION
+       SELECT user_id FROM withdrawal_requests
+     )`
+  ).first();
+
+  const lockedRow = await env.DB.prepare(
+    "SELECT COUNT(*) AS locked_users FROM user_locks WHERE LOWER(status) IN ('locked', 'blocked')"
+  ).first();
+
+  const walletSumRow = await env.DB.prepare(
+    "SELECT COALESCE(SUM(available_balance_paisa), 0) AS total_paisa FROM wallets"
+  ).first();
+
+  const ownerRow = await env.DB.prepare(
+    "SELECT COALESCE(available_balance_paisa, 0) AS paisa FROM wallets WHERE user_id = ?"
+  )
+    .bind(adminUser.uid)
+    .first();
+
+  const depSumRow = await env.DB.prepare(
+    "SELECT COALESCE(SUM(amount_paisa), 0) AS total_paisa FROM deposit_requests WHERE LOWER(status) = 'approved'"
+  ).first();
+
+  const wdSumRow = await env.DB.prepare(
+    "SELECT COUNT(*) AS cnt, COALESCE(SUM(amount_paisa), 0) AS total_paisa FROM withdrawal_requests WHERE LOWER(status) = 'approved'"
+  ).first();
+
+  const totalUsers = Number((usersRow && usersRow.total_users) || 0);
+  const lockedUsers = Number((lockedRow && lockedRow.locked_users) || 0);
+  const activeUsers = Math.max(0, totalUsers - lockedUsers);
+  const playersBalancePaisa = Number((walletSumRow && walletSumRow.total_paisa) || 0);
+  const ownerPaisa = Number((ownerRow && ownerRow.paisa) || 0);
+  const depPaisa = Number((depSumRow && depSumRow.total_paisa) || 0);
+  const wdCount = Number((wdSumRow && wdSumRow.cnt) || 0);
+  const wdPaisa = Number((wdSumRow && wdSumRow.total_paisa) || 0);
+
+  return {
+    owner_uid: adminUser.uid,
+    counts: {
+      total_users: totalUsers,
+      active_users: activeUsers,
+      locked_users: lockedUsers
+    },
+    personal_wallet: { available_balance_paisa: ownerPaisa },
+    withdrawals: {
+      approved_withdrawals: wdCount,
+      approved_withdraw_paisa: wdPaisa
+    },
+    balances: { players_balance_paisa: playersBalancePaisa },
+    totals: {
+      total_withdraw_paisa: wdPaisa,
+      net_flow_paisa: depPaisa - wdPaisa
+    }
+  };
+}
+
 async function handleAdminDeposit(request, env, reqId, action) {
   const row = await env.DB.prepare("SELECT * FROM deposit_requests WHERE id = ?").bind(reqId).first();
   if (!row) return jsonResponse(request, env, { success: false, error: "Deposit request not found." }, 404);
@@ -496,6 +620,63 @@ export default {
       if (path.startsWith("/admin/")) {
         if (!isAdminUser(user, env)) {
           return jsonResponse(request, env, { success: false, error: "Admin permission denied." }, 403);
+        }
+
+        if (request.method === "GET" && path === "/admin/overview") {
+          const overview = await getAdminOverview(env, user);
+          return jsonResponse(request, env, { success: true, ...overview });
+        }
+
+        if (request.method === "GET" && path === "/admin/users") {
+          const limit = url.searchParams.get("limit") || "150";
+          const users = await listAdminUsers(env, limit);
+          return jsonResponse(request, env, { success: true, users });
+        }
+
+        if (request.method === "POST" && path === "/admin/users/status") {
+          if (!env || !env.DB) {
+            return jsonResponse(request, env, { success: false, error: "Database not configured." }, 503);
+          }
+          const body = await request.json().catch(() => ({}));
+          const userId = String(body.user_id || "").trim();
+          const deviceId = String(body.device_id || "").trim();
+          const action = String(body.action || "").trim().toLowerCase();
+          const reason = String(body.reason || "").trim();
+
+          if (!userId) {
+            return jsonResponse(request, env, { success: false, error: "user_id is required." }, 400);
+          }
+
+          const statusMap = {
+            lock: "locked",
+            unlock: "active",
+            block: "blocked",
+            unblock: "active"
+          };
+          const nextStatus = statusMap[action];
+          if (!nextStatus) {
+            return jsonResponse(request, env, { success: false, error: "Invalid action." }, 400);
+          }
+
+          await ensureUserLocksTable(env);
+          const now = new Date().toISOString();
+          await env.DB.prepare(
+            `INSERT INTO user_locks (user_id, device_id, status, reason, updated_at)
+             VALUES (?, ?, ?, ?, ?)
+             ON CONFLICT(user_id) DO UPDATE SET
+               device_id = CASE WHEN excluded.device_id != '' THEN excluded.device_id ELSE user_locks.device_id END,
+               status = excluded.status,
+               reason = excluded.reason,
+               updated_at = excluded.updated_at`
+          )
+            .bind(userId, deviceId, nextStatus, reason, now)
+            .run();
+
+          return jsonResponse(request, env, {
+            success: true,
+            user_id: userId,
+            status: nextStatus
+          });
         }
 
         if (request.method === "GET" && path === "/admin/wallet/requests") {
