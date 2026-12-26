@@ -27,7 +27,7 @@ function corsHeaders(request, env) {
   const headers = {
     "Content-Type": "application/json; charset=utf-8",
     "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
-    "Access-Control-Allow-Headers": "Content-Type, Authorization",
+    "Access-Control-Allow-Headers": "Content-Type, Authorization, X-Device-Id",
     "Vary": "Origin",
     "Cache-Control": "no-store"
   };
@@ -190,21 +190,23 @@ async function getOrCreateWallet(env, userId) {
   const now = new Date().toISOString();
   if (env && env.DB) {
     let row = await env.DB.prepare(
-      "SELECT user_id, available_balance_paisa, pending_balance_paisa FROM wallets WHERE user_id = ?"
+      "SELECT user_id, available_balance_paisa, pending_balance_paisa, COALESCE(status, 'active') AS status, lock_reason FROM wallets WHERE user_id = ?"
     )
       .bind(userId)
       .first();
 
     if (!row) {
       await env.DB.prepare(
-        "INSERT INTO wallets (user_id, available_balance_paisa, pending_balance_paisa, updated_at) VALUES (?, 0, 0, ?)"
+        "INSERT INTO wallets (user_id, available_balance_paisa, pending_balance_paisa, status, updated_at) VALUES (?, 0, 0, 'active', ?)"
       )
         .bind(userId, now)
         .run();
       row = {
         user_id: userId,
         available_balance_paisa: 0,
-        pending_balance_paisa: 0
+        pending_balance_paisa: 0,
+        status: "active",
+        lock_reason: null
       };
     }
 
@@ -214,6 +216,8 @@ async function getOrCreateWallet(env, userId) {
       pending_balance_paisa: Number(row.pending_balance_paisa || 0),
       availableBalance: Number(row.available_balance_paisa || 0) / 100,
       pendingBalance: Number(row.pending_balance_paisa || 0) / 100,
+      status: row.status || "active",
+      lockReason: row.lock_reason || null,
       currency: "BDT"
     };
   }
@@ -224,8 +228,67 @@ async function getOrCreateWallet(env, userId) {
     pending_balance_paisa: 0,
     availableBalance: 0,
     pendingBalance: 0,
+    status: "active",
+    lockReason: null,
     currency: "BDT"
   };
+}
+
+async function assertUserCanTransact(env, userId, deviceId) {
+  const wallet = await env.DB.prepare(
+    "SELECT status, lock_reason FROM wallets WHERE user_id = ?"
+  )
+    .bind(userId)
+    .first();
+
+  if (wallet && wallet.status && wallet.status !== "active") {
+    return {
+      blocked: true,
+      code: 403,
+      payload: {
+        success: false,
+        error: "ACCOUNT_RESTRICTED",
+        status: wallet.status,
+        reason: wallet.lock_reason || "Account restricted by admin",
+        user_id: userId,
+        device_id: deviceId || null
+      }
+    };
+  }
+
+  if (deviceId) {
+    const dev = await env.DB.prepare(
+      "SELECT is_active, reason FROM blocked_devices WHERE device_id = ? AND is_active = 1"
+    )
+      .bind(deviceId)
+      .first();
+
+    if (dev) {
+      return {
+        blocked: true,
+        code: 403,
+        payload: {
+          success: false,
+          error: "DEVICE_BLOCKED",
+          status: "blocked",
+          reason: dev.reason || "Device blocked by admin",
+          user_id: userId,
+          device_id: deviceId
+        }
+      };
+    }
+
+    const now = new Date().toISOString();
+    await env.DB.prepare(`
+      INSERT INTO user_devices (user_id, device_id, first_seen_at, last_seen_at)
+      VALUES (?, ?, ?, ?)
+      ON CONFLICT(user_id, device_id) DO UPDATE SET last_seen_at = excluded.last_seen_at
+    `)
+      .bind(userId, deviceId, now, now)
+      .run();
+  }
+
+  return { blocked: false };
 }
 
 async function listTransactions(env, userId) {
@@ -280,13 +343,20 @@ async function handleAdminDeposit(request, env, reqId, action) {
     return jsonResponse(request, env, { success: false, error: "Request already processed." }, 409);
   }
 
+  const userId = row.user_id;
+  if (action === "approve") {
+    const wallet = await env.DB.prepare("SELECT COALESCE(status, 'active') AS status FROM wallets WHERE user_id = ?").bind(userId).first();
+    if (wallet && wallet.status !== "active") {
+      return jsonResponse(request, env, { success: false, error: `User wallet is ${wallet.status}. Unblock/unlock first.` }, 409);
+    }
+  }
+
   const body = await request.json().catch(() => ({}));
   const note = String(body.note || body.reason || "").trim();
 
   const now = new Date().toISOString();
   const nextStatus = action === "approve" ? "approved" : "rejected";
   const amountPaisa = Number(row.amount_paisa || 0);
-  const userId = row.user_id;
 
   const stmts = [
     env.DB.prepare("UPDATE deposit_requests SET status = ?, reviewed_at = ? WHERE id = ?")
@@ -296,8 +366,8 @@ async function handleAdminDeposit(request, env, reqId, action) {
   if (action === "approve") {
     stmts.push(
       env.DB.prepare(
-        `INSERT INTO wallets (user_id, available_balance_paisa, pending_balance_paisa, updated_at)
-         VALUES (?, ?, 0, ?)
+        `INSERT INTO wallets (user_id, available_balance_paisa, pending_balance_paisa, status, updated_at)
+         VALUES (?, ?, 0, 'active', ?)
          ON CONFLICT(user_id) DO UPDATE SET
            available_balance_paisa = available_balance_paisa + excluded.available_balance_paisa,
            pending_balance_paisa = MAX(0, pending_balance_paisa - excluded.available_balance_paisa),
@@ -338,6 +408,14 @@ async function handleAdminWithdraw(request, env, reqId, action) {
     return jsonResponse(request, env, { success: false, error: "Request already processed." }, 409);
   }
 
+  const userId = row.user_id;
+  if (action === "approve") {
+    const wallet = await env.DB.prepare("SELECT COALESCE(status, 'active') AS status FROM wallets WHERE user_id = ?").bind(userId).first();
+    if (wallet && wallet.status !== "active") {
+      return jsonResponse(request, env, { success: false, error: `User wallet is ${wallet.status}. Unblock/unlock first.` }, 409);
+    }
+  }
+
   const body = await request.json().catch(() => ({}));
   const trxId = String(body.trxId || body.trx_id || "").trim().toUpperCase();
   const note = String(body.note || body.reason || "").trim();
@@ -345,7 +423,6 @@ async function handleAdminWithdraw(request, env, reqId, action) {
   const now = new Date().toISOString();
   const nextStatus = action === "approve" ? "approved" : "rejected";
   const amountPaisa = Number(row.amount_paisa || 0);
-  const userId = row.user_id;
 
   const stmts = [
     env.DB.prepare("UPDATE withdrawal_requests SET status = ?, reviewed_at = ? WHERE id = ?")
@@ -389,6 +466,168 @@ async function handleAdminWithdraw(request, env, reqId, action) {
   return jsonResponse(request, env, { success: true, id: reqId, status: nextStatus });
 }
 
+async function handleAdminOverview(request, env, adminUid) {
+  const ownerUid = (env && env.OWNER_UID) || adminUid;
+
+  const [counts, balances, deposits, withdrawals, personalWallet, multiDevices, auditLogs, actionCounts] =
+    await env.DB.batch([
+      env.DB.prepare(`
+        SELECT
+          COUNT(*) AS total_users,
+          COALESCE(SUM(CASE WHEN COALESCE(status, 'active') = 'active' THEN 1 ELSE 0 END), 0) AS active_users,
+          COALESCE(SUM(CASE WHEN status = 'locked' THEN 1 ELSE 0 END), 0) AS locked_users,
+          COALESCE(SUM(CASE WHEN status = 'blocked' THEN 1 ELSE 0 END), 0) AS blocked_users
+        FROM wallets
+      `),
+      env.DB.prepare(`
+        SELECT
+          COALESCE(SUM(available_balance_paisa), 0) AS all_users_balance_paisa,
+          COALESCE(SUM(CASE WHEN user_id != ? THEN available_balance_paisa ELSE 0 END), 0) AS players_balance_paisa
+        FROM wallets
+      `).bind(ownerUid),
+      env.DB.prepare(`
+        SELECT
+          COUNT(*) AS total_deposit_requests,
+          COUNT(DISTINCT user_id) AS unique_depositors,
+          COALESCE(SUM(CASE WHEN status = 'pending' THEN 1 ELSE 0 END), 0) AS pending_deposits,
+          COALESCE(SUM(CASE WHEN status = 'approved' THEN 1 ELSE 0 END), 0) AS approved_deposits,
+          COALESCE(SUM(CASE WHEN status = 'approved' THEN amount_paisa ELSE 0 END), 0) AS approved_deposit_paisa
+        FROM deposit_requests
+      `),
+      env.DB.prepare(`
+        SELECT
+          COUNT(*) AS total_withdraw_requests,
+          COUNT(DISTINCT user_id) AS unique_withdrawers,
+          COALESCE(SUM(CASE WHEN status = 'pending' THEN 1 ELSE 0 END), 0) AS pending_withdrawals,
+          COALESCE(SUM(CASE WHEN status = 'approved' THEN 1 ELSE 0 END), 0) AS approved_withdrawals,
+          COALESCE(SUM(CASE WHEN status = 'approved' THEN amount_paisa ELSE 0 END), 0) AS approved_withdraw_paisa
+        FROM withdrawal_requests
+      `),
+      env.DB.prepare(`
+        SELECT user_id, available_balance_paisa, pending_balance_paisa, COALESCE(status, 'active') AS status
+        FROM wallets WHERE user_id = ?
+      `).bind(ownerUid),
+      env.DB.prepare(`
+        SELECT device_id, COUNT(DISTINCT user_id) AS account_count, GROUP_CONCAT(user_id) AS user_ids
+        FROM user_devices
+        GROUP BY device_id
+        HAVING COUNT(DISTINCT user_id) >= 2
+        ORDER BY account_count DESC
+        LIMIT 50
+      `),
+      env.DB.prepare(`
+        SELECT id, user_id, device_id, action, reason, actor_id, created_at
+        FROM wallet_audit_logs
+        ORDER BY rowid DESC
+        LIMIT 50
+      `),
+      env.DB.prepare(`
+        SELECT
+          COALESCE(SUM(CASE WHEN action = 'UNLOCK' THEN 1 ELSE 0 END), 0) AS unlocked_events,
+          COALESCE(SUM(CASE WHEN action = 'UNBLOCK' THEN 1 ELSE 0 END), 0) AS unblocked_events
+        FROM wallet_audit_logs
+      `)
+    ]);
+
+  const dep = (deposits.results && deposits.results[0]) || {};
+  const wd = (withdrawals.results && withdrawals.results[0]) || {};
+  const totalDepositPaisa = Number(dep.approved_deposit_paisa || 0);
+  const totalWithdrawPaisa = Number(wd.approved_withdraw_paisa || 0);
+  const logs = auditLogs.results || [];
+  const actCounts = (actionCounts.results && actionCounts.results[0]) || {};
+
+  return jsonResponse(request, env, {
+    success: true,
+    owner_uid: ownerUid,
+    counts: (counts.results && counts.results[0]) || {},
+    action_history_counts: {
+      unlocked_events: Number(actCounts.unlocked_events || 0),
+      unblocked_events: Number(actCounts.unblocked_events || 0)
+    },
+    balances: (balances.results && balances.results[0]) || {},
+    deposits: dep,
+    withdrawals: wd,
+    totals: {
+      total_deposit_paisa: totalDepositPaisa,
+      total_withdraw_paisa: totalWithdrawPaisa,
+      net_flow_paisa: totalDepositPaisa - totalWithdrawPaisa
+    },
+    personal_wallet: (personalWallet.results && personalWallet.results[0]) || {
+      user_id: ownerUid,
+      available_balance_paisa: 0,
+      pending_balance_paisa: 0,
+      status: "active"
+    },
+    flagged_devices: multiDevices.results || [],
+    audit_logs: logs
+  });
+}
+
+async function handleUserStatusAction(request, env, actorUid) {
+  const body = await request.json().catch(() => ({}));
+  const userId = String(body.user_id || "").trim();
+  const deviceId = String(body.device_id || "").trim();
+  const action = String(body.action || "").trim().toLowerCase();
+  const reason = String(body.reason || "").trim();
+
+  if (!userId || !["lock", "unlock", "block", "unblock"].includes(action)) {
+    return jsonResponse(request, env, { success: false, error: "Invalid user_id or action." }, 400);
+  }
+  if ((action === "lock" || action === "block") && !reason) {
+    return jsonResponse(request, env, { success: false, error: "Reason is required." }, 400);
+  }
+
+  const now = new Date().toISOString();
+  const nextStatus = action === "lock" ? "locked" : action === "block" ? "blocked" : "active";
+
+  const batch = [
+    env.DB.prepare(`
+      INSERT INTO wallets (user_id, available_balance_paisa, pending_balance_paisa, status, lock_reason, locked_at, locked_by, updated_at)
+      VALUES (?, 0, 0, ?, ?, ?, ?, ?)
+      ON CONFLICT(user_id) DO UPDATE SET
+        status = excluded.status,
+        lock_reason = excluded.lock_reason,
+        locked_at = excluded.locked_at,
+        locked_by = excluded.locked_by,
+        updated_at = excluded.updated_at
+    `).bind(
+      userId,
+      nextStatus,
+      nextStatus === "active" ? null : reason,
+      nextStatus === "active" ? null : now,
+      nextStatus === "active" ? null : actorUid,
+      now
+    ),
+    env.DB.prepare(`
+      INSERT INTO wallet_audit_logs (id, user_id, device_id, action, reason, actor_id, created_at)
+      VALUES (?, ?, ?, ?, ?, ?, ?)
+    `).bind(crypto.randomUUID(), userId, deviceId || null, action.toUpperCase(), reason || "Admin review", actorUid, now)
+  ];
+
+  if (action === "block" && deviceId) {
+    batch.push(
+      env.DB.prepare(`
+        INSERT INTO blocked_devices (device_id, reason, blocked_by, blocked_at, is_active)
+        VALUES (?, ?, ?, ?, 1)
+        ON CONFLICT(device_id) DO UPDATE SET
+          reason = excluded.reason,
+          blocked_by = excluded.blocked_by,
+          blocked_at = excluded.blocked_at,
+          is_active = 1
+      `).bind(deviceId, reason, actorUid, now)
+    );
+  }
+
+  if (action === "unblock" && deviceId) {
+    batch.push(
+      env.DB.prepare("UPDATE blocked_devices SET is_active = 0 WHERE device_id = ?").bind(deviceId)
+    );
+  }
+
+  await env.DB.batch(batch);
+  return jsonResponse(request, env, { success: true, user_id: userId, status: nextStatus });
+}
+
 export default {
   async fetch(request, env) {
     if (request.method === "OPTIONS") {
@@ -421,6 +660,10 @@ export default {
           return jsonResponse(request, env, { success: false, error: "Database not configured." }, 503);
         }
         const body = await request.json().catch(() => ({}));
+        const deviceId = (request.headers.get("X-Device-Id") || body.device_id || "").trim();
+        const guard = await assertUserCanTransact(env, user.uid, deviceId);
+        if (guard.blocked) return jsonResponse(request, env, guard.payload, guard.code);
+
         const paisa = parseAmountToPaisa(body.amount);
         const sender = normalizeBdPhone(body.senderNumber || body.phone || "");
         const trxId = String(body.trxId || body.trx_id || "").trim().toUpperCase();
@@ -451,7 +694,7 @@ export default {
             "INSERT INTO wallet_transactions (id, user_id, type, amount_paisa, reference_id, description, created_at) VALUES (?, ?, 'deposit', ?, ?, ?, ?)"
           ).bind(`tx_${id}`, user.uid, paisa, trxId, `Deposit from ${sender} (pending)`, now),
           env.DB.prepare(
-            "INSERT INTO wallets (user_id, available_balance_paisa, pending_balance_paisa, updated_at) VALUES (?, 0, ?, ?) ON CONFLICT(user_id) DO UPDATE SET pending_balance_paisa = pending_balance_paisa + excluded.pending_balance_paisa, updated_at = excluded.updated_at"
+            "INSERT INTO wallets (user_id, available_balance_paisa, pending_balance_paisa, status, updated_at) VALUES (?, 0, ?, 'active', ?) ON CONFLICT(user_id) DO UPDATE SET pending_balance_paisa = pending_balance_paisa + excluded.pending_balance_paisa, updated_at = excluded.updated_at"
           ).bind(user.uid, paisa, now)
         ]);
 
@@ -463,6 +706,10 @@ export default {
           return jsonResponse(request, env, { success: false, error: "Database not configured." }, 503);
         }
         const body = await request.json().catch(() => ({}));
+        const deviceId = (request.headers.get("X-Device-Id") || body.device_id || "").trim();
+        const guard = await assertUserCanTransact(env, user.uid, deviceId);
+        if (guard.blocked) return jsonResponse(request, env, guard.payload, guard.code);
+
         const paisa = parseAmountToPaisa(body.amount);
         const bkash = normalizeBdPhone(body.bkashNumber || body.phone || "");
 
@@ -518,6 +765,14 @@ export default {
           }
           await setBkashNumber(env, bkash);
           return jsonResponse(request, env, { success: true, bkashNumber: bkash });
+        }
+
+        if (request.method === "GET" && path === "/admin/overview") {
+          return await handleAdminOverview(request, env, user.uid);
+        }
+
+        if (request.method === "POST" && path === "/admin/users/status") {
+          return await handleUserStatusAction(request, env, user.uid);
         }
 
         const depMatch = path.match(/^\/admin\/deposit\/([^/]+)\/(approve|reject)$/);
