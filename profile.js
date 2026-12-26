@@ -1,4 +1,3 @@
-
 document.addEventListener("DOMContentLoaded", function() {
 
   const profileName = document.getElementById("profileName");
