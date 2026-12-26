@@ -287,6 +287,16 @@
       const line1 = document.createElement("div");
       line1.className = "req-line";
       line1.textContent = "UID: " + uid + (id ? " · #" + id : "");
+      if (uid && uid !== "-") {
+        line1.style.cursor = "pointer";
+        line1.addEventListener("click", () => {
+          const uidInput = document.getElementById("lockUidInput");
+          const lockBox = document.getElementById("lockApplyBtn");
+          if (uidInput) uidInput.value = uid;
+          if (lockBox) lockBox.scrollIntoView({ behavior: "smooth", block: "center" });
+          setToast("UID filled for lock/unlock: " + uid, false);
+        });
+      }
 
       const line2 = document.createElement("div");
       line2.className = "req-line";
@@ -445,6 +455,42 @@
     }
   }
 
+  async function loadUsersForLockPanel() {
+    const adminApi = getApi();
+    const sel = document.getElementById("lockUserSelect");
+    const uidInput = document.getElementById("lockUidInput");
+    const devInput = document.getElementById("lockDeviceInput");
+    const toast = document.getElementById("lockToast");
+    if (!sel || !adminApi || typeof adminApi.getUsers !== "function") return;
+
+    try {
+      const res = await adminApi.getUsers();
+      const users = (res && (res.users || res.items || res.data)) || [];
+      sel.replaceChildren(new Option("Select user (auto-load)...", ""));
+
+      users.forEach((u) => {
+        const uid = u.uid || u.user_id || u.id || "";
+        if (!uid) return;
+        const label = [u.email || u.phone || "User", uid.slice(0, 8), u.status || ""]
+          .filter(Boolean)
+          .join(" · ");
+        const opt = new Option(label, uid);
+        opt.dataset.deviceId = u.device_id || u.deviceId || "";
+        sel.appendChild(opt);
+      });
+
+      sel.onchange = () => {
+        const chosen = sel.options[sel.selectedIndex];
+        if (uidInput) uidInput.value = sel.value || "";
+        if (devInput && chosen) {
+          devInput.value = chosen.dataset.deviceId || "";
+        }
+      };
+    } catch (e) {
+      if (toast) toast.textContent = "User list load failed: " + ((e && e.message) || "error");
+    }
+  }
+
   function bindUI() {
     if (state.uiBound) return;
     state.uiBound = true;
@@ -457,7 +503,10 @@
     if (els.statusFilter) els.statusFilter.addEventListener("change", loadConsole);
     if (els.search) els.search.addEventListener("input", renderList);
 
-    document.getElementById("syncStatsBtn")?.addEventListener("click", refreshTopCards);
+    document.getElementById("syncStatsBtn")?.addEventListener("click", () => {
+      refreshTopCards();
+      loadUsersForLockPanel();
+    });
     document.getElementById("lockApplyBtn")?.addEventListener("click", async () => {
       const adminApi = getApi();
       const toast = document.getElementById("lockToast");
@@ -481,6 +530,7 @@
         const res = await adminApi.setUserStatus({ user_id, device_id, action, reason });
         if (toast) toast.textContent = `Done: ${user_id} -> ${res.status || action}`;
         refreshTopCards();
+        loadUsersForLockPanel();
       } catch (e) {
         if (toast) toast.textContent = e.message || "Failed";
       }
@@ -598,6 +648,7 @@
       if (els.loginModal) els.loginModal.style.display = "none";
       loadConsole();
       refreshTopCards();
+      loadUsersForLockPanel();
     });
   }
 
