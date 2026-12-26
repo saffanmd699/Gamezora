@@ -5,7 +5,8 @@
     allItems: [],
     pendingAction: null,
     uiBound: false,
-    reqSeq: 0
+    reqSeq: 0,
+    usersSyncing: false
   };
 
   function getApi() {
@@ -75,6 +76,13 @@
     if (!els.toast) return;
     els.toast.textContent = msg || "";
     els.toast.style.color = isErr ? "#fda4af" : "#86efac";
+  }
+
+  function setLockToast(msg, isErr) {
+    const el = document.getElementById("lockToast");
+    if (!el) return;
+    el.textContent = msg || "";
+    el.style.color = isErr ? "#fda4af" : "#86efac";
   }
 
   function itemAmount(item) {
@@ -294,7 +302,7 @@
           const lockBox = document.getElementById("lockApplyBtn");
           if (uidInput) uidInput.value = uid;
           if (lockBox) lockBox.scrollIntoView({ behavior: "smooth", block: "center" });
-          setToast("UID filled for lock/unlock: " + uid, false);
+          setLockToast("UID filled: " + uid, false);
         });
       }
 
@@ -433,25 +441,34 @@
 
   async function refreshTopCards() {
     const adminApi = getApi();
-    const toast = document.getElementById("lockToast");
     if (!adminApi || typeof adminApi.getOverview !== "function") {
-      if (toast) toast.textContent = "getOverview() API পাওয়া যায়নি।";
-      return;
+      setLockToast("getOverview() API পাওয়া যায়নি।", true);
+      return false;
     }
-    if (toast) toast.textContent = "Syncing stats...";
+    setLockToast("Syncing stats...", false);
     try {
       const d = await adminApi.getOverview();
       setT("kpiTotalUsers", String(d.counts?.total_users ?? 0));
-      setT("kpiActiveLockedSub", `Active ${d.counts?.active_users ?? 0} · Locked ${d.counts?.locked_users ?? 0}`);
+      setT(
+        "kpiActiveLockedSub",
+        `Active ${d.counts?.active_users ?? 0} · Locked ${d.counts?.locked_users ?? 0}`
+      );
       setT("kpiOwnerProfit", fmt(d.personal_wallet?.available_balance_paisa));
-      setT("kpiOwnerUidSub", d.owner_uid ? `UID: ${String(d.owner_uid).slice(0, 8)}` : "Owner Wallet");
-      setT("kpiTotalWithdraw", fmt(d.totals?.total_withdraw_paisa ?? d.withdrawals?.approved_withdraw_paisa));
+      setT(
+        "kpiOwnerUidSub",
+        d.owner_uid ? `UID: ${String(d.owner_uid).slice(0, 8)}` : "Owner Wallet"
+      );
+      setT(
+        "kpiTotalWithdraw",
+        fmt(d.totals?.total_withdraw_paisa ?? d.withdrawals?.approved_withdraw_paisa)
+      );
       setT("kpiWithdrawCountSub", `${d.withdrawals?.approved_withdrawals ?? 0} approved`);
       setT("kpiPlayersBalance", fmt(d.balances?.players_balance_paisa));
       setT("kpiNetFlowSub", `Net ${fmt(d.totals?.net_flow_paisa)}`);
-      if (toast) toast.textContent = "Stats synced.";
+      return true;
     } catch (e) {
-      if (toast) toast.textContent = "Sync failed: " + ((e && e.message) || "Unknown error");
+      setLockToast("Sync failed: " + ((e && e.message) || "Unknown error"), true);
+      return false;
     }
   }
 
@@ -460,14 +477,18 @@
     const sel = document.getElementById("lockUserSelect");
     const uidInput = document.getElementById("lockUidInput");
     const devInput = document.getElementById("lockDeviceInput");
-    const toast = document.getElementById("lockToast");
-    if (!sel || !adminApi || typeof adminApi.getUsers !== "function") return;
+    if (!sel || !adminApi || typeof adminApi.getUsers !== "function") {
+      return { ok: false, reason: "missing_api" };
+    }
+    if (state.usersSyncing) return { ok: false, reason: "busy" };
 
+    state.usersSyncing = true;
     try {
-      const res = await adminApi.getUsers();
+      const res = await adminApi.getUsers({ limit: 150 });
       const users = (res && (res.users || res.items || res.data)) || [];
-      sel.replaceChildren(new Option("Select user (auto-load)...", ""));
+      const prevVal = sel.value;
 
+      sel.replaceChildren(new Option("Select user (auto-load)...", ""));
       users.forEach((u) => {
         const uid = u.uid || u.user_id || u.id || "";
         if (!uid) return;
@@ -479,6 +500,10 @@
         sel.appendChild(opt);
       });
 
+      if (prevVal && [...sel.options].some((o) => o.value === prevVal)) {
+        sel.value = prevVal;
+      }
+
       sel.onchange = () => {
         const chosen = sel.options[sel.selectedIndex];
         if (uidInput) uidInput.value = sel.value || "";
@@ -486,8 +511,34 @@
           devInput.value = chosen.dataset.deviceId || "";
         }
       };
+
+      return { ok: true, count: users.length };
     } catch (e) {
-      if (toast) toast.textContent = "User list load failed: " + ((e && e.message) || "error");
+      const msg = String((e && e.message) || "error");
+      const isNotFound = msg.toLowerCase().includes("not found") || msg.includes("404");
+      return { ok: false, reason: isNotFound ? "404" : msg };
+    } finally {
+      state.usersSyncing = false;
+    }
+  }
+
+  async function syncAllLockPanel() {
+    const statsOk = await refreshTopCards();
+    const usersRes = await loadUsersForLockPanel();
+
+    if (statsOk && usersRes.ok) {
+      setLockToast(`Stats synced · ${usersRes.count} users loaded.`, false);
+      return;
+    }
+    if (statsOk && usersRes.reason === "404") {
+      setLockToast(
+        "Stats synced. (/admin/users 404 — tap UID on card or enter manually)",
+        false
+      );
+      return;
+    }
+    if (statsOk && usersRes.reason && usersRes.reason !== "busy") {
+      setLockToast(`Stats synced. (Users: ${usersRes.reason})`, false);
     }
   }
 
@@ -503,36 +554,34 @@
     if (els.statusFilter) els.statusFilter.addEventListener("change", loadConsole);
     if (els.search) els.search.addEventListener("input", renderList);
 
-    document.getElementById("syncStatsBtn")?.addEventListener("click", () => {
-      refreshTopCards();
-      loadUsersForLockPanel();
-    });
+    document.getElementById("syncStatsBtn")?.addEventListener("click", syncAllLockPanel);
+
     document.getElementById("lockApplyBtn")?.addEventListener("click", async () => {
       const adminApi = getApi();
-      const toast = document.getElementById("lockToast");
       const user_id = document.getElementById("lockUidInput")?.value.trim() || "";
       const device_id = document.getElementById("lockDeviceInput")?.value.trim() || "";
       const reason = document.getElementById("lockReasonInput")?.value.trim() || "";
       const action = document.getElementById("lockActionSelect")?.value || "lock";
+
       if (!user_id) {
-        if (toast) toast.textContent = "User UID দিন।";
+        setLockToast("User UID দিন।", true);
         return;
       }
       if ((action === "lock" || action === "block") && !reason) {
-        if (toast) toast.textContent = "Lock/Block-এর কারণ দিন।";
+        setLockToast("Lock/Block-এর কারণ দিন।", true);
         return;
       }
       if (!adminApi || typeof adminApi.setUserStatus !== "function") {
-        if (toast) toast.textContent = "Admin API ready নয়।";
+        setLockToast("Admin API ready নয়।", true);
         return;
       }
+
       try {
         const res = await adminApi.setUserStatus({ user_id, device_id, action, reason });
-        if (toast) toast.textContent = `Done: ${user_id} -> ${res.status || action}`;
-        refreshTopCards();
-        loadUsersForLockPanel();
+        setLockToast(`Done: ${user_id} -> ${res.status || action}`, false);
+        await syncAllLockPanel();
       } catch (e) {
-        if (toast) toast.textContent = e.message || "Failed";
+        setLockToast((e && e.message) || "Failed", true);
       }
     });
 
@@ -580,7 +629,7 @@
           closeActionModal();
           setToast("Request #" + act.id + " " + act.action + "d.", false);
           await loadConsole();
-          refreshTopCards();
+          await syncAllLockPanel();
         } catch (err) {
           if (els.actionErr) {
             els.actionErr.textContent = (err && err.message) || "Action failed.";
@@ -647,8 +696,7 @@
       if (els.identity) els.identity.textContent = user.email || user.uid;
       if (els.loginModal) els.loginModal.style.display = "none";
       loadConsole();
-      refreshTopCards();
-      loadUsersForLockPanel();
+      syncAllLockPanel();
     });
   }
 
