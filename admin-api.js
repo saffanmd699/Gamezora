@@ -165,9 +165,24 @@
         method: "POST",
         body: JSON.stringify({ ...payload, bkashNumber, bkash_number: bkashNumber })
       });
-    }
+    },
+
+    // Added for Admin Control Ledger
+    getOverview: () => adminRequest("/admin/overview"),
+
+    setUserStatus: (payload = {}) =>
+      adminRequest("/admin/users/status", {
+        method: "POST",
+        body: JSON.stringify({
+          user_id: String(payload.user_id || "").trim(),
+          device_id: String(payload.device_id || "").trim(),
+          action: String(payload.action || "").trim().toLowerCase(),
+          reason: String(payload.reason || "").trim()
+        })
+      })
   };
 
+  window.GZ_API_BASE = API_BASE_URL;
   window.GameZoraAdminAPI = adminApi;
   window.AdminAPI = adminApi;
 })();
