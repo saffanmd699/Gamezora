@@ -34,32 +34,33 @@
 
       <div class="gz-bal-box main">
         <span class="gz-bal-icon">▤</span>
-        <span class="gz-bal-label">Main Balance</span>
+        <span class="gz-bal-label">MAIN BALANCE</span>
         <h1 id="mainBalance">৳0.00</h1>
       </div>
 
       <div class="gz-bal-box bonus">
         <span class="gz-bal-icon">✿</span>
-        <span class="gz-bal-label">Bonus Balance</span>
+        <span class="gz-bal-label">BONUS BALANCE</span>
         <h1 id="bonusBalance">৳0.00</h1>
       </div>
 
       <div class="gz-bal-box pending">
         <span class="gz-bal-icon">◷</span>
-        <span class="gz-bal-label">Pending Balance</span>
+        <span class="gz-bal-label">PENDING BALANCE</span>
         <h1 id="pendingBalanceCard">৳0.00</h1>
       </div>
 
     </div>
 
     <p class="balance-status">
-      Currency: BDT <i></i>
+      Currency: BDT
+      <span>|</span>
       Pending: <span id="pendingBalance">৳0.00</span>
     </p>
 
   </section>
 
-  <!-- WALLET ACTIONS -->
+  <!-- DEPOSIT / WITHDRAW / BKASH -->
 
   <section class="gz-action-panel">
 
@@ -91,32 +92,42 @@
 
       <div class="gz-step">
         <strong>Send</strong>
-        <span>01354055665 নম্বরে Send Money</span>
+        <span>
+          01354055665 নম্বরে<br>
+          Send Money
+        </span>
       </div>
 
       <div class="gz-step">
         <strong>Submit</strong>
-        <span>নম্বর ও TrxID দিয়ে জমা দিন</span>
+        <span>
+          নম্বর ও TrxID<br>
+          দিয়ে জমা দিন
+        </span>
       </div>
 
       <div class="gz-step">
         <strong>Verify</strong>
-        <span>অ্যাডমিন যাচাই শেষে ব্যালেন্স যোগ</span>
+        <span>
+          অ্যাডমিন যাচাই শেষে<br>
+          ব্যালেন্স যোগ
+        </span>
       </div>
 
     </div>
 
   </section>
 
-  <!-- HISTORY SHORTCUTS -->
+  <!-- HISTORY SHORTCUT CARDS -->
 
   <section class="gz-history-grid">
 
-    <button type="button"
+    <button
+      type="button"
       class="gz-hist-card tx-card is-active"
       data-history-type="all">
 
-      <span class="gz-hist-ico tx">⇄</span>
+      <span class="gz-hist-ico">⇄</span>
 
       <span class="gz-hist-meta">
         <strong>Transaction</strong>
@@ -125,11 +136,12 @@
 
     </button>
 
-    <button type="button"
+    <button
+      type="button"
       class="gz-hist-card dep-card"
       data-history-type="deposit">
 
-      <span class="gz-hist-ico dep">⚑</span>
+      <span class="gz-hist-ico">⚑</span>
 
       <span class="gz-hist-meta">
         <strong>Deposit</strong>
@@ -138,11 +150,12 @@
 
     </button>
 
-    <button type="button"
+    <button
+      type="button"
       class="gz-hist-card wd-card"
       data-history-type="withdraw">
 
-      <span class="gz-hist-ico wd">↥</span>
+      <span class="gz-hist-ico">↥</span>
 
       <span class="gz-hist-meta">
         <strong>Withdraw</strong>
@@ -151,11 +164,12 @@
 
     </button>
 
-    <button type="button"
+    <button
+      type="button"
       class="gz-hist-card gm-card"
       data-history-type="game">
 
-      <span class="gz-hist-ico gm">☷</span>
+      <span class="gz-hist-ico">☷</span>
 
       <span class="gz-hist-meta">
         <strong>Game History</strong>
@@ -166,7 +180,7 @@
 
   </section>
 
-  <!-- HISTORY PANEL -->
+  <!-- RECENT TRANSACTION HISTORY -->
 
   <section class="section history-section" id="historyCard">
 
@@ -195,7 +209,7 @@
     <button type="button" class="gz-menu-row" id="notifRow">
 
       <span class="gz-menu-left">
-        <span class="gz-mini-ico">✉</span>
+        <span class="gz-mini-ico">♟</span>
         <span>Notification</span>
       </span>
 
@@ -291,7 +305,7 @@
 
 <!-- DEPOSIT / WITHDRAW MODAL -->
 
-<div id="walletModal">
+<div id="walletModal" role="dialog" aria-modal="true" aria-labelledby="walletModalTitle">
 
   <div class="gz-card">
 
@@ -302,13 +316,10 @@
         <span class="gz-bkash-badge">
           <span>বিকাশ</span>
 
-          <svg width="14" height="14"
-            viewBox="0 0 24 24" fill="none">
-
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <path
               d="M3 17L11.5 6L15 11.5L21 5.5L18.5 13L22 15.5L13.5 14L3 17Z"
               fill="#FFFFFF"/>
-
           </svg>
 
         </span>
@@ -319,7 +330,8 @@
 
       </div>
 
-      <button type="button"
+      <button
+        type="button"
         id="closeWalletModal"
         class="gz-x"
         aria-label="Close">×</button>
@@ -337,7 +349,7 @@
           <div class="gz-bkash-head">
 
             <span class="gz-bkash-label">
-              BKASH ACCOUNT NUMBER
+              BKASH PERSONAL NUMBER
             </span>
 
             <span class="gz-send-badge">
@@ -400,17 +412,18 @@
       <div class="gz-field">
 
         <label for="depSender" class="gz-lbl">
-          SENDER BKASH
+          SENDER BKASH NUMBER
         </label>
 
         <div class="gz-fixed-box">
 
-          <span class="gz-tag">BD +880</span>
+          <span class="gz-tag">+880</span>
 
           <input
             id="depSender"
             class="gz-inp"
             type="tel"
+            inputmode="numeric"
             maxlength="10"
             placeholder="1XXXXXXXXX">
 
@@ -428,11 +441,13 @@
           id="depTrx"
           class="gz-inp-solo"
           type="text"
+          autocomplete="off"
           placeholder="Enter TrxID">
 
       </div>
 
-      <button type="button"
+      <button
+        type="button"
         id="submitDeposit"
         class="gz-btn">
         SUBMIT DEPOSIT
@@ -498,17 +513,18 @@
       <div class="gz-field">
 
         <label for="wdBkash" class="gz-lbl">
-          BKASH NUMBER
+          BKASH PERSONAL NUMBER
         </label>
 
         <div class="gz-fixed-box">
 
-          <span class="gz-tag">BD +880</span>
+          <span class="gz-tag">+880</span>
 
           <input
             id="wdBkash"
             class="gz-inp"
             type="tel"
+            inputmode="numeric"
             maxlength="10"
             placeholder="1XXXXXXXXX">
 
@@ -526,11 +542,13 @@
           id="wdPassword"
           class="gz-inp-solo"
           type="password"
+          autocomplete="current-password"
           placeholder="Enter account password">
 
       </div>
 
-      <button type="button"
+      <button
+        type="button"
         id="submitWithdraw"
         class="gz-btn">
         SUBMIT WITHDRAW
@@ -555,9 +573,10 @@
 
 </div>
 
-<!-- HISTORY FILTER AND MODAL CONTROLS -->
+<!-- HISTORY FILTER / MODAL / QUICK COPY -->
 
 <script>
+
 document.addEventListener("click", function(e) {
 
   const chip = e.target.closest(".gz-chip");
@@ -578,6 +597,7 @@ document.addEventListener("click", function(e) {
 
       if (input && chip.dataset.amt) {
         input.value = chip.dataset.amt;
+
         input.dispatchEvent(new Event("input", {
           bubbles: true
         }));
@@ -592,8 +612,8 @@ document.addEventListener("click", function(e) {
 
   if (histCard) {
 
-    document.querySelectorAll(".gz-hist-card").forEach(c => {
-      c.classList.remove("is-active");
+    document.querySelectorAll(".gz-hist-card").forEach(card => {
+      card.classList.remove("is-active");
     });
 
     histCard.classList.add("is-active");
@@ -636,7 +656,7 @@ document.addEventListener("click", function(e) {
 });
 
 
-// QUICK COPY BKASH
+// QUICK COPY BKASH NUMBER
 
 const quickCopyBtn = document.getElementById("quickCopyBtn");
 
@@ -647,6 +667,10 @@ if (quickCopyBtn) {
     const num = (
       document.getElementById("adminBkash")?.textContent || ""
     ).trim();
+
+    if (!num) {
+      return;
+    }
 
     try {
 
@@ -666,7 +690,7 @@ if (quickCopyBtn) {
 
       }
 
-    } catch (_) {
+    } catch (error) {
 
       window.prompt("Copy bKash number:", num);
 
@@ -675,6 +699,50 @@ if (quickCopyBtn) {
   });
 
 }
+
+
+// COPY NUMBER FROM MODAL
+
+const copyBkashBtn = document.getElementById("copyBkashBtn");
+
+if (copyBkashBtn) {
+
+  copyBkashBtn.addEventListener("click", async function() {
+
+    const num = (
+      document.getElementById("adminBkash")?.textContent || ""
+    ).trim();
+
+    if (!num) return;
+
+    try {
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+
+        await navigator.clipboard.writeText(num);
+
+        copyBkashBtn.textContent = "COPIED";
+
+        setTimeout(() => {
+          copyBkashBtn.textContent = "COPY";
+        }, 1400);
+
+      } else {
+
+        window.prompt("Copy bKash number:", num);
+
+      }
+
+    } catch (error) {
+
+      window.prompt("Copy bKash number:", num);
+
+    }
+
+  });
+
+}
+
 </script>
 
 <!-- FIREBASE AND WALLET SCRIPTS -->
