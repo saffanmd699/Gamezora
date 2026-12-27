@@ -265,15 +265,22 @@ button {
   background: linear-gradient(180deg, #fff3b8 0%, #e5a719 100%);
 }
 
-.bkash-mark {
+#quickCopyBtn .bkash-mark {
+  width: 24px;
+  height: 20px;
   display: inline-grid;
   place-items: center;
-  width: 18px;
-  height: 18px;
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
   flex-shrink: 0;
+}
+
+#quickCopyBtn .bkash-mark svg {
+  width: 24px;
+  height: 20px;
+  display: block;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.25));
 }
 
 /* DEPOSIT STEPS (SLIM + 2-TONE + ALL-AROUND GOLD BORDER) */
@@ -359,8 +366,8 @@ button {
 }
 
 .gz-step span {
-  font-size: 10px;
-  line-height: 1.24;
+  font-size: 9.8px;
+  line-height: 1.25;
   color: var(--muted);
   font-weight: 700;
   word-break: keep-all;
@@ -551,20 +558,40 @@ button {
   background: #e11d48;
 }
 
-/* SERVICE CENTER (SHARP SEPARATE COLORED BOXES ON CLICK) */
+/* SERVICE CENTER (2-TONE HISTORY CARD SIZE + 6 COLORED GRADIENT BOXES) */
 .service-section {
-  padding: 10px 14px;
-  border-radius: 999px;
-  color: #ffffff;
-  background: linear-gradient(95deg, #04382b 0%, #0d7050 58%, #043528 100%);
-  border: 2px solid #e6ba38;
-  box-shadow: 0 5px 14px rgba(4, 38, 29, 0.2);
+  position: relative;
+  overflow: hidden;
+  min-height: 60px;
+  padding: 7px 14px 7px 10px;
+  border-radius: 16px;
+  border: 1.5px solid #e6ba38;
+  background: linear-gradient(90deg, #ffffff 30%, #eef7f4 100%);
+  box-shadow: 0 4px 10px rgba(7, 45, 34, 0.08);
 }
 
-.service-section.is-open { border-radius: 14px; padding: 12px; }
+.service-section::before {
+  content: "";
+  position: absolute;
+  left: -14px;
+  top: -12px;
+  width: 118px;
+  height: 130%;
+  border-radius: 0 60% 60% 0;
+  background: linear-gradient(155deg, #0b7a57 0%, #033327 100%);
+  z-index: 0;
+}
+
+.service-section.is-open {
+  border-radius: 16px;
+  padding: 10px 10px 12px;
+}
 
 .service-bar-btn {
+  position: relative;
+  z-index: 1;
   width: 100%;
+  min-height: 46px;
   padding: 0;
   border: 0;
   background: transparent;
@@ -577,38 +604,46 @@ button {
 }
 
 .service-bar-left { display: inline-flex; align-items: center; gap: 10px; }
-.service-bar-arrow { font-size: 22px; line-height: 1; }
+.service-bar-left span:last-child { color: #0f2924; font-weight: 850; }
+.service-bar-arrow { font-size: 22px; line-height: 1; color: #096a4b; }
 
 .gz-service-grid {
+  position: relative;
+  z-index: 1;
   display: none;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 6px;
+  gap: 7px;
   margin-top: 10px;
 }
 
 .service-section.is-open .gz-service-grid { display: grid; }
 
 .gz-srv-btn {
-  min-height: 62px;
-  padding: 6px 4px;
-  border-radius: 2px;
+  position: relative;
+  overflow: hidden;
+  min-height: 60px;
+  padding: 7px 6px;
+  border-radius: 12px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 4px;
+  gap: 3px;
   color: #ffffff;
   font-size: 11px;
   font-weight: 800;
-  border: 1px solid rgba(255, 255, 255, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow: 0 3px 8px rgba(4, 38, 29, 0.14);
 }
 
-#srvSettings { background: #0f766e; }
-#srvFeedback { background: #1d4ed8; }
-#srvAnnounce { background: #b45309; }
-#srvSupport { background: #047857; }
-#srvGuide { background: #6d28d9; }
-#srvAbout { background: #be123c; }
+.gz-srv-ico { font-size: 18px; line-height: 1; }
+
+#srvSettings { background: linear-gradient(155deg, #19c973 0%, #076c43 100%); }
+#srvFeedback { background: linear-gradient(155deg, #c635e6 0%, #641193 100%); }
+#srvAnnounce { background: linear-gradient(155deg, #ffba24 0%, #c85f00 100%); }
+#srvSupport { background: linear-gradient(155deg, #2d92ff 0%, #0c3ea8 100%); }
+#srvGuide { background: linear-gradient(155deg, #14b8a6 0%, #0f766e 100%); }
+#srvAbout { background: linear-gradient(155deg, #f43f5e 0%, #9f1239 100%); }
 
 .footer {
   padding: 6px 10px 22px;
