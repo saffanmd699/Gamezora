@@ -59,17 +59,22 @@ button {
   font-weight: 800;
 }
 
+/* প্রিমিয়াম G লোগো */
 .gz-header-mark {
-  width: 34px;
-  height: 34px;
+  width: 38px;
+  height: 38px;
   display: grid;
   place-items: center;
-  border-radius: 10px;
-  color: var(--gold-bright);
-  font-size: 16px;
+  border-radius: 12px;
+  color: #fff2b2;
+  font-size: 19px;
   font-weight: 900;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 235, 140, 0.58);
+  background: linear-gradient(155deg, #0e7c58 0%, #03291f 100%);
+  border: 1.5px solid #f4cb48;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 240, 168, 0.45),
+    0 3px 10px rgba(0, 0, 0, 0.28);
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.55);
 }
 
 /* CONTAINER */
@@ -265,9 +270,10 @@ button {
   background: linear-gradient(180deg, #fff3b8 0%, #e5a719 100%);
 }
 
+/* বিকাশের পাখি — স্পষ্ট ও ছবির মতো (সাদা বক্স ছাড়া) */
 #quickCopyBtn .bkash-mark {
-  width: 24px;
-  height: 20px;
+  width: 28px;
+  height: 22px;
   display: inline-grid;
   place-items: center;
   background: transparent !important;
@@ -277,10 +283,11 @@ button {
 }
 
 #quickCopyBtn .bkash-mark svg {
-  width: 24px;
-  height: 20px;
+  width: 28px;
+  height: 22px;
   display: block;
-  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.25));
+  overflow: visible;
+  filter: drop-shadow(0 1px 1px rgba(68, 0, 28, 0.25));
 }
 
 /* DEPOSIT STEPS (SLIM + 2-TONE + ALL-AROUND GOLD BORDER) */
@@ -558,40 +565,29 @@ button {
   background: #e11d48;
 }
 
-/* SERVICE CENTER (2-TONE HISTORY CARD SIZE + 6 COLORED GRADIENT BOXES) */
+/* SERVICE CENTER — হিস্ট্রি কার্ডের মতো ক্লিন বার (ওয়েভ ওভারলে ছাড়া) */
 .service-section {
   position: relative;
   overflow: hidden;
-  min-height: 60px;
-  padding: 7px 14px 7px 10px;
+  padding: 8px 14px;
   border-radius: 16px;
   border: 1.5px solid #e6ba38;
-  background: linear-gradient(90deg, #ffffff 30%, #eef7f4 100%);
-  box-shadow: 0 4px 10px rgba(7, 45, 34, 0.08);
+  background: linear-gradient(155deg, #074b37 0%, #03231a 100%);
+  box-shadow: 0 4px 10px rgba(7, 45, 34, 0.12);
 }
 
 .service-section::before {
-  content: "";
-  position: absolute;
-  left: -14px;
-  top: -12px;
-  width: 118px;
-  height: 130%;
-  border-radius: 0 60% 60% 0;
-  background: linear-gradient(155deg, #0b7a57 0%, #033327 100%);
-  z-index: 0;
+  display: none;
 }
 
 .service-section.is-open {
   border-radius: 16px;
-  padding: 10px 10px 12px;
+  padding: 10px 12px 12px;
 }
 
 .service-bar-btn {
-  position: relative;
-  z-index: 1;
   width: 100%;
-  min-height: 46px;
+  min-height: 44px;
   padding: 0;
   border: 0;
   background: transparent;
@@ -604,46 +600,54 @@ button {
 }
 
 .service-bar-left { display: inline-flex; align-items: center; gap: 10px; }
-.service-bar-left span:last-child { color: #0f2924; font-weight: 850; }
-.service-bar-arrow { font-size: 22px; line-height: 1; color: #096a4b; }
+.service-bar-left span:last-child { color: #ffffff; font-weight: 850; }
+.service-bar-arrow { font-size: 22px; line-height: 1; color: #ffe885; }
 
+/* খোলার পর ৬টা অপশন — হিস্ট্রি কার্ডের ধাঁচে কার্ড + প্রিমিয়াম ইমোজি */
 .gz-service-grid {
-  position: relative;
-  z-index: 1;
   display: none;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 7px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
   margin-top: 10px;
 }
 
 .service-section.is-open .gz-service-grid { display: grid; }
 
 .gz-srv-btn {
-  position: relative;
-  overflow: hidden;
-  min-height: 60px;
-  padding: 7px 6px;
-  border-radius: 12px;
+  min-height: 56px;
+  padding: 8px 10px;
+  border-radius: 14px;
   display: flex;
-  flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: 3px;
-  color: #ffffff;
-  font-size: 11px;
+  justify-content: flex-start;
+  gap: 9px;
+  color: #0f2924;
+  font-size: 12.5px;
   font-weight: 800;
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  box-shadow: 0 3px 8px rgba(4, 38, 29, 0.14);
+  text-align: left;
+  background: linear-gradient(90deg, #ffffff 45%, #f2f8f6 100%);
+  border: 1.5px solid rgba(230, 186, 56, 0.72);
+  box-shadow: 0 3px 8px rgba(4, 38, 29, 0.1);
 }
 
-.gz-srv-ico { font-size: 18px; line-height: 1; }
+.gz-srv-ico {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+  line-height: 1;
+  color: #ffffff;
+}
 
-#srvSettings { background: linear-gradient(155deg, #19c973 0%, #076c43 100%); }
-#srvFeedback { background: linear-gradient(155deg, #c635e6 0%, #641193 100%); }
-#srvAnnounce { background: linear-gradient(155deg, #ffba24 0%, #c85f00 100%); }
-#srvSupport { background: linear-gradient(155deg, #2d92ff 0%, #0c3ea8 100%); }
-#srvGuide { background: linear-gradient(155deg, #14b8a6 0%, #0f766e 100%); }
-#srvAbout { background: linear-gradient(155deg, #f43f5e 0%, #9f1239 100%); }
+#srvSettings .gz-srv-ico { background: linear-gradient(155deg, #19c973 0%, #076c43 100%); }
+#srvFeedback .gz-srv-ico { background: linear-gradient(155deg, #c635e6 0%, #641193 100%); }
+#srvAnnounce .gz-srv-ico { background: linear-gradient(155deg, #ffba24 0%, #c85f00 100%); }
+#srvSupport .gz-srv-ico  { background: linear-gradient(155deg, #2d92ff 0%, #0c3ea8 100%); }
+#srvGuide .gz-srv-ico   { background: linear-gradient(155deg, #14b8a6 0%, #0f766e 100%); }
+#srvAbout .gz-srv-ico    { background: linear-gradient(155deg, #f43f5e 0%, #9f1239 100%); }
 
 .footer {
   padding: 6px 10px 22px;
