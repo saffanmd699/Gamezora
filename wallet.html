@@ -7,7 +7,7 @@
 
 <title>My Wallet - GameZora</title>
 
-<link rel="stylesheet" href="./wallet.css?v=20261227_ref1">
+<link rel="stylesheet" href="./wallet.css?v=20261227_exact1">
 </head>
 
 <body>
@@ -24,26 +24,30 @@
   <section class="wallet-card">
 
     <div class="gz-card-top">
-      <span>GameZora Service Wallet</span>
+      <span class="gz-card-title">
+        <svg class="gz-wallet-ico" viewBox="0 0 36 28" fill="none" aria-hidden="true">
+          <rect x="2" y="4" width="30" height="22" rx="5" fill="#F3C846"/>
+          <path d="M22 11H33V19H22C20.3 19 19 17.7 19 16V14C19 12.3 20.3 11 22 11Z" fill="#FFE885"/>
+          <circle cx="24" cy="15" r="2.3" fill="#7A5200"/>
+        </svg>
+        <span>GameZora Service Wallet</span>
+      </span>
       <span class="gz-card-chip">BDT</span>
     </div>
 
     <div class="gz-split-bal">
 
       <div class="gz-bal-box main">
-        <span class="gz-bal-icon">▤</span>
         <span class="gz-bal-label">MAIN BALANCE</span>
         <h1 id="mainBalance">৳0.00</h1>
       </div>
 
       <div class="gz-bal-box bonus">
-        <span class="gz-bal-icon">✿</span>
         <span class="gz-bal-label">BONUS BALANCE</span>
         <h1 id="bonusBalance">৳0.00</h1>
       </div>
 
       <div class="gz-bal-box pending">
-        <span class="gz-bal-icon">◷</span>
         <span class="gz-bal-label">PENDING BALANCE</span>
         <h1 id="pendingBalanceCard">৳0.00</h1>
       </div>
@@ -51,9 +55,14 @@
     </div>
 
     <p class="balance-status">
-      Currency: BDT
+      <svg class="gz-coin-ico" viewBox="0 0 24 20" fill="none" aria-hidden="true">
+        <ellipse cx="12" cy="15" rx="9" ry="4" fill="#C78A0A"/>
+        <ellipse cx="12" cy="11" rx="9" ry="4" fill="#E5B32A"/>
+        <ellipse cx="12" cy="7" rx="9" ry="4" fill="#FFE680"/>
+      </svg>
+      <span>Currency: BDT</span>
       <span>|</span>
-      Pending: <span id="pendingBalance">৳0.00</span>
+      <span>Pending: <span id="pendingBalance">৳0.00</span></span>
     </p>
 
   </section>
@@ -63,17 +72,25 @@
 
     <div class="wallet-actions">
       <button type="button" id="depositBtn">
-        <span class="action-icon" aria-hidden="true">⬇</span>
+        <span class="action-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M12 4V15M12 15L7.5 10.5M12 15L16.5 10.5M5 19H19" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
         <span>Deposit</span>
       </button>
       <button type="button" id="withdrawBtn">
-        <span class="action-icon" aria-hidden="true">⬆</span>
+        <span class="action-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M12 16V5M12 5L7.5 9.5M12 5L16.5 9.5M5 19H19" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
         <span>Withdraw</span>
       </button>
       <button type="button" id="quickCopyBtn">
         <span class="bkash-mark" aria-hidden="true">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-            <path d="M3 17L11.5 6L15 11.5L21 5.5L18.5 13L22 15.5L13.5 14L3 17Z" fill="#E2136E"/>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M3 17L11.2 5.5L14.6 11.2L21.5 5L18.4 13.4L22 15.8L13.2 14.5L3 17Z" fill="#E2136E"/>
           </svg>
         </span>
         <span class="copy-label">Copy bKash</span>
@@ -85,35 +102,32 @@
   <!-- DEPOSIT STEPS -->
   <section class="section steps-section">
 
-    <h3>⚡ Deposit Steps</h3>
+    <h3>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M13 2L4 14H12L11 22L20 10H12L13 2Z" fill="#FFE680"/>
+      </svg>
+      <span>Deposit Steps</span>
+    </h3>
 
     <div class="gz-steps">
 
       <div class="gz-step">
         <div class="step-number">01</div>
         <strong>Send</strong>
-        <span>
-          01354055665 নম্বরে<br>
-          Send Money
-        </span>
+        <div class="step-num-txt">01354055665</div>
+        <span>Send Money</span>
       </div>
 
       <div class="gz-step">
         <div class="step-number">02</div>
         <strong>Submit</strong>
-        <span>
-          নম্বর ও TrxID<br>
-          দিয়ে জমা দিন
-        </span>
+        <span>নম্বর ও TrxID<br>দিয়ে জমা দিন</span>
       </div>
 
       <div class="gz-step">
         <div class="step-number">03</div>
         <strong>Verify</strong>
-        <span>
-          অ্যাডমিন যাচাই শেষে<br>
-          ব্যালেন্স যোগ
-        </span>
+        <span>অ্যাডমিন যাচাই<br>শেষে ব্যালেন্স যোগ</span>
       </div>
 
     </div>
@@ -124,7 +138,11 @@
   <section class="gz-history-grid">
 
     <button type="button" class="gz-hist-card tx-card is-active" data-history-type="all">
-      <span class="gz-hist-ico">⇄</span>
+      <span class="gz-hist-ico" aria-hidden="true">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+          <path d="M7 8H19M19 8L15.5 4.5M19 8L15.5 11.5M17 16H5M5 16L8.5 12.5M5 16L8.5 19.5" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </span>
       <span class="gz-hist-meta">
         <strong>Transaction</strong>
         <small>My transaction history</small>
@@ -132,7 +150,11 @@
     </button>
 
     <button type="button" class="gz-hist-card dep-card" data-history-type="deposit">
-      <span class="gz-hist-ico">⚑</span>
+      <span class="gz-hist-ico" aria-hidden="true">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+          <path d="M6 4V20M6 4H18L15.5 9.5L18 15H6" fill="#FFFFFF"/>
+        </svg>
+      </span>
       <span class="gz-hist-meta">
         <strong>Deposit</strong>
         <small>My deposit history</small>
@@ -140,7 +162,12 @@
     </button>
 
     <button type="button" class="gz-hist-card wd-card" data-history-type="withdraw">
-      <span class="gz-hist-ico">↥</span>
+      <span class="gz-hist-ico" aria-hidden="true">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+          <rect x="3" y="6" width="18" height="13" rx="3" fill="#FFFFFF"/>
+          <path d="M16 12.5H21V16.5H16C14.9 16.5 14 15.6 14 14.5C14 13.4 14.9 12.5 16 12.5Z" fill="#C76200"/>
+        </svg>
+      </span>
       <span class="gz-hist-meta">
         <strong>Withdraw</strong>
         <small>My withdraw history</small>
@@ -148,7 +175,16 @@
     </button>
 
     <button type="button" class="gz-hist-card gm-card" data-history-type="game">
-      <span class="gz-hist-ico">☷</span>
+      <span class="gz-hist-ico" aria-hidden="true">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+          <circle cx="6" cy="7" r="1.8" fill="#FFFFFF"/>
+          <rect x="10" y="5.5" width="10" height="3" rx="1.5" fill="#FFFFFF"/>
+          <circle cx="6" cy="12" r="1.8" fill="#FFFFFF"/>
+          <rect x="10" y="10.5" width="10" height="3" rx="1.5" fill="#FFFFFF"/>
+          <circle cx="6" cy="17" r="1.8" fill="#FFFFFF"/>
+          <rect x="10" y="15.5" width="10" height="3" rx="1.5" fill="#FFFFFF"/>
+        </svg>
+      </span>
       <span class="gz-hist-meta">
         <strong>Game History</strong>
         <small>My game history</small>
@@ -161,12 +197,24 @@
   <section class="section history-section" id="historyCard">
 
     <h3>
-      <span id="historySectionTitle">Recent Transaction History</span>
+      <span class="gz-hist-head-left">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" stroke="#F3C846" stroke-width="2.4"/>
+          <path d="M12 7V12L15.5 14" stroke="#F3C846" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>
+        <span id="historySectionTitle">Recent Transaction History</span>
+      </span>
       <span id="depositHistoryCount" class="gz-badge-count">0</span>
     </h3>
 
     <div id="depositHistoryList" class="deposit-history-list">
-      <div class="empty">No history records yet.</div>
+      <div class="empty">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="4" y="4" width="16" height="16" rx="3" stroke="#E2F3ED" stroke-width="2"/>
+          <path d="M8 9H16M8 13H16M8 17H13" stroke="#E2F3ED" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <span>No history records yet.</span>
+      </div>
     </div>
 
   </section>
@@ -176,7 +224,12 @@
 
     <button type="button" class="gz-menu-row" id="notifRow">
       <span class="gz-menu-left">
-        <span class="gz-mini-ico">♟</span>
+        <span class="gz-mini-ico" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M12 3C8.7 3 6 5.7 6 9V14L4 17H20L18 14V9C18 5.7 15.3 3 12 3Z" fill="#096A4B"/>
+            <circle cx="12" cy="20" r="2" fill="#096A4B"/>
+          </svg>
+        </span>
         <span>Notification</span>
       </span>
       <span class="gz-menu-right">
@@ -187,7 +240,13 @@
 
     <button type="button" class="gz-menu-row" id="giftsRow">
       <span class="gz-menu-left">
-        <span class="gz-mini-ico">🎁</span>
+        <span class="gz-mini-ico" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <rect x="4" y="10" width="16" height="10" rx="2" fill="#096A4B"/>
+            <rect x="3" y="7" width="18" height="3.5" rx="1.5" fill="#096A4B"/>
+            <path d="M12 7V20" stroke="#D8F3EA" stroke-width="2"/>
+          </svg>
+        </span>
         <span>Gifts &amp; Bonus</span>
       </span>
       <span class="gz-menu-right">›</span>
@@ -195,7 +254,12 @@
 
     <button type="button" class="gz-menu-row" id="couponsRow">
       <span class="gz-menu-left">
-        <span class="gz-mini-ico">🎟</span>
+        <span class="gz-mini-ico" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <rect x="3" y="6" width="18" height="12" rx="3" fill="#096A4B"/>
+            <path d="M8 10H16M8 14H13" stroke="#D8F3EA" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </span>
         <span>My Top-Up Coupons</span>
       </span>
       <span class="gz-menu-right">›</span>
@@ -203,7 +267,13 @@
 
     <button type="button" class="gz-menu-row" id="statsRow">
       <span class="gz-menu-left">
-        <span class="gz-mini-ico">▥</span>
+        <span class="gz-mini-ico" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <rect x="5" y="12" width="3.5" height="7" rx="1" fill="#096A4B"/>
+            <rect x="10.2" y="7" width="3.5" height="12" rx="1" fill="#096A4B"/>
+            <rect x="15.5" y="10" width="3.5" height="9" rx="1" fill="#096A4B"/>
+          </svg>
+        </span>
         <span>Game statistics</span>
       </span>
       <span class="gz-menu-right">›</span>
@@ -212,39 +282,44 @@
   </section>
 
   <!-- SERVICE CENTER -->
-  <section class="section service-section">
+  <section class="section service-section" id="serviceSection">
 
-    <h3>Service center</h3>
+    <button type="button" class="service-bar-btn" id="serviceToggleBtn" aria-expanded="false">
+      <span class="service-bar-left">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M4 13V11C4 6.6 7.6 3 12 3C16.4 3 20 6.6 20 11V13" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+          <rect x="3" y="12" width="4" height="7" rx="2" fill="#FFFFFF"/>
+          <rect x="17" y="12" width="4" height="7" rx="2" fill="#FFFFFF"/>
+          <path d="M18 19C18 20.7 16.2 21.5 14 21.5" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <span>Service center</span>
+      </span>
+      <span class="service-bar-arrow">›</span>
+    </button>
 
     <div class="gz-service-grid">
 
       <button type="button" class="gz-srv-btn" id="srvSettings">
-        <span class="gz-srv-ico">⚙</span>
         <span>Settings</span>
       </button>
 
       <button type="button" class="gz-srv-btn" id="srvFeedback">
-        <span class="gz-srv-ico">✎</span>
         <span>Feedback</span>
       </button>
 
       <button type="button" class="gz-srv-btn" id="srvAnnounce">
-        <span class="gz-srv-ico">⚑</span>
         <span>Announcement</span>
       </button>
 
       <button type="button" class="gz-srv-btn" id="srvSupport">
-        <span class="gz-srv-ico">☏</span>
         <span>Customer Service</span>
       </button>
 
       <button type="button" class="gz-srv-btn" id="srvGuide">
-        <span class="gz-srv-ico">▤</span>
         <span>Beginner's Guide</span>
       </button>
 
       <button type="button" class="gz-srv-btn" id="srvAbout">
-        <span class="gz-srv-ico">▣</span>
         <span>About us</span>
       </button>
 
@@ -397,6 +472,14 @@
 
 <!-- UI INTERACTIONS -->
 <script src="./wallet-ui.js?v=20261227_1"></script>
+<script>
+  document.getElementById("serviceToggleBtn")?.addEventListener("click", function () {
+    const sec = document.getElementById("serviceSection");
+    if (!sec) return;
+    const isOpen = sec.classList.toggle("is-open");
+    this.setAttribute("aria-expanded", String(isOpen));
+  });
+</script>
 
 <!-- FIREBASE AND WALLET SCRIPTS -->
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
