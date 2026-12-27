@@ -1,7 +1,7 @@
 
 :root {
   --gold: #FFD84A;
-  --gold2: #DCA91B;
+  --gold-dark: #DCA91B;
   --green: #006B4D;
   --dark: #002D23;
   --deep: #001F19;
@@ -14,19 +14,27 @@
   box-sizing: border-box;
 }
 
+html {
+  width: 100%;
+  min-height: 100%;
+}
+
 body {
   margin: 0;
+  width: 100%;
+  min-height: 100vh;
+  overflow-x: hidden;
   font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-  color: white;
+  color: var(--white);
   background:
-    radial-gradient(ellipse at 50% 20%, #08704F 0%, transparent 55%),
+    radial-gradient(ellipse at 50% 15%, #08704F 0%, transparent 55%),
     linear-gradient(145deg, #003F31, #00271E 65%, #001D17);
 }
 
 button {
   font-family: inherit;
-  -webkit-tap-highlight-color: transparent;
   cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
 }
 
 /* HEADER */
@@ -35,6 +43,7 @@ button {
   position: sticky;
   top: 0;
   z-index: 100;
+  width: 100%;
   height: 72px;
   padding: 0 17px;
   display: flex;
@@ -53,15 +62,17 @@ button {
 }
 
 .header h2 {
+  flex: 1;
   margin: 0;
   font-size: 25px;
   font-weight: 900;
-  flex: 1;
 }
 
-.gz-header-mark {
+.gz-header-mark,
+.header-mark {
   width: 43px;
   height: 43px;
+  flex-shrink: 0;
   display: grid;
   place-items: center;
   border: 2px solid var(--gold);
@@ -71,54 +82,57 @@ button {
   font-weight: 900;
 }
 
-/* CONTAINER */
+/* MAIN CONTAINER */
 
 .container {
   width: 100%;
   max-width: 520px;
-  margin: auto;
-  padding: 17px 13px 28px;
+  margin: 0 auto;
+  padding: 15px 13px 28px;
   display: flex;
   flex-direction: column;
-  gap: 17px;
+  gap: 15px;
 }
 
-/* WALLET CARD */
+/* WALLET BALANCE CARD */
 
 .wallet-card {
   position: relative;
+  width: 100%;
   overflow: hidden;
-  padding: 20px 13px 17px;
+  padding: 19px 12px 16px;
   border: 2px solid var(--gold);
-  border-radius: 31px;
+  border-radius: 29px;
   background:
-    radial-gradient(circle at 85% 10%, #0b805d80, transparent 45%),
+    radial-gradient(circle at 85% 10%, #0b805d70, transparent 45%),
     linear-gradient(140deg, #003C2D, #00513A 60%, #00291F);
   box-shadow:
     0 0 10px #FACC1555,
-    0 12px 28px #0008,
-    inset 0 0 20px #0b9b6630;
+    0 8px 22px #0006,
+    inset 0 0 18px #0b9b6630;
 }
 
 .wallet-card::before {
   content: "";
   position: absolute;
-  width: 190px;
-  height: 190px;
-  right: -100px;
+  width: 175px;
+  height: 175px;
+  right: -95px;
   top: -105px;
-  border: 2px solid #FACC1580;
+  border: 2px solid #FACC1570;
   border-radius: 50%;
   pointer-events: none;
 }
 
 .gz-card-top {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 17px;
-  padding: 0 5px;
-  font-size: 17px;
+  gap: 8px;
+  margin-bottom: 15px;
+  padding: 0 4px;
+  font-size: 16px;
   font-weight: 900;
 }
 
@@ -129,33 +143,35 @@ button {
 .gz-card-top > span:first-child::before {
   content: "▣";
   color: var(--gold);
-  font-size: 24px;
-  margin-right: 9px;
+  font-size: 23px;
+  margin-right: 8px;
 }
 
 .gz-card-chip {
-  padding: 7px 15px;
+  flex-shrink: 0;
+  padding: 7px 14px;
+  border-radius: 25px;
   background: linear-gradient(135deg, #FFF6A5, #E9B72E);
   color: #493000;
-  border-radius: 30px;
+  font-size: 13px;
   font-weight: 900;
-  font-size: 14px;
-  box-shadow: 0 0 12px #FACC1566;
+  box-shadow: 0 0 10px #FACC1566;
 }
 
-/* THREE BALANCE CARDS */
+/* BALANCE CARDS */
 
 .gz-split-bal {
+  position: relative;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 9px;
+  gap: 8px;
+  width: 100%;
 }
 
 .gz-bal-box {
   min-width: 0;
-  min-height: 132px;
-  padding: 13px 3px;
-  border-radius: 25px;
+  min-height: 126px;
+  padding: 11px 3px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -163,32 +179,36 @@ button {
   text-align: center;
   color: white;
   border: 2px solid #FFFFFF80;
-  box-shadow: 0 0 13px #FFFFFF40, inset 0 0 15px #FFFFFF30;
+  border-radius: 23px;
+  box-shadow: 0 0 11px #FFFFFF35;
 }
 
-.gz-bal-box.main {
+.gz-bal-box.main,
+.gz-bal-box.main-bal {
   background: linear-gradient(145deg, #168EFF, #0644AC);
   border-color: #66DFFF;
-  box-shadow: 0 0 14px #168EFF99;
+  box-shadow: 0 0 12px #168EFF88;
 }
 
 .gz-bal-box.bonus {
   background: linear-gradient(145deg, #08D77C, #008442);
   border-color: #62FFAE;
-  box-shadow: 0 0 14px #00D77B88;
+  box-shadow: 0 0 12px #00D77B77;
 }
 
-.gz-bal-box.pending {
+.gz-bal-box.pending,
+.gz-bal-box.pending-bal {
   background: linear-gradient(145deg, #FFD74C, #C77A08);
   border-color: #FFE99A;
-  box-shadow: 0 0 14px #FFC52B99;
+  box-shadow: 0 0 12px #FFC52B88;
 }
 
-.gz-bal-icon {
-  font-size: 24px;
-  line-height: 1.2;
-  color: #FFE66B;
+.gz-bal-icon,
+.balance-symbol {
   margin-bottom: 6px;
+  color: #FFE66B;
+  font-size: 23px;
+  line-height: 1.2;
 }
 
 .gz-bal-label {
@@ -197,299 +217,408 @@ button {
   line-height: 1.3;
 }
 
+.gz-bal-box h1,
 .wallet-card h1 {
-  margin: 5px 0 0;
+  margin: 6px 0 0;
   font-size: clamp(17px, 5vw, 24px);
   font-weight: 950;
   white-space: nowrap;
 }
 
 .balance-status {
-  margin: 13px auto 0 !important;
-  padding: 9px 15px;
+  position: relative;
   width: fit-content;
+  max-width: 100%;
+  margin: 12px auto 0;
+  padding: 9px 14px;
+  border: 1px solid #B89A3C66;
   border-radius: 30px;
   background: #001F19;
-  border: 1px solid #B89A3C66;
+  color: white;
   font-size: 12px;
   font-weight: 800;
   text-align: center;
 }
 
 .balance-status span {
+  margin: 0 4px;
   color: var(--gold);
-  margin: 0 5px;
 }
 
-/* ACTION BUTTONS */
+/* DEPOSIT / WITHDRAW / BKASH CAPSULE BUTTONS */
 
 .gz-action-panel {
-  background: transparent;
+  width: 100%;
   padding: 0;
   border: 0;
+  background: transparent;
   box-shadow: none;
 }
 
 .wallet-actions {
   display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: center;
   gap: 9px;
+  width: 100%;
 }
 
 .wallet-actions button {
+  width: 100%;
   min-width: 0;
   height: 66px;
-  padding: 7px 3px;
-  border-radius: 21px;
-  font-size: 15px;
-  font-weight: 900;
-  white-space: nowrap;
+  padding: 6px 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
   border: 2px solid #73FFB1;
-  color: white;
+  border-radius: 40px;
   background: linear-gradient(140deg, #08C96F, #006C45);
-  box-shadow: 0 0 11px #00D77A77, inset 0 0 10px #FFFFFF30;
+  color: white;
+  font-size: clamp(11px, 3.5vw, 15px);
+  font-weight: 900;
+  line-height: 1.15;
+  white-space: nowrap;
+  box-shadow:
+    0 0 10px #00D77A66,
+    inset 0 0 9px #FFFFFF25;
 }
 
-#depositBtn::before {
-  content: "↓";
-  display: block;
-  font-size: 23px;
-  line-height: 1.1;
+.wallet-actions .action-icon {
+  flex-shrink: 0;
+  display: inline-grid;
+  place-items: center;
+  font-size: 22px;
+  line-height: 1;
 }
 
-#withdrawBtn::before {
-  content: "↑";
-  display: block;
-  font-size: 23px;
-  line-height: 1.1;
+#depositBtn,
+#withdrawBtn {
+  border-color: #73FFB1;
+  background: linear-gradient(140deg, #08C96F, #006C45);
+  color: white;
 }
 
 #quickCopyBtn {
+  border-color: #FFF2A0;
   background: linear-gradient(140deg, #FFF18A, #E8A800);
   color: #412900;
-  border-color: #FFF2A0;
-  box-shadow: 0 0 12px #FFD43B88;
+  box-shadow: 0 0 12px #FFD43B77;
 }
 
-#quickCopyBtn::before {
-  content: "➤ ";
+#quickCopyBtn .bkash-mark {
+  flex-shrink: 0;
   color: #E2136E;
-  font-size: 19px;
+  font-size: 21px;
 }
 
 .wallet-actions button:active {
   transform: scale(.97);
 }
 
-/* SECTION */
+/* COMMON SECTION */
 
 .section {
-  background: linear-gradient(145deg, #003C2D, #004B38);
+  width: 100%;
+  padding: 14px;
   border: 2px solid var(--gold);
   border-radius: 25px;
-  padding: 15px;
-  box-shadow: 0 0 13px #FFD43B30;
+  background: linear-gradient(145deg, #003C2D, #004B38);
+  box-shadow: 0 0 11px #FFD43B25;
 }
 
 .section h3 {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 6px;
-  margin: 0 0 13px;
+  gap: 7px;
+  margin: 0 0 12px;
+  color: white;
   font-size: 17px;
   font-weight: 900;
-  color: white;
 }
 
-/* DEPOSIT STEPS */
+/* DEPOSIT STEPS CARD */
+
+.steps-section {
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+  border: 2px solid var(--gold);
+  border-radius: 27px;
+  background: #EAF7F8;
+  box-shadow: 0 0 12px #FFD43B35;
+}
+
+.steps-section h3 {
+  min-height: 55px;
+  margin: 0;
+  padding: 12px 15px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  border: 0;
+  border-radius: 0;
+  background: linear-gradient(90deg, #00513A, #003426);
+  color: white;
+  font-size: 19px;
+}
 
 .gz-steps {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: 100%;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 0 0 23px 23px;
   background: #EAF7F8;
   color: #004D3B;
-  margin: 0 -15px -15px;
-  border-radius: 0 0 22px 22px;
-  overflow: hidden;
 }
 
 .gz-step {
-  padding: 17px 5px;
   min-width: 0;
+  min-height: 145px;
+  padding: 13px 5px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
   text-align: center;
   border-right: 1px solid #BCD8D9;
+  background: #EAF7F8;
 }
 
 .gz-step:last-child {
-  border: 0;
+  border-right: 0;
+}
+
+.gz-step .step-number {
+  width: 39px;
+  height: 39px;
+  margin-bottom: 7px;
+  display: grid;
+  place-items: center;
+  border: 2px solid #A3F5D2;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #00C77A, #006C46);
+  color: white;
+  font-size: 14px;
+  font-weight: 900;
+  box-shadow: 0 0 9px #00B96B55;
 }
 
 .gz-step strong {
   display: block;
-  font-size: 13px;
+  margin-bottom: 5px;
   color: #006B49;
-  margin-bottom: 6px;
+  font-size: 15px;
+  font-weight: 900;
 }
 
 .gz-step strong::before {
-  content: "";
-  display: block;
-  width: 39px;
-  height: 39px;
-  margin: 0 auto 9px;
-  border-radius: 50%;
-  background: linear-gradient(145deg, #00C77A, #006C46);
-  border: 3px solid #A3F5D2;
-  box-shadow: 0 0 10px #00B96B66;
+  content: none;
+  display: none;
 }
 
 .gz-step span {
   display: block;
-  font-size: 11px;
-  line-height: 1.6;
-  font-weight: 800;
   color: #173C3A;
+  font-size: 11px;
+  line-height: 1.5;
+  font-weight: 800;
+  overflow-wrap: anywhere;
 }
 
-/* HISTORY CARDS */
+/* HISTORY SHORTCUT CARDS */
 
 .gz-history-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 11px;
+  width: 100%;
+  margin: 0;
 }
 
 .gz-hist-card {
   position: relative;
-  overflow: hidden;
   min-width: 0;
-  min-height: 104px;
-  padding: 13px 9px;
+  min-height: 100px;
+  padding: 11px 9px;
   display: flex;
   align-items: center;
   gap: 9px;
-  text-align: left;
-  color: white;
+  overflow: hidden;
   border: 2px solid #FFE17A;
-  border-radius: 25px;
-  box-shadow: 0 0 12px #FACC1540, inset 0 0 16px #FFFFFF25;
+  border-radius: 23px;
+  color: white;
+  text-align: left;
+  box-shadow: 0 0 10px #FACC1535;
 }
 
-.gz-hist-card::after {
-  content: "›";
-  position: absolute;
-  right: 9px;
-  bottom: 24px;
-  width: 28px;
-  height: 28px;
-  display: grid;
-  place-items: center;
-  border: 1px solid #FFFFFFA0;
-  border-radius: 50%;
-  font-size: 25px;
-  background: #0003;
+.gz-hist-card[data-history-type="all"],
+.gz-hist-card.tx-card {
+  background: linear-gradient(125deg, #05C66A, #004A35 80%);
 }
 
-.gz-hist-card[data-history-type="all"] {
-  background: linear-gradient(125deg, #05C66A, #004A35 75%);
-}
-
-.gz-hist-card[data-history-type="deposit"] {
+.gz-hist-card[data-history-type="deposit"],
+.gz-hist-card.dep-card {
   background: linear-gradient(125deg, #168EFF, #062D92 80%);
 }
 
-.gz-hist-card[data-history-type="withdraw"] {
+.gz-hist-card[data-history-type="withdraw"],
+.gz-hist-card.wd-card {
   background: linear-gradient(125deg, #FFD33C, #9B4A00 85%);
 }
 
-.gz-hist-card[data-history-type="game"] {
+.gz-hist-card[data-history-type="game"],
+.gz-hist-card.gm-card {
   background: linear-gradient(125deg, #C02AFF, #51008C 85%);
 }
 
 .gz-hist-card.is-active {
   outline: 2px solid #FFE27A;
-  outline-offset: 2px;
+  outline-offset: 1px;
 }
 
 .gz-hist-ico {
-  width: 43px;
-  height: 43px;
-  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
   display: grid;
   place-items: center;
-  border: 1px solid #FFFFFF70;
+  border: 1px solid #FFFFFF75;
   border-radius: 50%;
   background: #FFFFFF20;
-  font-size: 23px;
   color: white;
+  font-size: 22px;
 }
 
 .gz-hist-meta {
   min-width: 0;
-  padding-right: 17px;
+  padding-right: 22px;
 }
 
 .gz-hist-meta strong {
   display: block;
+  margin-bottom: 3px;
+  color: white;
   font-size: 13px;
   font-weight: 900;
-  margin-bottom: 3px;
+  line-height: 1.2;
 }
 
 .gz-hist-meta small {
   display: block;
+  color: #FFFFFFE8;
   font-size: 11px;
   font-weight: 650;
-  line-height: 1.35;
-  color: #FFFFFFE8;
+  line-height: 1.3;
 }
 
-/* HISTORY PANEL */
+.hist-arrow {
+  position: absolute;
+  right: 8px;
+  bottom: 22px;
+  width: 27px;
+  height: 27px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #FFFFFFA0;
+  border-radius: 50%;
+  background: #0003;
+  color: white;
+  font-size: 23px;
+  line-height: 1;
+}
+
+.gz-hist-card::after {
+  content: none;
+  display: none;
+}
+
+/* RECENT TRANSACTION HISTORY */
 
 #historyCard {
-  background: linear-gradient(145deg, #003A2D, #00251D);
+  position: relative;
+  width: 100%;
+  padding: 15px 13px;
   border: 2px solid var(--gold);
-  border-radius: 27px;
-  padding: 17px 14px;
-  box-shadow: 0 0 15px #FACC1530;
+  border-radius: 26px;
+  background: linear-gradient(145deg, #003A2D, #00251D);
+  box-shadow: 0 0 12px #FACC1530;
 }
 
-#historyCard h3::before {
-  content: "◷";
-  color: var(--gold);
-  font-size: 21px;
-  margin-right: 5px;
+#historyCard::before,
+#historyCard::after {
+  content: none;
+  display: none;
 }
 
 #historyCard h3 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 7px;
+  margin: 0 0 11px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: white;
   font-size: 16px;
 }
 
+#historyCard h3::before {
+  content: none;
+  display: none;
+}
+
+.history-heading-icon {
+  flex-shrink: 0;
+  color: var(--gold);
+  font-size: 22px;
+}
+
 .gz-badge-count {
-  min-width: 40px;
-  text-align: center;
-  padding: 5px 12px;
+  min-width: 39px;
+  padding: 5px 11px;
   border-radius: 25px;
   background: linear-gradient(145deg, #FFF3A1, #E8B72C);
   color: #4B3400;
   font-size: 13px;
   font-weight: 950;
+  text-align: center;
 }
 
 .deposit-history-list {
+  width: 100%;
+  min-height: 54px;
+  padding: 11px;
   display: flex;
   flex-direction: column;
   gap: 8px;
+  border: 1px dashed #DCC66C;
+  border-radius: 16px;
+  background: #001F18;
+  color: #E5F3EC;
+  box-shadow: none;
+}
+
+#historyCard .deposit-history-list::before,
+#historyCard .deposit-history-list::after {
+  content: none;
+  display: none;
 }
 
 #historyCard .empty {
-  padding: 18px 8px;
-  border: 1px dashed #DCC66C;
-  border-radius: 15px;
+  padding: 8px 5px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
   color: #E5F3EC;
-  background: #001F18;
   font-size: 13px;
+  text-align: center;
 }
 
 .gz-history-item {
@@ -497,8 +626,8 @@ button {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 12px;
-  border-radius: 13px;
+  padding: 11px;
+  border-radius: 12px;
   background: #EAF7F4;
   color: #123B35;
   font-size: 12px;
@@ -530,26 +659,29 @@ button {
 /* MENU LIST */
 
 .gz-menu-list {
-  padding: 13px 17px;
+  width: 100%;
+  padding: 11px 15px;
   border: 0;
-  border-radius: 27px;
+  border-radius: 25px;
   background: linear-gradient(145deg, #F2FFFF, #DCEFF7);
-  box-shadow: 0 8px 20px #0003;
+  color: #173B3D;
+  box-shadow: 0 7px 17px #0002;
 }
 
 .gz-menu-row {
   width: 100%;
-  min-height: 57px;
-  padding: 8px 2px;
+  min-height: 55px;
+  padding: 7px 3px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: transparent;
   border: 0;
   border-bottom: 1px solid #BFD6DB;
+  background: transparent;
   color: #173B3D;
   font-size: 14px;
   font-weight: 850;
+  text-align: left;
 }
 
 .gz-menu-row:last-child {
@@ -560,59 +692,88 @@ button {
 .gz-menu-right {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 11px;
 }
 
 .gz-mini-ico {
-  width: 42px;
-  height: 42px;
+  width: 40px;
+  height: 40px;
   flex-shrink: 0;
   display: grid;
   place-items: center;
-  border-radius: 14px;
+  border-radius: 13px;
   background: linear-gradient(145deg, #D9FFF2, #A4EBD7);
   color: #006B4D;
   font-size: 19px;
 }
 
 .gz-menu-right {
-  font-size: 22px;
   color: #005B49;
+  font-size: 21px;
 }
 
 .gz-red-pill {
+  padding: 3px 10px;
+  border-radius: 25px;
   background: #ED1747;
   color: white;
   font-size: 12px;
   font-weight: 900;
-  padding: 3px 10px;
-  border-radius: 25px;
 }
 
 /* SERVICE CENTER */
 
-.gz-menu-list + .section {
-  margin-top: 0;
+.service-section,
+.section.service-section {
+  width: 100%;
+  padding: 16px;
+  border: 2px solid var(--gold);
+  border-radius: 26px;
+  background: linear-gradient(145deg, #004A36, #00291F);
+  box-shadow: 0 0 11px #FACC1525;
+}
+
+.service-section h3,
+.section.service-section h3 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0 0 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #FACC1540;
+  color: white;
+  font-size: 20px;
+}
+
+.service-headset {
+  color: var(--gold);
+  font-size: 25px;
+}
+
+.service-chevron {
+  color: var(--gold);
+  font-size: 29px;
 }
 
 .gz-service-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px;
-  margin: 0 -4px;
+  gap: 9px;
+  width: 100%;
 }
 
 .gz-srv-btn {
   min-width: 0;
-  min-height: 105px;
-  padding: 10px 4px;
+  min-height: 100px;
+  padding: 9px 4px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 7px;
   border: 1px solid #A6A66A88;
-  border-radius: 19px;
+  border-radius: 17px;
   background: #FFFFFF0D;
   color: white;
   font-size: 11px;
@@ -621,48 +782,24 @@ button {
 }
 
 .gz-srv-ico {
-  width: 46px;
-  height: 46px;
+  width: 43px;
+  height: 43px;
   display: grid;
   place-items: center;
   border: 1px solid #E5CA59;
-  border-radius: 15px;
+  border-radius: 14px;
   background: #FFFFFF12;
   color: #FFE16C;
   font-size: 22px;
 }
 
-.section:has(.gz-service-grid) {
-  border-color: var(--gold);
-  background: linear-gradient(145deg, #004A36, #00291F);
-}
-
-.section:has(.gz-service-grid) h3 {
-  font-size: 21px;
-  padding-bottom: 14px;
-  border-bottom: 1px solid #FACC1540;
-}
-
-.section:has(.gz-service-grid) h3::before {
-  content: "♧";
-  color: var(--gold);
-  font-size: 28px;
-  margin-right: 7px;
-}
-
-.section:has(.gz-service-grid) h3::after {
-  content: "›";
-  color: var(--gold);
-  font-size: 30px;
-}
-
 /* FOOTER */
 
 .footer {
-  padding: 12px 10px 27px;
-  text-align: center;
+  padding: 10px 10px 24px;
   color: #B9D7CE;
   font-size: 12px;
+  text-align: center;
 }
 
 /* DEPOSIT / WITHDRAW MODAL */
@@ -753,9 +890,9 @@ button {
 }
 
 .gz-bkash-label {
+  color: #006B4D;
   font-size: 10px;
   font-weight: 850;
-  color: #006B4D;
 }
 
 .gz-send-badge {
@@ -768,9 +905,9 @@ button {
 }
 
 .gz-bkash-val {
+  color: #123B35;
   font-size: 15px;
   font-weight: 900;
-  color: #123B35;
 }
 
 #copyBkashBtn {
@@ -905,22 +1042,42 @@ button {
   text-align: center;
 }
 
-/* SMALL MOBILE SCREEN */
+/* SMALL MOBILE SCREENS */
 
-@media (max-width: 370px) {
+@media (max-width: 380px) {
   .container {
-    padding-left: 9px;
-    padding-right: 9px;
+    padding-left: 10px;
+    padding-right: 10px;
     gap: 13px;
   }
 
+  .wallet-card {
+    padding: 16px 9px 14px;
+    border-radius: 25px;
+  }
+
+  .gz-split-bal {
+    gap: 6px;
+  }
+
   .gz-bal-box {
-    min-height: 119px;
+    min-height: 116px;
+    padding: 9px 2px;
     border-radius: 19px;
+  }
+
+  .gz-bal-icon,
+  .balance-symbol {
+    font-size: 20px;
   }
 
   .gz-bal-label {
     font-size: 9px;
+  }
+
+  .gz-bal-box h1,
+  .wallet-card h1 {
+    font-size: clamp(16px, 4.8vw, 21px);
   }
 
   .wallet-actions {
@@ -929,502 +1086,85 @@ button {
 
   .wallet-actions button {
     height: 62px;
-    font-size: 13px;
-    border-radius: 17px;
-  }
-
-  .gz-hist-card {
-    min-height: 96px;
-    gap: 6px;
-    padding: 8px 6px;
-  }
-
-  .gz-hist-ico {
-    width: 36px;
-    height: 36px;
-  }
-
-  .gz-hist-meta strong {
+    padding: 5px 2px;
+    gap: 3px;
     font-size: 11px;
+    border-radius: 35px;
   }
 
-  .gz-hist-meta small {
-    font-size: 10px;
-  }
-}
-
-/* =====================================
-   GAMEZORA WALLET - FINAL CARD FIX
-   ===================================== */
-
-:root {
-  --gz-gold: #f7d64a;
-  --gz-green: #00c879;
-  --gz-dark: #003d2e;
-  --gz-deep: #00291f;
-}
-
-/* MAIN PAGE */
-
-body {
-  background: linear-gradient(145deg, #004c38, #00291f);
-  color: #ffffff;
-}
-
-.container {
-  width: 100%;
-  max-width: 100%;
-  padding: 14px 16px 28px;
-  box-sizing: border-box;
-}
-
-/* BALANCE CARD */
-
-.wallet-card {
-  width: 100%;
-  box-sizing: border-box;
-  border: 2px solid var(--gz-gold);
-  border-radius: 30px;
-  padding: 18px 14px;
-  background: linear-gradient(145deg, #00543d, #003526);
-  box-shadow: 0 0 12px rgba(247, 214, 74, .22);
-}
-
-.gz-split-bal {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 9px;
-  width: 100%;
-}
-
-.gz-bal-box {
-  min-width: 0;
-  min-height: 132px;
-  padding: 12px 5px;
-  box-sizing: border-box;
-  border-radius: 24px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  border: 2px solid rgba(255,255,255,.65);
-}
-
-.gz-bal-box.main {
-  background: linear-gradient(145deg, #168cff, #0644a8);
-  border-color: #42cfff;
-}
-
-.gz-bal-box.bonus {
-  background: linear-gradient(145deg, #00d77a, #008b48);
-  border-color: #56ffae;
-}
-
-.gz-bal-box.pending {
-  background: linear-gradient(145deg, #ffc52c, #bd6900);
-  border-color: #ffe47b;
-}
-
-.gz-bal-icon {
-  font-size: 25px;
-  margin-bottom: 8px;
-}
-
-.gz-bal-label {
-  font-size: 12px;
-  font-weight: 800;
-  line-height: 1.25;
-}
-
-.gz-bal-box h1 {
-  font-size: clamp(17px, 5vw, 25px);
-  margin: 7px 0 0;
-  white-space: nowrap;
-}
-
-/* DEPOSIT / WITHDRAW / COPY BUTTONS */
-
-.wallet-actions {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px;
-  width: 100%;
-  margin: 18px 0;
-}
-
-.wallet-actions button {
-  width: 100%;
-  min-width: 0;
-  min-height: 70px;
-  padding: 10px 4px;
-  box-sizing: border-box;
-  border-radius: 22px;
-  font-size: clamp(12px, 3.5vw, 17px);
-  font-weight: 800;
-  line-height: 1.2;
-  white-space: normal;
-  border: 2px solid #54f5a1;
-  background: linear-gradient(145deg, #00d779, #006d43);
-  color: #ffffff;
-  box-shadow: 0 0 9px rgba(0, 255, 145, .3);
-}
-
-.wallet-actions #quickCopyBtn {
-  color: #302000;
-  border-color: #ffe36a;
-  background: linear-gradient(145deg, #fff06b, #e6a900);
-  box-shadow: 0 0 9px rgba(255, 211, 50, .3);
-}
-
-/* DEPOSIT STEPS - SINGLE CARD */
-
-.steps-section {
-  width: 100%;
-  padding: 0;
-  overflow: hidden;
-  border: 2px solid var(--gz-gold);
-  border-radius: 28px;
-  background: #e9f8f6;
-  box-sizing: border-box;
-  box-shadow: 0 0 10px rgba(247, 214, 74, .2);
-}
-
-.steps-section h3 {
-  margin: 0;
-  padding: 15px 17px;
-  color: #ffffff;
-  background: linear-gradient(90deg, #00513a, #003426);
-  font-size: 21px;
-  border: 0;
-  border-radius: 0;
-}
-
-.gz-steps {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  width: 100%;
-  background: #eaf8f7;
-}
-
-.gz-step {
-  min-width: 0;
-  min-height: 155px;
-  padding: 15px 6px;
-  box-sizing: border-box;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  color: #075b43;
-  border: 0;
-  border-right: 1px solid #b9d8d2;
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
-}
-
-.gz-step:last-child {
-  border-right: 0;
-}
-
-.gz-step strong {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  color: #006344;
-  font-size: 17px;
-}
-
-.gz-step strong::before {
-  content: "01";
-  display: flex;
-  width: 39px;
-  height: 39px;
-  align-items: center;
-  justify-content: center;
-  border-radius: 50%;
-  color: #ffffff;
-  background: linear-gradient(145deg, #00c979, #006b42);
-  font-size: 15px;
-  box-shadow: 0 0 10px rgba(0, 190, 110, .35);
-}
-
-.gz-step:nth-child(2) strong::before {
-  content: "02";
-}
-
-.gz-step:nth-child(3) strong::before {
-  content: "03";
-}
-
-.gz-step span {
-  margin-top: 7px;
-  font-size: 13px;
-  line-height: 1.5;
-  font-weight: 700;
-  color: #153f36;
-  overflow-wrap: anywhere;
-}
-
-/* FOUR HISTORY CARDS */
-
-.gz-history-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-  width: 100%;
-  margin: 18px 0;
-}
-
-.gz-hist-card {
-  width: 100%;
-  min-width: 0;
-  min-height: 105px;
-  padding: 12px;
-  box-sizing: border-box;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  border: 2px solid var(--gz-gold);
-  border-radius: 24px;
-  color: #ffffff;
-  text-align: left;
-  overflow: hidden;
-  box-shadow: 0 0 8px rgba(247, 214, 74, .2);
-}
-
-.gz-hist-card.tx-card {
-  background: linear-gradient(135deg, #00b96b, #004d37);
-}
-
-.gz-hist-card.dep-card {
-  background: linear-gradient(135deg, #168aff, #063d9e);
-}
-
-.gz-hist-card.wd-card {
-  background: linear-gradient(135deg, #ffbd20, #a85a00);
-}
-
-.gz-hist-card.gm-card {
-  background: linear-gradient(135deg, #b52be9, #53008d);
-}
-
-.gz-hist-ico {
-  width: 45px;
-  height: 45px;
-  min-width: 45px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid rgba(255,255,255,.6);
-  border-radius: 50%;
-  font-size: 24px;
-}
-
-.gz-hist-meta {
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.gz-hist-meta strong {
-  font-size: 15px;
-  line-height: 1.2;
-}
-
-.gz-hist-meta small {
-  font-size: 12px;
-  line-height: 1.3;
-}
-
-/* RECENT TRANSACTION - REMOVE DOUBLE OUTER BORDER */
-
-#historyCard {
-  width: 100%;
-  padding: 16px;
-  box-sizing: border-box;
-  border: 2px solid var(--gz-gold);
-  border-radius: 27px;
-  background: linear-gradient(145deg, #004b37, #002e23);
-  box-shadow: 0 0 8px rgba(247, 214, 74, .18);
-}
-
-#historyCard::before,
-#historyCard::after {
-  content: none;
-  display: none;
-}
-
-#historyCard h3 {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  margin: 0 0 12px;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: #ffffff;
-  font-size: 17px;
-}
-
-#historyCard .deposit-history-list {
-  width: 100%;
-  min-height: 58px;
-  padding: 12px;
-  box-sizing: border-box;
-  border: 1px dashed #e8d34b;
-  border-radius: 17px;
-  background: rgba(0, 25, 18, .5);
-  box-shadow: none;
-}
-
-#historyCard .deposit-history-list::before,
-#historyCard .deposit-history-list::after {
-  content: none;
-  display: none;
-}
-
-/* MENU CARD */
-
-.gz-menu-list {
-  width: 100%;
-  padding: 12px 15px;
-  box-sizing: border-box;
-  border: 0;
-  border-radius: 25px;
-  background: linear-gradient(145deg, #f1ffff, #d8f0f4);
-  color: #073d35;
-  box-shadow: none;
-}
-
-.gz-menu-row {
-  width: 100%;
-  min-height: 57px;
-  padding: 8px 4px;
-  box-sizing: border-box;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  border: 0;
-  border-bottom: 1px solid #c4dcd9;
-  border-radius: 0;
-  background: transparent;
-  color: #073d35;
-}
-
-.gz-menu-row:last-child {
-  border-bottom: 0;
-}
-
-/* SERVICE CENTER */
-
-.service-section {
-  width: 100%;
-  padding: 17px;
-  box-sizing: border-box;
-  border: 2px solid var(--gz-gold);
-  border-radius: 27px;
-  background: linear-gradient(145deg, #004c38, #002e23);
-  box-shadow: 0 0 8px rgba(247, 214, 74, .18);
-}
-
-.gz-service-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px;
-  width: 100%;
-}
-
-.gz-srv-btn {
-  min-width: 0;
-  min-height: 105px;
-  padding: 12px 5px;
-  box-sizing: border-box;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  border: 1px solid rgba(247, 214, 74, .35);
-  border-radius: 17px;
-  background: rgba(255,255,255,.035);
-  color: #ffffff;
-  font-size: 12px;
-  font-weight: 700;
-  text-align: center;
-}
-
-.gz-srv-ico {
-  width: 43px;
-  height: 43px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid var(--gz-gold);
-  border-radius: 14px;
-  color: var(--gz-gold);
-  font-size: 23px;
-}
-
-/* MOBILE SIZE CONTROL */
-
-@media (max-width: 380px) {
-
-  .container {
-    padding-left: 11px;
-    padding-right: 11px;
+  .wallet-actions .action-icon {
+    font-size: 19px;
   }
 
-  .gz-bal-box {
-    min-height: 120px;
+  #quickCopyBtn .bkash-mark {
+    font-size: 17px;
   }
 
-  .gz-bal-label {
+  .gz-step {
+    min-height: 135px;
+    padding: 10px 3px;
+  }
+
+  .gz-step span {
     font-size: 10px;
   }
 
-  .wallet-actions {
-    gap: 7px;
+  .gz-step strong {
+    font-size: 13px;
   }
 
-  .wallet-actions button {
-    min-height: 64px;
+  .gz-step .step-number {
+    width: 34px;
+    height: 34px;
     font-size: 12px;
   }
 
   .gz-hist-card {
-    min-height: 94px;
-    padding: 8px;
-    gap: 7px;
+    min-height: 91px;
+    padding: 7px 6px;
+    gap: 6px;
+    border-radius: 19px;
   }
 
   .gz-hist-ico {
-    width: 37px;
-    height: 37px;
-    min-width: 37px;
-    font-size: 20px;
+    width: 34px;
+    height: 34px;
+    flex-basis: 34px;
+    font-size: 18px;
+  }
+
+  .gz-hist-meta {
+    padding-right: 17px;
   }
 
   .gz-hist-meta strong {
-    font-size: 13px;
+    font-size: 11px;
   }
 
   .gz-hist-meta small {
-    font-size: 11px;
+    font-size: 10px;
   }
 
-  .gz-step {
-    padding-left: 4px;
-    padding-right: 4px;
+  .hist-arrow {
+    right: 5px;
+    bottom: 8px;
+    width: 22px;
+    height: 22px;
+    font-size: 19px;
   }
 
-  .gz-step span {
-    font-size: 11px;
+  .gz-service-grid {
+    gap: 6px;
   }
 
+  .gz-srv-btn {
+    min-height: 91px;
+    font-size: 10px;
+  }
+
+  .gz-srv-ico {
+    width: 37px;
+    height: 37px;
+    font-size: 19px;
+  }
 }
