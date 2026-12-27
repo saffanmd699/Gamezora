@@ -952,3 +952,479 @@ button {
     font-size: 10px;
   }
 }
+
+/* =====================================
+   GAMEZORA WALLET - FINAL CARD FIX
+   ===================================== */
+
+:root {
+  --gz-gold: #f7d64a;
+  --gz-green: #00c879;
+  --gz-dark: #003d2e;
+  --gz-deep: #00291f;
+}
+
+/* MAIN PAGE */
+
+body {
+  background: linear-gradient(145deg, #004c38, #00291f);
+  color: #ffffff;
+}
+
+.container {
+  width: 100%;
+  max-width: 100%;
+  padding: 14px 16px 28px;
+  box-sizing: border-box;
+}
+
+/* BALANCE CARD */
+
+.wallet-card {
+  width: 100%;
+  box-sizing: border-box;
+  border: 2px solid var(--gz-gold);
+  border-radius: 30px;
+  padding: 18px 14px;
+  background: linear-gradient(145deg, #00543d, #003526);
+  box-shadow: 0 0 12px rgba(247, 214, 74, .22);
+}
+
+.gz-split-bal {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+  width: 100%;
+}
+
+.gz-bal-box {
+  min-width: 0;
+  min-height: 132px;
+  padding: 12px 5px;
+  box-sizing: border-box;
+  border-radius: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  border: 2px solid rgba(255,255,255,.65);
+}
+
+.gz-bal-box.main {
+  background: linear-gradient(145deg, #168cff, #0644a8);
+  border-color: #42cfff;
+}
+
+.gz-bal-box.bonus {
+  background: linear-gradient(145deg, #00d77a, #008b48);
+  border-color: #56ffae;
+}
+
+.gz-bal-box.pending {
+  background: linear-gradient(145deg, #ffc52c, #bd6900);
+  border-color: #ffe47b;
+}
+
+.gz-bal-icon {
+  font-size: 25px;
+  margin-bottom: 8px;
+}
+
+.gz-bal-label {
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.gz-bal-box h1 {
+  font-size: clamp(17px, 5vw, 25px);
+  margin: 7px 0 0;
+  white-space: nowrap;
+}
+
+/* DEPOSIT / WITHDRAW / COPY BUTTONS */
+
+.wallet-actions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  width: 100%;
+  margin: 18px 0;
+}
+
+.wallet-actions button {
+  width: 100%;
+  min-width: 0;
+  min-height: 70px;
+  padding: 10px 4px;
+  box-sizing: border-box;
+  border-radius: 22px;
+  font-size: clamp(12px, 3.5vw, 17px);
+  font-weight: 800;
+  line-height: 1.2;
+  white-space: normal;
+  border: 2px solid #54f5a1;
+  background: linear-gradient(145deg, #00d779, #006d43);
+  color: #ffffff;
+  box-shadow: 0 0 9px rgba(0, 255, 145, .3);
+}
+
+.wallet-actions #quickCopyBtn {
+  color: #302000;
+  border-color: #ffe36a;
+  background: linear-gradient(145deg, #fff06b, #e6a900);
+  box-shadow: 0 0 9px rgba(255, 211, 50, .3);
+}
+
+/* DEPOSIT STEPS - SINGLE CARD */
+
+.steps-section {
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+  border: 2px solid var(--gz-gold);
+  border-radius: 28px;
+  background: #e9f8f6;
+  box-sizing: border-box;
+  box-shadow: 0 0 10px rgba(247, 214, 74, .2);
+}
+
+.steps-section h3 {
+  margin: 0;
+  padding: 15px 17px;
+  color: #ffffff;
+  background: linear-gradient(90deg, #00513a, #003426);
+  font-size: 21px;
+  border: 0;
+  border-radius: 0;
+}
+
+.gz-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: 100%;
+  background: #eaf8f7;
+}
+
+.gz-step {
+  min-width: 0;
+  min-height: 155px;
+  padding: 15px 6px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: #075b43;
+  border: 0;
+  border-right: 1px solid #b9d8d2;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.gz-step:last-child {
+  border-right: 0;
+}
+
+.gz-step strong {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: #006344;
+  font-size: 17px;
+}
+
+.gz-step strong::before {
+  content: "01";
+  display: flex;
+  width: 39px;
+  height: 39px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: #ffffff;
+  background: linear-gradient(145deg, #00c979, #006b42);
+  font-size: 15px;
+  box-shadow: 0 0 10px rgba(0, 190, 110, .35);
+}
+
+.gz-step:nth-child(2) strong::before {
+  content: "02";
+}
+
+.gz-step:nth-child(3) strong::before {
+  content: "03";
+}
+
+.gz-step span {
+  margin-top: 7px;
+  font-size: 13px;
+  line-height: 1.5;
+  font-weight: 700;
+  color: #153f36;
+  overflow-wrap: anywhere;
+}
+
+/* FOUR HISTORY CARDS */
+
+.gz-history-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  width: 100%;
+  margin: 18px 0;
+}
+
+.gz-hist-card {
+  width: 100%;
+  min-width: 0;
+  min-height: 105px;
+  padding: 12px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 2px solid var(--gz-gold);
+  border-radius: 24px;
+  color: #ffffff;
+  text-align: left;
+  overflow: hidden;
+  box-shadow: 0 0 8px rgba(247, 214, 74, .2);
+}
+
+.gz-hist-card.tx-card {
+  background: linear-gradient(135deg, #00b96b, #004d37);
+}
+
+.gz-hist-card.dep-card {
+  background: linear-gradient(135deg, #168aff, #063d9e);
+}
+
+.gz-hist-card.wd-card {
+  background: linear-gradient(135deg, #ffbd20, #a85a00);
+}
+
+.gz-hist-card.gm-card {
+  background: linear-gradient(135deg, #b52be9, #53008d);
+}
+
+.gz-hist-ico {
+  width: 45px;
+  height: 45px;
+  min-width: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255,255,255,.6);
+  border-radius: 50%;
+  font-size: 24px;
+}
+
+.gz-hist-meta {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.gz-hist-meta strong {
+  font-size: 15px;
+  line-height: 1.2;
+}
+
+.gz-hist-meta small {
+  font-size: 12px;
+  line-height: 1.3;
+}
+
+/* RECENT TRANSACTION - REMOVE DOUBLE OUTER BORDER */
+
+#historyCard {
+  width: 100%;
+  padding: 16px;
+  box-sizing: border-box;
+  border: 2px solid var(--gz-gold);
+  border-radius: 27px;
+  background: linear-gradient(145deg, #004b37, #002e23);
+  box-shadow: 0 0 8px rgba(247, 214, 74, .18);
+}
+
+#historyCard::before,
+#historyCard::after {
+  content: none;
+  display: none;
+}
+
+#historyCard h3 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0 0 12px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #ffffff;
+  font-size: 17px;
+}
+
+#historyCard .deposit-history-list {
+  width: 100%;
+  min-height: 58px;
+  padding: 12px;
+  box-sizing: border-box;
+  border: 1px dashed #e8d34b;
+  border-radius: 17px;
+  background: rgba(0, 25, 18, .5);
+  box-shadow: none;
+}
+
+#historyCard .deposit-history-list::before,
+#historyCard .deposit-history-list::after {
+  content: none;
+  display: none;
+}
+
+/* MENU CARD */
+
+.gz-menu-list {
+  width: 100%;
+  padding: 12px 15px;
+  box-sizing: border-box;
+  border: 0;
+  border-radius: 25px;
+  background: linear-gradient(145deg, #f1ffff, #d8f0f4);
+  color: #073d35;
+  box-shadow: none;
+}
+
+.gz-menu-row {
+  width: 100%;
+  min-height: 57px;
+  padding: 8px 4px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border: 0;
+  border-bottom: 1px solid #c4dcd9;
+  border-radius: 0;
+  background: transparent;
+  color: #073d35;
+}
+
+.gz-menu-row:last-child {
+  border-bottom: 0;
+}
+
+/* SERVICE CENTER */
+
+.service-section {
+  width: 100%;
+  padding: 17px;
+  box-sizing: border-box;
+  border: 2px solid var(--gz-gold);
+  border-radius: 27px;
+  background: linear-gradient(145deg, #004c38, #002e23);
+  box-shadow: 0 0 8px rgba(247, 214, 74, .18);
+}
+
+.gz-service-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  width: 100%;
+}
+
+.gz-srv-btn {
+  min-width: 0;
+  min-height: 105px;
+  padding: 12px 5px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid rgba(247, 214, 74, .35);
+  border-radius: 17px;
+  background: rgba(255,255,255,.035);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.gz-srv-ico {
+  width: 43px;
+  height: 43px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--gz-gold);
+  border-radius: 14px;
+  color: var(--gz-gold);
+  font-size: 23px;
+}
+
+/* MOBILE SIZE CONTROL */
+
+@media (max-width: 380px) {
+
+  .container {
+    padding-left: 11px;
+    padding-right: 11px;
+  }
+
+  .gz-bal-box {
+    min-height: 120px;
+  }
+
+  .gz-bal-label {
+    font-size: 10px;
+  }
+
+  .wallet-actions {
+    gap: 7px;
+  }
+
+  .wallet-actions button {
+    min-height: 64px;
+    font-size: 12px;
+  }
+
+  .gz-hist-card {
+    min-height: 94px;
+    padding: 8px;
+    gap: 7px;
+  }
+
+  .gz-hist-ico {
+    width: 37px;
+    height: 37px;
+    min-width: 37px;
+    font-size: 20px;
+  }
+
+  .gz-hist-meta strong {
+    font-size: 13px;
+  }
+
+  .gz-hist-meta small {
+    font-size: 11px;
+  }
+
+  .gz-step {
+    padding-left: 4px;
+    padding-right: 4px;
+  }
+
+  .gz-step span {
+    font-size: 11px;
+  }
+
+}
