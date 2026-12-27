@@ -7,7 +7,7 @@
 
 <title>My Wallet - GameZora</title>
 
-<link rel="stylesheet" href="./wallet.css?v=20261227_premium2">
+<link rel="stylesheet" href="./wallet.css?v=20261227_ref1">
 </head>
 
 <body>
@@ -62,9 +62,22 @@
   <section class="gz-action-panel">
 
     <div class="wallet-actions">
-      <button type="button" id="depositBtn">Deposit</button>
-      <button type="button" id="withdrawBtn">Withdraw</button>
-      <button type="button" id="quickCopyBtn">Copy bKash</button>
+      <button type="button" id="depositBtn">
+        <span class="action-icon" aria-hidden="true">⬇</span>
+        <span>Deposit</span>
+      </button>
+      <button type="button" id="withdrawBtn">
+        <span class="action-icon" aria-hidden="true">⬆</span>
+        <span>Withdraw</span>
+      </button>
+      <button type="button" id="quickCopyBtn">
+        <span class="bkash-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+            <path d="M3 17L11.5 6L15 11.5L21 5.5L18.5 13L22 15.5L13.5 14L3 17Z" fill="#E2136E"/>
+          </svg>
+        </span>
+        <span class="copy-label">Copy bKash</span>
+      </button>
     </div>
 
   </section>
@@ -77,6 +90,7 @@
     <div class="gz-steps">
 
       <div class="gz-step">
+        <div class="step-number">01</div>
         <strong>Send</strong>
         <span>
           01354055665 নম্বরে<br>
@@ -85,6 +99,7 @@
       </div>
 
       <div class="gz-step">
+        <div class="step-number">02</div>
         <strong>Submit</strong>
         <span>
           নম্বর ও TrxID<br>
@@ -93,6 +108,7 @@
       </div>
 
       <div class="gz-step">
+        <div class="step-number">03</div>
         <strong>Verify</strong>
         <span>
           অ্যাডমিন যাচাই শেষে<br>
