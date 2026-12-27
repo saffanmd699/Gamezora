@@ -270,10 +270,10 @@ button {
   background: linear-gradient(180deg, #fff3b8 0%, #e5a719 100%);
 }
 
-/* বিকাশের পাখি — স্পষ্ট ও ছবির মতো (সাদা বক্স ছাড়া) */
+/* বিকাশের পাখি — স্পষ্ট ও ডানা-মেলা (সাদা বক্স ছাড়া) */
 #quickCopyBtn .bkash-mark {
-  width: 28px;
-  height: 22px;
+  width: 34px;
+  height: 24px;
   display: inline-grid;
   place-items: center;
   background: transparent !important;
@@ -283,11 +283,11 @@ button {
 }
 
 #quickCopyBtn .bkash-mark svg {
-  width: 28px;
-  height: 22px;
+  width: 34px;
+  height: 24px;
   display: block;
   overflow: visible;
-  filter: drop-shadow(0 1px 1px rgba(68, 0, 28, 0.25));
+  filter: drop-shadow(0 1px 1.2px rgba(85, 0, 36, 0.25));
 }
 
 /* DEPOSIT STEPS (SLIM + 2-TONE + ALL-AROUND GOLD BORDER) */
@@ -453,7 +453,7 @@ button {
 .gz-hist-meta small {
   margin-top: 2px;
   color: var(--muted);
-  font-size: 9.8px;
+  font-size: 9px;
   line-height: 1.15;
   white-space: nowrap;
   overflow: hidden;
@@ -631,23 +631,26 @@ button {
 }
 
 .gz-srv-ico {
-  width: 34px;
-  height: 34px;
+  width: 36px;
+  height: 36px;
   flex-shrink: 0;
-  border-radius: 10px;
+  border-radius: 11px;
   display: grid;
   place-items: center;
-  font-size: 18px;
+  font-size: 20px;
   line-height: 1;
-  color: #ffffff;
+  color: initial;
+  background: linear-gradient(155deg, #ffffff 0%, #e7f4f0 100%);
+  border: 1.5px solid rgba(230, 186, 56, 0.85);
+  box-shadow: 0 3px 8px rgba(4, 38, 29, 0.14);
 }
 
-#srvSettings .gz-srv-ico { background: linear-gradient(155deg, #19c973 0%, #076c43 100%); }
-#srvFeedback .gz-srv-ico { background: linear-gradient(155deg, #c635e6 0%, #641193 100%); }
-#srvAnnounce .gz-srv-ico { background: linear-gradient(155deg, #ffba24 0%, #c85f00 100%); }
-#srvSupport .gz-srv-ico  { background: linear-gradient(155deg, #2d92ff 0%, #0c3ea8 100%); }
-#srvGuide .gz-srv-ico   { background: linear-gradient(155deg, #14b8a6 0%, #0f766e 100%); }
-#srvAbout .gz-srv-ico    { background: linear-gradient(155deg, #f43f5e 0%, #9f1239 100%); }
+#srvSettings .gz-srv-ico { background: linear-gradient(155deg, #e8fff4 0%, #b7f5d8 100%); }
+#srvFeedback .gz-srv-ico { background: linear-gradient(155deg, #f9e8ff 0%, #e5b8ff 100%); }
+#srvAnnounce .gz-srv-ico { background: linear-gradient(155deg, #fff6db 0%, #ffe08a 100%); }
+#srvSupport .gz-srv-ico  { background: linear-gradient(155deg, #e6f2ff 0%, #b8dcff 100%); }
+#srvGuide .gz-srv-ico    { background: linear-gradient(155deg, #e3fffb 0%, #b0f5ec 100%); }
+#srvAbout .gz-srv-ico     { background: linear-gradient(155deg, #ffe8ee 0%, #ffc2d4 100%); }
 
 .footer {
   padding: 6px 10px 22px;
