@@ -32,7 +32,7 @@ button {
   position: sticky;
   top: 0;
   z-index: 100;
-  height: 58px;
+  height: 54px;
   padding: 0 14px;
   display: flex;
   align-items: center;
@@ -47,7 +47,7 @@ button {
 
 .header .back {
   color: #ffffff;
-  font-size: 30px;
+  font-size: 28px;
   line-height: 1;
   text-decoration: none;
 }
@@ -55,18 +55,18 @@ button {
 .header h2 {
   flex: 1;
   margin: 0;
-  font-size: 20px;
+  font-size: 19px;
   font-weight: 800;
 }
 
 .gz-header-mark {
-  width: 36px;
-  height: 36px;
+  width: 34px;
+  height: 34px;
   display: grid;
   place-items: center;
-  border-radius: 11px;
+  border-radius: 10px;
   color: var(--gold-bright);
-  font-size: 17px;
+  font-size: 16px;
   font-weight: 900;
   background: rgba(255, 255, 255, 0.08);
   border: 1px solid rgba(255, 235, 140, 0.58);
@@ -77,18 +77,18 @@ button {
   width: 100%;
   max-width: 480px;
   margin: 0 auto;
-  padding: 9px 10px 22px;
+  padding: 8px 10px 20px;
   display: flex;
   flex-direction: column;
-  gap: 9px;
+  gap: 8px;
 }
 
 /* HERO BALANCE CARD (SLIM + 6PX DOUBLE GOLD RIM FEEL) */
 .wallet-card {
   position: relative;
   overflow: hidden;
-  padding: 10px 11px 9px;
-  border-radius: 24px;
+  padding: 8px 10px 7px;
+  border-radius: 22px;
   color: #ffffff;
   background:
     radial-gradient(ellipse at 76% 6%, rgba(34, 198, 134, 0.62) 0%, transparent 45%),
@@ -96,7 +96,7 @@ button {
   border: 3px solid #e6ba38;
   box-shadow:
     inset 0 0 0 3px rgba(255, 240, 168, 0.34),
-    0 8px 18px rgba(3, 35, 26, 0.24);
+    0 7px 16px rgba(3, 35, 26, 0.24);
 }
 
 .gz-card-top {
@@ -104,27 +104,27 @@ button {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  margin-bottom: 8px;
-  font-size: 15px;
+  margin-bottom: 6px;
+  font-size: 14px;
   font-weight: 800;
 }
 
 .gz-card-title {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: 6px;
 }
 
 .gz-wallet-ico {
-  width: 26px;
-  height: 20px;
+  width: 24px;
+  height: 18px;
   flex-shrink: 0;
 }
 
 .gz-card-chip {
-  padding: 3px 13px;
+  padding: 2px 12px;
   border-radius: 999px;
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 900;
   color: #362000;
   background: linear-gradient(180deg, #fff4ba 0%, #e5a91b 100%);
@@ -134,15 +134,15 @@ button {
 .gz-split-bal {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 7px;
+  gap: 6px;
 }
 
 .gz-bal-box {
   position: relative;
   overflow: hidden;
-  min-height: 82px;
-  padding: 7px 5px;
-  border-radius: 16px;
+  min-height: 64px;
+  padding: 5px 4px;
+  border-radius: 14px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -158,9 +158,9 @@ button {
   left: 10%;
   right: 10%;
   bottom: -16px;
-  height: 30px;
+  height: 26px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.45);
+  background: rgba(255, 255, 255, 0.42);
   filter: blur(8px);
   pointer-events: none;
 }
@@ -181,7 +181,7 @@ button {
 .gz-bal-label {
   position: relative;
   z-index: 1;
-  font-size: 9.5px;
+  font-size: 9px;
   font-weight: 900;
   letter-spacing: 0.25px;
 }
@@ -189,26 +189,43 @@ button {
 .gz-bal-box h1 {
   position: relative;
   z-index: 1;
-  margin: 3px 0 0;
-  font-size: clamp(18px, 5.2vw, 24px);
+  margin: 2px 0 0;
+  font-size: clamp(16.5px, 4.8vw, 22px);
   font-weight: 900;
   line-height: 1.05;
   white-space: nowrap;
 }
 
 .balance-status {
-  margin: 8px auto 0;
-  padding: 4px 13px;
+  margin: 6px auto 0;
+  padding: 3px 12px;
   width: fit-content;
   border-radius: 999px;
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  font-size: 11.5px;
+  gap: 6px;
+  font-size: 11px;
   font-weight: 700;
   color: #f0fcf7;
   background: rgba(0, 0, 0, 0.28);
   border: 1px solid rgba(244, 203, 72, 0.45);
+}
+
+.balance-status .gz-coin-ico {
+  display: none;
+}
+
+.balance-status::before {
+  content: "";
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background:
+    radial-gradient(circle at 50% 50%, #04281f 0 26%, transparent 29%),
+    conic-gradient(#fff0a8 0 25%, #c98308 25% 50%, #fff0a8 50% 75%, #c98308 75% 100%);
+  border: 1.5px solid #f4cb48;
+  box-shadow: 0 0 0 1px rgba(142, 90, 0, 0.7);
 }
 
 .balance-status span {
@@ -219,22 +236,22 @@ button {
 .wallet-actions {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 7px;
+  gap: 6px;
 }
 
 .wallet-actions button {
-  height: 44px;
-  padding: 0 7px;
+  height: 36px;
+  padding: 0 6px;
   border-radius: 999px;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  font-size: 13px;
+  gap: 5px;
+  font-size: 12px;
   font-weight: 800;
   white-space: nowrap;
-  border: 1.8px solid #e6ba38;
-  box-shadow: 0 4px 10px rgba(3, 42, 30, 0.16);
+  border: 1.6px solid #e6ba38;
+  box-shadow: 0 3px 8px rgba(3, 42, 30, 0.14);
 }
 
 #depositBtn,
@@ -251,39 +268,39 @@ button {
 .bkash-mark {
   display: inline-grid;
   place-items: center;
-  width: 22px;
-  height: 22px;
-  border-radius: 6px;
-  background: #ffffff;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
+  width: 18px;
+  height: 18px;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
   flex-shrink: 0;
 }
 
-/* DEPOSIT STEPS (2-TONE + ALL-AROUND GOLD BORDER) */
+/* DEPOSIT STEPS (SLIM + 2-TONE + ALL-AROUND GOLD BORDER) */
 .steps-section {
   padding: 0;
   overflow: hidden;
-  border-radius: 22px;
+  border-radius: 20px;
   background: linear-gradient(180deg, #f8fcfb 0%, #eaf6f3 100%);
   border: 2px solid #e6ba38;
   box-shadow:
     inset 0 0 0 1.5px rgba(255, 240, 168, 0.55),
-    0 6px 14px rgba(6, 52, 38, 0.11);
+    0 5px 12px rgba(6, 52, 38, 0.1);
 }
 
 .steps-section h3 {
   margin: 0;
-  padding: 7px 14px;
+  padding: 5px 13px;
   width: fit-content;
-  min-width: 170px;
+  min-width: 156px;
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 800;
   color: #ffffff;
   background: linear-gradient(90deg, #053b2d 0%, #0d7252 100%);
-  border-bottom-right-radius: 18px;
+  border-bottom-right-radius: 16px;
   border-right: 1.5px solid #e6ba38;
   border-bottom: 1.5px solid #e6ba38;
 }
@@ -291,14 +308,14 @@ button {
 .gz-steps {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  padding: 9px 4px 11px;
+  padding: 6px 4px 7px;
   text-align: center;
   background: linear-gradient(90deg, #edf7f5 0%, #f8fcfb 50%, #e5f3ef 100%);
 }
 
 .gz-step {
   position: relative;
-  padding: 0 5px;
+  padding: 0 4px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -307,22 +324,22 @@ button {
 .gz-step:not(:last-child)::after {
   content: "›";
   position: absolute;
-  right: -5px;
-  top: 28px;
+  right: -4px;
+  top: 24px;
   color: #0b6d4e;
-  font-size: 19px;
+  font-size: 17px;
   font-weight: 800;
   line-height: 1;
 }
 
 .gz-step .step-number {
-  width: 25px;
-  height: 25px;
-  margin-bottom: 4px;
+  width: 22px;
+  height: 22px;
+  margin-bottom: 3px;
   border-radius: 999px;
   display: grid;
   place-items: center;
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 900;
   color: #ffffff;
   background: linear-gradient(180deg, #149b5e 0%, #075b39 100%);
@@ -330,20 +347,20 @@ button {
 
 .gz-step strong {
   color: #097351;
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 800;
 }
 
 .gz-step .step-num-txt {
-  font-size: 11.5px;
+  font-size: 11px;
   font-weight: 850;
   color: var(--ink);
-  line-height: 1.2;
+  line-height: 1.15;
 }
 
 .gz-step span {
-  font-size: 10.5px;
-  line-height: 1.28;
+  font-size: 10px;
+  line-height: 1.24;
   color: var(--muted);
   font-weight: 700;
   word-break: keep-all;
@@ -359,7 +376,7 @@ button {
 .gz-hist-card {
   position: relative;
   overflow: hidden;
-  min-height: 62px;
+  min-height: 60px;
   padding: 7px 22px 7px 8px;
   border-radius: 16px;
   display: flex;
@@ -376,31 +393,18 @@ button {
   position: absolute;
   left: -12px;
   top: -10px;
-  width: 62px;
+  width: 60px;
   height: 125%;
   border-radius: 0 58% 58% 0;
   z-index: 0;
 }
 
-.tx-card::before {
-  background: linear-gradient(155deg, #19c973 0%, #076c43 100%);
-}
+.tx-card::before { background: linear-gradient(155deg, #19c973 0%, #076c43 100%); }
+.dep-card::before { background: linear-gradient(155deg, #c635e6 0%, #641193 100%); }
+.wd-card::before { background: linear-gradient(155deg, #ffba24 0%, #c85f00 100%); }
+.gm-card::before { background: linear-gradient(155deg, #2d92ff 0%, #0c3ea8 100%); }
 
-.dep-card::before {
-  background: linear-gradient(155deg, #c635e6 0%, #641193 100%);
-}
-
-.wd-card::before {
-  background: linear-gradient(155deg, #ffba24 0%, #c85f00 100%);
-}
-
-.gm-card::before {
-  background: linear-gradient(155deg, #2d92ff 0%, #0c3ea8 100%);
-}
-
-.gz-hist-card.is-active {
-  border-color: #e6ba38;
-}
+.gz-hist-card.is-active { border-color: #e6ba38; }
 
 .gz-hist-ico {
   position: relative;
@@ -474,11 +478,7 @@ button {
   font-weight: 800;
 }
 
-.gz-hist-head-left {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-}
+.gz-hist-head-left { display: inline-flex; align-items: center; gap: 7px; }
 
 .gz-badge-count {
   padding: 2px 11px;
@@ -529,16 +529,8 @@ button {
   font-weight: 750;
 }
 
-.gz-menu-row:last-child {
-  border-bottom: 0;
-}
-
-.gz-menu-left,
-.gz-menu-right {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
+.gz-menu-row:last-child { border-bottom: 0; }
+.gz-menu-left, .gz-menu-right { display: flex; align-items: center; gap: 10px; }
 
 .gz-mini-ico {
   width: 34px;
@@ -569,10 +561,7 @@ button {
   box-shadow: 0 5px 14px rgba(4, 38, 29, 0.2);
 }
 
-.service-section.is-open {
-  border-radius: 14px;
-  padding: 12px;
-}
+.service-section.is-open { border-radius: 14px; padding: 12px; }
 
 .service-bar-btn {
   width: 100%;
@@ -587,16 +576,8 @@ button {
   font-weight: 800;
 }
 
-.service-bar-left {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.service-bar-arrow {
-  font-size: 22px;
-  line-height: 1;
-}
+.service-bar-left { display: inline-flex; align-items: center; gap: 10px; }
+.service-bar-arrow { font-size: 22px; line-height: 1; }
 
 .gz-service-grid {
   display: none;
@@ -605,9 +586,7 @@ button {
   margin-top: 10px;
 }
 
-.service-section.is-open .gz-service-grid {
-  display: grid;
-}
+.service-section.is-open .gz-service-grid { display: grid; }
 
 .gz-srv-btn {
   min-height: 62px;
