@@ -2,98 +2,102 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#0F766E">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#003D2E">
 <title>My Wallet - GameZora</title>
-<link rel="stylesheet" href="./wallet.css?v=20261225_2">
+<link rel="stylesheet" href="./wallet.css?v=20261227_premium1">
 </head>
 <body>
 
 <header class="header">
   <a class="back" href="./index.html" aria-label="Back to Home">‹</a>
   <h2>My Wallet</h2>
+  <span class="header-mark" aria-hidden="true">G</span>
 </header>
 
 <main class="container">
   <section class="wallet-card">
     <div class="gz-card-top">
-      <span>GameZora Service Wallet</span>
+      <span class="wallet-brand"><span class="wallet-brand-icon">▣</span> GameZora <b>Service Wallet</b></span>
       <span class="gz-card-chip">BDT</span>
     </div>
 
     <div class="gz-split-bal">
-      <div class="gz-bal-box">
+      <div class="gz-bal-box main-bal">
+        <span class="balance-symbol">▤</span>
         <span class="gz-bal-label">Main Balance</span>
         <h1 id="mainBalance">৳0.00</h1>
       </div>
       <div class="gz-bal-box bonus">
+        <span class="balance-symbol">✿</span>
         <span class="gz-bal-label">Bonus Balance</span>
         <h1 id="bonusBalance">৳0.00</h1>
       </div>
+      <div class="gz-bal-box pending-bal">
+        <span class="balance-symbol">◷</span>
+        <span class="gz-bal-label">Pending Balance</span>
+        <h1 id="pendingBalanceCard">৳0.00</h1>
+      </div>
     </div>
 
-    <p class="balance-status">Currency: BDT | Pending: <span id="pendingBalance">৳0.00</span></p>
+    <p class="balance-status">Currency: BDT <i></i> Pending: <span id="pendingBalance">৳0.00</span></p>
   </section>
 
   <section class="gz-action-panel">
     <div class="wallet-actions">
-      <button type="button" id="depositBtn">Deposit</button>
-      <button type="button" id="withdrawBtn">Withdraw</button>
-      <button type="button" id="quickCopyBtn">Copy bKash</button>
+      <button type="button" id="depositBtn"><span class="action-icon">↓</span> Deposit</button>
+      <button type="button" id="withdrawBtn"><span class="action-icon">↑</span> Withdraw</button>
+      <button type="button" id="quickCopyBtn"><span class="bkash-mark">➤</span> Copy bKash</button>
     </div>
   </section>
 
-  <section class="section">
-    <h3>Deposit Steps</h3>
+  <section class="section steps-section">
+    <div class="steps-heading"><h3>⚡ Deposit Steps</h3><span>Fast · Secure · Reliable</span></div>
     <div class="gz-steps">
       <div class="gz-step">
-        <strong>01 · Send</strong>
+        <b class="step-number">01</b>
+        <strong>Send</strong>
         <span>01354055665 নম্বরে Send Money</span>
       </div>
       <div class="gz-step">
-        <strong>02 · Submit</strong>
+        <b class="step-number">02</b>
+        <strong>Submit</strong>
         <span>নম্বর ও TrxID দিয়ে জমা দিন</span>
       </div>
       <div class="gz-step">
-        <strong>03 · Verify</strong>
+        <b class="step-number">03</b>
+        <strong>Verify</strong>
         <span>অ্যাডমিন যাচাই শেষে ব্যালেন্স যোগ</span>
       </div>
     </div>
   </section>
 
   <section class="gz-history-grid">
-    <button type="button" class="gz-hist-card is-active" data-history-type="all">
+    <button type="button" class="gz-hist-card tx-card is-active" data-history-type="all">
       <span class="gz-hist-ico tx">⇄</span>
-      <span class="gz-hist-meta">
-        <strong>Transaction</strong>
-        <small>My transaction history</small>
-      </span>
+      <span class="gz-hist-meta"><strong>Transaction</strong><small>My transaction history</small></span>
+      <span class="hist-arrow">›</span>
     </button>
-    <button type="button" class="gz-hist-card" data-history-type="deposit">
+    <button type="button" class="gz-hist-card dep-card" data-history-type="deposit">
       <span class="gz-hist-ico dep">⚑</span>
-      <span class="gz-hist-meta">
-        <strong>Deposit</strong>
-        <small>My deposit history</small>
-      </span>
+      <span class="gz-hist-meta"><strong>Deposit</strong><small>My deposit history</small></span>
+      <span class="hist-arrow">›</span>
     </button>
-    <button type="button" class="gz-hist-card" data-history-type="withdraw">
-      <span class="gz-hist-ico wd">◫</span>
-      <span class="gz-hist-meta">
-        <strong>Withdraw</strong>
-        <small>My withdraw history</small>
-      </span>
+    <button type="button" class="gz-hist-card wd-card" data-history-type="withdraw">
+      <span class="gz-hist-ico wd">↥</span>
+      <span class="gz-hist-meta"><strong>Withdraw</strong><small>My withdraw history</small></span>
+      <span class="hist-arrow">›</span>
     </button>
-    <button type="button" class="gz-hist-card" data-history-type="game">
-      <span class="gz-hist-ico gm">☰</span>
-      <span class="gz-hist-meta">
-        <strong>Game History</strong>
-        <small>My game history</small>
-      </span>
+    <button type="button" class="gz-hist-card gm-card" data-history-type="game">
+      <span class="gz-hist-ico gm">☷</span>
+      <span class="gz-hist-meta"><strong>Game History</strong><small>My game history</small></span>
+      <span class="hist-arrow">›</span>
     </button>
   </section>
 
-  <section class="section" id="historyCard">
+  <section class="section history-section" id="historyCard">
     <h3>
+      <span class="history-heading-icon">◷</span>
       <span id="historySectionTitle">Recent Transaction History</span>
       <span id="depositHistoryCount" class="gz-badge-count">0</span>
     </h3>
@@ -116,20 +120,20 @@
       <span class="gz-menu-right"><span>›</span></span>
     </button>
     <button type="button" class="gz-menu-row" id="statsRow">
-      <span class="gz-menu-left"><span class="gz-mini-ico">📊</span><span>Game statistics</span></span>
+      <span class="gz-menu-left"><span class="gz-mini-ico">▥</span><span>Game statistics</span></span>
       <span class="gz-menu-right"><span>›</span></span>
     </button>
   </section>
 
-  <section class="section">
-    <h3>Service center</h3>
+  <section class="section service-section">
+    <div class="service-bar"><span class="service-headset">♧</span><h3>Service center</h3><span class="service-chevron">›</span></div>
     <div class="gz-service-grid">
       <button type="button" class="gz-srv-btn" id="srvSettings"><span class="gz-srv-ico">⚙</span><span>Settings</span></button>
-      <button type="button" class="gz-srv-btn" id="srvFeedback"><span class="gz-srv-ico">📝</span><span>Feedback</span></button>
-      <button type="button" class="gz-srv-btn" id="srvAnnounce"><span class="gz-srv-ico">📢</span><span>Announcement</span></button>
-      <button type="button" class="gz-srv-btn" id="srvSupport"><span class="gz-srv-ico">💬</span><span>Customer Service</span></button>
-      <button type="button" class="gz-srv-btn" id="srvGuide"><span class="gz-srv-ico">📘</span><span>Beginner's Guide</span></button>
-      <button type="button" class="gz-srv-btn" id="srvAbout"><span class="gz-srv-ico">📦</span><span>About us</span></button>
+      <button type="button" class="gz-srv-btn" id="srvFeedback"><span class="gz-srv-ico">✎</span><span>Feedback</span></button>
+      <button type="button" class="gz-srv-btn" id="srvAnnounce"><span class="gz-srv-ico">⚑</span><span>Announcement</span></button>
+      <button type="button" class="gz-srv-btn" id="srvSupport"><span class="gz-srv-ico">☏</span><span>Customer Service</span></button>
+      <button type="button" class="gz-srv-btn" id="srvGuide"><span class="gz-srv-ico">▤</span><span>Beginner's Guide</span></button>
+      <button type="button" class="gz-srv-btn" id="srvAbout"><span class="gz-srv-ico">▣</span><span>About us</span></button>
     </div>
   </section>
 </main>
@@ -140,8 +144,7 @@
   <div class="gz-card">
     <div class="gz-top">
       <div class="gz-title-wrap">
-        <span class="gz-bkash-badge" aria-hidden="true">
-          <span>বিকাশ</span>
+        <span class="gz-bkash-badge" aria-hidden="true"><span>বিকাশ</span>
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
             <path d="M3 17L11.5 6L15 11.5L21 5.5L18.5 13L22 15.5L13.5 14L3 17Z" fill="#FFFFFF"/>
           </svg>
@@ -165,92 +168,49 @@
 
       <span class="gz-chips-lbl">DEPOSIT AMOUNT</span>
       <div class="gz-chips" data-target="depAmount">
-        <button type="button" class="gz-chip" data-amt="100">100</button>
-        <button type="button" class="gz-chip" data-amt="300">300</button>
-        <button type="button" class="gz-chip" data-amt="500">500</button>
-        <button type="button" class="gz-chip" data-amt="1000">1000</button>
-        <button type="button" class="gz-chip" data-amt="1500">1500</button>
-        <button type="button" class="gz-chip" data-amt="2000">2000</button>
-        <button type="button" class="gz-chip" data-amt="3000">3000</button>
-        <button type="button" class="gz-chip" data-amt="5000">5000</button>
+        <button type="button" class="gz-chip" data-amt="100">100</button><button type="button" class="gz-chip" data-amt="300">300</button><button type="button" class="gz-chip" data-amt="500">500</button><button type="button" class="gz-chip" data-amt="1000">1000</button><button type="button" class="gz-chip" data-amt="1500">1500</button><button type="button" class="gz-chip" data-amt="2000">2000</button><button type="button" class="gz-chip" data-amt="3000">3000</button><button type="button" class="gz-chip" data-amt="5000">5000</button>
       </div>
 
       <div class="gz-field">
         <label for="depAmount" class="gz-lbl">AMOUNT (BDT)</label>
-        <div class="gz-fixed-box">
-          <span class="gz-tag">BDT ৳</span>
-          <input id="depAmount" class="gz-inp" type="number" min="1" step="any" value="500">
-        </div>
+        <div class="gz-fixed-box"><span class="gz-tag">BDT ৳</span><input id="depAmount" class="gz-inp" type="number" min="1" step="any" value="500"></div>
       </div>
-
       <div class="gz-field">
         <label for="depSender" class="gz-lbl">SENDER BKASH</label>
-        <div class="gz-fixed-box">
-          <span class="gz-tag">BD +880</span>
-          <input id="depSender" class="gz-inp" type="tel" maxlength="10" value="1700000000">
-        </div>
+        <div class="gz-fixed-box"><span class="gz-tag">BD +880</span><input id="depSender" class="gz-inp" type="tel" maxlength="10" value="1700000000"></div>
       </div>
-
       <div class="gz-field">
         <label for="depTrx" class="gz-lbl">TRANSACTION ID (TRXID)</label>
         <input id="depTrx" class="gz-inp-solo" type="text" value="TRX-">
       </div>
-
       <button type="button" id="submitDeposit" class="gz-btn">SUBMIT DEPOSIT</button>
-      <div class="gz-bn-note">
-        ট্রানজেকশন আইডি ছাড়া টাকা জমা হবে না।
-        <ul class="gz-bn-list">
-          <li>আগে উপরের নম্বরে Send Money সম্পন্ন করুন।</li>
-          <li>যে নম্বর থেকে টাকা পাঠিয়েছেন, সেই নম্বর ও সঠিক TrxID দিন।</li>
-          <li>ভুল বা নকল TrxID দিলে রিকোয়েস্ট বাতিল হতে পারে।</li>
-        </ul>
+      <div class="gz-bn-note">ট্রানজেকশন আইডি ছাড়া টাকা জমা হবে না।
+        <ul class="gz-bn-list"><li>আগে উপরের নম্বরে Send Money সম্পন্ন করুন।</li><li>যে নম্বর থেকে টাকা পাঠিয়েছেন, সেই নম্বর ও সঠিক TrxID দিন।</li><li>ভুল বা নকল TrxID দিলে রিকোয়েস্ট বাতিল হতে পারে।</li></ul>
       </div>
     </div>
 
     <div id="withdrawForm" style="display:none;">
       <span class="gz-chips-lbl">WITHDRAW AMOUNT</span>
       <div class="gz-chips" data-target="wdAmount">
-        <button type="button" class="gz-chip" data-amt="100">100</button>
-        <button type="button" class="gz-chip" data-amt="300">300</button>
-        <button type="button" class="gz-chip" data-amt="500">500</button>
-        <button type="button" class="gz-chip" data-amt="1000">1000</button>
-        <button type="button" class="gz-chip" data-amt="1500">1500</button>
-        <button type="button" class="gz-chip" data-amt="2000">2000</button>
-        <button type="button" class="gz-chip" data-amt="3000">3000</button>
-        <button type="button" class="gz-chip" data-amt="5000">5000</button>
+        <button type="button" class="gz-chip" data-amt="100">100</button><button type="button" class="gz-chip" data-amt="300">300</button><button type="button" class="gz-chip" data-amt="500">500</button><button type="button" class="gz-chip" data-amt="1000">1000</button><button type="button" class="gz-chip" data-amt="1500">1500</button><button type="button" class="gz-chip" data-amt="2000">2000</button><button type="button" class="gz-chip" data-amt="3000">3000</button><button type="button" class="gz-chip" data-amt="5000">5000</button>
       </div>
-
       <div class="gz-field">
         <label for="wdAmount" class="gz-lbl">AMOUNT (BDT)</label>
-        <div class="gz-fixed-box">
-          <span class="gz-tag">BDT ৳</span>
-          <input id="wdAmount" class="gz-inp" type="number" min="1" step="any" value="500">
-        </div>
+        <div class="gz-fixed-box"><span class="gz-tag">BDT ৳</span><input id="wdAmount" class="gz-inp" type="number" min="1" step="any" value="500"></div>
       </div>
-
       <div class="gz-field">
         <label for="wdBkash" class="gz-lbl">BKASH NUMBER</label>
-        <div class="gz-fixed-box">
-          <span class="gz-tag">BD +880</span>
-          <input id="wdBkash" class="gz-inp" type="tel" maxlength="10" value="1700000000">
-        </div>
+        <div class="gz-fixed-box"><span class="gz-tag">BD +880</span><input id="wdBkash" class="gz-inp" type="tel" maxlength="10" value="1700000000"></div>
       </div>
-
       <div class="gz-field">
         <label for="wdPassword" class="gz-lbl">ACCOUNT PASSWORD</label>
         <input id="wdPassword" class="gz-inp-solo" type="password" placeholder="••••••••">
       </div>
-
       <button type="button" id="submitWithdraw" class="gz-btn">SUBMIT WITHDRAW</button>
-      <div class="gz-bn-note">
-        নিরাপত্তার জন্য অ্যাকাউন্ট পাসওয়ার্ড যাচাই বাধ্যতামূলক।
-        <ul class="gz-bn-list">
-          <li>নিজের সক্রিয় বিকাশ পার্সোনাল নম্বর দিন।</li>
-          <li>অ্যাডমিন যাচাইয়ের পর নির্ধারিত সময়ে টাকা পাঠানো হবে।</li>
-        </ul>
+      <div class="gz-bn-note">নিরাপত্তার জন্য অ্যাকাউন্ট পাসওয়ার্ড যাচাই বাধ্যতামূলক।
+        <ul class="gz-bn-list"><li>নিজের সক্রিয় বিকাশ পার্সোনাল নম্বর দিন।</li><li>অ্যাডমিন যাচাইয়ের পর নির্ধারিত সময়ে টাকা পাঠানো হবে।</li></ul>
       </div>
     </div>
-
     <p id="walletModalMsg"></p>
   </div>
 </div>
@@ -277,12 +237,7 @@
       document.querySelectorAll(".gz-hist-card").forEach((c) => c.classList.remove("is-active"));
       histCard.classList.add("is-active");
       const type = histCard.dataset.historyType || "all";
-      const titles = {
-        all: "Recent Transaction History",
-        deposit: "Recent Deposit History",
-        withdraw: "Recent Withdraw History",
-        game: "Recent Game History"
-      };
+      const titles = {all:"Recent Transaction History",deposit:"Recent Deposit History",withdraw:"Recent Withdraw History",game:"Recent Game History"};
       const titleEl = document.getElementById("historySectionTitle");
       if (titleEl) titleEl.textContent = titles[type] || "Recent History";
       document.dispatchEvent(new CustomEvent("gz:history-filter", { detail: { type } }));
@@ -291,9 +246,7 @@
 
     const modal = document.getElementById("walletModal");
     if (!modal) return;
-    if (e.target.closest("#closeWalletModal") || e.target === modal) {
-      modal.style.display = "none";
-    }
+    if (e.target.closest("#closeWalletModal") || e.target === modal) modal.style.display = "none";
   });
 
   const quickCopyBtn = document.getElementById("quickCopyBtn");
@@ -301,11 +254,9 @@
     quickCopyBtn.addEventListener("click", async function () {
       const num = (document.getElementById("adminBkash")?.textContent || "01354055665").trim();
       try {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          await navigator.clipboard.writeText(num);
-        }
-        quickCopyBtn.textContent = "Copied!";
-        setTimeout(() => { quickCopyBtn.textContent = "Copy bKash"; }, 1400);
+        if (navigator.clipboard && navigator.clipboard.writeText) await navigator.clipboard.writeText(num);
+        quickCopyBtn.innerHTML = '<span class="action-icon">✓</span> Copied!';
+        setTimeout(() => { quickCopyBtn.innerHTML = '<span class="bkash-mark">➤</span> Copy bKash'; }, 1400);
       } catch (_) {}
     });
   }
@@ -316,6 +267,15 @@
 <script src="./firebase.js?v=20261225_2"></script>
 <script src="./wallet-api.js?v=20261225_2"></script>
 <script src="./wallet.js?v=20261225_2"></script>
-
+<script>
+  // Keep the three visible pending-balance locations synchronized.
+  const pendingObserver = new MutationObserver(() => {
+    const source = document.getElementById("pendingBalance");
+    const card = document.getElementById("pendingBalanceCard");
+    if (source && card) card.textContent = source.textContent;
+  });
+  const pendingSource = document.getElementById("pendingBalance");
+  if (pendingSource) pendingObserver.observe(pendingSource, { childList: true, characterData: true, subtree: true });
+</script>
 </body>
 </html>
