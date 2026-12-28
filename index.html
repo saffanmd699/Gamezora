@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -292,6 +293,7 @@
 
     <div class="lottery-options-panel" id="lottery-options" hidden>
       <h2 class="lottery-section-heading">LOTTERY<span>WHERE LUCK MEETS EXCITEMENT</span></h2>
+
       <a href="./wingo.html" class="lottery-option">
         <span class="lottery-option-copy">
           <span class="lottery-option-title">Win Go</span>
@@ -300,6 +302,7 @@
         </span>
         <img src="./wingo-logo.png" alt="Win Go Logo" class="lottery-option-art">
       </a>
+
       <a href="./k3.html" class="lottery-option">
         <span class="lottery-option-copy">
           <span class="lottery-option-title">K3</span>
@@ -308,6 +311,7 @@
         </span>
         <img src="./k3.png" alt="K3 Game" class="lottery-option-art">
       </a>
+
       <a href="./5d.html" class="lottery-option">
         <span class="lottery-option-copy">
           <span class="lottery-option-title">5D</span>
@@ -316,6 +320,7 @@
         </span>
         <img src="./5d.png" alt="5D Game" class="lottery-option-art">
       </a>
+
       <a href="./trx-win.html" class="lottery-option">
         <span class="lottery-option-copy">
           <span class="lottery-option-title">Trx Win</span>
@@ -324,6 +329,7 @@
         </span>
         <img src="./trx-win.png" alt="Trx Win" class="lottery-option-art">
       </a>
+
       <a href="./motorace.html" class="lottery-option">
         <span class="lottery-option-copy">
           <span class="lottery-option-title">MotoRace</span>
@@ -340,10 +346,12 @@
       <div class="feature-symbol reward-symbol"></div>
       <div><strong>Daily Rewards</strong><small>Play &amp; Enjoy</small></div>
     </div>
+
     <div class="feature-item" id="leaderboard">
       <div class="feature-symbol leaderboard-symbol"></div>
       <div><strong>Leaderboard</strong><small>Discover Players</small></div>
     </div>
+
     <div class="feature-item" id="support">
       <div class="feature-symbol security-symbol"></div>
       <div><strong>Secure Platform</strong><small>Player Support</small></div>
@@ -364,12 +372,66 @@
   <b>YOUR GAME. YOUR BENEFITS. YOUR TRUST.</b>
 </section>
 
+<!-- PREMIUM BOTTOM NAVIGATION -->
+
 <nav class="bottom-nav">
-  <a href="./index.html" class="bottom-nav-item active"><span class="bottom-icon">⌂</span><span>Home</span></a>
-  <a href="#" class="bottom-nav-item"><span class="bottom-icon">▤</span><span>Activity</span></a>
-  <a href="#" class="bottom-nav-item"><span class="bottom-icon">◇</span><span>Promotion</span></a>
-  <a href="./wallet.html" class="bottom-nav-item"><span class="bottom-icon">▣</span><span>Wallet</span></a>
-  <a href="./profile.html" class="bottom-nav-item" id="accountButton"><span class="bottom-icon">◉</span><span>Account</span></a>
+
+  <a href="./index.html" class="bottom-nav-item active">
+    <span class="bottom-icon icon-home">
+      <svg viewBox="0 0 24 24">
+        <path d="M3 10.5 12 3l9 7.5"/>
+        <path d="M5.5 9.5V21h13V9.5"/>
+        <path d="M9 21v-6h6v6"/>
+      </svg>
+    </span>
+    <span>Home</span>
+  </a>
+
+  <a href="#" class="bottom-nav-item">
+    <span class="bottom-icon icon-activity">
+      <svg viewBox="0 0 24 24">
+        <path d="M5 4h14v16H5z"/>
+        <path d="M8 8h8"/>
+        <path d="M8 12h8"/>
+        <path d="M8 16h5"/>
+      </svg>
+    </span>
+    <span>Activity</span>
+  </a>
+
+  <a href="#" class="bottom-nav-item">
+    <span class="bottom-icon icon-promotion">
+      <svg viewBox="0 0 24 24">
+        <path d="M12 3 21 12l-9 9-9-9z"/>
+        <path d="M12 8v8"/>
+        <path d="M8 12h8"/>
+      </svg>
+    </span>
+    <span>Promotion</span>
+  </a>
+
+  <a href="./wallet.html" class="bottom-nav-item">
+    <span class="bottom-icon icon-wallet">
+      <svg viewBox="0 0 24 24">
+        <rect x="3" y="5" width="18" height="15" rx="2.5"/>
+        <path d="M3 9h18"/>
+        <path d="M16 14h2"/>
+        <path d="M6 5V3h12v2"/>
+      </svg>
+    </span>
+    <span>Wallet</span>
+  </a>
+
+  <a href="./profile.html" class="bottom-nav-item" id="accountButton">
+    <span class="bottom-icon icon-account">
+      <svg viewBox="0 0 24 24">
+        <circle cx="12" cy="8" r="4"/>
+        <path d="M4 21c0-4.2 3.6-7 8-7s8 2.8 8 7"/>
+      </svg>
+    </span>
+    <span>Account</span>
+  </a>
+
 </nav>
 
 <script>
@@ -381,11 +443,13 @@ document.addEventListener("DOMContentLoaded", function() {
     lotteryTrigger.addEventListener("click", function(event) {
       event.preventDefault();
       const isOpening = lotteryOptions.hidden;
+
       if (isOpening) {
         lotteryOptions.hidden = false;
         lotteryOptions.classList.remove("lottery-open");
         void lotteryOptions.offsetWidth;
         lotteryOptions.classList.add("lottery-open");
+
         setTimeout(function() {
           const top = lotteryOptions.getBoundingClientRect().top + window.scrollY - 90;
           window.scrollTo({ top: top, behavior: "smooth" });
@@ -426,5 +490,6 @@ document.addEventListener("DOMContentLoaded", function() {
 <script src="./firebase.js"></script>
 <script src="./auth.js"></script>
 <script src="./account.js"></script>
+
 </body>
 </html>
