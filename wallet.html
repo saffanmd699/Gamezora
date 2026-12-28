@@ -485,13 +485,24 @@
   });
 </script>
 
+<!-- UI INTERACTIONS -->
+<script src="./wallet-ui.js?v=20261228_fix3"></script>
+<script>
+  document.getElementById("serviceToggleBtn")?.addEventListener("click", function () {
+    const sec = document.getElementById("serviceSection");
+    if (!sec) return;
+    const isOpen = sec.classList.toggle("is-open");
+    this.setAttribute("aria-expanded", String(isOpen));
+  });
+</script>
+
 <!-- FIREBASE AND WALLET SCRIPTS -->
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 
 <script src="./firebase.js?v=20261225_2"></script>
 <script src="./wallet-api.js?v=20261225_2"></script>
-<script src="./wallet.js?v=20261225_2"></script>
+<script src="./wallet.js?v=20261228_fix3"></script>
 
 <!-- PENDING BALANCE SYNC -->
 <script src="./wallet-sync.js?v=20261227_1"></script>
