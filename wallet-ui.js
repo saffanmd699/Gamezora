@@ -1,12 +1,26 @@
-
 (function () {
   "use strict";
 
-  // AMOUNT CHIPS
   document.addEventListener("click", function (e) {
     const target = e.target;
+
     if (!target || typeof target.closest !== "function") return;
 
+    // SERVICE CENTER TOGGLE
+    const serviceBtn = target.closest("#serviceToggleBtn");
+
+    if (serviceBtn) {
+      const sec = document.getElementById("serviceSection");
+
+      if (sec) {
+        const isOpen = sec.classList.toggle("is-open");
+        serviceBtn.setAttribute("aria-expanded", String(isOpen));
+      }
+
+      return;
+    }
+
+    // AMOUNT CHIPS
     const chip = target.closest(".gz-chip");
 
     if (chip) {
@@ -47,8 +61,7 @@
 
   /*
     HISTORY FILTER wallet.js পরিচালনা করবে।
-    bKash Copy-ও wallet.js পরিচালনা করবে।
-    এখানে ওই দুই ফিচারের কোনো click handler নেই।
+    bKash Copy wallet.js পরিচালনা করবে।
   */
 
 })();
