@@ -178,24 +178,25 @@
     }
   }
 
+  // শুধু লেখাটি পরিবর্তন হবে, লোগো বা বাটনের HTML নয়
   function showCopySuccess(btn) {
     if (!btn) return;
 
-    const label = btn.querySelector(".copy-text");
+    const label = btn.querySelector(".copy-label");
 
-    if (label) {
-      if (!btn.dataset.originalLabel) {
-        btn.dataset.originalLabel = label.textContent;
-      }
+    if (!label) return;
 
-      label.textContent = "Copied";
-
-      clearTimeout(btn.copyResetTimer);
-
-      btn.copyResetTimer = setTimeout(() => {
-        label.textContent = btn.dataset.originalLabel || "Copy";
-      }, 1800);
+    if (!btn.dataset.originalLabel) {
+      btn.dataset.originalLabel = label.textContent;
     }
+
+    label.textContent = "Copied!";
+
+    clearTimeout(btn.copyResetTimer);
+
+    btn.copyResetTimer = setTimeout(() => {
+      label.textContent = btn.dataset.originalLabel;
+    }, 1800);
   }
 
   document.addEventListener("click", async (e) => {
