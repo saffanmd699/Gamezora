@@ -357,7 +357,7 @@ button {
   letter-spacing: 0.5px;
 }
 
-/* MULTI-COLOR GRADIENT GAME CARDS */
+/* GAME CARD COLORS */
 
 .popular-card {
   background: linear-gradient(145deg, #1b3f6e 0%, #c98a1c 58%, #f6c94c 100%);
@@ -572,7 +572,7 @@ footer small {
   color: #fda4af;
 }
 
-/* PREMIUM BOTTOM NAVIGATION */
+/* BOTTOM NAVIGATION */
 
 .bottom-nav {
   position: fixed;
@@ -586,7 +586,7 @@ footer small {
   grid-template-columns: repeat(5, minmax(0, 1fr));
   align-items: center;
   gap: 3px;
-  background: rgba(9, 17, 26, 0.97);
+  background: rgba(9, 17, 26, 0.96);
   backdrop-filter: blur(12px);
   border-top: 1px solid var(--border);
   box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.5);
@@ -599,92 +599,44 @@ footer small {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 4px;
+  gap: 2px;
   border-radius: 10px;
   color: var(--muted);
   font-size: clamp(10px, 2.7vw, 12px);
   font-weight: 800;
-  transition: background 0.25s ease, color 0.25s ease;
 }
+
+/* PREMIUM PNG BOTTOM ICONS */
 
 .bottom-icon {
-  width: 30px;
-  height: 30px;
-  display: grid;
-  place-items: center;
-  border-radius: 10px;
-  background: linear-gradient(145deg, #182638, #0c1521);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow:
-    inset 0 1px 2px rgba(255,255,255,0.08),
-    0 3px 9px rgba(0,0,0,0.35);
-  transition: 0.25s ease;
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  overflow: visible;
 }
 
-.bottom-icon svg {
-  width: 21px;
-  height: 21px;
+.bottom-icon img {
   display: block;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: transparent;
 }
-
-/* INDIVIDUAL PREMIUM ICON COLORS */
-
-.icon-home {
-  color: #ffd76a;
-  border-color: rgba(255, 215, 106, 0.4);
-  background: linear-gradient(145deg, #493819, #171c20);
-  filter: drop-shadow(0 0 5px rgba(255, 193, 60, 0.25));
-}
-
-.icon-activity {
-  color: #71d9ff;
-  border-color: rgba(113, 217, 255, 0.35);
-  background: linear-gradient(145deg, #153b55, #101c2b);
-}
-
-.icon-promotion {
-  color: #d9a0ff;
-  border-color: rgba(217, 160, 255, 0.35);
-  background: linear-gradient(145deg, #48265f, #1b1932);
-}
-
-.icon-wallet {
-  color: #6ff0b0;
-  border-color: rgba(111, 240, 176, 0.35);
-  background: linear-gradient(145deg, #14543d, #10251f);
-}
-
-.icon-account {
-  color: #a9caff;
-  border-color: rgba(169, 202, 255, 0.35);
-  background: linear-gradient(145deg, #263f69, #151e32);
-}
-
-/* ACTIVE NAVIGATION */
 
 .bottom-nav-item.active {
   color: var(--gold-1);
-  background: linear-gradient(
-    145deg,
-    rgba(212, 160, 44, 0.17),
-    rgba(212, 160, 44, 0.05)
-  );
+  background: rgba(212, 160, 44, 0.12);
 }
 
 .bottom-nav-item.active .bottom-icon {
-  transform: translateY(-2px);
-  box-shadow:
-    inset 0 1px 3px rgba(255,255,255,0.15),
-    0 0 13px rgba(255, 193, 60, 0.22);
-}
-
-.bottom-nav-item:active .bottom-icon {
-  transform: scale(0.92);
+  background: transparent;
+  border: none;
 }
 
 /* TABLET */
@@ -787,8 +739,6 @@ footer small {
     border-radius: 15px;
   }
 
-  /* GAMES SECTION */
-
   .games-section {
     margin: 10px 7px 13px;
     padding: 12px 9px;
@@ -809,8 +759,6 @@ footer small {
     margin-left: 0;
     font-size: 10px;
   }
-
-  /* THREE COMPACT GAME CARDS PER ROW */
 
   .game-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -901,10 +849,12 @@ footer small {
   .bottom-nav-item {
     min-height: 54px;
     font-size: 10px;
+    gap: 1px;
   }
 
   .bottom-icon {
-    font-size: 18px;
+    width: 40px;
+    height: 40px;
   }
 
   .trust-message {
@@ -961,6 +911,11 @@ footer small {
     font-size: 7.8px;
     min-height: 19px;
     height: 19px;
+  }
+
+  .bottom-icon {
+    width: 36px;
+    height: 36px;
   }
 }
 
