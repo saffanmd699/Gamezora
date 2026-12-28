@@ -1,3 +1,4 @@
+
 :root {
   --gold: #f4cb48;
   --gold-bright: #fff0a8;
@@ -274,20 +275,21 @@ button {
 }
 
 #quickCopyBtn .bkash-mark {
-  width: 20px;
-  height: 16px;
+  width: 25px;
+  height: 20px;
   display: inline-grid;
   place-items: center;
-  background: transparent !important;
-  border: 0 !important;
-  box-shadow: none !important;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
   flex-shrink: 0;
+  transform: translateY(2px);
 }
 
 #quickCopyBtn .bkash-mark img,
 #quickCopyBtn .bkash-mark svg {
-  width: 20px;
-  height: 16px;
+  width: 25px;
+  height: 20px;
   object-fit: contain;
   display: block;
 }
