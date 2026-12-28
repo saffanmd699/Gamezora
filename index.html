@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -180,7 +181,7 @@
 
 <main>
   <section class="showcase" id="home">
-    <img id="gamezoraHero" src="./gamezora-card-1.png" alt="Welcome to GameZora" class="gamezora-hero-image">
+    <img id="gamezoraHero" src="./gamezora-card-2.png" alt="Welcome to GameZora" class="gamezora-hero-image">
   </section>
 
   <section class="games-section" id="games">
@@ -397,19 +398,25 @@ document.addEventListener("DOMContentLoaded", function() {
     });
   }
 
+  /* GAMEZORA HERO SLIDER */
   const heroImages = [
-    "./gamezora-card-1.png",
     "./gamezora-card-2.png",
-    "./gamezora-card-3.png"
+    "./gamezora-card-3.png",
+    "./gamezora-hero-1.png",
+    "./gamezora-hero-2.png",
+    "./gamezora-hero-3.png"
   ];
+
   let heroIndex = 0;
   const heroImage = document.getElementById("gamezoraHero");
 
   if (heroImage) {
+    heroImage.src = heroImages[0];
+
     setInterval(function() {
       heroIndex = (heroIndex + 1) % heroImages.length;
       heroImage.src = heroImages[heroIndex];
-    }, 10000);
+    }, 4000);
   }
 });
 </script>
