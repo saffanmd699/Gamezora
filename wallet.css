@@ -1,4 +1,3 @@
-
 :root {
   --gold: #f4cb48;
   --gold-bright: #fff0a8;
@@ -60,7 +59,7 @@ button {
   font-weight: 800;
 }
 
-/* PREMIUM G LOGO */
+/* প্রিমিয়াম G লোগো */
 .gz-header-mark {
   width: 38px;
   height: 38px;
@@ -246,9 +245,8 @@ button {
 }
 
 .wallet-actions button {
-  min-width: 0;
-  height: 38px;
-  padding: 0 5px;
+  height: 36px;
+  padding: 0 6px;
   border-radius: 999px;
   display: flex;
   align-items: center;
@@ -267,42 +265,38 @@ button {
   background: linear-gradient(180deg, #179b5b 0%, #064d2c 100%);
 }
 
-/* BKASH COPY BUTTON */
 #quickCopyBtn {
   color: #261600;
   background: linear-gradient(180deg, #fff3b8 0%, #e5a719 100%);
-  justify-content: center;
-  padding: 0 5px;
-  gap: 4px;
+  justify-content: flex-start;
+  padding: 0 7px;
+  gap: 3px;
 }
 
 #quickCopyBtn .bkash-mark {
-  width: 30px;
-  height: 30px;
+  width: 20px;
+  height: 16px;
   display: inline-grid;
   place-items: center;
-  background: transparent;
-  border: 0;
-  box-shadow: none;
-  flex: 0 0 30px;
-  transform: translateY(-3px);
-  overflow: visible;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  flex-shrink: 0;
 }
 
 #quickCopyBtn .bkash-mark img,
 #quickCopyBtn .bkash-mark svg {
-  width: 30px;
-  height: 30px;
+  width: 20px;
+  height: 16px;
   object-fit: contain;
   display: block;
-  transform: scale(1);
-  transform-origin: center;
 }
 
 #quickCopyBtn .copy-label {
   flex: 0 1 auto;
-  text-align: center;
-  margin: 0;
+  text-align: left;
+  margin-left: 0;
+  margin-right: 0;
   font-size: 11px;
   line-height: 1;
 }
@@ -397,7 +391,7 @@ button {
   word-break: keep-all;
 }
 
-/* HISTORY CARDS */
+/* SLIM 2-TONE HISTORY CARDS */
 .gz-history-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -430,25 +424,12 @@ button {
   z-index: 0;
 }
 
-.tx-card::before {
-  background: linear-gradient(155deg, #19c973 0%, #076c43 100%);
-}
+.tx-card::before { background: linear-gradient(155deg, #19c973 0%, #076c43 100%); }
+.dep-card::before { background: linear-gradient(155deg, #c635e6 0%, #641193 100%); }
+.wd-card::before { background: linear-gradient(155deg, #ffba24 0%, #c85f00 100%); }
+.gm-card::before { background: linear-gradient(155deg, #2d92ff 0%, #0c3ea8 100%); }
 
-.dep-card::before {
-  background: linear-gradient(155deg, #c635e6 0%, #641193 100%);
-}
-
-.wd-card::before {
-  background: linear-gradient(155deg, #ffba24 0%, #c85f00 100%);
-}
-
-.gm-card::before {
-  background: linear-gradient(155deg, #2d92ff 0%, #0c3ea8 100%);
-}
-
-.gz-hist-card.is-active {
-  border-color: #e6ba38;
-}
+.gz-hist-card.is-active { border-color: #e6ba38; }
 
 .gz-hist-ico {
   position: relative;
@@ -522,11 +503,7 @@ button {
   font-weight: 800;
 }
 
-.gz-hist-head-left {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-}
+.gz-hist-head-left { display: inline-flex; align-items: center; gap: 7px; }
 
 .gz-badge-count {
   padding: 2px 11px;
@@ -554,7 +531,7 @@ button {
   color: #e2f3ed;
 }
 
-/* MENU LIST */
+/* MENU LIST (SLIM) */
 .gz-menu-list {
   padding: 1px 11px;
   border-radius: 16px;
@@ -577,16 +554,8 @@ button {
   font-weight: 750;
 }
 
-.gz-menu-row:last-child {
-  border-bottom: 0;
-}
-
-.gz-menu-left,
-.gz-menu-right {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
+.gz-menu-row:last-child { border-bottom: 0; }
+.gz-menu-left, .gz-menu-right { display: flex; align-items: center; gap: 10px; }
 
 .gz-mini-ico {
   width: 26px;
@@ -641,22 +610,9 @@ button {
   font-weight: 800;
 }
 
-.service-bar-left {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.service-bar-left span:last-child {
-  color: #ffffff;
-  font-weight: 850;
-}
-
-.service-bar-arrow {
-  font-size: 22px;
-  line-height: 1;
-  color: #ffe885;
-}
+.service-bar-left { display: inline-flex; align-items: center; gap: 10px; }
+.service-bar-left span:last-child { color: #ffffff; font-weight: 850; }
+.service-bar-arrow { font-size: 22px; line-height: 1; color: #ffe885; }
 
 .gz-service-grid {
   display: none;
@@ -665,9 +621,7 @@ button {
   margin-top: 10px;
 }
 
-.service-section.is-open .gz-service-grid {
-  display: grid;
-}
+.service-section.is-open .gz-service-grid { display: grid; }
 
 .gz-srv-btn {
   min-height: 56px;
@@ -701,31 +655,13 @@ button {
   box-shadow: 0 3px 8px rgba(4, 38, 29, 0.14);
 }
 
-#srvSettings .gz-srv-ico {
-  background: linear-gradient(155deg, #e8fff4 0%, #b7f5d8 100%);
-}
+#srvSettings .gz-srv-ico { background: linear-gradient(155deg, #e8fff4 0%, #b7f5d8 100%); }
+#srvFeedback .gz-srv-ico { background: linear-gradient(155deg, #f9e8ff 0%, #e5b8ff 100%); }
+#srvAnnounce .gz-srv-ico { background: linear-gradient(155deg, #fff6db 0%, #ffe08a 100%); }
+#srvSupport .gz-srv-ico  { background: linear-gradient(155deg, #e6f2ff 0%, #b8dcff 100%); }
+#srvGuide .gz-srv-ico    { background: linear-gradient(155deg, #e3fffb 0%, #b0f5ec 100%); }
+#srvAbout .gz-srv-ico     { background: linear-gradient(155deg, #ffe8ee 0%, #ffc2d4 100%); }
 
-#srvFeedback .gz-srv-ico {
-  background: linear-gradient(155deg, #f9e8ff 0%, #e5b8ff 100%);
-}
-
-#srvAnnounce .gz-srv-ico {
-  background: linear-gradient(155deg, #fff6db 0%, #ffe08a 100%);
-}
-
-#srvSupport .gz-srv-ico {
-  background: linear-gradient(155deg, #e6f2ff 0%, #b8dcff 100%);
-}
-
-#srvGuide .gz-srv-ico {
-  background: linear-gradient(155deg, #e3fffb 0%, #b0f5ec 100%);
-}
-
-#srvAbout .gz-srv-ico {
-  background: linear-gradient(155deg, #ffe8ee 0%, #ffc2d4 100%);
-}
-
-/* FOOTER */
 .footer {
   padding: 6px 10px 22px;
   text-align: center;
@@ -758,237 +694,28 @@ button {
   border: 1.5px solid #e6ba38;
 }
 
-.gz-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 10px;
-}
-
-.gz-title-wrap {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.gz-bkash-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 4px 8px;
-  border-radius: 7px;
-  color: #fff;
-  background: #d80d69;
-  font-size: 12px;
-  font-weight: 800;
-}
-
-.gz-title {
-  margin: 0;
-  color: #006b4d;
-  font-size: 16px;
-  font-weight: 900;
-}
-
-.gz-x {
-  width: 30px;
-  height: 30px;
-  border-radius: 999px;
-  border: 1px solid #cbd5e1;
-  background: #f1f5f9;
-}
-
-.gz-bkash {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 10px;
-  margin-bottom: 10px;
-  border-radius: 12px;
-  background: #ecfdf5;
-  border: 1px solid #99f6e4;
-}
-
-.gz-bkash-head {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.gz-bkash-label {
-  font-size: 10px;
-  font-weight: 800;
-  color: #006b4d;
-}
-
-.gz-send-badge {
-  padding: 2px 6px;
-  border-radius: 999px;
-  font-size: 9px;
-  font-weight: 800;
-  background: #ccfbf1;
-  color: #006b4d;
-}
-
-.gz-bkash-val {
-  font-size: 15px;
-  font-weight: 900;
-}
-
-#copyBkashBtn {
-  padding: 7px 12px;
-  border: 0;
-  border-radius: 8px;
-  color: #fff;
-  background: #006b4d;
-  font-size: 11px;
-  font-weight: 800;
-}
-
-.gz-chips-lbl,
-.gz-lbl {
-  display: block;
-  margin-bottom: 5px;
-  font-size: 11px;
-  font-weight: 850;
-  color: #006b4d;
-}
-
-.gz-chips {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 6px;
-  margin-bottom: 9px;
-}
-
-.gz-chip {
-  padding: 7px 4px;
-  border-radius: 8px;
-  border: 1px solid #cbd5e1;
-  background: #fff;
-  font-size: 12px;
-  font-weight: 800;
-}
-
-.gz-chip.is-active {
-  border-color: #006b4d;
-  background: #ccfbf1;
-  color: #005b40;
-}
-
-.gz-field {
-  margin-bottom: 9px;
-}
-
-.gz-fixed-box {
-  height: 39px;
-  display: flex;
-  align-items: center;
-  border-radius: 9px;
-  border: 1px solid #cbd5e1;
-  background: #f8fafc;
-  overflow: hidden;
-}
-
-.gz-fixed-box:focus-within {
-  border-color: #0f766e;
-}
-
-.gz-tag {
-  padding-left: 10px;
-  font-size: 12px;
-  font-weight: 800;
-  color: #006b4d;
-}
-
-.gz-inp {
-  flex: 1;
-  min-width: 0;
-  height: 39px;
-  padding: 0 9px;
-  border: 0;
-  outline: none;
-  background: transparent;
-  font-size: 14px;
-}
-
-.gz-inp-solo {
-  width: 100%;
-  height: 39px;
-  padding: 0 10px;
-  border-radius: 9px;
-  border: 1px solid #cbd5e1;
-  background: #f8fafc;
-  font-size: 14px;
-}
-
-.gz-btn {
-  width: 100%;
-  height: 43px;
-  margin-top: 5px;
-  border: 0;
-  border-radius: 11px;
-  color: #fff;
-  font-size: 13px;
-  font-weight: 900;
-  background: linear-gradient(135deg, #0f766e, #004d3b);
-}
-
-.gz-bn-note {
-  margin-top: 9px;
-  padding: 9px;
-  border-radius: 10px;
-  background: #fef2f2;
-  border: 1px solid #fecaca;
-  color: #991b1b;
-  font-size: 11px;
-  font-weight: 750;
-  text-align: center;
-}
-
-.gz-bn-list {
-  padding-left: 17px;
-  color: #334155;
-  font-size: 10.5px;
-  text-align: left;
-}
-
-#walletModalMsg {
-  margin: 7px 0 0;
-  text-align: center;
-  font-size: 12px;
-  font-weight: 800;
-  color: #006b4d;
-}
-
-/* SMALL MOBILE SCREENS */
-@media (max-width: 360px) {
-  .wallet-actions {
-    gap: 4px;
-  }
-
-  .wallet-actions button {
-    padding: 0 3px;
-    gap: 3px;
-    font-size: 11px;
-  }
-
-  #quickCopyBtn .bkash-mark {
-    width: 30px;
-    height: 30px;
-    flex-basis: 30px;
-    transform: translateY(-3px);
-  }
-
-  #quickCopyBtn .bkash-mark img,
-  #quickCopyBtn .bkash-mark svg {
-    width: 30px;
-    height: 30px;
-    transform: scale(1);
-  }
-
-  #quickCopyBtn .copy-label {
-    font-size: 10px;
-  }
-}
+.gz-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.gz-title-wrap { display: flex; align-items: center; gap: 8px; }
+.gz-bkash-badge { display: inline-flex; align-items: center; gap: 4px; padding: 4px 8px; border-radius: 7px; color: #fff; background: #d80d69; font-size: 12px; font-weight: 800; }
+.gz-title { margin: 0; color: #006b4d; font-size: 16px; font-weight: 900; }
+.gz-x { width: 30px; height: 30px; border-radius: 999px; border: 1px solid #cbd5e1; background: #f1f5f9; }
+.gz-bkash { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px; margin-bottom: 10px; border-radius: 12px; background: #ecfdf5; border: 1px solid #99f6e4; }
+.gz-bkash-head { display: flex; align-items: center; gap: 6px; }
+.gz-bkash-label { font-size: 10px; font-weight: 800; color: #006b4d; }
+.gz-send-badge { padding: 2px 6px; border-radius: 999px; font-size: 9px; font-weight: 800; background: #ccfbf1; color: #006b4d; }
+.gz-bkash-val { font-size: 15px; font-weight: 900; }
+#copyBkashBtn { padding: 7px 12px; border: 0; border-radius: 8px; color: #fff; background: #006b4d; font-size: 11px; font-weight: 800; }
+.gz-chips-lbl, .gz-lbl { display: block; margin-bottom: 5px; font-size: 11px; font-weight: 850; color: #006b4d; }
+.gz-chips { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 9px; }
+.gz-chip { padding: 7px 4px; border-radius: 8px; border: 1px solid #cbd5e1; background: #fff; font-size: 12px; font-weight: 800; }
+.gz-chip.is-active { border-color: #006b4d; background: #ccfbf1; color: #005b40; }
+.gz-field { margin-bottom: 9px; }
+.gz-fixed-box { height: 39px; display: flex; align-items: center; border-radius: 9px; border: 1px solid #cbd5e1; background: #f8fafc; overflow: hidden; }
+.gz-fixed-box:focus-within { border-color: #0f766e; }
+.gz-tag { padding-left: 10px; font-size: 12px; font-weight: 800; color: #006b4d; }
+.gz-inp { flex: 1; min-width: 0; height: 39px; padding: 0 9px; border: 0; outline: none; background: transparent; font-size: 14px; }
+.gz-inp-solo { width: 100%; height: 39px; padding: 0 10px; border-radius: 9px; border: 1px solid #cbd5e1; background: #f8fafc; font-size: 14px; }
+.gz-btn { width: 100%; height: 43px; margin-top: 5px; border: 0; border-radius: 11px; color: #fff; font-size: 13px; font-weight: 900; background: linear-gradient(135deg, #0f766e, #004d3b); }
+.gz-bn-note { margin-top: 9px; padding: 9px; border-radius: 10px; background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; font-size: 11px; font-weight: 750; text-align: center; }
+.gz-bn-list { padding-left: 17px; color: #334155; font-size: 10.5px; text-align: left; }
+#walletModalMsg { margin: 7px 0 0; text-align: center; font-size: 12px; font-weight: 800; color: #006b4d; }
