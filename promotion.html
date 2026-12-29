@@ -1,211 +1,286 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <meta name="theme-color" content="#09111a">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="theme-color" content="#091722">
 
-  <title>Promotion - GameZora</title>
+<title>GameZora - Promotion Agency Center</title>
 
-  <link rel="stylesheet" href="./promotion.css?v=2">
-  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700;800&family=Orbitron:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700;800&family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="./promotion.css">
+
 </head>
 
 <body>
 
-  <div class="promotion-page">
+<div class="promotion-page">
 
-    <!-- HEADER -->
-    <header class="promotion-header">
-      <a href="./index.html" class="back-button">‹</a>
+<header class="promotion-header">
+  <div class="brand">GAMEZORA</div>
+  <div class="header-sub">PROMOTION AGENCY CENTER</div>
+</header>
 
-      <div class="header-title">
-        <span class="brand-name">GAMEZORA</span>
-        <span class="page-name">PROMOTION CENTER</span>
-      </div>
+<section class="intro">
+  <span class="intro-tag">AGENT EXCLUSIVE CENTER</span>
+  <h1>Agency Dashboard</h1>
+  <p>Manage your team, referral and rewards.</p>
+</section>
 
-      <div class="header-space"></div>
-    </header>
-
-    <div class="referral-intro">
-  <h2>Invite Friends & Earn Rewards</h2>
-  <p>Share your referral link with friends. When they join and meet the eligible requirements, you can earn a referral bonus.</p>
-</div>
-      
-
-<!-- AGENCY COMMISSION SUMMARY -->
 <section class="agency-summary">
+  <div class="summary-title">Yesterday's Total Commission</div>
+  <div class="commission-value">৳ 0.00</div>
 
-  <div class="agency-commission">
-    <div class="commission-value">0</div>
-    <div class="commission-label">Yesterday's total commission</div>
-    <p>Upgrade the level to increase commission income</p>
+  <div class="summary-bottom">
+    <span>Today: ৳ 0.00</span>
+    <span>Total: ৳ 0.00</span>
+  </div>
+</section>
+
+<!-- SUBORDINATE DASHBOARD -->
+<section class="subordinate-dashboard">
+
+  <div class="subordinate-heading">
+    Agency Subordinate Overview
   </div>
 
-  <div class="agency-columns">
-    <div>Direct subordinates</div>
-    <div>Team subordinates</div>
+  <div class="subordinate-columns">
+    <div class="subordinate-column-title">Direct Subordinates</div>
+    <div class="subordinate-column-title">Team Subordinates</div>
   </div>
 
-  <div class="agency-stats">
+  <div class="subordinate-data">
 
-    <div class="agency-stat">
-      <span class="stat-number">0</span>
-      <span>Number of register</span>
+    <div class="subordinate-item">
+      <div class="subordinate-number" id="directRegister">0</div>
+      <div class="subordinate-label">Number of Register</div>
     </div>
 
-    <div class="agency-stat">
-      <span class="stat-number">0</span>
-      <span>Number of register</span>
+    <div class="subordinate-item">
+      <div class="subordinate-number" id="teamRegister">0</div>
+      <div class="subordinate-label">Number of Register</div>
     </div>
 
-    <div class="agency-stat green-stat">
-      <span class="stat-number">0</span>
-      <span>Deposit number</span>
+    <div class="subordinate-item">
+      <div class="subordinate-number deposit-number" id="directDeposit">0</div>
+      <div class="subordinate-label">Deposit Number</div>
     </div>
 
-    <div class="agency-stat green-stat">
-      <span class="stat-number">0</span>
-      <span>Deposit number</span>
+    <div class="subordinate-item">
+      <div class="subordinate-number deposit-number" id="teamDeposit">0</div>
+      <div class="subordinate-label">Deposit Number</div>
     </div>
 
-    <div class="agency-stat gold-stat">
-      <span class="stat-number">0</span>
-      <span>Deposit amount</span>
+  </div>
+</section>
+
+<!-- INVITATION LINK -->
+<section class="invitation-section">
+
+  <div class="invitation-title">INVITATION LINK</div>
+
+  <div class="code-card">
+    <div class="code-info">
+      <div class="code-label">Official GameZora Invite Code</div>
+      <div class="code-value" id="officialInviteCode">GZ2026558877</div>
     </div>
 
-    <div class="agency-stat gold-stat">
-      <span class="stat-number">0</span>
-      <span>Deposit amount</span>
+    <button class="copy-btn" id="copyOfficialCode">COPY</button>
+  </div>
+
+  <div class="code-card">
+    <div class="code-info">
+      <div class="code-label">Official Invitation Link</div>
+      <div class="code-value">GameZora Registration</div>
     </div>
 
-    <div class="agency-stat">
-      <span class="stat-number">0</span>
-      <span>Number of people making first deposit</span>
-    </div>
-
-    <div class="agency-stat">
-      <span class="stat-number">0</span>
-      <span>Number of people making first deposit</span>
-    </div>
-
+    <button class="link-btn" id="copyOfficialLink">COPY LINK</button>
   </div>
 
 </section>
 
-      <!-- REFERRAL BANNER -->
-      <section class="referral-banner">
-        <img
-          src="./gamezora-referral.png"
-          alt="GameZora Referral Promotion"
-          class="referral-image"
-        >
+<!-- AGENCY MANAGEMENT -->
+<h2 class="section-title">Agency Management</h2>
 
-        <div class="referral-content">
-          <span class="offer-label">INVITE & EARN</span>
-          <h2>Referral Program</h2>
-          <p>Invite friends and explore our referral rewards.</p>
-          <a href="./profile.html" class="promotion-button">
-            VIEW REFERRAL
-          </a>
-        </div>
-      </section>
+<section class="agency-grid">
 
-      <!-- OFFER LIST -->
-      <section class="offers-section">
-
-        <div class="section-heading">
-          <h2>Available Promotions</h2>
-          <span class="section-line"></span>
-        </div>
-
-        <div class="offer-card welcome-card">
-          <div class="offer-icon">✦</div>
-          <div class="offer-details">
-            <span class="offer-category">WELCOME REWARD</span>
-            <h3>Welcome Bonus</h3>
-            <p>Discover available rewards for eligible new users.</p>
-          </div>
-          <span class="offer-arrow">›</span>
-        </div>
-
-        <div class="offer-card deposit-card">
-          <div class="offer-icon">＋</div>
-          <div class="offer-details">
-            <span class="offer-category">WALLET OFFER</span>
-            <h3>Deposit Bonus</h3>
-            <p>Check the latest eligible wallet offers and conditions.</p>
-          </div>
-          <span class="offer-arrow">›</span>
-        </div>
-
-        <div class="offer-card daily-card">
-          <div class="offer-icon">◷</div>
-          <div class="offer-details">
-            <span class="offer-category">DAILY REWARDS</span>
-            <h3>Daily Bonus</h3>
-            <p>See whether any daily reward is currently available.</p>
-          </div>
-          <span class="offer-arrow">›</span>
-        </div>
-
-        <div class="offer-card special-card">
-          <div class="offer-icon">◇</div>
-          <div class="offer-details">
-            <span class="offer-category">SPECIAL OFFERS</span>
-            <h3>Special Rewards</h3>
-            <p>Stay updated about special promotions and announcements.</p>
-          </div>
-          <span class="offer-arrow">›</span>
-        </div>
-
-      </section>
-
-      <!-- TERMS -->
-      <section class="promotion-terms">
-        <h3>Promotion Information</h3>
-        <p>
-          Offers, eligibility, reward amounts and terms will be displayed
-          when configured and activated by GameZora administration.
-        </p>
-      </section>
-
-    </main>
-
-    
-<!-- PREMIUM BOTTOM NAVIGATION -->
-<nav class="bottom-nav">
-  <a href="./index.html" class="bottom-nav-item">
-    <span class="bottom-icon"><img src="./home-icon.png" alt="Home"></span>
-    <span>Home</span>
+  <a class="menu-card" href="./referral.html">
+    <span class="menu-icon">🔗</span>
+    <span class="menu-text">
+      <strong>Copy Invitation Code</strong>
+      <small>Share your invitation</small>
+    </span>
   </a>
 
-  <a href="#" class="bottom-nav-item">
-    <span class="bottom-icon"><img src="./activity-icon.png" alt="Activity"></span>
-    <span>Activity</span>
+  <a class="menu-card" href="./subordinate-data.html">
+    <span class="menu-icon">👥</span>
+    <span class="menu-text">
+      <strong>Subordinate Data</strong>
+      <small>View your team members</small>
+    </span>
   </a>
 
-  <a href="./promotion.html" class="bottom-nav-item active">
-    <span class="bottom-icon"><img src="./promotion-icon.png" alt="Promotion"></span>
-    <span>Promotion</span>
+  <a class="menu-card" href="./commission-details.html">
+    <span class="menu-icon">💎</span>
+    <span class="menu-text">
+      <strong>Commission Details</strong>
+      <small>View earnings and history</small>
+    </span>
   </a>
 
-  <a href="./wallet.html" class="bottom-nav-item">
-    <span class="bottom-icon"><img src="./wallet-icon.png" alt="Wallet"></span>
-    <span>Wallet</span>
+  <a class="menu-card" href="./invitation-rules.html">
+    <span class="menu-icon">📜</span>
+    <span class="menu-text">
+      <strong>Invitation Rules</strong>
+      <small>Read referral conditions</small>
+    </span>
   </a>
 
-  <a href="./profile.html" class="bottom-nav-item" id="accountButton">
-    <span class="bottom-icon"><img src="./account-icon.png" alt="Account"></span>
-    <span>Account</span>
+  <a class="menu-card" href="./customer-service.html">
+    <span class="menu-icon">🎧</span>
+    <span class="menu-text">
+      <strong>Agent Customer Service</strong>
+      <small>Get help and support</small>
+    </span>
   </a>
-</nav>
 
+  <a class="menu-card" href="./rebate-ratio.html">
+    <span class="menu-icon">🎁</span>
+    <span class="menu-text">
+      <strong>Rebate Ratio</strong>
+      <small>Check rebate information</small>
+    </span>
+  </a>
 
+  <a class="menu-card" href="./promotion-materials.html">
+    <span class="menu-icon">🖼️</span>
+    <span class="menu-text">
+      <strong>Promotion Materials</strong>
+      <small>Share banners and promotional images</small>
+    </span>
+  </a>
+
+</section>
+
+<!-- REFERRAL BANNER -->
+<section class="referral-banner">
+  <h3>🎉 Invite Friends & Earn Rewards</h3>
+  <p>
+    আপনার বন্ধুদের GameZora-তে আমন্ত্রণ জানান।
+    যোগ্য আমন্ত্রণের মাধ্যমে কমিশন ও রেফারেল সুবিধা অর্জন করুন।
+  </p>
+</section>
+
+<!-- EXCLUSIVE OFFERS -->
+<h2 class="section-title">Exclusive Offers</h2>
+
+<section class="offer-list">
+
+  <a class="offer-card welcome" href="./welcome-bonus.html">
+    <span class="offer-icon">🎁</span>
+    <span>
+      <h3>Welcome Bonus</h3>
+      <p>নতুন সদস্যদের জন্য স্বাগতম অফার।</p>
+    </span>
+    <span class="arrow">›</span>
+  </a>
+
+  <a class="offer-card deposit" href="./deposit-bonus.html">
+    <span class="offer-icon">💰</span>
+    <span>
+      <h3>Deposit Bonus</h3>
+      <p>যোগ্য ডিপোজিটের জন্য বিশেষ অফার।</p>
+    </span>
+    <span class="arrow">›</span>
+  </a>
+
+  <a class="offer-card daily" href="./daily-bonus.html">
+    <span class="offer-icon">🎯</span>
+    <span>
+      <h3>Daily Bonus</h3>
+      <p>প্রতিদিনের বিশেষ রিওয়ার্ড।</p>
+    </span>
+    <span class="arrow">›</span>
+  </a>
+
+  <a class="offer-card special" href="./special-rewards.html">
+    <span class="offer-icon">🏆</span>
+    <span>
+      <h3>Special Rewards</h3>
+      <p>বিশেষ সদস্যদের জন্য অতিরিক্ত পুরস্কার।</p>
+    </span>
+    <span class="arrow">›</span>
+  </a>
+
+</section>
+
+<!-- PROMOTION DATA -->
+<section class="promotion-data">
+
+  <div class="promotion-data-title">
+    <span class="promotion-data-icon">▦</span>
+    <span>Promotion data</span>
   </div>
 
-  <script src="./promotion.js"></script>
+  <div class="promotion-data-grid">
+
+    <div class="promotion-data-item">
+      <div class="promotion-data-number" id="thisWeekCommission">0</div>
+      <div class="promotion-data-label">This Week</div>
+    </div>
+
+    <div class="promotion-data-item">
+      <div class="promotion-data-number" id="totalCommission">0</div>
+      <div class="promotion-data-label">Total commission</div>
+    </div>
+
+    <div class="promotion-data-item">
+      <div class="promotion-data-number" id="directSubordinateTotal">0</div>
+      <div class="promotion-data-label">Direct Subordinate</div>
+    </div>
+
+    <div class="promotion-data-item">
+      <div class="promotion-data-number" id="teamSubordinateTotal">0</div>
+      <div class="promotion-data-label">Total number of subordinates in the team</div>
+    </div>
+
+  </div>
+</section>
+
+</div>
+
+<!-- BOTTOM NAV -->
+<nav class="bottom-nav">
+
+  <a href="./index.html">
+    <img src="./home-icon.png" alt="Home" onerror="this.style.display='none'">
+    Home
+  </a>
+
+  <a href="./activity.html">
+    <img src="./activity-icon.png" alt="Activity" onerror="this.style.display='none'">
+    Activity
+  </a>
+
+  <a href="./promotion.html" class="active">
+    <img src="./promotion-icon.png" alt="Promotion" onerror="this.style.display='none'">
+    Promotion
+  </a>
+
+  <a href="./wallet.html">
+    <img src="./wallet-icon.png" alt="Wallet" onerror="this.style.display='none'">
+    Wallet
+  </a>
+
+  <a href="./profile.html">
+    <img src="./account-icon.png" alt="Account" onerror="this.style.display='none'">
+    Account
+  </a>
+
+</nav>
+
+<script src="./promotion.js"></script>
 
 </body>
 </html>
