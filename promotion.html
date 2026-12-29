@@ -18,8 +18,16 @@
 <div class="promotion-page">
 
 <header class="promotion-header">
+
+  <!-- BACK BUTTON -->
+  <button class="back-btn" onclick="goBack()" aria-label="Go Back">
+    <span>‹</span>
+    <small>BACK</small>
+  </button>
+
   <div class="brand">GAMEZORA</div>
   <div class="header-sub">PROMOTION AGENCY CENTER</div>
+
 </header>
 
 <section class="intro">
@@ -279,6 +287,16 @@
   </a>
 
 </nav>
+
+<script>
+function goBack() {
+  if (window.history.length > 1) {
+    window.history.back();
+  } else {
+    window.location.href = "./index.html";
+  }
+}
+</script>
 
 <script src="./promotion.js"></script>
 
