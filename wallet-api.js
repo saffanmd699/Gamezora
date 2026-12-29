@@ -79,8 +79,22 @@
 
   const api = {
     getWalletInformation: () => apiRequest("/wallet"),
+    getWallet: () => apiRequest("/wallet"),
     getWalletTransactions: () => apiRequest("/wallet/transactions"),
     getWalletSettings: () => apiRequest("/wallet/settings"),
+    getWalletSummary: async () => {
+      const [walletRes, txRes, settingsRes] = await Promise.all([
+        apiRequest("/wallet").catch(() => ({})),
+        apiRequest("/wallet/transactions").catch(() => ({})),
+        apiRequest("/wallet/settings").catch(() => ({}))
+      ]);
+      return {
+        ...(walletRes || {}),
+        transactions: Array.isArray(txRes.transactions) ? txRes.transactions : [],
+        bkashNumber: settingsRes.bkashNumber,
+        nagadNumber: settingsRes.nagadNumber
+      };
+    },
     requestDeposit: (payload) =>
       apiRequest("/deposit/request", { method: "POST", body: JSON.stringify(payload) }),
     requestWithdraw: (payload) =>
@@ -122,4 +136,5 @@
 
   window.GameZoraWalletAPI = api;
   window.WalletAPI = api;
+  window.api = api;
 })();
