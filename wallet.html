@@ -6,7 +6,377 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="theme-color" content="#003D2E">
 <title>My Wallet - GameZora</title>
-<link rel="stylesheet" href="./wallet.css?v=20261228_png3">
+<link rel="stylesheet" href="./wallet.css?v=20261230_fullscreen1">
+
+<style>
+/* FULL SCREEN */
+html, body {
+  width:100%;
+  min-height:100%;
+  margin:0;
+  padding:0;
+  overflow-x:hidden;
+}
+
+body {
+  max-width:none;
+}
+
+.header {
+  width:100%;
+  max-width:none;
+  margin:0;
+  border-radius:0;
+}
+
+.container {
+  display:block;
+  width:100%;
+  max-width:none;
+  min-width:0;
+  margin:0;
+  padding:8px 0 20px;
+}
+
+.container > section {
+  width:100%;
+  max-width:none;
+  margin-left:0;
+  margin-right:0;
+}
+
+/* NO EXTRA ACTION CARD */
+.gz-action-panel {
+  width:100%;
+  max-width:none;
+  margin:0;
+  padding:0;
+  background:transparent;
+  border:0;
+  border-radius:0;
+  box-shadow:none;
+}
+
+.wallet-actions {
+  width:100%;
+  max-width:none;
+}
+
+.footer {
+  width:100%;
+  max-width:none;
+  margin-left:0;
+  margin-right:0;
+}
+
+/* MODAL */
+#walletModal {
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:9999;
+  width:100%;
+  padding:12px;
+  align-items:center;
+  justify-content:center;
+  background:rgba(3,28,22,.82);
+  backdrop-filter:blur(5px);
+}
+
+#walletModal .gz-card {
+  box-sizing:border-box;
+  width:100%;
+  max-width:396px;
+  max-height:92vh;
+  overflow-y:auto;
+  padding:16px;
+  color:#fff;
+  background:linear-gradient(145deg,#020d20,#061b3b,#020b1c);
+  border:2px solid #e9c85c;
+  border-radius:18px;
+  box-shadow:0 0 20px #087bff55;
+}
+
+#walletModal .gz-top {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  padding:10px;
+  margin-bottom:12px;
+  border:1px solid #e9c85c;
+  border-radius:12px;
+  background:linear-gradient(135deg,#03152d,#061d3a,#020b1b);
+}
+
+#walletModal .gz-title {
+  color:#ffe77a;
+}
+
+#walletModal .gz-x {
+  color:#fff;
+  background:linear-gradient(135deg,#174d82,#061b35);
+  border:1px solid #e9c85c;
+}
+
+/* DEPOSIT FORM */
+.gz-direct-deposit,
+#withdrawForm {
+  box-sizing:border-box;
+  width:100%;
+  padding:16px;
+  color:#fff;
+  font-family:Arial,sans-serif;
+  background:
+    radial-gradient(ellipse at top right,#073d83 0%,transparent 48%),
+    linear-gradient(145deg,#020d20,#061b3b,#020b1c);
+  border:2px solid #e9c85c;
+  border-radius:18px;
+  box-shadow:0 0 15px #087bff55,inset 0 0 18px #0b4d9440;
+}
+
+.gz-direct-deposit *,
+#withdrawForm * {
+  box-sizing:border-box;
+}
+
+.gz-direct-deposit .gz-head {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-bottom:16px;
+  color:#ffe77a;
+  font-size:23px;
+  font-weight:900;
+}
+
+.gz-direct-deposit .gz-head-icon {
+  font-size:27px;
+}
+
+.gz-direct-deposit .gz-label,
+#withdrawForm .gz-chips-lbl,
+#withdrawForm .gz-lbl {
+  display:block;
+  margin:12px 0 6px;
+  color:#ffdf55;
+  font-size:13px;
+  font-weight:900;
+}
+
+.gz-direct-deposit .gz-methods {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+
+.gz-direct-deposit .gz-method {
+  min-height:72px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  color:#fff;
+  font-size:16px;
+  font-weight:900;
+  border:2px solid #258bff;
+  border-radius:13px;
+}
+
+.gz-direct-deposit .gz-method[data-gz-method="bkash"] {
+  background:linear-gradient(135deg,#087cff,#0750c9,#002b80);
+}
+
+.gz-direct-deposit .gz-method[data-gz-method="nagad"] {
+  background:linear-gradient(135deg,#ff2727,#d50000,#8e0000);
+  border-color:#ff6255;
+}
+
+.gz-direct-deposit .gz-method.active {
+  border:3px solid #ffe84e;
+  box-shadow:0 0 12px #ffdf24;
+}
+
+.gz-direct-deposit .gz-method img {
+  width:34px;
+  height:34px;
+  object-fit:contain;
+  background:#fff;
+  border-radius:50%;
+  padding:3px;
+}
+
+.gz-direct-deposit .gz-number-box {
+  margin-top:10px;
+  padding:11px;
+  border:1px solid #398bdc;
+  border-radius:13px;
+  background:linear-gradient(110deg,#07152b,#020a19,#071b38);
+}
+
+.gz-direct-deposit .gz-number-title {
+  text-align:center;
+  color:#ffdf55;
+  font-size:12px;
+  font-weight:900;
+  margin-bottom:7px;
+}
+
+.gz-direct-deposit .gz-number-row {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+}
+
+.gz-direct-deposit .gz-number {
+  font-size:19px;
+  font-weight:900;
+  color:#ffe65d;
+}
+
+.gz-direct-deposit .gz-copy {
+  padding:10px 13px;
+  color:#171000;
+  font-weight:900;
+  background:linear-gradient(135deg,#fff18a,#ffc72b,#d99500);
+  border:1px solid #fff0a1;
+  border-radius:9px;
+}
+
+.gz-direct-deposit .gz-amounts,
+#withdrawForm .gz-chips {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:8px;
+}
+
+.gz-direct-deposit .gz-amount-chip,
+#withdrawForm .gz-chip {
+  min-width:0;
+  padding:9px 2px;
+  color:#fff;
+  font-size:14px;
+  font-weight:900;
+  background:linear-gradient(135deg,#071d3b,#041126);
+  border:1px solid #2389e9;
+  border-radius:9px;
+}
+
+.gz-direct-deposit .gz-amount-chip.active,
+#withdrawForm .gz-chip.is-active {
+  background:linear-gradient(135deg,#087dff,#0045bd,#002a77);
+  border:2px solid #ffdf37;
+  box-shadow:0 0 12px #ffdc30;
+}
+
+.gz-direct-deposit .gz-input-wrap,
+#withdrawForm .gz-fixed-box {
+  display:flex;
+  align-items:center;
+  width:100%;
+  min-height:42px;
+  padding:0 10px;
+  background:linear-gradient(110deg,#020b19,#07172c);
+  border:1px solid #398bdc;
+  border-radius:9px;
+}
+
+.gz-direct-deposit .gz-prefix,
+#withdrawForm .gz-tag {
+  color:#00e77c;
+  font-weight:900;
+  margin-right:10px;
+  white-space:nowrap;
+}
+
+.gz-direct-deposit input,
+#withdrawForm .gz-inp {
+  width:100%;
+  min-width:0;
+  padding:9px 2px;
+  color:#fff;
+  background:transparent;
+  border:0;
+  outline:none;
+  font-size:15px;
+}
+
+#withdrawForm .gz-inp-solo {
+  width:100%;
+  height:42px;
+  padding:0 10px;
+  color:#fff;
+  background:linear-gradient(110deg,#020b19,#07172c);
+  border:1px solid #398bdc;
+  border-radius:9px;
+  font-size:14px;
+}
+
+.gz-direct-deposit input::placeholder,
+#withdrawForm input::placeholder {
+  color:#aab5c5;
+}
+
+.gz-direct-deposit .gz-submit,
+#withdrawForm .gz-btn {
+  width:100%;
+  min-height:46px;
+  margin-top:14px;
+  padding:13px;
+  color:#fff;
+  font-size:16px;
+  font-weight:900;
+  background:linear-gradient(110deg,#087fff,#0054dc,#002e9b,#087fff);
+  border:2px solid #54baff;
+  border-radius:30px;
+  box-shadow:0 0 12px #087dff;
+}
+
+.gz-direct-deposit .gz-help,
+#withdrawForm .gz-bn-note {
+  margin-top:10px;
+  padding:11px;
+  color:#fff;
+  background:linear-gradient(135deg,#03152d,#061d3a,#020b1b);
+  border:1px solid #3a8fe2;
+  border-radius:13px;
+  font-size:12px;
+  line-height:1.8;
+}
+
+.gz-direct-deposit .gz-help strong {
+  color:#ffe45a;
+  font-size:14px;
+}
+
+.gz-direct-deposit .gz-message,
+#walletModalMsg {
+  margin-top:9px;
+  color:#ffe66b;
+  font-size:13px;
+}
+
+#withdrawForm .gz-field {
+  margin-bottom:12px;
+}
+
+#withdrawForm .gz-bn-list {
+  padding-left:18px;
+  color:#fff;
+}
+
+.gz-direct-deposit button,
+#withdrawForm button {
+  cursor:pointer;
+}
+
+.gz-direct-deposit button:disabled,
+#withdrawForm button:disabled {
+  opacity:.65;
+  cursor:not-allowed;
+}
+</style>
 </head>
 
 <body>
@@ -19,9 +389,7 @@
 
 <main class="container">
 
-  <!-- WALLET BALANCE -->
   <section class="wallet-card">
-
     <div class="gz-card-top">
       <span class="gz-card-title">
         <svg class="gz-wallet-ico" viewBox="0 0 36 28" fill="none" aria-hidden="true">
@@ -35,62 +403,43 @@
     </div>
 
     <div class="gz-split-bal">
-
       <div class="gz-bal-box main">
         <span class="gz-bal-label">MAIN BALANCE</span>
         <h1 id="mainBalance">৳0.00</h1>
       </div>
-
       <div class="gz-bal-box bonus">
         <span class="gz-bal-label">BONUS BALANCE</span>
         <h1 id="bonusBalance">৳0.00</h1>
       </div>
-
       <div class="gz-bal-box pending">
         <span class="gz-bal-label">PENDING BALANCE</span>
         <h1 id="pendingBalanceCard">৳0.00</h1>
       </div>
-
     </div>
 
     <p class="balance-status">
-      <svg class="gz-coin-ico" viewBox="0 0 24 20" fill="none" aria-hidden="true">
-        <ellipse cx="12" cy="15" rx="9" ry="4" fill="#C78A0A"/>
-        <ellipse cx="12" cy="11" rx="9" ry="4" fill="#E5B32A"/>
-        <ellipse cx="12" cy="7" rx="9" ry="4" fill="#FFE680"/>
-      </svg>
       <span>Currency: BDT</span>
       <span>|</span>
       <span>Pending: <span id="pendingBalance">৳0.00</span></span>
     </p>
-
   </section>
 
-  <!-- DEPOSIT / WITHDRAW / BKASH -->
+  <!-- MAIN WALLET ACTIONS -->
   <section class="gz-action-panel">
-
     <div class="wallet-actions">
 
       <button type="button" id="depositBtn">
-        <span class="action-icon" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-            <path d="M12 4V15M12 15L7.5 10.5M12 15L16.5 10.5M5 19H19" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        </span>
+        <span class="action-icon">↓</span>
         <span>Deposit</span>
       </button>
 
       <button type="button" id="withdrawBtn">
-        <span class="action-icon" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-            <path d="M12 16V5M12 5L7.5 9.5M12 5L16.5 9.5M5 19H19" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        </span>
+        <span class="action-icon">↑</span>
         <span>Withdraw</span>
       </button>
 
       <button type="button" id="quickCopyBtn">
-        <span class="bkash-mark" aria-hidden="true">
+        <span class="bkash-mark">
           <img src="./assets/bkash-bird.png" alt="">
         </span>
         <span class="copy-label">Copy bKash</span>
@@ -101,47 +450,32 @@
 
   <!-- DEPOSIT STEPS -->
   <section class="section steps-section">
-
-    <h3>
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-        <path d="M13 2L4 14H12L11 22L20 10H12L13 2Z" fill="#FFE680"/>
-      </svg>
-      <span>Deposit Steps</span>
-    </h3>
-
+    <h3>Deposit Steps</h3>
     <div class="gz-steps">
-
       <div class="gz-step">
         <div class="step-number">01</div>
         <strong>Send</strong>
         <div class="step-num-txt">01354055665</div>
         <span>Send Money</span>
       </div>
-
       <div class="gz-step">
         <div class="step-number">02</div>
         <strong>Submit</strong>
         <span>নম্বর ও TrxID<br>দিয়ে জমা দিন</span>
       </div>
-
       <div class="gz-step">
         <div class="step-number">03</div>
         <strong>Verify</strong>
         <span>অ্যাডমিন যাচাই শেষ<br>হলে ব্যালেন্স যোগ হবে</span>
       </div>
-
     </div>
   </section>
 
-  <!-- HISTORY SHORTCUT CARDS -->
+  <!-- HISTORY SHORTCUTS -->
   <section class="gz-history-grid">
 
     <button type="button" class="gz-hist-card tx-card is-active" data-history-type="all">
-      <span class="gz-hist-ico" aria-hidden="true">
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
-          <path d="M7 8H19M19 8L15.5 4.5M19 8L15.5 11.5M17 16H5M5 16L8.5 12.5M5 16L8.5 19.5" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-      </span>
+      <span class="gz-hist-ico">⇄</span>
       <span class="gz-hist-meta">
         <strong>Transaction</strong>
         <small>My transaction history</small>
@@ -149,11 +483,7 @@
     </button>
 
     <button type="button" class="gz-hist-card dep-card" data-history-type="deposit">
-      <span class="gz-hist-ico" aria-hidden="true">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
-          <path d="M6 4V20M6 4H18L15.5 9.5L18 15H6" fill="#FFFFFF"/>
-        </svg>
-      </span>
+      <span class="gz-hist-ico">↓</span>
       <span class="gz-hist-meta">
         <strong>Deposit</strong>
         <small>My deposit history</small>
@@ -161,12 +491,7 @@
     </button>
 
     <button type="button" class="gz-hist-card wd-card" data-history-type="withdraw">
-      <span class="gz-hist-ico" aria-hidden="true">
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
-          <rect x="3" y="6" width="18" height="13" rx="3" fill="#FFFFFF"/>
-          <path d="M16 12.5H21V16.5H16C14.9 16.5 14 15.6 14 14.5C14 13.4 14.9 12.5 16 12.5Z" fill="#C76200"/>
-        </svg>
-      </span>
+      <span class="gz-hist-ico">↑</span>
       <span class="gz-hist-meta">
         <strong>Withdraw</strong>
         <small>My withdraw history</small>
@@ -174,16 +499,7 @@
     </button>
 
     <button type="button" class="gz-hist-card gm-card" data-history-type="game">
-      <span class="gz-hist-ico" aria-hidden="true">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
-          <circle cx="6" cy="7" r="1.8" fill="#FFFFFF"/>
-          <rect x="10" y="5.5" width="10" height="3" rx="1.5" fill="#FFFFFF"/>
-          <circle cx="6" cy="12" r="1.8" fill="#FFFFFF"/>
-          <rect x="10" y="10.5" width="10" height="3" rx="1.5" fill="#FFFFFF"/>
-          <circle cx="6" cy="17" r="1.8" fill="#FFFFFF"/>
-          <rect x="10" y="15.5" width="10" height="3" rx="1.5" fill="#FFFFFF"/>
-        </svg>
-      </span>
+      <span class="gz-hist-ico">☷</span>
       <span class="gz-hist-meta">
         <strong>Game History</strong>
         <small>My game history</small>
@@ -192,60 +508,34 @@
 
   </section>
 
-  <!-- RECENT TRANSACTION HISTORY -->
+  <!-- TRANSACTION HISTORY -->
   <section class="section history-section" id="historyCard">
-
     <h3>
-      <span class="gz-hist-head-left">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <circle cx="12" cy="12" r="9" stroke="#F3C846" stroke-width="2.4"/>
-          <path d="M12 7V12L15.5 14" stroke="#F3C846" stroke-width="2.4" stroke-linecap="round"/>
-        </svg>
-        <span id="historySectionTitle">Recent Transaction History</span>
-      </span>
+      <span id="historySectionTitle">Recent Transaction History</span>
       <span id="depositHistoryCount" class="gz-badge-count">0</span>
     </h3>
 
     <div id="depositHistoryList" class="deposit-history-list">
-      <div class="empty">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <rect x="4" y="4" width="16" height="16" rx="3" stroke="#E2F3ED" stroke-width="2"/>
-          <path d="M8 9H16M8 13H16M8 17H13" stroke="#E2F3ED" stroke-width="2" stroke-linecap="round"/>
-        </svg>
-        <span>No history records yet.</span>
-      </div>
+      <div class="empty">No history records yet.</div>
     </div>
-
   </section>
 
-  <!-- MENU LIST -->
+  <!-- MENU -->
   <section class="section gz-menu-list">
 
     <button type="button" class="gz-menu-row" id="notifRow">
       <span class="gz-menu-left">
-        <span class="gz-mini-ico" aria-hidden="true">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-            <path d="M12 3C8.7 3 6 5.7 6 9V14L4 17H20L18 14V9C18 5.7 15.3 3 12 3Z" fill="#096A4B"/>
-            <circle cx="12" cy="20" r="2" fill="#096A4B"/>
-          </svg>
-        </span>
+        <span class="gz-mini-ico">♧</span>
         <span>Notification</span>
       </span>
       <span class="gz-menu-right">
-        <span class="gz-red-pill" id="notifBadge">0</span>
-        <span>›</span>
+        <span class="gz-red-pill" id="notifBadge">0</span> ›
       </span>
     </button>
 
     <button type="button" class="gz-menu-row" id="giftsRow">
       <span class="gz-menu-left">
-        <span class="gz-mini-ico" aria-hidden="true">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-            <rect x="4" y="10" width="16" height="10" rx="2" fill="#096A4B"/>
-            <rect x="3" y="7" width="18" height="3.5" rx="1.5" fill="#096A4B"/>
-            <path d="M12 7V20" stroke="#D8F3EA" stroke-width="2"/>
-          </svg>
-        </span>
+        <span class="gz-mini-ico">▣</span>
         <span>Gifts &amp; Bonus</span>
       </span>
       <span class="gz-menu-right">›</span>
@@ -253,12 +543,7 @@
 
     <button type="button" class="gz-menu-row" id="couponsRow">
       <span class="gz-menu-left">
-        <span class="gz-mini-ico" aria-hidden="true">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-            <rect x="3" y="6" width="18" height="12" rx="3" fill="#096A4B"/>
-            <path d="M8 10H16M8 14H13" stroke="#D8F3EA" stroke-width="2" stroke-linecap="round"/>
-          </svg>
-        </span>
+        <span class="gz-mini-ico">▤</span>
         <span>My Top-Up Coupons</span>
       </span>
       <span class="gz-menu-right">›</span>
@@ -266,13 +551,7 @@
 
     <button type="button" class="gz-menu-row" id="statsRow">
       <span class="gz-menu-left">
-        <span class="gz-mini-ico" aria-hidden="true">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-            <rect x="5" y="12" width="3.5" height="7" rx="1" fill="#096A4B"/>
-            <rect x="10.2" y="7" width="3.5" height="12" rx="1" fill="#096A4B"/>
-            <rect x="15.5" y="10" width="3.5" height="9" rx="1" fill="#096A4B"/>
-          </svg>
-        </span>
+        <span class="gz-mini-ico">▥</span>
         <span>Game statistics</span>
       </span>
       <span class="gz-menu-right">›</span>
@@ -282,498 +561,39 @@
 
   <!-- SERVICE CENTER -->
   <section class="section service-section" id="serviceSection">
-
     <button type="button" class="service-bar-btn" id="serviceToggleBtn" aria-expanded="false">
       <span class="service-bar-left">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <path d="M4 13V11C4 6.6 7.6 3 12 3C16.4 3 20 6.6 20 11V13" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
-          <rect x="3" y="12" width="4" height="7" rx="2" fill="#FFFFFF"/>
-          <rect x="17" y="12" width="4" height="7" rx="2" fill="#FFFFFF"/>
-          <path d="M18 19C18 20.7 16.2 21.5 14 21.5" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
-        </svg>
+        <span>☏</span>
         <span>Service center</span>
       </span>
       <span class="service-bar-arrow">›</span>
     </button>
 
     <div class="gz-service-grid">
-
-      <button type="button" class="gz-srv-btn" id="srvSettings">
-        <span class="gz-srv-ico" aria-hidden="true">🛠️</span>
-        <span>Settings</span>
-      </button>
-
-      <button type="button" class="gz-srv-btn" id="srvFeedback">
-        <span class="gz-srv-ico" aria-hidden="true">💬</span>
-        <span>Feedback</span>
-      </button>
-
-      <button type="button" class="gz-srv-btn" id="srvAnnounce">
-        <span class="gz-srv-ico" aria-hidden="true">📣</span>
-        <span>Announcement</span>
-      </button>
-
-      <button type="button" class="gz-srv-btn" id="srvSupport">
-        <span class="gz-srv-ico" aria-hidden="true">🎧</span>
-        <span>Customer Service</span>
-      </button>
-
-      <button type="button" class="gz-srv-btn" id="srvGuide">
-        <span class="gz-srv-ico" aria-hidden="true">📖</span>
-        <span>Beginner's Guide</span>
-      </button>
-
-      <button type="button" class="gz-srv-btn" id="srvAbout">
-        <span class="gz-srv-ico" aria-hidden="true">✨</span>
-        <span>About us</span>
-      </button>
-
+      <button type="button" class="gz-srv-btn" id="srvSettings"><span>🛠️</span><span>Settings</span></button>
+      <button type="button" class="gz-srv-btn" id="srvFeedback"><span>💬</span><span>Feedback</span></button>
+      <button type="button" class="gz-srv-btn" id="srvAnnounce"><span>📣</span><span>Announcement</span></button>
+      <button type="button" class="gz-srv-btn" id="srvSupport"><span>🎧</span><span>Customer Service</span></button>
+      <button type="button" class="gz-srv-btn" id="srvGuide"><span>📖</span><span>Beginner's Guide</span></button>
+      <button type="button" class="gz-srv-btn" id="srvAbout"><span>✨</span><span>About us</span></button>
     </div>
   </section>
 
 </main>
 
-<footer class="footer">
-  GameZora © 2026
-</footer>
+<footer class="footer">GameZora © 2026</footer>
 
-
-<!-- =====================================
-     DEPOSIT / WITHDRAW MODAL
-===================================== -->
-
+<!-- DEPOSIT / WITHDRAW MODAL -->
 <div id="walletModal" role="dialog" aria-modal="true" aria-labelledby="walletModalTitle">
-
   <div class="gz-card">
 
     <div class="gz-top">
-
       <div class="gz-title-wrap">
-        <span class="gz-bkash-badge">
-          <span>বিকাশ</span>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path d="M3 17L11.5 6L15 11.5L21 5.5L18.5 13L22 15.5L13.5 14L3 17Z" fill="#FFFFFF"/>
-          </svg>
-        </span>
+        <span class="gz-bkash-badge">বিকাশ</span>
         <h3 id="walletModalTitle" class="gz-title">DEPOSIT</h3>
       </div>
-
       <button type="button" id="closeWalletModal" class="gz-x" aria-label="Close">×</button>
-
     </div>
-
-
-    <!-- DEPOSIT + WITHDRAW FORM STYLES -->
-    <style>
-
-      /* MODAL CARD */
-      #walletModal .gz-card {
-        box-sizing: border-box;
-        background: transparent;
-        color: #ffffff;
-        border: none;
-        box-shadow: none;
-      }
-
-      #walletModal .gz-top {
-        padding: 10px;
-        margin-bottom: 10px;
-        border: 1px solid #e9c85c;
-        border-radius: 12px;
-        background: linear-gradient(135deg,#03152d,#061d3a,#020b1b);
-      }
-
-      #walletModal .gz-title {
-        color: #ffe77a;
-      }
-
-      #walletModal .gz-x {
-        color: #ffffff;
-        background: linear-gradient(135deg,#174d82,#061b35);
-        border: 1px solid #e9c85c;
-      }
-
-      /* DEPOSIT FORM */
-      .gz-direct-deposit {
-        box-sizing: border-box;
-        width: 100%;
-        padding: 16px;
-        color: #fff;
-        font-family: Arial,sans-serif;
-        background:
-          radial-gradient(ellipse at top right,#073d83 0%,transparent 48%),
-          linear-gradient(145deg,#020d20,#061b3b,#020b1c);
-        border: 2px solid #e9c85c;
-        border-radius: 20px;
-        box-shadow: 0 0 15px #087bff55,inset 0 0 18px #0b4d9440;
-      }
-
-      .gz-direct-deposit * {
-        box-sizing: border-box;
-      }
-
-      .gz-direct-deposit .gz-head {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        margin-bottom: 16px;
-        color: #ffe77a;
-        font-size: 23px;
-        font-weight: 900;
-        text-shadow: 0 0 8px #d49d25;
-      }
-
-      .gz-direct-deposit .gz-head-icon {
-        font-size: 27px;
-      }
-
-      .gz-direct-deposit .gz-label {
-        display: block;
-        margin: 12px 0 6px;
-        color: #ffdf55;
-        font-size: 13px;
-        font-weight: 900;
-        text-shadow: 0 0 5px #a87800;
-      }
-
-      .gz-direct-deposit .gz-methods {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 10px;
-      }
-
-      .gz-direct-deposit .gz-method {
-        min-height: 72px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 8px;
-        border: 2px solid #258bff;
-        border-radius: 13px;
-        color: #fff;
-        font-size: 16px;
-        font-weight: 900;
-        text-shadow: 0 1px 3px #000;
-      }
-
-      .gz-direct-deposit .gz-method[data-gz-method="bkash"] {
-        background: linear-gradient(135deg,#087cff,#0750c9,#002b80);
-      }
-
-      .gz-direct-deposit .gz-method[data-gz-method="nagad"] {
-        background: linear-gradient(135deg,#ff2727,#d50000,#8e0000);
-        border-color: #ff6255;
-      }
-
-      .gz-direct-deposit .gz-method.active {
-        border: 3px solid #ffe84e;
-        box-shadow: 0 0 12px #ffdf24,inset 0 0 10px #ffffff30;
-      }
-
-      .gz-direct-deposit .gz-method img {
-        width: 34px;
-        height: 34px;
-        object-fit: contain;
-        background: #fff;
-        border-radius: 50%;
-        padding: 3px;
-      }
-
-      .gz-direct-deposit .gz-number-box {
-        margin-top: 10px;
-        padding: 11px;
-        border: 1px solid #398bdc;
-        border-radius: 13px;
-        background: linear-gradient(110deg,#07152b,#020a19,#071b38);
-        box-shadow: inset 0 0 10px #0b4d8730;
-      }
-
-      .gz-direct-deposit .gz-number-title {
-        text-align: center;
-        color: #ffdf55;
-        font-size: 12px;
-        font-weight: 900;
-        margin-bottom: 7px;
-      }
-
-      .gz-direct-deposit .gz-number-row {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 8px;
-      }
-
-      .gz-direct-deposit .gz-number {
-        font-size: 19px;
-        font-weight: 900;
-        color: #ffe65d;
-        letter-spacing: .5px;
-      }
-
-      .gz-direct-deposit .gz-copy {
-        padding: 10px 13px;
-        color: #171000;
-        font-weight: 900;
-        background: linear-gradient(135deg,#fff18a,#ffc72b,#d99500);
-        border: 1px solid #fff0a1;
-        border-radius: 9px;
-      }
-
-      .gz-direct-deposit .gz-amounts {
-        display: grid;
-        grid-template-columns: repeat(4,minmax(0,1fr));
-        gap: 8px;
-      }
-
-      .gz-direct-deposit .gz-amount-chip {
-        padding: 9px 2px;
-        color: #fff;
-        font-size: 14px;
-        font-weight: 900;
-        background: linear-gradient(135deg,#071d3b,#041126);
-        border: 1px solid #2389e9;
-        border-radius: 9px;
-        box-shadow: inset 0 0 6px #0752a455;
-      }
-
-      .gz-direct-deposit .gz-amount-chip.active {
-        background: linear-gradient(135deg,#087dff,#0045bd,#002a77);
-        border: 2px solid #ffdf37;
-        box-shadow: 0 0 12px #ffdc30;
-      }
-
-      .gz-direct-deposit .gz-input-wrap {
-        display: flex;
-        align-items: center;
-        width: 100%;
-        min-height: 42px;
-        padding: 0 10px;
-        background: linear-gradient(110deg,#020b19,#07172c);
-        border: 1px solid #398bdc;
-        border-radius: 9px;
-      }
-
-      .gz-direct-deposit .gz-prefix {
-        color: #00e77c;
-        font-weight: 900;
-        margin-right: 10px;
-        white-space: nowrap;
-      }
-
-      .gz-direct-deposit input {
-        width: 100%;
-        min-width: 0;
-        padding: 9px 2px;
-        color: #fff;
-        background: transparent;
-        border: 0;
-        outline: none;
-        font-size: 15px;
-        font-weight: 700;
-      }
-
-      .gz-direct-deposit input::placeholder {
-        color: #aab5c5;
-      }
-
-      .gz-direct-deposit .gz-submit {
-        width: 100%;
-        margin-top: 14px;
-        padding: 13px;
-        color: #fff;
-        font-size: 17px;
-        font-weight: 900;
-        background: linear-gradient(110deg,#087fff,#0054dc,#002e9b,#087fff);
-        border: 2px solid #54baff;
-        border-radius: 30px;
-        box-shadow: 0 0 12px #087dff,inset 0 0 10px #ffffff30;
-        text-shadow: 0 2px 3px #001a4a;
-      }
-
-      .gz-direct-deposit .gz-help {
-        margin-top: 10px;
-        padding: 11px;
-        color: #fff;
-        background: linear-gradient(135deg,#03152d,#061d3a,#020b1b);
-        border: 1px solid #3a8fe2;
-        border-radius: 13px;
-        font-size: 12px;
-        line-height: 1.8;
-      }
-
-      .gz-direct-deposit .gz-help strong {
-        color: #ffe45a;
-        font-size: 14px;
-      }
-
-      .gz-direct-deposit .gz-message {
-        margin-top: 9px;
-        color: #ffe66b;
-        font-size: 13px;
-      }
-
-      .gz-direct-deposit button {
-        cursor: pointer;
-      }
-
-      .gz-direct-deposit button:disabled {
-        opacity: .65;
-        cursor: not-allowed;
-      }
-
-      /* WITHDRAW FORM */
-      #withdrawForm {
-        box-sizing: border-box;
-        width: 100%;
-        padding: 16px;
-        color: #ffffff;
-        font-family: Arial,sans-serif;
-        background:
-          radial-gradient(ellipse at top right,#073d83 0%,transparent 48%),
-          linear-gradient(145deg,#020d20,#061b3b,#020b1c);
-        border: 2px solid #e9c85c;
-        border-radius: 20px;
-        box-shadow: 0 0 15px #087bff55,inset 0 0 18px #0b4d9440;
-      }
-
-      #withdrawForm,
-      #withdrawForm * {
-        box-sizing: border-box;
-      }
-
-      #withdrawForm .gz-chips-lbl,
-      #withdrawForm .gz-lbl {
-        display: block;
-        margin: 12px 0 6px;
-        color: #ffdf55;
-        font-size: 13px;
-        font-weight: 900;
-        text-shadow: 0 0 5px #a87800;
-      }
-
-      #withdrawForm .gz-chips {
-        display: grid;
-        grid-template-columns: repeat(4,minmax(0,1fr));
-        gap: 8px;
-        margin-bottom: 12px;
-      }
-
-      #withdrawForm .gz-chip {
-        min-width: 0;
-        padding: 9px 2px;
-        color: #ffffff;
-        font-size: 14px;
-        font-weight: 900;
-        background: linear-gradient(135deg,#071d3b,#041126);
-        border: 1px solid #2389e9;
-        border-radius: 9px;
-        box-shadow: inset 0 0 6px #0752a455;
-      }
-
-      #withdrawForm .gz-chip.is-active {
-        color: #ffffff;
-        background: linear-gradient(135deg,#087dff,#0045bd,#002a77);
-        border: 2px solid #ffdf37;
-        box-shadow: 0 0 12px #ffdc30;
-      }
-
-      #withdrawForm .gz-field {
-        margin-bottom: 12px;
-      }
-
-      #withdrawForm .gz-fixed-box {
-        display: flex;
-        align-items: center;
-        width: 100%;
-        min-height: 42px;
-        padding: 0 10px;
-        overflow: hidden;
-        background: linear-gradient(110deg,#020b19,#07172c);
-        border: 1px solid #398bdc;
-        border-radius: 9px;
-      }
-
-      #withdrawForm .gz-tag {
-        padding-left: 0;
-        color: #00e77c;
-        font-size: 12px;
-        font-weight: 900;
-        white-space: nowrap;
-      }
-
-      #withdrawForm .gz-inp {
-        flex: 1;
-        min-width: 0;
-        height: 40px;
-        padding: 0 9px;
-        color: #ffffff;
-        background: transparent;
-        border: 0;
-        outline: none;
-        font-size: 14px;
-      }
-
-      #withdrawForm .gz-inp-solo {
-        width: 100%;
-        height: 42px;
-        padding: 0 10px;
-        color: #ffffff;
-        background: linear-gradient(110deg,#020b19,#07172c);
-        border: 1px solid #398bdc;
-        border-radius: 9px;
-        font-size: 14px;
-        outline: none;
-      }
-
-      #withdrawForm input::placeholder {
-        color: #aab5c5;
-      }
-
-      #withdrawForm .gz-btn {
-        width: 100%;
-        min-height: 46px;
-        margin-top: 8px;
-        padding: 12px;
-        color: #ffffff;
-        font-size: 16px;
-        font-weight: 900;
-        background: linear-gradient(110deg,#087fff,#0054dc,#002e9b,#087fff);
-        border: 2px solid #54baff;
-        border-radius: 30px;
-        box-shadow: 0 0 12px #087dff,inset 0 0 10px #ffffff30;
-        text-shadow: 0 2px 3px #001a4a;
-      }
-
-      #withdrawForm .gz-bn-note {
-        margin-top: 12px;
-        padding: 11px;
-        color: #ffffff;
-        background: linear-gradient(135deg,#03152d,#061d3a,#020b1b);
-        border: 1px solid #3a8fe2;
-        border-radius: 13px;
-        font-size: 12px;
-        line-height: 1.8;
-      }
-
-      #withdrawForm .gz-bn-list {
-        padding-left: 18px;
-        color: #ffffff;
-      }
-
-      #withdrawForm button {
-        cursor: pointer;
-      }
-
-      #walletModalMsg {
-        margin: 7px 0 0;
-        color: #ffe66b;
-        text-align: center;
-        font-size: 12px;
-        font-weight: 800;
-      }
-
-    </style>
-
 
     <!-- DEPOSIT FORM -->
     <div id="depositForm" class="gz-direct-deposit">
@@ -786,7 +606,6 @@
       <label class="gz-label">PAYMENT METHOD</label>
 
       <div class="gz-methods">
-
         <button type="button" class="gz-method active" data-gz-method="bkash">
           <img src="./assets/bkash-bird.png" alt="bKash">
           <span>বিকাশ<br>bKash</span>
@@ -796,19 +615,17 @@
           <img src="./assets/nagad-logo.png" alt="Nagad">
           <span>নগদ<br>Nagad</span>
         </button>
-
       </div>
 
       <div class="gz-number-box">
-        <div class="gz-number-title">▣ PAYMENT NUMBER</div>
+        <div class="gz-number-title">PAYMENT NUMBER</div>
         <div class="gz-number-row">
           <strong id="gzPaymentNumber" class="gz-number">01354055665</strong>
-          <button type="button" id="gzCopyNumber" class="gz-copy">▣ COPY</button>
+          <button type="button" id="gzCopyNumber" class="gz-copy">COPY</button>
         </div>
       </div>
 
-      <label class="gz-label">▰ DEPOSIT AMOUNT</label>
-
+      <label class="gz-label">DEPOSIT AMOUNT</label>
       <div class="gz-amounts">
         <button type="button" class="gz-amount-chip" data-gz-amount="100">100</button>
         <button type="button" class="gz-amount-chip" data-gz-amount="300">300</button>
@@ -820,165 +637,39 @@
         <button type="button" class="gz-amount-chip" data-gz-amount="5000">5000</button>
       </div>
 
-      <label class="gz-label" for="depAmount">👤 AMOUNT (BDT)</label>
+      <label class="gz-label" for="depAmount">AMOUNT (BDT)</label>
       <div class="gz-input-wrap">
         <span class="gz-prefix">BDT ৳</span>
         <input id="depAmount" type="number" min="100" value="500" placeholder="টাকার পরিমাণ">
       </div>
 
-      <label class="gz-label" id="gzSenderLabel" for="depSender">➤ SENDER BKASH NUMBER</label>
+      <label class="gz-label" id="gzSenderLabel" for="depSender">SENDER BKASH NUMBER</label>
       <div class="gz-input-wrap">
         <span class="gz-prefix">+880</span>
         <input id="depSender" type="tel" inputmode="numeric" maxlength="10" placeholder="1XXXXXXXXX">
       </div>
 
-      <label class="gz-label" for="depTrx">🛡 TRANSACTION ID (TRXID)</label>
+      <label class="gz-label" for="depTrx">TRANSACTION ID (TRXID)</label>
       <div class="gz-input-wrap">
         <input id="depTrx" type="text" placeholder="Enter TrxID">
       </div>
 
-      <button type="button" id="submitDeposit" class="gz-submit">
-        ➤ &nbsp; SUBMIT DEPOSIT
-      </button>
-
+      <button type="button" id="submitDeposit" class="gz-submit">SUBMIT DEPOSIT</button>
       <div id="gzDepositMessage" class="gz-message"></div>
 
       <div class="gz-help">
         <strong>ডিপোজিট সংক্রান্ত নির্দেশনা:</strong><br>
-        • সঠিক bKash নম্বর নির্বাচন করুন।<br>
+        • সঠিক পেমেন্ট নম্বর নির্বাচন করুন।<br>
         • পেমেন্টের পর অবশ্যই TrxID দিন।<br>
-        • আপনার ডিপোজিট নিশ্চিত হওয়ার জন্য অপেক্ষা করুন।
+        • ডিপোজিট নিশ্চিত হওয়ার জন্য অপেক্ষা করুন।
       </div>
 
     </div>
-
-
-    <!-- DEPOSIT FORM SCRIPT -->
-    <script>
-    (function () {
-      const form = document.getElementById("depositForm");
-      if (!form || form.dataset.gzReady === "yes") return;
-      form.dataset.gzReady = "yes";
-
-      const methods = {
-        bkash: {
-          number: "01354055665",
-          sender: "➤ SENDER BKASH NUMBER"
-        },
-        nagad: {
-          number: "01812986899",
-          sender: "➤ SENDER NAGAD NUMBER"
-        }
-      };
-
-      let selectedMethod = "bkash";
-
-      const numberEl = form.querySelector("#gzPaymentNumber");
-      const senderLabel = form.querySelector("#gzSenderLabel");
-      const amountInput = form.querySelector("#depAmount");
-      const senderInput = form.querySelector("#depSender");
-      const trxInput = form.querySelector("#depTrx");
-      const message = form.querySelector("#gzDepositMessage");
-
-      form.querySelectorAll("[data-gz-method]").forEach(button => {
-        button.addEventListener("click", () => {
-          selectedMethod = button.dataset.gzMethod;
-          const method = methods[selectedMethod];
-
-          form.querySelectorAll("[data-gz-method]").forEach(item => {
-            item.classList.toggle("active", item === button);
-          });
-
-          numberEl.textContent = method.number;
-          senderLabel.textContent = method.sender;
-          message.textContent = "";
-        });
-      });
-
-      form.querySelector("#gzCopyNumber").addEventListener("click", async () => {
-        try {
-          await navigator.clipboard.writeText(methods[selectedMethod].number);
-          message.textContent = "পেমেন্ট নম্বর কপি হয়েছে।";
-        } catch (error) {
-          message.textContent = "নম্বরটি কপি করুন: " + methods[selectedMethod].number;
-        }
-      });
-
-      form.querySelectorAll("[data-gz-amount]").forEach(button => {
-        button.addEventListener("click", () => {
-          amountInput.value = button.dataset.gzAmount;
-
-          form.querySelectorAll("[data-gz-amount]").forEach(item => {
-            item.classList.toggle("active", item === button);
-          });
-        });
-      });
-
-      amountInput.addEventListener("input", () => {
-        form.querySelectorAll("[data-gz-amount]").forEach(item => {
-          item.classList.toggle("active", item.dataset.gzAmount === amountInput.value);
-        });
-      });
-
-      form.querySelector("#submitDeposit").addEventListener("click", async () => {
-        const amount = Number(amountInput.value);
-        const senderDigits = senderInput.value.replace(/\D/g, "");
-        const trxId = trxInput.value.trim();
-        const submitButton = form.querySelector("#submitDeposit");
-
-        if (!Number.isFinite(amount) || amount < 100) {
-          message.textContent = "সর্বনিম্ন ডিপোজিট ১০০ টাকা।";
-          return;
-        }
-
-        if (!/^1\d{9}$/.test(senderDigits)) {
-          message.textContent = "সঠিক ১০ ডিজিটের সেন্ডার নম্বর লিখুন।";
-          return;
-        }
-
-        if (!trxId) {
-          message.textContent = "Transaction ID লিখুন।";
-          return;
-        }
-
-        if (!window.api || typeof window.api.requestDeposit !== "function") {
-          message.textContent = "Wallet API পাওয়া যাচ্ছে না।";
-          return;
-        }
-
-        submitButton.disabled = true;
-        submitButton.textContent = "অনুরোধ পাঠানো হচ্ছে...";
-
-        try {
-          const result = await window.api.requestDeposit({
-            amount,
-            senderNumber: "0" + senderDigits,
-            trxId,
-            paymentMethod: selectedMethod
-          });
-
-          if (result && result.success) {
-            message.textContent = "আপনার ডিপোজিট অনুরোধ জমা হয়েছে।";
-            trxInput.value = "";
-          } else {
-            message.textContent = result?.message || "ডিপোজিট অনুরোধ সফল হয়নি।";
-          }
-        } catch (error) {
-          message.textContent = error.message || "অনুরোধ পাঠানো যায়নি।";
-        } finally {
-          submitButton.disabled = false;
-          submitButton.textContent = "➤  SUBMIT DEPOSIT";
-        }
-      });
-    })();
-    </script>
-
 
     <!-- WITHDRAW FORM -->
     <div id="withdrawForm" style="display:none;">
 
       <span class="gz-chips-lbl">WITHDRAW AMOUNT</span>
-
       <div class="gz-chips" data-target="wdAmount">
         <button type="button" class="gz-chip" data-amt="100">100</button>
         <button type="button" class="gz-chip" data-amt="300">300</button>
@@ -1011,9 +702,7 @@
         <input id="wdPassword" class="gz-inp-solo" type="password" autocomplete="current-password" placeholder="Enter account password">
       </div>
 
-      <button type="button" id="submitWithdraw" class="gz-btn">
-        SUBMIT WITHDRAW
-      </button>
+      <button type="button" id="submitWithdraw" class="gz-btn">SUBMIT WITHDRAW</button>
 
       <div class="gz-bn-note">
         নিরাপত্তার জন্য অ্যাকাউন্ট পাসওয়ার্ড যাচাই বাধ্যতামূলক।
@@ -1026,35 +715,18 @@
     </div>
 
     <p id="walletModalMsg"></p>
-
   </div>
 </div>
 
-
-<!-- UI INTERACTIONS -->
-<script src="./wallet-ui.js?v=20261228_fix3"></script>
-
-<script>
-  document.getElementById("serviceToggleBtn")?.addEventListener("click", function () {
-    const sec = document.getElementById("serviceSection");
-    if (!sec) return;
-    const isOpen = sec.classList.toggle("is-open");
-    this.setAttribute("aria-expanded", String(isOpen));
-  });
-</script>
-
-<!-- UI INTERACTIONS -->
-<script src="./wallet-ui.js?v=20261228_fix4"></script>
+<!-- UI INTERACTIONS: LOAD ONCE -->
+<script src="./wallet-ui.js?v=20261230_fullscreen1"></script>
 
 <!-- FIREBASE AND WALLET SCRIPTS -->
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-
 <script src="./firebase.js?v=20261225_2"></script>
 <script src="./wallet-api.js?v=20261225_2"></script>
 <script src="./wallet.js?v=20261228_fix3"></script>
-
-<!-- PENDING BALANCE SYNC -->
 <script src="./wallet-sync.js?v=20261227_1"></script>
 
 </body>
