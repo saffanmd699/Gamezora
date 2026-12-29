@@ -1,4 +1,3 @@
-
 :root {
   --gold: #f4cb48;
   --gold-bright: #fff0a8;
@@ -380,7 +379,7 @@ button {
 
 .gz-step .step-num-txt {
   font-size: 11px;
-  font-weight: 850;
+  font-weight: 800;
   color: var(--ink);
   line-height: 1.15;
 }
@@ -458,7 +457,7 @@ button {
 .gz-hist-meta strong {
   color: var(--ink);
   font-size: 12.5px;
-  font-weight: 850;
+  font-weight: 800;
   line-height: 1.15;
   white-space: nowrap;
 }
@@ -521,6 +520,9 @@ button {
   border-radius: 13px;
   border: 1.5px dashed rgba(244, 203, 72, 0.65);
   background: rgba(0, 0, 0, 0.24);
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
 }
 
 #historyCard .empty {
@@ -531,6 +533,43 @@ button {
   padding: 6px;
   font-size: 12.5px;
   color: #e2f3ed;
+}
+
+.gz-history-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(244, 203, 72, 0.25);
+  font-size: 12px;
+}
+
+.gz-status {
+  display: inline-block;
+  margin-top: 3px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.gz-status.approved {
+  background: rgba(24, 221, 130, 0.22);
+  color: #9ff7cb;
+}
+
+.gz-status.rejected {
+  background: rgba(244, 63, 94, 0.24);
+  color: #fecdd3;
+}
+
+.gz-status.pending {
+  background: rgba(244, 203, 72, 0.22);
+  color: #fff0a8;
 }
 
 /* MENU LIST (SLIM) */
@@ -553,7 +592,7 @@ button {
   background: transparent;
   color: var(--ink);
   font-size: 13px;
-  font-weight: 750;
+  font-weight: 700;
 }
 
 .gz-menu-row:last-child { border-bottom: 0; }
@@ -613,7 +652,7 @@ button {
 }
 
 .service-bar-left { display: inline-flex; align-items: center; gap: 10px; }
-.service-bar-left span:last-child { color: #ffffff; font-weight: 850; }
+.service-bar-left span:last-child { color: #ffffff; font-weight: 800; }
 .service-bar-arrow { font-size: 22px; line-height: 1; color: #ffe885; }
 
 .gz-service-grid {
@@ -670,54 +709,3 @@ button {
   font-size: 12px;
   color: var(--muted);
 }
-
-/* MODAL */
-#walletModal {
-  display: none;
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  padding: 12px;
-  align-items: center;
-  justify-content: center;
-  background: rgba(3, 28, 22, 0.72);
-  backdrop-filter: blur(4px);
-}
-
-.gz-card {
-  width: 100%;
-  max-width: 396px;
-  max-height: 92vh;
-  overflow-y: auto;
-  padding: 16px;
-  border-radius: 20px;
-  background: #ffffff;
-  color: var(--ink);
-  border: 1.5px solid #e6ba38;
-}
-
-.gz-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
-.gz-title-wrap { display: flex; align-items: center; gap: 8px; }
-.gz-bkash-badge { display: inline-flex; align-items: center; gap: 4px; padding: 4px 8px; border-radius: 7px; color: #fff; background: #d80d69; font-size: 12px; font-weight: 800; }
-.gz-title { margin: 0; color: #006b4d; font-size: 16px; font-weight: 900; }
-.gz-x { width: 30px; height: 30px; border-radius: 999px; border: 1px solid #cbd5e1; background: #f1f5f9; }
-.gz-bkash { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px; margin-bottom: 10px; border-radius: 12px; background: #ecfdf5; border: 1px solid #99f6e4; }
-.gz-bkash-head { display: flex; align-items: center; gap: 6px; }
-.gz-bkash-label { font-size: 10px; font-weight: 800; color: #006b4d; }
-.gz-send-badge { padding: 2px 6px; border-radius: 999px; font-size: 9px; font-weight: 800; background: #ccfbf1; color: #006b4d; }
-.gz-bkash-val { font-size: 15px; font-weight: 900; }
-#copyBkashBtn { padding: 7px 12px; border: 0; border-radius: 8px; color: #fff; background: #006b4d; font-size: 11px; font-weight: 800; }
-.gz-chips-lbl, .gz-lbl { display: block; margin-bottom: 5px; font-size: 11px; font-weight: 850; color: #006b4d; }
-.gz-chips { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 9px; }
-.gz-chip { padding: 7px 4px; border-radius: 8px; border: 1px solid #cbd5e1; background: #fff; font-size: 12px; font-weight: 800; }
-.gz-chip.is-active { border-color: #006b4d; background: #ccfbf1; color: #005b40; }
-.gz-field { margin-bottom: 9px; }
-.gz-fixed-box { height: 39px; display: flex; align-items: center; border-radius: 9px; border: 1px solid #cbd5e1; background: #f8fafc; overflow: hidden; }
-.gz-fixed-box:focus-within { border-color: #0f766e; }
-.gz-tag { padding-left: 10px; font-size: 12px; font-weight: 800; color: #006b4d; }
-.gz-inp { flex: 1; min-width: 0; height: 39px; padding: 0 9px; border: 0; outline: none; background: transparent; font-size: 14px; }
-.gz-inp-solo { width: 100%; height: 39px; padding: 0 10px; border-radius: 9px; border: 1px solid #cbd5e1; background: #f8fafc; font-size: 14px; }
-.gz-btn { width: 100%; height: 43px; margin-top: 5px; border: 0; border-radius: 11px; color: #fff; font-size: 13px; font-weight: 900; background: linear-gradient(135deg, #0f766e, #004d3b); }
-.gz-bn-note { margin-top: 9px; padding: 9px; border-radius: 10px; background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; font-size: 11px; font-weight: 750; text-align: center; }
-.gz-bn-list { padding-left: 17px; color: #334155; font-size: 10.5px; text-align: left; }
-#walletModalMsg { margin: 7px 0 0; text-align: center; font-size: 12px; font-weight: 800; color: #006b4d; }
