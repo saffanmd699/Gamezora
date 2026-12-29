@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="theme-color" content="#003D2E">
 <title>My Wallet - GameZora</title>
-<link rel="stylesheet" href="./wallet.css?v=20261228_png3">
+<link rel="stylesheet" href="./wallet.css?v=20261230_1">
 
 <style>
 /* MODAL */
@@ -112,7 +112,7 @@
   font-size:16px;
   font-weight:900;
   background:transparent;
-  text-shadow:0 1px 3px #0008;
+  text-shadow:0 1px 3px rgba(0,0,0,0.55);
   text-align:left;
 }
 
@@ -369,11 +369,18 @@
 }
 
 #withdrawForm .gz-head {
+  display:flex;
+  align-items:center;
+  gap:7px;
   padding-right:30px;
   color:#ffe77a;
   font-size:19px;
   font-weight:900;
   margin-bottom:12px;
+}
+
+#withdrawForm .gz-head-icon {
+  font-size:21px;
 }
 
 #withdrawForm .gz-chips-lbl,
@@ -1016,10 +1023,12 @@
 
   const methods = {
     bkash: {
+      label: "bKash",
       number: "01354055665",
       sender: "➤ SENDER BKASH NUMBER"
     },
     nagad: {
+      label: "Nagad",
       number: "01812986899",
       sender: "➤ SENDER NAGAD NUMBER"
     }
@@ -1031,13 +1040,38 @@
   const senderLabel = form.querySelector("#gzSenderLabel");
   const amountInput = form.querySelector("#depAmount");
   const senderInput = form.querySelector("#depSender");
+  const wdBkashInput = document.getElementById("wdBkash");
   const trxInput = form.querySelector("#depTrx");
   const message = form.querySelector("#gzDepositMessage");
+  const helpEl = form.querySelector(".gz-help");
+
+  function renderHelp(methodKey) {
+    if (!helpEl) return;
+    const label = methods[methodKey]?.label || "bKash";
+    helpEl.innerHTML =
+      "<strong>ডিপোজিট সংক্রান্ত নির্দেশনা:</strong><br>" +
+      "• সঠিক " + label + " নম্বর নির্বাচন করুন।<br>" +
+      "• পেমেন্টের পর অবশ্যই TrxID দিন।<br>" +
+      "• আপনার ডিপোজিট নিশ্চিত হওয়ার জন্য অপেক্ষা করুন।";
+  }
+
+  function normalizeBdTail(el) {
+    if (!el) return;
+    el.addEventListener("input", () => {
+      let digits = el.value.replace(/\D/g, "");
+      if (digits.startsWith("880")) digits = digits.slice(3);
+      if (digits.startsWith("0")) digits = digits.slice(1);
+      el.value = digits.slice(0, 10);
+    });
+  }
+
+  normalizeBdTail(senderInput);
+  normalizeBdTail(wdBkashInput);
 
   form.querySelectorAll("[data-gz-method]").forEach(button => {
     button.addEventListener("click", () => {
-      selectedMethod = button.dataset.gzMethod;
-      const method = methods[selectedMethod];
+      selectedMethod = button.dataset.gzMethod || "bkash";
+      const method = methods[selectedMethod] || methods.bkash;
 
       form.querySelectorAll("[data-gz-method]").forEach(item => {
         item.classList.toggle("active", item === button);
@@ -1046,21 +1080,8 @@
       numberEl.textContent = method.number;
       senderLabel.textContent = method.sender;
       message.textContent = "";
+      renderHelp(selectedMethod);
     });
-  });
-
-  form.querySelector("#gzCopyNumber").addEventListener("click", async () => {
-    try {
-      if (navigator.clipboard && window.isSecureContext) {
-        await navigator.clipboard.writeText(methods[selectedMethod].number);
-      } else {
-        throw new Error("Clipboard unavailable");
-      }
-
-      message.textContent = "পেমেন্ট নম্বর কপি হয়েছে।";
-    } catch (error) {
-      message.textContent = "নম্বরটি কপি করুন: " + methods[selectedMethod].number;
-    }
   });
 
   form.querySelectorAll("[data-gz-amount]").forEach(button => {
@@ -1130,24 +1151,19 @@
     }
   });
 
-  /* WITHDRAW CLOSE BUTTON */
-  document.getElementById("withdrawCloseBtn").addEventListener("click", function () {
-    const modal = document.getElementById("walletModal");
-    if (modal) modal.style.display = "none";
-  });
-
+  renderHelp(selectedMethod);
 })();
 </script>
 
 <!-- UI INTERACTIONS -->
-<script src="./wallet-ui.js?v=20261228_fix4"></script>
+<script src="./wallet-ui.js?v=20261230_1"></script>
 
 <!-- FIREBASE AND WALLET SCRIPTS -->
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="./firebase.js?v=20261225_2"></script>
 <script src="./wallet-api.js?v=20261225_2"></script>
-<script src="./wallet.js?v=20261228_fix3"></script>
+<script src="./wallet.js?v=20261230_1"></script>
 
 <!-- PENDING BALANCE SYNC -->
 <script src="./wallet-sync.js?v=20261227_1"></script>
