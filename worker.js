@@ -6,6 +6,7 @@ const DEFAULT_ALLOWED_ORIGINS = [
 ];
 
 const DEFAULT_BKASH = "01354055665";
+const DEFAULT_NAGAD = "01812986899";
 const MAX_AMOUNT_PAISA = 10000000;
 
 class AuthError extends Error {
@@ -63,6 +64,11 @@ function normalizeBdPhone(value) {
   if (digits.startsWith("0")) digits = digits.slice(1);
   if (digits.length === 10 && digits.startsWith("1")) return "0" + digits;
   return null;
+}
+
+function normalizePaymentMethod(value) {
+  const m = String(value || "").trim().toLowerCase();
+  return m === "nagad" ? "nagad" : "bkash";
 }
 
 function base64UrlDecode(str) {
@@ -167,21 +173,51 @@ function isAdminUser(user, env) {
   return false;
 }
 
-async function getBkashNumber(env) {
+async function getWalletSettings(env) {
+  let bkashNumber = (env && env.ADMIN_BKASH) || DEFAULT_BKASH;
+  let nagadNumber = (env && env.ADMIN_NAGAD) || DEFAULT_NAGAD;
+
   if (env && env.DB) {
-    const row = await env.DB.prepare("SELECT bkash_number FROM wallet_settings WHERE id = 1").first();
-    if (row && row.bkash_number) return String(row.bkash_number);
+    try {
+      const row = await env.DB.prepare(
+        "SELECT bkash_number, nagad_number FROM wallet_settings WHERE id = 1"
+      ).first();
+      if (row && row.bkash_number) bkashNumber = String(row.bkash_number);
+      if (row && row.nagad_number) nagadNumber = String(row.nagad_number);
+    } catch (_) {
+      const row = await env.DB.prepare(
+        "SELECT bkash_number FROM wallet_settings WHERE id = 1"
+      ).first();
+      if (row && row.bkash_number) bkashNumber = String(row.bkash_number);
+    }
   }
-  return (env && env.ADMIN_BKASH) || DEFAULT_BKASH;
+
+  return { bkashNumber, nagadNumber };
 }
 
-async function setBkashNumber(env, number) {
-  if (env && env.DB) {
-    const now = new Date().toISOString();
+async function setWalletSettings(env, bkashNumber, nagadNumber) {
+  if (!env || !env.DB) return;
+  const now = new Date().toISOString();
+  try {
     await env.DB.prepare(
-      "INSERT INTO wallet_settings (id, bkash_number, updated_at) VALUES (1, ?, ?) ON CONFLICT(id) DO UPDATE SET bkash_number = excluded.bkash_number, updated_at = excluded.updated_at"
+      `INSERT INTO wallet_settings (id, bkash_number, nagad_number, updated_at)
+       VALUES (1, ?, ?, ?)
+       ON CONFLICT(id) DO UPDATE SET
+         bkash_number = excluded.bkash_number,
+         nagad_number = excluded.nagad_number,
+         updated_at = excluded.updated_at`
     )
-      .bind(number, now)
+      .bind(bkashNumber, nagadNumber, now)
+      .run();
+  } catch (_) {
+    await env.DB.prepare(
+      `INSERT INTO wallet_settings (id, bkash_number, updated_at)
+       VALUES (1, ?, ?)
+       ON CONFLICT(id) DO UPDATE SET
+         bkash_number = excluded.bkash_number,
+         updated_at = excluded.updated_at`
+    )
+      .bind(bkashNumber, now)
       .run();
   }
 }
@@ -536,8 +572,12 @@ export default {
       }
 
       if (request.method === "GET" && path === "/wallet/settings") {
-        const bkashNumber = await getBkashNumber(env);
-        return jsonResponse(request, env, { success: true, bkashNumber });
+        const settings = await getWalletSettings(env);
+        return jsonResponse(request, env, {
+          success: true,
+          bkashNumber: settings.bkashNumber,
+          nagadNumber: settings.nagadNumber
+        });
       }
 
       if (request.method === "POST" && path === "/deposit/request") {
@@ -548,9 +588,20 @@ export default {
         const paisa = parseAmountToPaisa(body.amount);
         const sender = normalizeBdPhone(body.senderNumber || body.phone || "");
         const trxId = String(body.trxId || body.trx_id || "").trim().toUpperCase();
+        const paymentMethod = normalizePaymentMethod(
+          body.paymentMethod || body.payment_method || body.method
+        );
+        const methodLabel = paymentMethod === "nagad" ? "Nagad" : "bKash";
 
         if (!paisa) return jsonResponse(request, env, { success: false, error: "Invalid amount." }, 400);
-        if (!sender) return jsonResponse(request, env, { success: false, error: "Invalid sender bKash number." }, 400);
+        if (!sender) {
+          return jsonResponse(
+            request,
+            env,
+            { success: false, error: `Invalid sender ${methodLabel} number.` },
+            400
+          );
+        }
         if (!trxId || trxId.length < 6) {
           return jsonResponse(request, env, { success: false, error: "Valid TrxID is required." }, 400);
         }
@@ -567,19 +618,52 @@ export default {
         const id = crypto.randomUUID();
         const now = new Date().toISOString();
 
-        await env.DB.batch([
-          env.DB.prepare(
-            "INSERT INTO deposit_requests (id, user_id, amount_paisa, sender_number, trx_id, status, created_at) VALUES (?, ?, ?, ?, ?, 'pending', ?)"
-          ).bind(id, user.uid, paisa, sender, trxId, now),
-          env.DB.prepare(
-            "INSERT INTO wallet_transactions (id, user_id, type, amount_paisa, reference_id, description, created_at) VALUES (?, ?, 'deposit', ?, ?, ?, ?)"
-          ).bind(`tx_${id}`, user.uid, paisa, trxId, `Deposit from ${sender} (pending)`, now),
-          env.DB.prepare(
-            "INSERT INTO wallets (user_id, available_balance_paisa, pending_balance_paisa, updated_at) VALUES (?, 0, ?, ?) ON CONFLICT(user_id) DO UPDATE SET pending_balance_paisa = pending_balance_paisa + excluded.pending_balance_paisa, updated_at = excluded.updated_at"
-          ).bind(user.uid, paisa, now)
-        ]);
+        try {
+          await env.DB.batch([
+            env.DB.prepare(
+              "INSERT INTO deposit_requests (id, user_id, amount_paisa, sender_number, trx_id, payment_method, status, created_at) VALUES (?, ?, ?, ?, ?, ?, 'pending', ?)"
+            ).bind(id, user.uid, paisa, sender, trxId, paymentMethod, now),
+            env.DB.prepare(
+              "INSERT INTO wallet_transactions (id, user_id, type, amount_paisa, reference_id, description, created_at) VALUES (?, ?, 'deposit', ?, ?, ?, ?)"
+            ).bind(
+              `tx_${id}`,
+              user.uid,
+              paisa,
+              trxId,
+              `Deposit via ${methodLabel} from ${sender} (pending)`,
+              now
+            ),
+            env.DB.prepare(
+              "INSERT INTO wallets (user_id, available_balance_paisa, pending_balance_paisa, updated_at) VALUES (?, 0, ?, ?) ON CONFLICT(user_id) DO UPDATE SET pending_balance_paisa = pending_balance_paisa + excluded.pending_balance_paisa, updated_at = excluded.updated_at"
+            ).bind(user.uid, paisa, now)
+          ]);
+        } catch (_) {
+          await env.DB.batch([
+            env.DB.prepare(
+              "INSERT INTO deposit_requests (id, user_id, amount_paisa, sender_number, trx_id, status, created_at) VALUES (?, ?, ?, ?, ?, 'pending', ?)"
+            ).bind(id, user.uid, paisa, sender, trxId, now),
+            env.DB.prepare(
+              "INSERT INTO wallet_transactions (id, user_id, type, amount_paisa, reference_id, description, created_at) VALUES (?, ?, 'deposit', ?, ?, ?, ?)"
+            ).bind(
+              `tx_${id}`,
+              user.uid,
+              paisa,
+              trxId,
+              `Deposit via ${methodLabel} from ${sender} (pending)`,
+              now
+            ),
+            env.DB.prepare(
+              "INSERT INTO wallets (user_id, available_balance_paisa, pending_balance_paisa, updated_at) VALUES (?, 0, ?, ?) ON CONFLICT(user_id) DO UPDATE SET pending_balance_paisa = pending_balance_paisa + excluded.pending_balance_paisa, updated_at = excluded.updated_at"
+            ).bind(user.uid, paisa, now)
+          ]);
+        }
 
-        return jsonResponse(request, env, { success: true, id, message: "Deposit submitted for admin approval." });
+        return jsonResponse(request, env, {
+          success: true,
+          id,
+          paymentMethod,
+          message: `${methodLabel} deposit submitted for admin approval.`
+        });
       }
 
       if (request.method === "POST" && path === "/withdraw/request") {
@@ -589,9 +673,20 @@ export default {
         const body = await request.json().catch(() => ({}));
         const paisa = parseAmountToPaisa(body.amount);
         const bkash = normalizeBdPhone(body.bkashNumber || body.phone || "");
+        const paymentMethod = normalizePaymentMethod(
+          body.paymentMethod || body.payment_method || body.method
+        );
+        const methodLabel = paymentMethod === "nagad" ? "Nagad" : "bKash";
 
         if (!paisa) return jsonResponse(request, env, { success: false, error: "Invalid amount." }, 400);
-        if (!bkash) return jsonResponse(request, env, { success: false, error: "Invalid bKash number." }, 400);
+        if (!bkash) {
+          return jsonResponse(
+            request,
+            env,
+            { success: false, error: `Invalid ${methodLabel} number.` },
+            400
+          );
+        }
 
         await getOrCreateWallet(env, user.uid);
 
@@ -606,7 +701,16 @@ export default {
           ).bind(id, user.uid, paisa, bkash, now, user.uid, now),
           env.DB.prepare(
             "INSERT INTO wallet_transactions (id, user_id, type, amount_paisa, reference_id, description, created_at) SELECT ?, ?, 'withdraw', ?, ?, ?, ? WHERE EXISTS (SELECT 1 FROM wallets WHERE user_id = ? AND updated_at = ?)"
-          ).bind(`tx_${id}`, user.uid, -paisa, bkash, `Withdraw to ${bkash} (pending)`, now, user.uid, now)
+          ).bind(
+            `tx_${id}`,
+            user.uid,
+            -paisa,
+            bkash,
+            `Withdraw via ${methodLabel} to ${bkash} (pending)`,
+            now,
+            user.uid,
+            now
+          )
         ]);
 
         const walletChanges = (results[0] && results[0].meta && results[0].meta.changes) || 0;
@@ -614,7 +718,12 @@ export default {
           return jsonResponse(request, env, { success: false, error: "Insufficient balance." }, 400);
         }
 
-        return jsonResponse(request, env, { success: true, id, message: "Withdrawal submitted for review." });
+        return jsonResponse(request, env, {
+          success: true,
+          id,
+          paymentMethod,
+          message: "Withdrawal submitted for review."
+        });
       }
 
       if (path.startsWith("/admin/")) {
@@ -687,18 +796,37 @@ export default {
         }
 
         if (request.method === "GET" && path === "/admin/wallet/settings") {
-          const bkashNumber = await getBkashNumber(env);
-          return jsonResponse(request, env, { success: true, bkashNumber });
+          const settings = await getWalletSettings(env);
+          return jsonResponse(request, env, {
+            success: true,
+            bkashNumber: settings.bkashNumber,
+            nagadNumber: settings.nagadNumber
+          });
         }
 
         if (request.method === "POST" && path === "/admin/wallet/settings") {
           const body = await request.json().catch(() => ({}));
-          const bkash = normalizeBdPhone(body.bkashNumber || body.bkash_number || "");
+          const current = await getWalletSettings(env);
+
+          const rawBkash = body.bkashNumber ?? body.bkash_number;
+          const rawNagad = body.nagadNumber ?? body.nagad_number;
+
+          const bkash = rawBkash !== undefined ? normalizeBdPhone(String(rawBkash)) : current.bkashNumber;
+          const nagad = rawNagad !== undefined ? normalizeBdPhone(String(rawNagad)) : current.nagadNumber;
+
           if (!bkash) {
             return jsonResponse(request, env, { success: false, error: "Invalid bKash number." }, 400);
           }
-          await setBkashNumber(env, bkash);
-          return jsonResponse(request, env, { success: true, bkashNumber: bkash });
+          if (!nagad) {
+            return jsonResponse(request, env, { success: false, error: "Invalid Nagad number." }, 400);
+          }
+
+          await setWalletSettings(env, bkash, nagad);
+          return jsonResponse(request, env, {
+            success: true,
+            bkashNumber: bkash,
+            nagadNumber: nagad
+          });
         }
 
         const depMatch = path.match(/^\/admin\/deposit\/([^/]+)\/(approve|reject)$/);
