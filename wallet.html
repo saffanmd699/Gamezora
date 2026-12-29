@@ -97,12 +97,14 @@
   gap:7px;
 }
 
+/* PAYMENT METHOD BOXES */
 .gz-direct-deposit .gz-method {
-  min-height:55px;
+  min-height:72px;
+  padding:8px;
   display:flex;
   align-items:center;
   justify-content:center;
-  gap:6px;
+  gap:0;
   border:2px solid #258bff;
   border-radius:10px;
   color:#fff;
@@ -111,27 +113,59 @@
   text-shadow:0 1px 3px #000;
 }
 
+/* BKASH - ORIGINAL BLUE COLOR */
 .gz-direct-deposit .gz-method[data-gz-method="bkash"] {
   background:linear-gradient(135deg,#087cff,#0750c9,#002b80);
 }
 
+/* NAGAD - COPY BKASH BUTTON GOLD COLOR */
 .gz-direct-deposit .gz-method[data-gz-method="nagad"] {
-  background:linear-gradient(135deg,#ff2727,#d50000,#8e0000);
-  border-color:#ff6255;
+  background:linear-gradient(135deg,#fff18a,#ffc72b,#d99500);
+  border-color:#fff0a1;
 }
 
+/* FIVE-COLOR PREMIUM ACTIVE BORDER */
 .gz-direct-deposit .gz-method.active {
-  border:3px solid #ffe84e;
-  box-shadow:0 0 12px #ffdf24,inset 0 0 10px #ffffff30;
+  border:3px solid transparent;
+  box-shadow:
+    0 0 5px rgba(255,255,255,.18),
+    inset 0 0 8px rgba(255,255,255,.12);
 }
 
+/* BKASH ACTIVE BORDER */
+.gz-direct-deposit .gz-method[data-gz-method="bkash"].active {
+  background:
+    linear-gradient(135deg,#087cff,#0750c9,#002b80) padding-box,
+    linear-gradient(110deg,
+      #ff4d6d,
+      #ffb52e,
+      #fff36b,
+      #35e6a0,
+      #45a5ff
+    ) border-box;
+}
+
+/* NAGAD ACTIVE BORDER */
+.gz-direct-deposit .gz-method[data-gz-method="nagad"].active {
+  background:
+    linear-gradient(135deg,#fff18a,#ffc72b,#d99500) padding-box,
+    linear-gradient(110deg,
+      #ff4d6d,
+      #ffb52e,
+      #fff36b,
+      #35e6a0,
+      #45a5ff
+    ) border-box;
+}
+
+/* LOGO ONLY - NO TEXT */
 .gz-direct-deposit .gz-method img {
-  width:27px;
-  height:27px;
+  width:54px;
+  height:54px;
   object-fit:contain;
-  background:#fff;
-  border-radius:50%;
-  padding:3px;
+  background:transparent;
+  border-radius:0;
+  padding:0;
 }
 
 .gz-direct-deposit .gz-number-box {
@@ -498,7 +532,7 @@
 
 <main class="container">
 
-  <!-- WALLET BALANCE: ORIGINAL DESIGN UNCHANGED -->
+  <!-- WALLET BALANCE -->
   <section class="wallet-card">
 
     <div class="gz-card-top">
@@ -832,15 +866,17 @@
       <label class="gz-label">PAYMENT METHOD</label>
 
       <div class="gz-methods">
+
+        <!-- BKASH: LOGO ONLY -->
         <button type="button" class="gz-method active" data-gz-method="bkash">
           <img src="./assets/bkash-bird.png" alt="bKash">
-          <span>বিকাশ<br>bKash</span>
         </button>
 
+        <!-- NAGAD: LOGO ONLY -->
         <button type="button" class="gz-method" data-gz-method="nagad">
           <img src="./assets/nagad-logo.png" alt="Nagad">
-          <span>নগদ<br>Nagad</span>
         </button>
+
       </div>
 
       <div class="gz-number-box">
@@ -892,7 +928,7 @@
 
       <div class="gz-help">
         <strong>ডিপোজিট সংক্রান্ত নির্দেশনা:</strong><br>
-        • সঠিক bKash নম্বর নির্বাচন করুন।<br>
+        • সঠিক পেমেন্ট নম্বর নির্বাচন করুন।<br>
         • পেমেন্টের পর অবশ্যই TrxID দিন।<br>
         • আপনার ডিপোজিট নিশ্চিত হওয়ার জন্য অপেক্ষা করুন।
       </div>
