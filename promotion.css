@@ -1,4 +1,3 @@
-
 * {
   box-sizing: border-box;
 }
@@ -50,6 +49,41 @@ body {
   font-size: 10px;
   letter-spacing: 2px;
   font-weight: 700;
+}
+
+/* BACK BUTTON */
+.back-btn {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 5px 10px;
+  background: linear-gradient(135deg, #176b50, #104735, #174b70);
+  border: 1px solid #c5a45e;
+  border-radius: 6px;
+  color: #ffe5a0;
+  cursor: pointer;
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 800;
+  box-shadow: 0 3px 9px #0005;
+}
+
+.back-btn span {
+  font-size: 25px;
+  line-height: 18px;
+}
+
+.back-btn small {
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+.back-btn:active {
+  transform: translateY(-50%) scale(.94);
 }
 
 /* INTRO */
