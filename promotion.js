@@ -5,33 +5,98 @@
 
 document.addEventListener("DOMContentLoaded", function () {
 
-  // REFERRAL BUTTON
-  const referralButton = document.querySelector(".promotion-button");
+  /* OFFICIAL GAMEZORA INVITE CODE */
+  const OFFICIAL_INVITE_CODE = "GZ2026558877";
 
-  if (referralButton) {
-    referralButton.addEventListener("click", function (event) {
-      event.preventDefault();
+  /* OFFICIAL REGISTRATION PAGE */
+  const REGISTER_PAGE =
+    "https://saffanmd699.github.io/Gamezora/index.html";
 
-      window.location.href = "./profile.html";
+  /* COPY FUNCTION */
+  async function copyText(text, button) {
+
+    try {
+      await navigator.clipboard.writeText(text);
+
+    } catch (error) {
+
+      const input = document.createElement("textarea");
+
+      input.value = text;
+      input.style.position = "fixed";
+      input.style.opacity = "0";
+
+      document.body.appendChild(input);
+      input.select();
+      document.execCommand("copy");
+      input.remove();
+    }
+
+    const oldText = button.textContent;
+
+    button.textContent = "COPIED";
+
+    setTimeout(function () {
+      button.textContent = oldText;
+    }, 1500);
+  }
+
+  /* COPY OFFICIAL INVITE CODE */
+  const copyCodeButton =
+    document.getElementById("copyOfficialCode");
+
+  if (copyCodeButton) {
+
+    copyCodeButton.addEventListener("click", function () {
+
+      copyText(OFFICIAL_INVITE_CODE, this);
+
     });
   }
 
-  // OFFER CARD INTERACTIONS
-  const offerCards = document.querySelectorAll(".offer-card");
+  /* COPY OFFICIAL INVITATION LINK */
+  const copyLinkButton =
+    document.getElementById("copyOfficialLink");
 
-  offerCards.forEach(function (card) {
-    card.addEventListener("click", function () {
-      const title = card.querySelector("h3");
+  if (copyLinkButton) {
 
-      if (!title) return;
+    copyLinkButton.addEventListener("click", function () {
 
-      const offerName = title.textContent.trim();
+      const link =
+        REGISTER_PAGE +
+        "?invite=" +
+        encodeURIComponent(OFFICIAL_INVITE_CODE);
 
-      alert(
-        offerName +
-        "\n\nThis promotion is not currently configured. Please check again later."
-      );
+      copyText(link, this);
+
     });
+  }
+
+  /* DASHBOARD PLACEHOLDER VALUES */
+  const agencyStats = {
+
+    directRegister: 0,
+    directDeposit: 0,
+    teamRegister: 0,
+    teamDeposit: 0,
+
+    thisWeekCommission: 0,
+    totalCommission: 0,
+
+    directSubordinate: 0,
+    teamSubordinate: 0
+
+  };
+
+  /* UPDATE DASHBOARD */
+  Object.keys(agencyStats).forEach(function (key) {
+
+    const element = document.getElementById(key);
+
+    if (element) {
+      element.textContent = agencyStats[key];
+    }
+
   });
 
 });
