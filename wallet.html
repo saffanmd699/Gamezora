@@ -99,18 +99,21 @@
 
 /* PAYMENT METHOD ICONS */
 .gz-direct-deposit .gz-method {
-  min-height:55px;
+  min-width:0;
+  min-height:64px;
   display:flex;
   align-items:center;
-  justify-content:center;
-  gap:0;
-  padding:5px;
+  justify-content:flex-start;
+  gap:7px;
+  padding:6px 7px;
   border:2px solid #258bff;
   border-radius:10px;
   color:#fff;
-  font-size:0;
+  font-size:13px;
+  font-weight:900;
   background:transparent;
-  text-shadow:none;
+  text-shadow:0 1px 3px #0008;
+  text-align:left;
 }
 
 .gz-direct-deposit .gz-method[data-gz-method="bkash"] {
@@ -128,18 +131,32 @@
 }
 
 .gz-direct-deposit .gz-method img {
-  width:42px;
-  height:42px;
+  width:46px;
+  height:46px;
+  min-width:46px;
   object-fit:contain;
-  background:transparent;
-  border-radius:0;
-  padding:0;
+  background:#fff;
+  border-radius:50%;
+  padding:7px;
   display:block;
-  transform:translateX(-5px);
+  transform:translateX(-3px);
+  flex:0 0 46px;
 }
 
 .gz-direct-deposit .gz-method span {
-  display:none;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  justify-content:center;
+  line-height:1.35;
+  font-size:12px;
+  color:#fff;
+  white-space:nowrap;
+  min-width:0;
+}
+
+.gz-direct-deposit .gz-method span strong {
+  font-weight:900;
 }
 
 .gz-direct-deposit .gz-number-box {
@@ -486,6 +503,23 @@
 
   .gz-direct-deposit .gz-amount-chip {
     font-size:12px;
+  }
+
+  .gz-direct-deposit .gz-method {
+    gap:5px;
+    padding:5px;
+  }
+
+  .gz-direct-deposit .gz-method img {
+    width:40px;
+    height:40px;
+    min-width:40px;
+    flex-basis:40px;
+    padding:6px;
+  }
+
+  .gz-direct-deposit .gz-method span {
+    font-size:11px;
   }
 
   #withdrawForm {
@@ -835,10 +869,18 @@
       <div class="gz-methods">
         <button type="button" class="gz-method active" data-gz-method="bkash">
           <img src="./assets/bkash-bird.png" alt="bKash">
+          <span>
+            <strong>বিকাশ</strong>
+            <strong>bKash</strong>
+          </span>
         </button>
 
         <button type="button" class="gz-method" data-gz-method="nagad">
           <img src="./assets/nagad-logo.png" alt="Nagad">
+          <span>
+            <strong>নগদ</strong>
+            <strong>Nagad</strong>
+          </span>
         </button>
       </div>
 
