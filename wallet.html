@@ -48,6 +48,7 @@
   border: 0;
 }
 
+/* WITHDRAW / MODAL CLOSE */
 #closeWalletModal.gz-modal-close {
   position: absolute;
   top: 3px;
@@ -290,7 +291,7 @@
   cursor: not-allowed;
 }
 
-/* WITHDRAW FORM */
+/* WITHDRAW FORM - ORIGINAL */
 #withdrawForm {
   display: none;
   padding: 16px;
@@ -444,6 +445,142 @@
   #withdrawForm {
     padding: 12px;
   }
+}
+
+/* DEPOSIT FORM COMPACT DESIGN */
+.gz-direct-deposit {
+  position: relative;
+  padding: 12px;
+  border-radius: 16px;
+}
+
+/* Close button inside deposit form */
+#depositForm #closeWalletModal.gz-modal-close {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  z-index: 20;
+  width: 27px;
+  height: 27px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 1px solid #e9c85c;
+  border-radius: 50%;
+  background: linear-gradient(145deg,#17365c,#020d20);
+  color: #fff;
+  font-size: 21px;
+  line-height: 1;
+}
+
+/* Heading */
+.gz-direct-deposit .gz-head {
+  gap: 7px;
+  margin-bottom: 10px;
+  padding-right: 28px;
+  font-size: 19px;
+}
+
+.gz-direct-deposit .gz-head-icon {
+  font-size: 21px;
+}
+
+/* Labels */
+.gz-direct-deposit .gz-label {
+  margin: 9px 0 5px;
+  font-size: 11px;
+}
+
+/* Payment methods */
+.gz-direct-deposit .gz-methods {
+  gap: 7px;
+}
+
+.gz-direct-deposit .gz-method {
+  min-height: 55px;
+  gap: 6px;
+  border-radius: 10px;
+  font-size: 13px;
+}
+
+.gz-direct-deposit .gz-method img {
+  width: 27px;
+  height: 27px;
+}
+
+/* Payment number */
+.gz-direct-deposit .gz-number-box {
+  margin-top: 8px;
+  padding: 8px;
+  border-radius: 10px;
+}
+
+.gz-direct-deposit .gz-number-title {
+  margin-bottom: 5px;
+  font-size: 10px;
+}
+
+.gz-direct-deposit .gz-number {
+  font-size: 16px;
+}
+
+.gz-direct-deposit .gz-copy {
+  padding: 7px 9px;
+  font-size: 11px;
+}
+
+/* Amount buttons */
+.gz-direct-deposit .gz-amounts {
+  gap: 6px;
+}
+
+.gz-direct-deposit .gz-amount-chip {
+  padding: 7px 2px;
+  font-size: 12px;
+  border-radius: 7px;
+}
+
+/* Input fields */
+.gz-direct-deposit .gz-input-wrap {
+  min-height: 35px;
+  padding: 0 8px;
+  border-radius: 8px;
+}
+
+.gz-direct-deposit .gz-prefix {
+  margin-right: 6px;
+  font-size: 11px;
+}
+
+.gz-direct-deposit input {
+  padding: 7px 2px;
+  font-size: 13px;
+}
+
+/* Submit button */
+.gz-direct-deposit .gz-submit {
+  margin-top: 10px;
+  padding: 10px;
+  font-size: 14px;
+}
+
+/* Help section */
+.gz-direct-deposit .gz-help {
+  margin-top: 8px;
+  padding: 8px;
+  border-radius: 9px;
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.gz-direct-deposit .gz-help strong {
+  font-size: 12px;
+}
+
+.gz-direct-deposit .gz-message {
+  margin-top: 6px;
+  font-size: 11px;
 }
 </style>
 </head>
@@ -775,15 +912,16 @@
 
     <h3 id="walletModalTitle" class="gz-modal-title-hidden">DEPOSIT</h3>
 
-    <button
-      type="button"
-      id="closeWalletModal"
-      class="gz-modal-close"
-      aria-label="Close"
-    >×</button>
-
     <!-- DEPOSIT FORM -->
     <div id="depositForm" class="gz-direct-deposit">
+
+      <!-- CLOSE BUTTON INSIDE DEPOSIT FORM -->
+      <button
+        type="button"
+        id="closeWalletModal"
+        class="gz-modal-close"
+        aria-label="Close"
+      >×</button>
 
       <div class="gz-head">
         <span class="gz-head-icon">👛</span>
