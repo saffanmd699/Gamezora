@@ -358,66 +358,394 @@
 
     </div>
 
-    <!-- DEPOSIT FORM -->
-    <div id="depositForm">
+    
+<style>
+.gz-direct-deposit {
+  box-sizing:border-box;
+  width:100%;
+  padding:16px;
+  color:#fff;
+  font-family:Arial,sans-serif;
+  background:
+    radial-gradient(ellipse at top right,#073d83 0%,transparent 48%),
+    linear-gradient(145deg,#020d20,#061b3b,#020b1c);
+  border:2px solid #e9c85c;
+  border-radius:20px;
+  box-shadow:0 0 15px #087bff55,inset 0 0 18px #0b4d9440;
+}
+.gz-direct-deposit * {box-sizing:border-box}
+.gz-direct-deposit .gz-head {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-bottom:16px;
+  color:#ffe77a;
+  font-size:23px;
+  font-weight:900;
+  text-shadow:0 0 8px #d49d25;
+}
+.gz-direct-deposit .gz-head-icon {
+  font-size:27px;
+}
+.gz-direct-deposit .gz-label {
+  display:block;
+  margin:12px 0 6px;
+  color:#ffdf55;
+  font-size:13px;
+  font-weight:900;
+  text-shadow:0 0 5px #a87800;
+}
+.gz-direct-deposit .gz-methods {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+.gz-direct-deposit .gz-method {
+  min-height:72px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  border:2px solid #258bff;
+  border-radius:13px;
+  color:#fff;
+  font-size:16px;
+  font-weight:900;
+  text-shadow:0 1px 3px #000;
+}
+.gz-direct-deposit .gz-method[data-gz-method="bkash"] {
+  background:linear-gradient(135deg,#087cff,#0750c9,#002b80);
+}
+.gz-direct-deposit .gz-method[data-gz-method="nagad"] {
+  background:linear-gradient(135deg,#ff2727,#d50000,#8e0000);
+  border-color:#ff6255;
+}
+.gz-direct-deposit .gz-method.active {
+  border:3px solid #ffe84e;
+  box-shadow:0 0 12px #ffdf24, inset 0 0 10px #ffffff30;
+}
+.gz-direct-deposit .gz-method img {
+  width:34px;
+  height:34px;
+  object-fit:contain;
+  background:#fff;
+  border-radius:50%;
+  padding:3px;
+}
+.gz-direct-deposit .gz-number-box {
+  margin-top:10px;
+  padding:11px;
+  border:1px solid #398bdc;
+  border-radius:13px;
+  background:linear-gradient(110deg,#07152b,#020a19,#071b38);
+  box-shadow:inset 0 0 10px #0b4d8730;
+}
+.gz-direct-deposit .gz-number-title {
+  text-align:center;
+  color:#ffdf55;
+  font-size:12px;
+  font-weight:900;
+  margin-bottom:7px;
+}
+.gz-direct-deposit .gz-number-row {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+}
+.gz-direct-deposit .gz-number {
+  font-size:19px;
+  font-weight:900;
+  color:#ffe65d;
+  letter-spacing:.5px;
+}
+.gz-direct-deposit .gz-copy {
+  padding:10px 13px;
+  color:#171000;
+  font-weight:900;
+  background:linear-gradient(135deg,#fff18a,#ffc72b,#d99500);
+  border:1px solid #fff0a1;
+  border-radius:9px;
+}
+.gz-direct-deposit .gz-amounts {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:8px;
+}
+.gz-direct-deposit .gz-amount-chip {
+  padding:9px 2px;
+  color:#fff;
+  font-size:14px;
+  font-weight:900;
+  background:linear-gradient(135deg,#071d3b,#041126);
+  border:1px solid #2389e9;
+  border-radius:9px;
+  box-shadow:inset 0 0 6px #0752a455;
+}
+.gz-direct-deposit .gz-amount-chip.active {
+  background:linear-gradient(135deg,#087dff,#0045bd,#002a77);
+  border:2px solid #ffdf37;
+  box-shadow:0 0 12px #ffdc30;
+}
+.gz-direct-deposit .gz-input-wrap {
+  display:flex;
+  align-items:center;
+  width:100%;
+  min-height:39px;
+  padding:0 10px;
+  background:linear-gradient(110deg,#020b19,#07172c);
+  border:1px solid #a8b8ca;
+  border-radius:9px;
+}
+.gz-direct-deposit .gz-prefix {
+  color:#00e77c;
+  font-weight:900;
+  margin-right:10px;
+}
+.gz-direct-deposit input {
+  width:100%;
+  min-width:0;
+  padding:9px 2px;
+  color:#fff;
+  background:transparent;
+  border:0;
+  outline:none;
+  font-size:15px;
+  font-weight:700;
+}
+.gz-direct-deposit input::placeholder {color:#aab5c5}
+.gz-direct-deposit .gz-submit {
+  width:100%;
+  margin-top:14px;
+  padding:13px;
+  color:#fff;
+  font-size:17px;
+  font-weight:900;
+  background:linear-gradient(110deg,#087fff,#0054dc,#002e9b,#087fff);
+  border:2px solid #54baff;
+  border-radius:30px;
+  box-shadow:0 0 12px #087dff,inset 0 0 10px #ffffff30;
+  text-shadow:0 2px 3px #001a4a;
+}
+.gz-direct-deposit .gz-help {
+  margin-top:10px;
+  padding:11px;
+  color:#fff;
+  background:linear-gradient(135deg,#03152d,#061d3a,#020b1b);
+  border:1px solid #3a8fe2;
+  border-radius:13px;
+  font-size:12px;
+  line-height:1.8;
+}
+.gz-direct-deposit .gz-help strong {
+  color:#ffe45a;
+  font-size:14px;
+}
+.gz-direct-deposit .gz-message {
+  margin-top:9px;
+  color:#ffe66b;
+  font-size:13px;
+}
+.gz-direct-deposit button {cursor:pointer}
+.gz-direct-deposit button:disabled {
+  opacity:.65;
+  cursor:not-allowed;
+}
+</style>
 
-      <div class="gz-bkash">
-        <div>
-          <div class="gz-bkash-head">
-            <span class="gz-bkash-label">BKASH PERSONAL NUMBER</span>
-            <span class="gz-send-badge">SEND MONEY</span>
-          </div>
-          <div id="adminBkash" class="gz-bkash-val">01354055665</div>
-        </div>
-        <button type="button" id="copyBkashBtn">COPY</button>
-      </div>
+<div id="depositForm" class="gz-direct-deposit">
 
-      <span class="gz-chips-lbl">DEPOSIT AMOUNT</span>
+  <div class="gz-head">
+    <span class="gz-head-icon">👛</span>
+    <span>DEPOSIT</span>
+  </div>
 
-      <div class="gz-chips" data-target="depAmount">
-        <button type="button" class="gz-chip" data-amt="100">100</button>
-        <button type="button" class="gz-chip" data-amt="300">300</button>
-        <button type="button" class="gz-chip" data-amt="500">500</button>
-        <button type="button" class="gz-chip" data-amt="1000">1000</button>
-        <button type="button" class="gz-chip" data-amt="1500">1500</button>
-        <button type="button" class="gz-chip" data-amt="2000">2000</button>
-        <button type="button" class="gz-chip" data-amt="3000">3000</button>
-        <button type="button" class="gz-chip" data-amt="5000">5000</button>
-      </div>
+  <label class="gz-label">PAYMENT METHOD</label>
 
-      <div class="gz-field">
-        <label for="depAmount" class="gz-lbl">AMOUNT (BDT)</label>
-        <div class="gz-fixed-box">
-          <span class="gz-tag">BDT ৳</span>
-          <input id="depAmount" class="gz-inp" type="number" min="1" step="any" value="500">
-        </div>
-      </div>
+  <div class="gz-methods">
+    <button type="button" class="gz-method active" data-gz-method="bkash">
+      <img src="./assets/bkash-bird.png" alt="bKash">
+      <span>বিকাশ<br>bKash</span>
+    </button>
 
-      <div class="gz-field">
-        <label for="depSender" class="gz-lbl">SENDER BKASH NUMBER</label>
-        <div class="gz-fixed-box">
-          <span class="gz-tag">+880</span>
-          <input id="depSender" class="gz-inp" type="tel" inputmode="numeric" maxlength="10" placeholder="1XXXXXXXXX">
-        </div>
-      </div>
+    <button type="button" class="gz-method" data-gz-method="nagad">
+      <img src="./assets/nagad-logo.png" alt="Nagad">
+      <span>নগদ<br>Nagad</span>
+    </button>
+  </div>
 
-      <div class="gz-field">
-        <label for="depTrx" class="gz-lbl">TRANSACTION ID (TRXID)</label>
-        <input id="depTrx" class="gz-inp-solo" type="text" autocomplete="off" placeholder="Enter TrxID">
-      </div>
-
-      <button type="button" id="submitDeposit" class="gz-btn">SUBMIT DEPOSIT</button>
-
-      <div class="gz-bn-note">
-        ট্রানজেকশন আইডি ছাড়া টাকা জমা হবে না।
-        <ul class="gz-bn-list">
-          <li>আগে উপরের নম্বরে Send Money সম্পন্ন করুন।</li>
-          <li>যে নম্বর থেকে টাকা পাঠিয়েছেন, সেই নম্বর ও সঠিক TrxID দিন।</li>
-          <li>ভুল বা নকল TrxID দিলে রিকোয়েস্ট বাতিল হতে পারে।</li>
-        </ul>
-      </div>
-
+  <div class="gz-number-box">
+    <div class="gz-number-title">▣ PAYMENT NUMBER</div>
+    <div class="gz-number-row">
+      <strong id="gzPaymentNumber" class="gz-number">01354055665</strong>
+      <button type="button" id="gzCopyNumber" class="gz-copy">▣ COPY</button>
     </div>
+  </div>
+
+  <label class="gz-label">▰ DEPOSIT AMOUNT</label>
+
+  <div class="gz-amounts">
+    <button type="button" class="gz-amount-chip" data-gz-amount="100">100</button>
+    <button type="button" class="gz-amount-chip" data-gz-amount="300">300</button>
+    <button type="button" class="gz-amount-chip active" data-gz-amount="500">500</button>
+    <button type="button" class="gz-amount-chip" data-gz-amount="1000">1000</button>
+    <button type="button" class="gz-amount-chip" data-gz-amount="1500">1500</button>
+    <button type="button" class="gz-amount-chip" data-gz-amount="2000">2000</button>
+    <button type="button" class="gz-amount-chip" data-gz-amount="3000">3000</button>
+    <button type="button" class="gz-amount-chip" data-gz-amount="5000">5000</button>
+  </div>
+
+  <label class="gz-label" for="depAmount">👤 AMOUNT (BDT)</label>
+  <div class="gz-input-wrap">
+    <span class="gz-prefix">BDT ৳</span>
+    <input id="depAmount" type="number" min="100" value="500" placeholder="টাকার পরিমাণ">
+  </div>
+
+  <label class="gz-label" id="gzSenderLabel" for="depSender">➤ SENDER BKASH NUMBER</label>
+  <div class="gz-input-wrap">
+    <span class="gz-prefix">+880</span>
+    <input id="depSender" type="tel" inputmode="numeric" maxlength="10" placeholder="1XXXXXXXXX">
+  </div>
+
+  <label class="gz-label" for="depTrx">🛡 TRANSACTION ID (TRXID)</label>
+  <div class="gz-input-wrap">
+    <input id="depTrx" type="text" placeholder="Enter TrxID">
+  </div>
+
+  <button type="button" id="submitDeposit" class="gz-submit">
+    ➤ &nbsp; SUBMIT DEPOSIT
+  </button>
+
+  <div id="gzDepositMessage" class="gz-message"></div>
+
+  <div class="gz-help">
+    <strong>ডিপোজিট সংক্রান্ত নির্দেশনা:</strong><br>
+    • সঠিক bKash নম্বর নির্বাচন করুন।<br>
+    • পেমেন্টের পর অবশ্যই TrxID দিন।<br>
+    • আপনার ডিপোজিট নিশ্চিত হওয়ার জন্য অপেক্ষা করুন।
+  </div>
+
+</div>
+
+<script>
+(function () {
+  const form = document.getElementById("depositForm");
+  if (!form || form.dataset.gzReady === "yes") return;
+  form.dataset.gzReady = "yes";
+
+  const methods = {
+    bkash: {
+      number: "01354055665",
+      sender: "➤ SENDER BKASH NUMBER"
+    },
+    nagad: {
+      number: "01812986899",
+      sender: "➤ SENDER NAGAD NUMBER"
+    }
+  };
+
+  let selectedMethod = "bkash";
+
+  const numberEl = form.querySelector("#gzPaymentNumber");
+  const senderLabel = form.querySelector("#gzSenderLabel");
+  const amountInput = form.querySelector("#depAmount");
+  const senderInput = form.querySelector("#depSender");
+  const trxInput = form.querySelector("#depTrx");
+  const message = form.querySelector("#gzDepositMessage");
+
+  form.querySelectorAll("[data-gz-method]").forEach(button => {
+    button.addEventListener("click", () => {
+      selectedMethod = button.dataset.gzMethod;
+      const method = methods[selectedMethod];
+
+      form.querySelectorAll("[data-gz-method]").forEach(item => {
+        item.classList.toggle("active", item === button);
+      });
+
+      numberEl.textContent = method.number;
+      senderLabel.textContent = method.sender;
+      message.textContent = "";
+    });
+  });
+
+  form.querySelector("#gzCopyNumber").addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(methods[selectedMethod].number);
+      message.textContent = "পেমেন্ট নম্বর কপি হয়েছে।";
+    } catch (error) {
+      message.textContent = "নম্বরটি কপি করুন: " + methods[selectedMethod].number;
+    }
+  });
+
+  form.querySelectorAll("[data-gz-amount]").forEach(button => {
+    button.addEventListener("click", () => {
+      amountInput.value = button.dataset.gzAmount;
+
+      form.querySelectorAll("[data-gz-amount]").forEach(item => {
+        item.classList.toggle("active", item === button);
+      });
+    });
+  });
+
+  amountInput.addEventListener("input", () => {
+    form.querySelectorAll("[data-gz-amount]").forEach(item => {
+      item.classList.toggle("active", item.dataset.gzAmount === amountInput.value);
+    });
+  });
+
+  form.querySelector("#submitDeposit").addEventListener("click", async () => {
+    const amount = Number(amountInput.value);
+    const senderDigits = senderInput.value.replace(/\D/g, "");
+    const trxId = trxInput.value.trim();
+    const submitButton = form.querySelector("#submitDeposit");
+
+    if (!Number.isFinite(amount) || amount < 100) {
+      message.textContent = "সর্বনিম্ন ডিপোজিট ১০০ টাকা।";
+      return;
+    }
+
+    if (!/^1\d{9}$/.test(senderDigits)) {
+      message.textContent = "সঠিক ১০ ডিজিটের সেন্ডার নম্বর লিখুন।";
+      return;
+    }
+
+    if (!trxId) {
+      message.textContent = "Transaction ID লিখুন।";
+      return;
+    }
+
+    if (!window.api || typeof window.api.requestDeposit !== "function") {
+      message.textContent = "Wallet API পাওয়া যাচ্ছে না।";
+      return;
+    }
+
+    submitButton.disabled = true;
+    submitButton.textContent = "অনুরোধ পাঠানো হচ্ছে...";
+
+    try {
+      const result = await window.api.requestDeposit({
+        amount,
+        senderNumber: "0" + senderDigits,
+        trxId,
+        paymentMethod: selectedMethod
+      });
+
+      if (result && result.success) {
+        message.textContent = "আপনার ডিপোজিট অনুরোধ জমা হয়েছে।";
+        trxInput.value = "";
+      } else {
+        message.textContent = result?.message || "ডিপোজিট অনুরোধ সফল হয়নি।";
+      }
+    } catch (error) {
+      message.textContent = error.message || "অনুরোধ পাঠানো যায়নি।";
+    } finally {
+      submitButton.disabled = false;
+      submitButton.textContent = "➤  SUBMIT DEPOSIT";
+    }
+  });
+})();
+</script>
+
 
     <!-- WITHDRAW FORM -->
     <div id="withdrawForm" style="display:none;">
