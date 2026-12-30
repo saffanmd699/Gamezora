@@ -313,9 +313,9 @@
     syncPaymentNumbersToDom();
     refreshWallet();
   }
-    document.addEventListener("submit", async function (e) {
-    const form = e.target;
-    if (!form || form.id !== "withdrawForm") return;
+  document.addEventListener("click", async function (e) {
+    const btn = e.target && e.target.closest ? e.target.closest("#submitWithdraw") : null;
+    if (!btn) return;
     e.preventDefault();
 
     const apiObj = window.api || window.GameZoraWalletAPI || window.WalletAPI;
@@ -324,47 +324,43 @@
       return;
     }
 
-    const amountInput = form.querySelector('input[type="number"], [name="amount"], #withdrawAmount');
-    const phoneInput = form.querySelector('[name="account_number"], [name="phone"], #withdrawPhone');
-    const passInput = form.querySelector('input[type="password"], [name="password"], #withdrawPassword');
-    const activeMethodBtn = form.querySelector("[data-gz-method].active, [data-method].active");
+    const amountEl = document.getElementById("wdAmount");
+    const phoneEl = document.getElementById("wdBkash");
+    const passEl = document.getElementById("wdPassword");
 
-    const amountBdt = Number(amountInput && amountInput.value ? amountInput.value : 0);
-    const accountNumber = String(phoneInput && phoneInput.value ? phoneInput.value : "").trim();
-    const password = String(passInput && passInput.value ? passInput.value : "");
-    const paymentMethod =
-      activeMethodBtn && /nagad/i.test(activeMethodBtn.dataset.gzMethod || activeMethodBtn.dataset.method || "")
-        ? "nagad"
-        : "bkash";
+    const amountBdt = Number(amountEl ? amountEl.value : 0);
+    const phoneDigits = String(phoneEl ? phoneEl.value : "").replace(/\D/g, "");
+    const password = String(passEl ? passEl.value : "");
 
     if (!amountBdt || amountBdt <= 0) {
       showModalMessage("সঠিক অ্যামাউন্ট দিন।");
       return;
     }
-    if (!accountNumber) {
-      showModalMessage("সঠিক নম্বর দিন।");
+    if (!/^1\d{9}$/.test(phoneDigits)) {
+      showModalMessage("সঠিক ১০ ডিজিটের নম্বর দিন।");
       return;
     }
 
-    const submitBtn = form.querySelector('button[type="submit"]');
-    if (submitBtn) submitBtn.disabled = true;
+    btn.disabled = true;
     showModalMessage("সাবমিট হচ্ছে...");
 
     try {
       await apiObj.requestWithdraw({
-        payment_method: paymentMethod,
+        payment_method: "bkash",
         amount_paisa: Math.round(amountBdt * 100),
-        account_number: accountNumber,
+        account_number: "0" + phoneDigits,
         password
       });
       showModalMessage("উইথড্রো অনুরোধ জমা হয়েছে।");
-      if (passInput) passInput.value = "";
+      if (passEl) passEl.value = "";
       await refreshWallet();
     } catch (err) {
       showModalMessage((err && err.message) || "উইথড্রো ব্যর্থ হয়েছে।");
     } finally {
-      if (submitBtn) submitBtn.disabled = false;
+      btn.disabled = false;
     }
+  });
+
   });
 
 })();
