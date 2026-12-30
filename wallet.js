@@ -359,5 +359,5 @@
     } finally {
       btn.disabled = false;
     }
-
+  });
 })();
