@@ -311,16 +311,32 @@ let adminTokenCache = {
   expiresAt: 0
 };
 
+ 
 function base64UrlEncode(value) {
-  const bytes =
-    typeof value === "string"
-      ? new TextEncoder().encode(value)
-      : value;
+  let bytes;
+
+  if (typeof value === "string") {
+    bytes = new TextEncoder().encode(value);
+  } else if (value instanceof ArrayBuffer) {
+    bytes = new Uint8Array(value);
+  } else if (ArrayBuffer.isView(value)) {
+    bytes = new Uint8Array(
+      value.buffer,
+      value.byteOffset,
+      value.byteLength
+    );
+  } else if (Array.isArray(value)) {
+    bytes = new Uint8Array(value);
+  } else {
+    throw new Error(
+      "Invalid data for Base64URL encoding."
+    );
+  }
 
   let binary = "";
 
-  for (const byte of bytes) {
-    binary += String.fromCharCode(byte);
+  for (let i = 0; i < bytes.length; i++) {
+    binary += String.fromCharCode(bytes[i]);
   }
 
   return btoa(binary)
@@ -328,6 +344,7 @@ function base64UrlEncode(value) {
     .replace(/\//g, "_")
     .replace(/=+$/g, "");
 }
+
 
 function pemToBytes(pem) {
   const clean = pem
