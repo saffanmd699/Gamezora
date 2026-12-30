@@ -1018,19 +1018,16 @@ async function listRequests(env, type, status = "") {
 
 /* ADMIN DEPOSIT APPROVE / REJECT */
 
+
 async function reviewDeposit(env, body) {
   const id = String(body.requestId || "").trim();
-  const decision = String(
-    body.decision || ""
-  ).toLowerCase();
+  const decision = String(body.decision || "").toLowerCase();
 
   if (
     !id ||
     !["approve", "reject"].includes(decision)
   ) {
-    throw new Error(
-      "Invalid deposit review request."
-    );
+    throw new Error("Invalid deposit review request.");
   }
 
   const request = await env.DB.prepare(`
@@ -1057,6 +1054,13 @@ async function reviewDeposit(env, body) {
             reviewed_at = ?
         WHERE id = ?
           AND status = 'pending'
+          AND EXISTS (
+            SELECT 1
+            FROM wallets
+            WHERE wallets.user_id = deposit_requests.user_id
+              AND wallets.pending_balance_paisa >=
+                  deposit_requests.amount_paisa
+          )
       `).bind(marker, id),
 
       env.DB.prepare(`
@@ -1088,13 +1092,13 @@ async function reviewDeposit(env, body) {
       !results[0]?.meta?.changes ||
       !results[1]?.meta?.changes
     ) {
-      throw new Error(
-        "Deposit rejection failed."
-      );
+      throw new Error("Deposit rejection failed.");
     }
 
     return { status: "rejected" };
   }
+
+  const referenceId = "deposit_" + id;
 
   const results = await env.DB.batch([
     env.DB.prepare(`
@@ -1103,7 +1107,19 @@ async function reviewDeposit(env, body) {
           reviewed_at = ?
       WHERE id = ?
         AND status = 'pending'
-    `).bind(marker, id),
+        AND EXISTS (
+          SELECT 1
+          FROM wallets
+          WHERE wallets.user_id = deposit_requests.user_id
+            AND wallets.pending_balance_paisa >=
+                deposit_requests.amount_paisa
+        )
+        AND NOT EXISTS (
+          SELECT 1
+          FROM wallet_transactions
+          WHERE reference_id = ?
+        )
+    `).bind(marker, id, referenceId),
 
     env.DB.prepare(`
       UPDATE wallets
@@ -1148,6 +1164,11 @@ async function reviewDeposit(env, body) {
         AND user_id = ?
         AND status = 'approved'
         AND reviewed_at = ?
+        AND EXISTS (
+          SELECT 1
+          FROM wallets
+          WHERE wallets.user_id = deposit_requests.user_id
+        )
         AND NOT EXISTS (
           SELECT 1
           FROM wallet_transactions
@@ -1155,11 +1176,11 @@ async function reviewDeposit(env, body) {
         )
     `).bind(
       randomId("tx_"),
-      "deposit_" + id,
+      referenceId,
       id,
       request.user_id,
       marker,
-      "deposit_" + id
+      referenceId
     )
   ]);
 
@@ -1169,12 +1190,13 @@ async function reviewDeposit(env, body) {
     !results[2]?.meta?.changes
   ) {
     throw new Error(
-      "Deposit approval failed."
+      "Deposit approval failed. Check request and wallet balance."
     );
   }
 
   return { status: "approved" };
 }
+
 
 /* ADMIN WITHDRAW APPROVE / REJECT */
 
