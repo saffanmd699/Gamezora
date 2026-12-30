@@ -239,7 +239,7 @@ async function verifyFirebaseIdToken(token, env) {
   );
 
   if (!valid) {
-    throw new AuthError("Invalid login signature.");
+    throw new AuthError("Invalid Firebase login signature.");
   }
 
   return payload;
@@ -397,6 +397,8 @@ async function listTransactions(env, userId) {
   return result.results || [];
 }
 
+/* DEPOSIT REQUEST */
+
 async function createDeposit(env, user, body) {
   const amount = getAmountPaisa(body);
 
@@ -421,19 +423,48 @@ async function createDeposit(env, user, body) {
   const id = randomId("dep_");
 
   try {
-    await env.DB.prepare(`
-      INSERT INTO deposit_requests
-        (id, user_id, amount_paisa, sender_number,
-         trx_id, payment_method, status)
-      VALUES (?, ?, ?, ?, ?, ?, 'pending')
-    `).bind(
-      id,
-      user.user_id,
-      amount,
-      sender,
-      trxId,
-      method
-    ).run();
+    const results = await env.DB.batch([
+      env.DB.prepare(`
+        INSERT INTO deposit_requests
+          (id, user_id, amount_paisa, sender_number,
+           trx_id, payment_method, status)
+        VALUES (?, ?, ?, ?, ?, ?, 'pending')
+      `).bind(
+        id,
+        user.user_id,
+        amount,
+        sender,
+        trxId,
+        method
+      ),
+
+      env.DB.prepare(`
+        UPDATE wallets
+        SET pending_balance_paisa =
+              pending_balance_paisa + ?,
+            updated_at = CURRENT_TIMESTAMP
+        WHERE user_id = ?
+          AND EXISTS (
+            SELECT 1
+            FROM deposit_requests
+            WHERE id = ?
+              AND user_id = ?
+              AND status = 'pending'
+          )
+      `).bind(
+        amount,
+        user.user_id,
+        id,
+        user.user_id
+      )
+    ]);
+
+    if (
+      !results[0]?.meta?.changes ||
+      !results[1]?.meta?.changes
+    ) {
+      throw new Error("Deposit request তৈরি করা যায়নি।");
+    }
   } catch (error) {
     if (String(error.message).toLowerCase().includes("unique")) {
       throw new Error("এই TrxID দিয়ে আগেই Request করা হয়েছে।");
@@ -447,6 +478,8 @@ async function createDeposit(env, user, body) {
     message: "আপনার ডিপোজিট অনুরোধ জমা হয়েছে।"
   };
 }
+
+/* WITHDRAW REQUEST */
 
 async function createWithdrawal(env, user, body) {
   const amount = getAmountPaisa(body);
@@ -468,8 +501,6 @@ async function createWithdrawal(env, user, body) {
 
   const id = randomId("wd_");
 
-  // Both operations run inside one D1 batch.
-  // The pending balance is updated only when the request is inserted.
   const results = await env.DB.batch([
     env.DB.prepare(`
       INSERT INTO withdrawal_requests
@@ -522,6 +553,8 @@ async function createWithdrawal(env, user, body) {
     message: "আপনার Withdraw অনুরোধ জমা হয়েছে।"
   };
 }
+
+/* ADMIN REQUEST LIST */
 
 async function listRequests(env, type, status = "") {
   let rows = [];
@@ -593,6 +626,8 @@ async function listRequests(env, type, status = "") {
   return rows.slice(0, 200);
 }
 
+/* ADMIN DEPOSIT APPROVE / REJECT */
+
 async function reviewDeposit(env, body) {
   const id = String(body.requestId || "").trim();
   const decision = String(body.decision || "").toLowerCase();
@@ -601,24 +636,8 @@ async function reviewDeposit(env, body) {
     throw new Error("Invalid deposit review request.");
   }
 
-  const marker = randomId("review_");
-
-  if (decision === "reject") {
-    const result = await env.DB.prepare(`
-      UPDATE deposit_requests
-      SET status = 'rejected', reviewed_at = ?
-      WHERE id = ? AND status = 'pending'
-    `).bind(marker, id).run();
-
-    if (!result.meta?.changes) {
-      throw new Error("Request not found or already reviewed.");
-    }
-
-    return { status: "rejected" };
-  }
-
   const request = await env.DB.prepare(`
-    SELECT user_id
+    SELECT user_id, amount_paisa
     FROM deposit_requests
     WHERE id = ? AND status = 'pending'
   `).bind(id).first();
@@ -629,46 +648,93 @@ async function reviewDeposit(env, body) {
 
   await getOrCreateWallet(env, request.user_id);
 
+  const marker = randomId("review_");
+
+  if (decision === "reject") {
+    const results = await env.DB.batch([
+      env.DB.prepare(`
+        UPDATE deposit_requests
+        SET status = 'rejected',
+            reviewed_at = ?
+        WHERE id = ?
+          AND status = 'pending'
+      `).bind(marker, id),
+
+      env.DB.prepare(`
+        UPDATE wallets
+        SET pending_balance_paisa =
+              pending_balance_paisa - ?,
+            updated_at = CURRENT_TIMESTAMP
+        WHERE user_id = ?
+          AND pending_balance_paisa >= ?
+          AND EXISTS (
+            SELECT 1
+            FROM deposit_requests
+            WHERE id = ?
+              AND user_id = ?
+              AND status = 'rejected'
+              AND reviewed_at = ?
+          )
+      `).bind(
+        request.amount_paisa,
+        request.user_id,
+        request.amount_paisa,
+        id,
+        request.user_id,
+        marker
+      )
+    ]);
+
+    if (
+      !results[0]?.meta?.changes ||
+      !results[1]?.meta?.changes
+    ) {
+      throw new Error("Deposit rejection failed.");
+    }
+
+    return { status: "rejected" };
+  }
+
   const results = await env.DB.batch([
     env.DB.prepare(`
       UPDATE deposit_requests
-      SET status = 'approved', reviewed_at = ?
-      WHERE id = ? AND status = 'pending'
+      SET status = 'approved',
+          reviewed_at = ?
+      WHERE id = ?
+        AND status = 'pending'
     `).bind(marker, id),
 
     env.DB.prepare(`
       UPDATE wallets
       SET available_balance_paisa =
-            available_balance_paisa +
-            (
-              SELECT amount_paisa
-              FROM deposit_requests
-              WHERE id = ?
-                AND reviewed_at = ?
-                AND status = 'approved'
-            ),
+            available_balance_paisa + ?,
+          pending_balance_paisa =
+            pending_balance_paisa - ?,
           updated_at = CURRENT_TIMESTAMP
       WHERE user_id = ?
+        AND pending_balance_paisa >= ?
         AND EXISTS (
           SELECT 1
           FROM deposit_requests
           WHERE id = ?
-            AND reviewed_at = ?
-            AND status = 'approved'
             AND user_id = ?
+            AND status = 'approved'
+            AND reviewed_at = ?
         )
     `).bind(
-      id,
-      marker,
+      request.amount_paisa,
+      request.amount_paisa,
       request.user_id,
+      request.amount_paisa,
       id,
-      marker,
-      request.user_id
+      request.user_id,
+      marker
     ),
 
     env.DB.prepare(`
       INSERT INTO wallet_transactions
-        (id, user_id, type, amount_paisa, reference_id, description)
+        (id, user_id, type, amount_paisa,
+         reference_id, description)
       SELECT
         ?,
         user_id,
@@ -678,8 +744,9 @@ async function reviewDeposit(env, body) {
         'Deposit approved'
       FROM deposit_requests
       WHERE id = ?
-        AND reviewed_at = ?
+        AND user_id = ?
         AND status = 'approved'
+        AND reviewed_at = ?
         AND NOT EXISTS (
           SELECT 1
           FROM wallet_transactions
@@ -689,17 +756,24 @@ async function reviewDeposit(env, body) {
       randomId("tx_"),
       "deposit_" + id,
       id,
+      request.user_id,
       marker,
       "deposit_" + id
     )
   ]);
 
-  if (!results[0]?.meta?.changes || !results[1]?.meta?.changes) {
+  if (
+    !results[0]?.meta?.changes ||
+    !results[1]?.meta?.changes ||
+    !results[2]?.meta?.changes
+  ) {
     throw new Error("Deposit approval failed.");
   }
 
   return { status: "approved" };
 }
+
+/* ADMIN WITHDRAW APPROVE / REJECT */
 
 async function reviewWithdrawal(env, body) {
   const id = String(body.requestId || "").trim();
@@ -835,6 +909,8 @@ async function reviewWithdrawal(env, body) {
   return { status: "approved" };
 }
 
+/* MAIN ROUTER */
+
 async function handleRequest(request, env) {
   const url = new URL(request.url);
   const path = url.pathname.replace(/\/+$/, "") || "/";
@@ -901,7 +977,6 @@ async function handleRequest(request, env) {
     return response(request, env, {
       success: true,
       wallet: {
-        // Frontend compatibility fields
         main_balance_paisa: available,
         balance_paisa: available,
         available_balance_paisa: available,
@@ -950,7 +1025,8 @@ async function handleRequest(request, env) {
     });
   }
 
-  // Admin API
+  /* ADMIN API */
+
   if (path.startsWith("/admin/")) {
     if (!isAdminUser(user, env)) {
       throw new AuthError("Admin permission required.", 403);
@@ -1003,7 +1079,6 @@ async function handleRequest(request, env) {
       });
     }
 
-    // Original Worker review routes remain supported.
     if (method === "POST" && path === "/admin/deposit/review") {
       const body = await readBody(request);
       const result = await reviewDeposit(env, body);
@@ -1024,7 +1099,6 @@ async function handleRequest(request, env) {
       });
     }
 
-    // Frontend-compatible individual review routes.
     const depositMatch = path.match(
       /^\/admin\/deposit\/([^/]+)\/(approve|reject)$/
     );
