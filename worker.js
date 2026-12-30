@@ -29,13 +29,15 @@ function json(data, status = 200, headers = {}) {
 
 function corsHeaders(request, env) {
   const origin = request.headers.get("Origin") || "";
+
   const allowed = String(
     env.ALLOWED_ORIGINS || DEFAULT_ALLOWED_ORIGINS.join(",")
   ).split(",").map(x => x.trim()).filter(Boolean);
 
   const headers = {
     "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
-    "Access-Control-Allow-Headers": "Content-Type, Authorization",
+    "Access-Control-Allow-Headers":
+      "Content-Type, Authorization, X-Device-ID",
     "Access-Control-Max-Age": "86400",
     "Vary": "Origin"
   };
@@ -78,13 +80,21 @@ function parseAmountToPaisa(value) {
 }
 
 function getAmountPaisa(body) {
-  if (body.amount !== undefined && body.amount !== null && body.amount !== "") {
+  if (
+    body.amount !== undefined &&
+    body.amount !== null &&
+    body.amount !== ""
+  ) {
     return parseAmountToPaisa(body.amount);
   }
 
   const paisa = Number(body.amount_paisa);
 
-  if (!Number.isSafeInteger(paisa) || paisa <= 0 || paisa > MAX_AMOUNT_PAISA) {
+  if (
+    !Number.isSafeInteger(paisa) ||
+    paisa <= 0 ||
+    paisa > MAX_AMOUNT_PAISA
+  ) {
     throw new Error("সঠিক টাকার পরিমাণ লিখুন।");
   }
 
@@ -149,6 +159,8 @@ function decodeJwtPayload(token) {
   }
 }
 
+/* FIREBASE USER LOGIN TOKEN VERIFICATION */
+
 let jwksCache = null;
 let jwksCacheTime = 0;
 
@@ -203,12 +215,15 @@ async function verifyFirebaseIdToken(token, env) {
 
   if (
     payload.aud !== projectId ||
-    payload.iss !== `https://securetoken.google.com/${projectId}` ||
+    payload.iss !==
+      `https://securetoken.google.com/${projectId}` ||
     !payload.sub ||
     payload.exp <= now ||
     payload.iat > now + 60
   ) {
-    throw new AuthError("Login session expired. আবার লগইন করুন।");
+    throw new AuthError(
+      "Login session expired. আবার লগইন করুন।"
+    );
   }
 
   const jwks = await getGoogleJwks();
@@ -221,12 +236,16 @@ async function verifyFirebaseIdToken(token, env) {
   const publicKey = await crypto.subtle.importKey(
     "jwk",
     key,
-    { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" },
+    {
+      name: "RSASSA-PKCS1-v1_5",
+      hash: "SHA-256"
+    },
     false,
     ["verify"]
   );
 
   const signature = decodeBase64Url(parts[2]);
+
   const signedData = new TextEncoder().encode(
     parts[0] + "." + parts[1]
   );
@@ -268,7 +287,8 @@ function isAdminUser(user, env) {
     .filter(Boolean);
 
   return (
-    (user.email && emails.includes(user.email.toLowerCase())) ||
+    (user.email &&
+      emails.includes(user.email.toLowerCase())) ||
     uids.includes(user.user_id || user.sub)
   );
 }
@@ -280,8 +300,321 @@ async function requireAdmin(request, env) {
     throw new AuthError("Admin permission required.", 403);
   }
 
+  user.user_id = user.user_id || user.sub;
   return user;
 }
+
+/* FIREBASE ADMIN SERVICE ACCOUNT */
+
+let adminTokenCache = {
+  token: "",
+  expiresAt: 0
+};
+
+function base64UrlEncode(value) {
+  const bytes =
+    typeof value === "string"
+      ? new TextEncoder().encode(value)
+      : value;
+
+  let binary = "";
+
+  for (const byte of bytes) {
+    binary += String.fromCharCode(byte);
+  }
+
+  return btoa(binary)
+    .replace(/\+/g, "-")
+    .replace(/\//g, "_")
+    .replace(/=+$/g, "");
+}
+
+function pemToBytes(pem) {
+  const clean = pem
+    .replace(/-----BEGIN PRIVATE KEY-----/g, "")
+    .replace(/-----END PRIVATE KEY-----/g, "")
+    .replace(/\s/g, "");
+
+  const binary = atob(clean);
+  const bytes = new Uint8Array(binary.length);
+
+  for (let i = 0; i < binary.length; i++) {
+    bytes[i] = binary.charCodeAt(i);
+  }
+
+  return bytes;
+}
+
+async function getFirebaseAdminToken(env) {
+  if (
+    adminTokenCache.token &&
+    adminTokenCache.expiresAt > Date.now() + 60000
+  ) {
+    return adminTokenCache.token;
+  }
+
+  let account;
+
+  try {
+    account = JSON.parse(
+      env.FIREBASE_SERVICE_ACCOUNT_JSON || "{}"
+    );
+  } catch {
+    throw new Error(
+      "Firebase Service Account JSON is invalid."
+    );
+  }
+
+  if (!account.client_email || !account.private_key) {
+    throw new Error(
+      "FIREBASE_SERVICE_ACCOUNT_JSON Secret is missing or incomplete."
+    );
+  }
+
+  const now = Math.floor(Date.now() / 1000);
+
+  const header = base64UrlEncode(
+    JSON.stringify({
+      alg: "RS256",
+      typ: "JWT"
+    })
+  );
+
+  const claim = base64UrlEncode(
+    JSON.stringify({
+      iss: account.client_email,
+      scope:
+        "https://www.googleapis.com/auth/identitytoolkit",
+      aud: "https://oauth2.googleapis.com/token",
+      iat: now,
+      exp: now + 3600
+    })
+  );
+
+  const unsigned = header + "." + claim;
+
+  const privateKey = await crypto.subtle.importKey(
+    "pkcs8",
+    pemToBytes(account.private_key),
+    {
+      name: "RSASSA-PKCS1-v1_5",
+      hash: "SHA-256"
+    },
+    false,
+    ["sign"]
+  );
+
+  const signature = await crypto.subtle.sign(
+    "RSASSA-PKCS1-v1_5",
+    privateKey,
+    new TextEncoder().encode(unsigned)
+  );
+
+  const assertion =
+    unsigned + "." + base64UrlEncode(signature);
+
+  const tokenResponse = await fetch(
+    "https://oauth2.googleapis.com/token",
+    {
+      method: "POST",
+      headers: {
+        "Content-Type":
+          "application/x-www-form-urlencoded"
+      },
+      body: new URLSearchParams({
+        grant_type:
+          "urn:ietf:params:oauth:grant-type:jwt-bearer",
+        assertion
+      })
+    }
+  );
+
+  const tokenData = await tokenResponse.json();
+
+  if (!tokenResponse.ok || !tokenData.access_token) {
+    throw new Error(
+      "Firebase Admin OAuth failed: " +
+      (
+        tokenData.error_description ||
+        tokenData.error ||
+        "Unknown error"
+      )
+    );
+  }
+
+  adminTokenCache = {
+    token: tokenData.access_token,
+    expiresAt:
+      Date.now() +
+      Number(tokenData.expires_in || 3600) * 1000
+  };
+
+  return adminTokenCache.token;
+}
+
+/* FIREBASE USER COUNT */
+
+async function getFirebaseUserStats(env) {
+  const projectId = env.FIREBASE_PROJECT_ID;
+
+  if (!projectId) {
+    throw new Error("FIREBASE_PROJECT_ID is missing.");
+  }
+
+  const token = await getFirebaseAdminToken(env);
+
+  let nextPageToken = "";
+  let totalUsers = 0;
+  let disabledUsers = 0;
+  let pageCount = 0;
+
+  do {
+    const query = new URLSearchParams({
+      maxResults: "1000"
+    });
+
+    if (nextPageToken) {
+      query.set("nextPageToken", nextPageToken);
+    }
+
+    const url =
+      "https://identitytoolkit.googleapis.com/v1/projects/" +
+      encodeURIComponent(projectId) +
+      "/accounts:batchGet?" +
+      query.toString();
+
+    const result = await fetch(url, {
+      headers: {
+        Authorization: "Bearer " + token
+      }
+    });
+
+    const data = await result.json();
+
+    if (!result.ok) {
+      throw new Error(
+        "Firebase user count failed: " +
+        (data.error?.message || "Unknown Firebase error")
+      );
+    }
+
+    const users = Array.isArray(data.users)
+      ? data.users
+      : [];
+
+    totalUsers += users.length;
+
+    disabledUsers += users.filter(
+      u => u.disabled === true
+    ).length;
+
+    nextPageToken = data.nextPageToken || "";
+    pageCount++;
+
+    if (pageCount > 10000) {
+      throw new Error(
+        "Firebase user count safety limit reached."
+      );
+    }
+  } while (nextPageToken);
+
+  return {
+    totalUsers,
+    disabledUsers,
+    activeUsers: Math.max(
+      0,
+      totalUsers - disabledUsers
+    )
+  };
+}
+
+/* FIREBASE USER LOCK / UNLOCK */
+
+async function updateFirebaseUserStatus(
+  env,
+  userId,
+  disabled
+) {
+  const projectId = env.FIREBASE_PROJECT_ID;
+  const token = await getFirebaseAdminToken(env);
+
+  const result = await fetch(
+    "https://identitytoolkit.googleapis.com/v1/projects/" +
+      encodeURIComponent(projectId) +
+      "/accounts:update",
+    {
+      method: "POST",
+      headers: {
+        Authorization: "Bearer " + token,
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        localId: userId,
+        disableUser: disabled
+      })
+    }
+  );
+
+  const data = await result.json();
+
+  if (!result.ok) {
+    throw new Error(
+      "Firebase account update failed: " +
+      (data.error?.message || "Unknown Firebase error")
+    );
+  }
+
+  return data;
+}
+
+/* ADMIN USERS FOR LOCK SELECTOR
+   This is only for the lock selector, not a dashboard page. */
+
+async function getAdminUsers(env, limit = 150) {
+  const token = await getFirebaseAdminToken(env);
+  const projectId = env.FIREBASE_PROJECT_ID;
+
+  const safeLimit = Math.min(
+    1000,
+    Math.max(1, Number(limit) || 150)
+  );
+
+  const query = new URLSearchParams({
+    maxResults: String(safeLimit)
+  });
+
+  const result = await fetch(
+    "https://identitytoolkit.googleapis.com/v1/projects/" +
+      encodeURIComponent(projectId) +
+      "/accounts:batchGet?" +
+      query.toString(),
+    {
+      headers: {
+        Authorization: "Bearer " + token
+      }
+    }
+  );
+
+  const data = await result.json();
+
+  if (!result.ok) {
+    throw new Error(
+      "Firebase users list failed: " +
+      (data.error?.message || "Unknown error")
+    );
+  }
+
+  return (data.users || []).map(u => ({
+    uid: u.localId || "",
+    user_id: u.localId || "",
+    email: u.email || "",
+    phoneNumber: u.phoneNumber || "",
+    displayName: u.displayName || "",
+    disabled: u.disabled === true
+  }));
+}
+
+/* WALLET SETTINGS */
 
 async function getWalletSettings(env) {
   const row = await env.DB.prepare(
@@ -296,11 +629,15 @@ async function getWalletSettings(env) {
 
 async function setWalletSettings(env, body) {
   const bkash = normalizeBdPhone(
-    body.bkashNumber || body.bkash_number || DEFAULT_BKASH
+    body.bkashNumber ||
+    body.bkash_number ||
+    DEFAULT_BKASH
   );
 
   const nagad = normalizeBdPhone(
-    body.nagadNumber || body.nagad_number || DEFAULT_NAGAD
+    body.nagadNumber ||
+    body.nagad_number ||
+    DEFAULT_NAGAD
   );
 
   await env.DB.prepare(`
@@ -319,20 +656,27 @@ async function setWalletSettings(env, body) {
   };
 }
 
+/* WALLET */
+
 async function getOrCreateWallet(env, userId) {
   await env.DB.prepare(`
     INSERT OR IGNORE INTO wallets
-      (user_id, available_balance_paisa, pending_balance_paisa, updated_at)
+      (user_id, available_balance_paisa,
+       pending_balance_paisa, updated_at)
     VALUES (?, 0, 0, CURRENT_TIMESTAMP)
   `).bind(userId).run();
 
   return await env.DB.prepare(`
-    SELECT user_id, available_balance_paisa,
-           pending_balance_paisa, status
+    SELECT user_id,
+           available_balance_paisa,
+           pending_balance_paisa,
+           status
     FROM wallets
     WHERE user_id = ?
   `).bind(userId).first();
 }
+
+/* TRANSACTION HISTORY */
 
 async function listTransactions(env, userId) {
   const result = await env.DB.prepare(`
@@ -367,7 +711,8 @@ async function listTransactions(env, userId) {
     WHERE d.user_id = ?
       AND d.status = 'pending'
       AND NOT EXISTS (
-        SELECT 1 FROM wallet_transactions wt
+        SELECT 1
+        FROM wallet_transactions wt
         WHERE wt.reference_id = 'deposit_' || d.id
       )
 
@@ -386,7 +731,8 @@ async function listTransactions(env, userId) {
     WHERE w.user_id = ?
       AND w.status = 'pending'
       AND NOT EXISTS (
-        SELECT 1 FROM wallet_transactions wt
+        SELECT 1
+        FROM wallet_transactions wt
         WHERE wt.reference_id = 'withdraw_' || w.id
       )
 
@@ -403,7 +749,9 @@ async function createDeposit(env, user, body) {
   const amount = getAmountPaisa(body);
 
   const sender = normalizeBdPhone(
-    body.senderNumber || body.sender_number || body.phone
+    body.senderNumber ||
+    body.sender_number ||
+    body.phone
   );
 
   const trxId = String(
@@ -463,12 +811,19 @@ async function createDeposit(env, user, body) {
       !results[0]?.meta?.changes ||
       !results[1]?.meta?.changes
     ) {
-      throw new Error("Deposit request তৈরি করা যায়নি।");
+      throw new Error(
+        "Deposit request তৈরি করা যায়নি।"
+      );
     }
   } catch (error) {
-    if (String(error.message).toLowerCase().includes("unique")) {
-      throw new Error("এই TrxID দিয়ে আগেই Request করা হয়েছে।");
+    if (
+      String(error.message).toLowerCase().includes("unique")
+    ) {
+      throw new Error(
+        "এই TrxID দিয়ে আগেই Request করা হয়েছে।"
+      );
     }
+
     throw error;
   }
 
@@ -509,7 +864,8 @@ async function createWithdrawal(env, user, body) {
       SELECT ?, user_id, ?, ?, ?, 'pending'
       FROM wallets
       WHERE user_id = ?
-        AND available_balance_paisa - pending_balance_paisa >= ?
+        AND available_balance_paisa -
+            pending_balance_paisa >= ?
     `).bind(
       id,
       amount,
@@ -521,7 +877,8 @@ async function createWithdrawal(env, user, body) {
 
     env.DB.prepare(`
       UPDATE wallets
-      SET pending_balance_paisa = pending_balance_paisa + ?,
+      SET pending_balance_paisa =
+            pending_balance_paisa + ?,
           updated_at = CURRENT_TIMESTAMP
       WHERE user_id = ?
         AND EXISTS (
@@ -540,11 +897,15 @@ async function createWithdrawal(env, user, body) {
   ]);
 
   if (!results[0]?.meta?.changes) {
-    throw new Error("পর্যাপ্ত Available Balance নেই।");
+    throw new Error(
+      "পর্যাপ্ত Available Balance নেই।"
+    );
   }
 
   if (!results[1]?.meta?.changes) {
-    throw new Error("Withdraw request তৈরি করা যায়নি।");
+    throw new Error(
+      "Withdraw request তৈরি করা যায়নি।"
+    );
   }
 
   return {
@@ -585,11 +946,18 @@ async function listRequests(env, type, status = "") {
 
     sql += " ORDER BY created_at DESC LIMIT 200";
 
-    const result = await env.DB.prepare(sql).bind(...bindings).all();
+    const result = await env.DB.prepare(sql)
+      .bind(...bindings)
+      .all();
+
     rows = rows.concat(result.results || []);
   }
 
-  if (type === "withdraw" || type === "withdrawal" || type === "all") {
+  if (
+    type === "withdraw" ||
+    type === "withdrawal" ||
+    type === "all"
+  ) {
     let sql = `
       SELECT
         id,
@@ -615,12 +983,17 @@ async function listRequests(env, type, status = "") {
 
     sql += " ORDER BY created_at DESC LIMIT 200";
 
-    const result = await env.DB.prepare(sql).bind(...bindings).all();
+    const result = await env.DB.prepare(sql)
+      .bind(...bindings)
+      .all();
+
     rows = rows.concat(result.results || []);
   }
 
   rows.sort((a, b) =>
-    String(b.created_at || "").localeCompare(String(a.created_at || ""))
+    String(b.created_at || "").localeCompare(
+      String(a.created_at || "")
+    )
   );
 
   return rows.slice(0, 200);
@@ -630,10 +1003,17 @@ async function listRequests(env, type, status = "") {
 
 async function reviewDeposit(env, body) {
   const id = String(body.requestId || "").trim();
-  const decision = String(body.decision || "").toLowerCase();
+  const decision = String(
+    body.decision || ""
+  ).toLowerCase();
 
-  if (!id || !["approve", "reject"].includes(decision)) {
-    throw new Error("Invalid deposit review request.");
+  if (
+    !id ||
+    !["approve", "reject"].includes(decision)
+  ) {
+    throw new Error(
+      "Invalid deposit review request."
+    );
   }
 
   const request = await env.DB.prepare(`
@@ -643,7 +1023,9 @@ async function reviewDeposit(env, body) {
   `).bind(id).first();
 
   if (!request) {
-    throw new Error("Request not found or already reviewed.");
+    throw new Error(
+      "Request not found or already reviewed."
+    );
   }
 
   await getOrCreateWallet(env, request.user_id);
@@ -689,7 +1071,9 @@ async function reviewDeposit(env, body) {
       !results[0]?.meta?.changes ||
       !results[1]?.meta?.changes
     ) {
-      throw new Error("Deposit rejection failed.");
+      throw new Error(
+        "Deposit rejection failed."
+      );
     }
 
     return { status: "rejected" };
@@ -767,7 +1151,9 @@ async function reviewDeposit(env, body) {
     !results[1]?.meta?.changes ||
     !results[2]?.meta?.changes
   ) {
-    throw new Error("Deposit approval failed.");
+    throw new Error(
+      "Deposit approval failed."
+    );
   }
 
   return { status: "approved" };
@@ -777,10 +1163,17 @@ async function reviewDeposit(env, body) {
 
 async function reviewWithdrawal(env, body) {
   const id = String(body.requestId || "").trim();
-  const decision = String(body.decision || "").toLowerCase();
+  const decision = String(
+    body.decision || ""
+  ).toLowerCase();
 
-  if (!id || !["approve", "reject"].includes(decision)) {
-    throw new Error("Invalid withdrawal review request.");
+  if (
+    !id ||
+    !["approve", "reject"].includes(decision)
+  ) {
+    throw new Error(
+      "Invalid withdrawal review request."
+    );
   }
 
   const request = await env.DB.prepare(`
@@ -790,7 +1183,9 @@ async function reviewWithdrawal(env, body) {
   `).bind(id).first();
 
   if (!request) {
-    throw new Error("Request not found or already reviewed.");
+    throw new Error(
+      "Request not found or already reviewed."
+    );
   }
 
   const marker = randomId("review_");
@@ -799,8 +1194,10 @@ async function reviewWithdrawal(env, body) {
     const results = await env.DB.batch([
       env.DB.prepare(`
         UPDATE withdrawal_requests
-        SET status = 'rejected', reviewed_at = ?
-        WHERE id = ? AND status = 'pending'
+        SET status = 'rejected',
+            reviewed_at = ?
+        WHERE id = ?
+          AND status = 'pending'
       `).bind(marker, id),
 
       env.DB.prepare(`
@@ -824,8 +1221,13 @@ async function reviewWithdrawal(env, body) {
       )
     ]);
 
-    if (!results[0]?.meta?.changes || !results[1]?.meta?.changes) {
-      throw new Error("Withdrawal rejection failed.");
+    if (
+      !results[0]?.meta?.changes ||
+      !results[1]?.meta?.changes
+    ) {
+      throw new Error(
+        "Withdrawal rejection failed."
+      );
     }
 
     return { status: "rejected" };
@@ -834,14 +1236,19 @@ async function reviewWithdrawal(env, body) {
   const results = await env.DB.batch([
     env.DB.prepare(`
       UPDATE withdrawal_requests
-      SET status = 'approved', reviewed_at = ?
-      WHERE id = ? AND status = 'pending'
+      SET status = 'approved',
+          reviewed_at = ?
+      WHERE id = ?
+        AND status = 'pending'
         AND EXISTS (
           SELECT 1
           FROM wallets
-          WHERE wallets.user_id = withdrawal_requests.user_id
-            AND wallets.available_balance_paisa >= withdrawal_requests.amount_paisa
-            AND wallets.pending_balance_paisa >= withdrawal_requests.amount_paisa
+          WHERE wallets.user_id =
+                withdrawal_requests.user_id
+            AND wallets.available_balance_paisa >=
+                withdrawal_requests.amount_paisa
+            AND wallets.pending_balance_paisa >=
+                withdrawal_requests.amount_paisa
         )
     `).bind(marker, id),
 
@@ -876,7 +1283,8 @@ async function reviewWithdrawal(env, body) {
 
     env.DB.prepare(`
       INSERT INTO wallet_transactions
-        (id, user_id, type, amount_paisa, reference_id, description)
+        (id, user_id, type, amount_paisa,
+         reference_id, description)
       SELECT
         ?,
         user_id,
@@ -902,18 +1310,339 @@ async function reviewWithdrawal(env, body) {
     )
   ]);
 
-  if (!results[0]?.meta?.changes || !results[1]?.meta?.changes) {
-    throw new Error("Withdrawal approval failed or balance insufficient.");
+  if (
+    !results[0]?.meta?.changes ||
+    !results[1]?.meta?.changes ||
+    !results[2]?.meta?.changes
+  ) {
+    throw new Error(
+      "Withdrawal approval failed or balance insufficient."
+    );
   }
 
   return { status: "approved" };
+}
+
+/* ADMIN DASHBOARD OVERVIEW */
+
+async function getAdminOverview(env) {
+  const firebaseStats = await getFirebaseUserStats(env);
+
+  const lockStats = await env.DB.prepare(`
+    SELECT COUNT(*) AS locked_users
+    FROM user_locks
+    WHERE status IN ('locked', 'blocked')
+  `).first();
+
+  const lockedUsers = Number(
+    lockStats?.locked_users || 0
+  );
+
+  const totals = await env.DB.prepare(`
+    SELECT
+      COALESCE(SUM(
+        CASE WHEN status = 'approved'
+        THEN amount_paisa ELSE 0 END
+      ), 0) AS approved_deposit_paisa
+    FROM deposit_requests
+  `).first();
+
+  const withdrawals = await env.DB.prepare(`
+    SELECT
+      COALESCE(SUM(
+        CASE WHEN status = 'approved'
+        THEN amount_paisa ELSE 0 END
+      ), 0) AS approved_withdraw_paisa,
+      SUM(
+        CASE WHEN status = 'approved'
+        THEN 1 ELSE 0 END
+      ) AS approved_withdrawals
+    FROM withdrawal_requests
+  `).first();
+
+  const balances = await env.DB.prepare(`
+    SELECT
+      COALESCE(SUM(available_balance_paisa), 0)
+        AS players_balance_paisa
+    FROM wallets
+  `).first();
+
+  const ownerUid = String(env.ADMIN_UIDS || "")
+    .split(",")
+    .map(x => x.trim())
+    .filter(Boolean)[0] || "";
+
+  let ownerBalance = 0;
+
+  if (ownerUid) {
+    const ownerWallet = await env.DB.prepare(`
+      SELECT available_balance_paisa
+      FROM wallets
+      WHERE user_id = ?
+    `).bind(ownerUid).first();
+
+    ownerBalance = Number(
+      ownerWallet?.available_balance_paisa || 0
+    );
+  }
+
+  const pendingStats = await env.DB.prepare(`
+    SELECT
+      SUM(
+        CASE WHEN status = 'pending'
+        THEN 1 ELSE 0 END
+      ) AS pending_count,
+      SUM(
+        CASE WHEN status = 'approved'
+        THEN 1 ELSE 0 END
+      ) AS approved_count,
+      SUM(
+        CASE WHEN status = 'rejected'
+        THEN 1 ELSE 0 END
+      ) AS rejected_count,
+      COALESCE(SUM(amount_paisa), 0)
+        AS total_volume
+    FROM (
+      SELECT amount_paisa, status
+      FROM deposit_requests
+      UNION ALL
+      SELECT amount_paisa, status
+      FROM withdrawal_requests
+    )
+  `).first();
+
+  const depositPaisa = Number(
+    totals?.approved_deposit_paisa || 0
+  );
+
+  const withdrawPaisa = Number(
+    withdrawals?.approved_withdraw_paisa || 0
+  );
+
+  return {
+    success: true,
+
+    counts: {
+      total_users: firebaseStats.totalUsers,
+      active_users: firebaseStats.activeUsers,
+      locked_users: lockedUsers,
+      pending: Number(
+        pendingStats?.pending_count || 0
+      ),
+      approved: Number(
+        pendingStats?.approved_count || 0
+      ),
+      rejected: Number(
+        pendingStats?.rejected_count || 0
+      )
+    },
+
+    owner_uid: ownerUid,
+
+    personal_wallet: {
+      available_balance_paisa: ownerBalance
+    },
+
+    totals: {
+      total_deposit_paisa: depositPaisa,
+      total_withdraw_paisa: withdrawPaisa,
+      net_flow_paisa: depositPaisa - withdrawPaisa,
+      total_volume_paisa: Number(
+        pendingStats?.total_volume || 0
+      )
+    },
+
+    withdrawals: {
+      approved_withdraw_paisa: withdrawPaisa,
+      approved_withdrawals: Number(
+        withdrawals?.approved_withdrawals || 0
+      )
+    },
+
+    balances: {
+      players_balance_paisa: Number(
+        balances?.players_balance_paisa || 0
+      )
+    }
+  };
+}
+
+/* ADMIN USER STATUS */
+
+async function setAdminUserStatus(env, admin, body) {
+  const userId = String(
+    body.user_id || body.uid || ""
+  ).trim();
+
+  const action = String(
+    body.action || ""
+  ).trim().toLowerCase();
+
+  const reason = String(
+    body.reason || ""
+  ).trim();
+
+  const deviceId = String(
+    body.device_id || ""
+  ).trim();
+
+  if (!userId) {
+    throw new Error("User UID is required.");
+  }
+
+  if (
+    userId === admin.sub &&
+    ["lock", "block"].includes(action)
+  ) {
+    throw new Error(
+      "নিজের Admin Account Lock/Block করা যাবে না।"
+    );
+  }
+
+  if (
+    ["lock", "block"].includes(action) &&
+    !reason
+  ) {
+    throw new Error(
+      "Lock/Block করার কারণ লিখুন।"
+    );
+  }
+
+  if (
+    !["lock", "unlock", "block", "unblock"].includes(action)
+  ) {
+    throw new Error("Invalid user status action.");
+  }
+
+  if (action === "block" && !deviceId) {
+    throw new Error(
+      "Device ID ছাড়া Device Block করা যাবে না।"
+    );
+  }
+
+  const now = new Date().toISOString();
+
+  if (action === "lock" || action === "unlock") {
+    await updateFirebaseUserStatus(
+      env,
+      userId,
+      action === "lock"
+    );
+
+    if (action === "lock") {
+      await env.DB.batch([
+        env.DB.prepare(`
+          INSERT INTO user_locks
+            (user_id, device_id, status, reason, updated_at)
+          VALUES (?, ?, 'locked', ?, ?)
+          ON CONFLICT(user_id) DO UPDATE SET
+            device_id = excluded.device_id,
+            status = 'locked',
+            reason = excluded.reason,
+            updated_at = excluded.updated_at
+        `).bind(
+          userId,
+          deviceId,
+          reason,
+          now
+        ),
+
+        env.DB.prepare(`
+          UPDATE wallets
+          SET status = 'locked',
+              lock_reason = ?,
+              locked_at = ?,
+              locked_by = ?,
+              updated_at = CURRENT_TIMESTAMP
+          WHERE user_id = ?
+        `).bind(
+          reason,
+          now,
+          admin.sub,
+          userId
+        )
+      ]);
+    } else {
+      await env.DB.batch([
+        env.DB.prepare(`
+          UPDATE user_locks
+          SET status = 'active',
+              reason = '',
+              updated_at = ?
+          WHERE user_id = ?
+            AND status = 'locked'
+        `).bind(now, userId),
+
+        env.DB.prepare(`
+          UPDATE wallets
+          SET status = 'active',
+              lock_reason = NULL,
+              locked_at = NULL,
+              locked_by = NULL,
+              updated_at = CURRENT_TIMESTAMP
+          WHERE user_id = ?
+        `).bind(userId)
+      ]);
+    }
+  }
+
+  if (action === "block") {
+    await env.DB.prepare(`
+      INSERT INTO blocked_devices
+        (device_id, reason, blocked_by, is_active)
+      VALUES (?, ?, ?, 1)
+      ON CONFLICT(device_id) DO UPDATE SET
+        reason = excluded.reason,
+        blocked_by = excluded.blocked_by,
+        is_active = 1,
+        blocked_at = CURRENT_TIMESTAMP
+    `).bind(
+      deviceId,
+      reason,
+      admin.sub
+    ).run();
+  }
+
+  if (action === "unblock") {
+    if (!deviceId) {
+      throw new Error(
+        "Unblock করার জন্য Device ID প্রয়োজন।"
+      );
+    }
+
+    await env.DB.prepare(`
+      UPDATE blocked_devices
+      SET is_active = 0
+      WHERE device_id = ?
+    `).bind(deviceId).run();
+  }
+
+  await env.DB.prepare(`
+    INSERT INTO wallet_audit_logs
+      (id, user_id, device_id, action, reason, actor_id)
+    VALUES (?, ?, ?, ?, ?, ?)
+  `).bind(
+    randomId("audit_"),
+    userId,
+    deviceId,
+    action,
+    reason,
+    admin.sub
+  ).run();
+
+  return {
+    user_id: userId,
+    action,
+    status: "success"
+  };
 }
 
 /* MAIN ROUTER */
 
 async function handleRequest(request, env) {
   const url = new URL(request.url);
-  const path = url.pathname.replace(/\/+$/, "") || "/";
+  const path =
+    url.pathname.replace(/\/+$/, "") || "/";
   const method = request.method.toUpperCase();
 
   if (method === "OPTIONS") {
@@ -933,8 +1662,14 @@ async function handleRequest(request, env) {
 
   if (method === "POST" && path === "/check-invite") {
     const body = await readBody(request);
-    const submitted = String(body.inviteCode || body.code || "").trim();
-    const expected = String(env.INVITE_CODE || "").trim();
+
+    const submitted = String(
+      body.inviteCode || body.code || ""
+    ).trim();
+
+    const expected = String(
+      env.INVITE_CODE || ""
+    ).trim();
 
     if (!expected) {
       return response(request, env, {
@@ -956,7 +1691,12 @@ async function handleRequest(request, env) {
     });
   }
 
-  if (method === "GET" && path === "/wallet/settings") {
+  /* PUBLIC WALLET SETTINGS */
+
+  if (
+    method === "GET" &&
+    path === "/wallet/settings"
+  ) {
     const settings = await getWalletSettings(env);
 
     return response(request, env, {
@@ -965,14 +1705,254 @@ async function handleRequest(request, env) {
     });
   }
 
+  /* ADMIN ROUTES */
+
+  if (path.startsWith("/admin/")) {
+    const admin = await requireAdmin(request, env);
+
+    if (
+      method === "GET" &&
+      path === "/admin/overview"
+    ) {
+      const overview = await getAdminOverview(env);
+
+      return response(request, env, overview);
+    }
+
+    if (
+      method === "GET" &&
+      path === "/admin/wallet/settings"
+    ) {
+      const settings = await getWalletSettings(env);
+
+      return response(request, env, {
+        success: true,
+        settings
+      });
+    }
+
+    if (
+      method === "POST" &&
+      path === "/admin/wallet/settings"
+    ) {
+      const body = await readBody(request);
+      const settings = await setWalletSettings(env, body);
+
+      return response(request, env, {
+        success: true,
+        settings
+      });
+    }
+
+    if (
+      method === "GET" &&
+      path === "/admin/users"
+    ) {
+      const limit = Number(
+        url.searchParams.get("limit") || 150
+      );
+
+      const users = await getAdminUsers(env, limit);
+
+      return response(request, env, {
+        success: true,
+        users
+      });
+    }
+
+    if (
+      method === "POST" &&
+      path === "/admin/users/status"
+    ) {
+      const body = await readBody(request);
+
+      const result = await setAdminUserStatus(
+        env,
+        admin,
+        body
+      );
+
+      return response(request, env, {
+        success: true,
+        ...result
+      });
+    }
+
+    if (
+      method === "GET" &&
+      path === "/admin/deposits"
+    ) {
+      const requests = await listRequests(
+        env,
+        "deposit"
+      );
+
+      return response(request, env, {
+        success: true,
+        requests
+      });
+    }
+
+    if (
+      method === "GET" &&
+      path === "/admin/withdrawals"
+    ) {
+      const requests = await listRequests(
+        env,
+        "withdraw"
+      );
+
+      return response(request, env, {
+        success: true,
+        requests
+      });
+    }
+
+    if (
+      method === "GET" &&
+      path === "/admin/wallet/requests"
+    ) {
+      const type = String(
+        url.searchParams.get("type") || "all"
+      ).toLowerCase();
+
+      const status = String(
+        url.searchParams.get("status") || ""
+      ).toLowerCase();
+
+      if (
+        ![
+          "all",
+          "deposit",
+          "withdraw",
+          "withdrawal"
+        ].includes(type) ||
+        (
+          status &&
+          ![
+            "pending",
+            "approved",
+            "rejected"
+          ].includes(status)
+        )
+      ) {
+        throw new Error(
+          "Invalid request filter."
+        );
+      }
+
+      const requests = await listRequests(
+        env,
+        type,
+        status
+      );
+
+      return response(request, env, {
+        success: true,
+        requests
+      });
+    }
+
+    if (
+      method === "POST" &&
+      path === "/admin/deposit/review"
+    ) {
+      const body = await readBody(request);
+      const result = await reviewDeposit(env, body);
+
+      return response(request, env, {
+        success: true,
+        ...result
+      });
+    }
+
+    if (
+      method === "POST" &&
+      path === "/admin/withdrawal/review"
+    ) {
+      const body = await readBody(request);
+      const result = await reviewWithdrawal(env, body);
+
+      return response(request, env, {
+        success: true,
+        ...result
+      });
+    }
+
+    const depositMatch = path.match(
+      /^\/admin\/deposit\/([^/]+)\/(approve|reject)$/
+    );
+
+    if (method === "POST" && depositMatch) {
+      const requestId = decodeURIComponent(
+        depositMatch[1]
+      );
+
+      const decision = depositMatch[2];
+
+      await readBody(request);
+
+      const result = await reviewDeposit(env, {
+        requestId,
+        decision
+      });
+
+      return response(request, env, {
+        success: true,
+        ...result
+      });
+    }
+
+    const withdrawMatch = path.match(
+      /^\/admin\/withdraw\/([^/]+)\/(approve|reject)$/
+    );
+
+    if (method === "POST" && withdrawMatch) {
+      const requestId = decodeURIComponent(
+        withdrawMatch[1]
+      );
+
+      const decision = withdrawMatch[2];
+
+      await readBody(request);
+
+      const result = await reviewWithdrawal(env, {
+        requestId,
+        decision
+      });
+
+      return response(request, env, {
+        success: true,
+        ...result
+      });
+    }
+
+    return response(request, env, {
+      success: false,
+      error: "Admin route not found."
+    }, 404);
+  }
+
+  /* USER AUTHENTICATION */
+
   const user = await authenticate(request, env);
   user.user_id = user.user_id || user.sub;
 
-  if (method === "GET" && path === "/wallet") {
-    const wallet = await getOrCreateWallet(env, user.user_id);
+  /* USER WALLET */
 
-    const available = Number(wallet.available_balance_paisa || 0);
-    const pending = Number(wallet.pending_balance_paisa || 0);
+  if (method === "GET" && path === "/wallet") {
+    const wallet = await getOrCreateWallet(
+      env,
+      user.user_id
+    );
+
+    const available = Number(
+      wallet.available_balance_paisa || 0
+    );
+
+    const pending = Number(
+      wallet.pending_balance_paisa || 0
+    );
 
     return response(request, env, {
       success: true,
@@ -996,8 +1976,14 @@ async function handleRequest(request, env) {
     });
   }
 
-  if (method === "GET" && path === "/wallet/transactions") {
-    const transactions = await listTransactions(env, user.user_id);
+  if (
+    method === "GET" &&
+    path === "/wallet/transactions"
+  ) {
+    const transactions = await listTransactions(
+      env,
+      user.user_id
+    );
 
     return response(request, env, {
       success: true,
@@ -1005,9 +1991,16 @@ async function handleRequest(request, env) {
     });
   }
 
-  if (method === "POST" && path === "/deposit/request") {
+  if (
+    method === "POST" &&
+    path === "/deposit/request"
+  ) {
     const body = await readBody(request);
-    const result = await createDeposit(env, user, body);
+    const result = await createDeposit(
+      env,
+      user,
+      body
+    );
 
     return response(request, env, {
       success: true,
@@ -1015,131 +2008,21 @@ async function handleRequest(request, env) {
     });
   }
 
-  if (method === "POST" && path === "/withdraw/request") {
+  if (
+    method === "POST" &&
+    path === "/withdraw/request"
+  ) {
     const body = await readBody(request);
-    const result = await createWithdrawal(env, user, body);
+    const result = await createWithdrawal(
+      env,
+      user,
+      body
+    );
 
     return response(request, env, {
       success: true,
       ...result
     });
-  }
-
-  /* ADMIN API */
-
-  if (path.startsWith("/admin/")) {
-    if (!isAdminUser(user, env)) {
-      throw new AuthError("Admin permission required.", 403);
-    }
-
-    if (method === "GET" && path === "/admin/deposits") {
-      const requests = await listRequests(env, "deposit");
-
-      return response(request, env, {
-        success: true,
-        requests
-      });
-    }
-
-    if (method === "GET" && path === "/admin/withdrawals") {
-      const requests = await listRequests(env, "withdraw");
-
-      return response(request, env, {
-        success: true,
-        requests
-      });
-    }
-
-    if (method === "GET" && path === "/admin/wallet/requests") {
-      const type = String(url.searchParams.get("type") || "all").toLowerCase();
-      const status = String(url.searchParams.get("status") || "").toLowerCase();
-
-      if (
-        !["all", "deposit", "withdraw", "withdrawal"].includes(type) ||
-        (status && !["pending", "approved", "rejected"].includes(status))
-      ) {
-        throw new Error("Invalid request filter.");
-      }
-
-      const requests = await listRequests(env, type, status);
-
-      return response(request, env, {
-        success: true,
-        requests
-      });
-    }
-
-    if (method === "POST" && path === "/admin/wallet/settings") {
-      const body = await readBody(request);
-      const settings = await setWalletSettings(env, body);
-
-      return response(request, env, {
-        success: true,
-        settings
-      });
-    }
-
-    if (method === "POST" && path === "/admin/deposit/review") {
-      const body = await readBody(request);
-      const result = await reviewDeposit(env, body);
-
-      return response(request, env, {
-        success: true,
-        ...result
-      });
-    }
-
-    if (method === "POST" && path === "/admin/withdrawal/review") {
-      const body = await readBody(request);
-      const result = await reviewWithdrawal(env, body);
-
-      return response(request, env, {
-        success: true,
-        ...result
-      });
-    }
-
-    const depositMatch = path.match(
-      /^\/admin\/deposit\/([^/]+)\/(approve|reject)$/
-    );
-
-    if (method === "POST" && depositMatch) {
-      const requestId = decodeURIComponent(depositMatch[1]);
-      const decision = depositMatch[2];
-
-      await readBody(request);
-
-      const result = await reviewDeposit(env, {
-        requestId,
-        decision
-      });
-
-      return response(request, env, {
-        success: true,
-        ...result
-      });
-    }
-
-    const withdrawMatch = path.match(
-      /^\/admin\/withdraw\/([^/]+)\/(approve|reject)$/
-    );
-
-    if (method === "POST" && withdrawMatch) {
-      const requestId = decodeURIComponent(withdrawMatch[1]);
-      const decision = withdrawMatch[2];
-
-      await readBody(request);
-
-      const result = await reviewWithdrawal(env, {
-        requestId,
-        decision
-      });
-
-      return response(request, env, {
-        success: true,
-        ...result
-      });
-    }
   }
 
   return response(request, env, {
@@ -1153,12 +2036,15 @@ export default {
     try {
       return await handleRequest(request, env);
     } catch (error) {
-      const status = error.status ||
+      const status =
+        error.status ||
         (error instanceof AuthError ? 401 : 500);
 
       return response(request, env, {
         success: false,
-        error: error.message || "Internal server error."
+        error:
+          error.message ||
+          "Internal server error."
       }, status);
     }
   }
