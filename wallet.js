@@ -313,4 +313,58 @@
     syncPaymentNumbersToDom();
     refreshWallet();
   }
+    document.addEventListener("submit", async function (e) {
+    const form = e.target;
+    if (!form || form.id !== "withdrawForm") return;
+    e.preventDefault();
+
+    const apiObj = window.api || window.GameZoraWalletAPI || window.WalletAPI;
+    if (!apiObj || typeof apiObj.requestWithdraw !== "function") {
+      showModalMessage("Wallet API পাওয়া যাচ্ছে না।");
+      return;
+    }
+
+    const amountInput = form.querySelector('input[type="number"], [name="amount"], #withdrawAmount');
+    const phoneInput = form.querySelector('[name="account_number"], [name="phone"], #withdrawPhone');
+    const passInput = form.querySelector('input[type="password"], [name="password"], #withdrawPassword');
+    const activeMethodBtn = form.querySelector("[data-gz-method].active, [data-method].active");
+
+    const amountBdt = Number(amountInput && amountInput.value ? amountInput.value : 0);
+    const accountNumber = String(phoneInput && phoneInput.value ? phoneInput.value : "").trim();
+    const password = String(passInput && passInput.value ? passInput.value : "");
+    const paymentMethod =
+      activeMethodBtn && /nagad/i.test(activeMethodBtn.dataset.gzMethod || activeMethodBtn.dataset.method || "")
+        ? "nagad"
+        : "bkash";
+
+    if (!amountBdt || amountBdt <= 0) {
+      showModalMessage("সঠিক অ্যামাউন্ট দিন।");
+      return;
+    }
+    if (!accountNumber) {
+      showModalMessage("সঠিক নম্বর দিন।");
+      return;
+    }
+
+    const submitBtn = form.querySelector('button[type="submit"]');
+    if (submitBtn) submitBtn.disabled = true;
+    showModalMessage("সাবমিট হচ্ছে...");
+
+    try {
+      await apiObj.requestWithdraw({
+        payment_method: paymentMethod,
+        amount_paisa: Math.round(amountBdt * 100),
+        account_number: accountNumber,
+        password
+      });
+      showModalMessage("উইথড্রো অনুরোধ জমা হয়েছে।");
+      if (passInput) passInput.value = "";
+      await refreshWallet();
+    } catch (err) {
+      showModalMessage((err && err.message) || "উইথড্রো ব্যর্থ হয়েছে।");
+    } finally {
+      if (submitBtn) submitBtn.disabled = false;
+    }
+  });
+
 })();
