@@ -6,8 +6,7 @@
     "https://gamezora-backend-v2.saffanmd699.workers.dev";
 
   const AUTH_WAIT_MS = 8000;
-  const REQUEST_TIMEOUT_MS = 20000;
-  const USER_PAGE_SIZE = 1000;
+  const REQUEST_TIMEOUT_MS = 15000;
 
   function getAuth() {
     if (!window.firebase || !firebase.auth) {
@@ -19,26 +18,32 @@
   async function waitForUser() {
     const auth = getAuth();
 
-    if (auth.currentUser) return auth.currentUser;
+    if (auth.currentUser) {
+      return auth.currentUser;
+    }
 
-    return await new Promise((resolve) => {
+    return new Promise((resolve) => {
       let done = false;
-      let unsub = () => {};
+      let unsub = null;
 
-      const timer = setTimeout(() => {
+      const finish = (user) => {
         if (done) return;
-        done = true;
-        unsub();
-        resolve(auth.currentUser || null);
-      }, AUTH_WAIT_MS);
 
-      unsub = auth.onAuthStateChanged((user) => {
-        if (done) return;
         done = true;
         clearTimeout(timer);
-        unsub();
+
+        if (typeof unsub === "function") {
+          unsub();
+        }
+
         resolve(user || null);
-      });
+      };
+
+      const timer = setTimeout(() => {
+        finish(auth.currentUser || null);
+      }, AUTH_WAIT_MS);
+
+      unsub = auth.onAuthStateChanged(finish);
     });
   }
 
@@ -49,17 +54,20 @@
       throw new Error("Admin login required.");
     }
 
-    return await user.getIdToken(forceRefresh);
+    return user.getIdToken(forceRefresh);
   }
 
-  async function fetchWithTimeout(url, options, timeoutMs = REQUEST_TIMEOUT_MS) {
+  async function fetchWithTimeout(url, options) {
     const controller =
       typeof AbortController !== "undefined"
         ? new AbortController()
         : null;
 
     const timer = controller
-      ? setTimeout(() => controller.abort(), timeoutMs)
+      ? setTimeout(
+          () => controller.abort(),
+          REQUEST_TIMEOUT_MS
+        )
       : null;
 
     try {
@@ -73,28 +81,24 @@
   }
 
   async function parseResponse(response) {
-    const rawText = await response.text().catch(() => "");
+    const raw = await response.text().catch(() => "");
 
-    if (!rawText) return {};
+    if (!raw) return {};
 
     try {
-      return JSON.parse(rawText);
+      return JSON.parse(raw);
     } catch (_) {
-      return { message: rawText.slice(0, 180) };
+      return {
+        message: raw.slice(0, 300)
+      };
     }
   }
 
-  function requireId(requestId) {
-    const id = String(requestId || "").trim();
-
-    if (!id) {
-      throw new Error("Missing request ID.");
-    }
-
-    return encodeURIComponent(id);
-  }
-
-  async function adminRequest(endpoint, options = {}, retryOnAuth = true) {
+  async function adminRequest(
+    endpoint,
+    options = {},
+    retryOnAuth = true
+  ) {
     const token = await getAuthToken(!retryOnAuth);
 
     const headers = {
@@ -119,14 +123,22 @@
       );
     } catch (err) {
       if (err && err.name === "AbortError") {
-        throw new Error("Admin server timed out. Please try again.");
+        throw new Error(
+          "Admin server timed out. Please try again."
+        );
       }
 
-      throw new Error("Network error while contacting admin API.");
+      throw new Error(
+        "Network error while contacting admin API."
+      );
     }
 
     if (response.status === 401 && retryOnAuth) {
-      return adminRequest(endpoint, options, false);
+      return adminRequest(
+        endpoint,
+        options,
+        false
+      );
     }
 
     const data = await parseResponse(response);
@@ -137,18 +149,32 @@
           ? "Admin session expired. Please login again."
           : response.status === 403
             ? "Admin permission denied."
-            : "Admin API request failed (" + response.status + ").";
+            : "Admin API request failed (" +
+              response.status +
+              ").";
 
       throw new Error(
-        data.error || data.message || fallback
+        data.error ||
+        data.message ||
+        fallback
       );
     }
 
     return data;
   }
 
-  function makeQuery(params = {}) {
-    const qs = new URLSearchParams();
+  function requireId(id) {
+    const value = String(id || "").trim();
+
+    if (!value) {
+      throw new Error("Missing request ID.");
+    }
+
+    return encodeURIComponent(value);
+  }
+
+  function queryString(params = {}) {
+    const query = new URLSearchParams();
 
     Object.keys(params).forEach((key) => {
       const value = params[key];
@@ -158,147 +184,108 @@
         value !== null &&
         String(value).trim() !== ""
       ) {
-        qs.set(key, String(value));
+        query.set(key, String(value));
       }
     });
 
-    const query = qs.toString();
+    const result = query.toString();
 
-    return query ? "?" + query : "";
-  }
-
-  /*
-   * Fetch ALL Firebase users.
-   * Worker must return:
-   * {
-   *   success: true,
-   *   users: [],
-   *   nextPageToken: "..." or null
-   * }
-   */
-  async function getAllUsers(params = {}) {
-    const users = [];
-    const seenTokens = new Set();
-
-    let pageToken = "";
-    let pageCount = 0;
-
-    while (true) {
-      pageCount++;
-
-      const queryParams = {
-        limit: USER_PAGE_SIZE
-      };
-
-      if (pageToken) {
-        queryParams.pageToken = pageToken;
-      }
-
-      const result = await adminRequest(
-        "/admin/users" + makeQuery(queryParams)
-      );
-
-      const pageUsers = Array.isArray(result.users)
-        ? result.users
-        : Array.isArray(result.items)
-          ? result.items
-          : Array.isArray(result.data)
-            ? result.data
-            : [];
-
-      users.push(...pageUsers);
-
-      const nextToken = String(
-        result.nextPageToken ||
-        result.next_page_token ||
-        ""
-      ).trim();
-
-      if (!nextToken) break;
-
-      if (seenTokens.has(nextToken)) {
-        throw new Error(
-          "User pagination stopped because the server repeated a page token."
-        );
-      }
-
-      seenTokens.add(nextToken);
-      pageToken = nextToken;
-    }
-
-    return {
-      success: true,
-      users,
-      totalUsers: users.length,
-      pagesFetched: pageCount
-    };
+    return result ? "?" + result : "";
   }
 
   const adminApi = {
-    getRequests: (params = {}) => {
-      return adminRequest(
+
+    // Dashboard statistics only.
+    // No user list and no pagination.
+    getOverview: () =>
+      adminRequest("/admin/overview"),
+
+    // Wallet request list.
+    getRequests: (params = {}) =>
+      adminRequest(
         "/admin/wallet/requests" +
-        makeQuery({
+        queryString({
           type: params.type,
           status: params.status
         })
-      );
-    },
+      ),
 
+    // Deposit approval.
     approveDeposit: (requestId, note = "") =>
       adminRequest(
-        "/admin/deposit/" + requireId(requestId) + "/approve",
+        "/admin/deposit/" +
+        requireId(requestId) +
+        "/approve",
         {
           method: "POST",
           body: JSON.stringify({ note })
         }
       ),
 
+    // Deposit rejection.
     rejectDeposit: (requestId, reason = "") =>
       adminRequest(
-        "/admin/deposit/" + requireId(requestId) + "/reject",
+        "/admin/deposit/" +
+        requireId(requestId) +
+        "/reject",
         {
           method: "POST",
           body: JSON.stringify({ reason })
         }
       ),
 
-    approveWithdraw: (requestId, trxId = "", note = "") =>
+    // Withdrawal approval.
+    approveWithdraw: (
+      requestId,
+      trxId = "",
+      note = ""
+    ) =>
       adminRequest(
-        "/admin/withdraw/" + requireId(requestId) + "/approve",
+        "/admin/withdraw/" +
+        requireId(requestId) +
+        "/approve",
         {
           method: "POST",
-          body: JSON.stringify({ trxId, note })
+          body: JSON.stringify({
+            trxId,
+            note
+          })
         }
       ),
 
+    // Withdrawal rejection.
     rejectWithdraw: (requestId, reason = "") =>
       adminRequest(
-        "/admin/withdraw/" + requireId(requestId) + "/reject",
+        "/admin/withdraw/" +
+        requireId(requestId) +
+        "/reject",
         {
           method: "POST",
           body: JSON.stringify({ reason })
         }
       ),
 
+    // Read payment settings.
     getSettings: async () => {
-      const res = await adminRequest(
+      const result = await adminRequest(
         "/admin/wallet/settings"
       );
 
-      const src = res.settings || res.data || res;
-
-      const bkashNumber =
-        src.bkashNumber ||
-        src.bkash_number ||
-        "";
+      const source =
+        result.settings ||
+        result.data ||
+        result;
 
       return {
-        ...res,
-        bkashNumber
+        ...result,
+        bkashNumber:
+          source.bkashNumber ||
+          source.bkash_number ||
+          ""
       };
     },
 
+    // Update payment settings.
     updateSettings: (payload = {}) => {
       const bkashNumber = String(
         payload.bkashNumber ||
@@ -321,40 +308,56 @@
       );
     },
 
-    getOverview: () =>
-      adminRequest("/admin/overview"),
+    // Lock / Unlock / Block / Unblock.
+    setUserStatus: (payload = {}) => {
+      const userId = String(
+        payload.user_id ||
+        payload.uid ||
+        ""
+      ).trim();
 
-    // Always fetch every page, not just the first 150 users.
-    getUsers: (params = {}) =>
-      getAllUsers(params),
+      const action = String(
+        payload.action || ""
+      )
+        .trim()
+        .toLowerCase();
 
-    setUserStatus: (payload = {}) =>
-      adminRequest(
+      if (!userId) {
+        throw new Error("User UID is required.");
+      }
+
+      if (
+        ![
+          "lock",
+          "unlock",
+          "block",
+          "unblock"
+        ].includes(action)
+      ) {
+        throw new Error("Invalid account action.");
+      }
+
+      return adminRequest(
         "/admin/users/status",
         {
           method: "POST",
           body: JSON.stringify({
-            user_id: String(
-              payload.user_id || ""
-            ).trim(),
-
+            user_id: userId,
             device_id: String(
               payload.device_id || ""
             ).trim(),
-
-            action: String(
-              payload.action || ""
-            ).trim().toLowerCase(),
-
+            action,
             reason: String(
               payload.reason || ""
             ).trim()
           })
         }
-      )
+      );
+    }
   };
 
   window.GZ_API_BASE = API_BASE_URL;
   window.GameZoraAdminAPI = adminApi;
   window.AdminAPI = adminApi;
+
 })();
