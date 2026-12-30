@@ -6,8 +6,7 @@
     transactions: [],
     bkashNumber: "01354055665",
     nagadNumber: "01812986899",
-    loading: false,
-    submittingWithdraw: false
+    loading: false
   };
 
   const HISTORY_TITLES = {
@@ -224,78 +223,9 @@
     }
   }
 
-  function getWalletApi() {
-    return window.api || window.GameZoraWalletAPI || window.WalletAPI || null;
-  }
-
-  async function handleWithdrawSubmit(btn) {
-    if (state.submittingWithdraw) return;
-
-    const apiObj = getWalletApi();
-    if (!apiObj || typeof apiObj.requestWithdraw !== "function") {
-      showModalMessage("Wallet API পাওয়া যাচ্ছে না।");
-      return;
-    }
-
-    const amountEl = document.getElementById("wdAmount");
-    const phoneEl = document.getElementById("wdBkash");
-    const passEl = document.getElementById("wdPassword");
-
-    const amountBdt = Number(amountEl ? amountEl.value : 0);
-    const phoneDigits = String(phoneEl ? phoneEl.value : "").replace(/\D/g, "");
-    const password = String(passEl ? passEl.value : "");
-
-    if (!Number.isFinite(amountBdt) || amountBdt <= 0) {
-      showModalMessage("সঠিক অ্যামাউন্ট দিন।");
-      return;
-    }
-    if (!/^1\d{9}$/.test(phoneDigits)) {
-      showModalMessage("সঠিক ১০ ডিজিটের নম্বর দিন।");
-      return;
-    }
-
-    state.submittingWithdraw = true;
-    if (btn) btn.disabled = true;
-    showModalMessage("সাবমিট হচ্ছে...");
-
-    try {
-      const res = await apiObj.requestWithdraw({
-        payment_method: "bkash",
-        paymentMethod: "bkash",
-        amount: amountBdt,
-        amount_paisa: Math.round(amountBdt * 100),
-        account_number: "0" + phoneDigits,
-        phone: "0" + phoneDigits,
-        password: password
-      });
-
-      if (res && res.success === false) {
-        showModalMessage(res.message || "উইথড্রো ব্যর্থ হয়েছে।");
-        return;
-      }
-
-      showModalMessage((res && res.message) || "উইথড্রো অনুরোধ জমা হয়েছে।");
-      if (passEl) passEl.value = "";
-      await refreshWallet();
-    } catch (err) {
-      showModalMessage((err && err.message) || "উইথড্রো ব্যর্থ হয়েছে।");
-    } finally {
-      state.submittingWithdraw = false;
-      if (btn) btn.disabled = false;
-    }
-  }
-
   document.addEventListener("click", async function (e) {
     const target = e.target;
     if (!target || typeof target.closest !== "function") return;
-
-    // Submit Withdraw
-    const withdrawSubmitBtn = target.closest("#submitWithdraw");
-    if (withdrawSubmitBtn) {
-      e.preventDefault();
-      await handleWithdrawSubmit(withdrawSubmitBtn);
-      return;
-    }
 
     // Open Deposit / Withdraw modals
     if (target.closest("#depositBtn")) {
@@ -307,7 +237,7 @@
       return;
     }
 
-    // Close Deposit / Withdraw modals
+    // Close Deposit / Withdraw modals (single source of truth)
     if (target.closest("#closeWalletModal, #withdrawCloseBtn")) {
       e.preventDefault();
       closeModal();
