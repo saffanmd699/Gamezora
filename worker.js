@@ -1203,21 +1203,15 @@ async function reviewDeposit(env, body) {
 }
 
 
+
 /* ADMIN WITHDRAW APPROVE / REJECT */
 
 async function reviewWithdrawal(env, body) {
   const id = String(body.requestId || "").trim();
-  const decision = String(
-    body.decision || ""
-  ).toLowerCase();
+  const decision = String(body.decision || "").toLowerCase();
 
-  if (
-    !id ||
-    !["approve", "reject"].includes(decision)
-  ) {
-    throw new Error(
-      "Invalid withdrawal review request."
-    );
+  if (!id || !["approve", "reject"].includes(decision)) {
+    throw new Error("Invalid withdrawal review request.");
   }
 
   const request = await env.DB.prepare(`
@@ -1227,75 +1221,57 @@ async function reviewWithdrawal(env, body) {
   `).bind(id).first();
 
   if (!request) {
-    throw new Error(
-      "Request not found or already reviewed."
-    );
+    throw new Error("Request not found or already reviewed.");
   }
 
+  const amount = Number(request.amount_paisa);
+  const userId = request.user_id;
   const marker = randomId("review_");
+  const reference = "withdraw_" + id;
+
+  if (!Number.isSafeInteger(amount) || amount <= 0) {
+    throw new Error("Invalid withdrawal amount.");
+  }
 
   if (decision === "reject") {
     const results = await env.DB.batch([
+      env.DB.prepare(`
+        UPDATE wallets
+        SET pending_balance_paisa =
+              pending_balance_paisa - ?,
+            updated_at = CURRENT_TIMESTAMP
+        WHERE user_id = ?
+          AND pending_balance_paisa >= ?
+          AND EXISTS (
+            SELECT 1
+            FROM withdrawal_requests
+            WHERE id = ?
+              AND user_id = ?
+              AND status = 'pending'
+          )
+      `).bind(amount, userId, amount, id, userId),
+
       env.DB.prepare(`
         UPDATE withdrawal_requests
         SET status = 'rejected',
             reviewed_at = ?
         WHERE id = ?
+          AND user_id = ?
           AND status = 'pending'
-      `).bind(marker, id),
-
-      env.DB.prepare(`
-        UPDATE wallets
-        SET pending_balance_paisa =
-              MAX(0, pending_balance_paisa - ?),
-            updated_at = CURRENT_TIMESTAMP
-        WHERE user_id = ?
-          AND EXISTS (
-            SELECT 1
-            FROM withdrawal_requests
-            WHERE id = ?
-              AND reviewed_at = ?
-              AND status = 'rejected'
-          )
-      `).bind(
-        request.amount_paisa,
-        request.user_id,
-        id,
-        marker
-      )
+      `).bind(marker, id, userId)
     ]);
 
     if (
       !results[0]?.meta?.changes ||
       !results[1]?.meta?.changes
     ) {
-      throw new Error(
-        "Withdrawal rejection failed."
-      );
+      throw new Error("Withdrawal rejection failed.");
     }
 
     return { status: "rejected" };
   }
 
   const results = await env.DB.batch([
-    env.DB.prepare(`
-      UPDATE withdrawal_requests
-      SET status = 'approved',
-          reviewed_at = ?
-      WHERE id = ?
-        AND status = 'pending'
-        AND EXISTS (
-          SELECT 1
-          FROM wallets
-          WHERE wallets.user_id =
-                withdrawal_requests.user_id
-            AND wallets.available_balance_paisa >=
-                withdrawal_requests.amount_paisa
-            AND wallets.pending_balance_paisa >=
-                withdrawal_requests.amount_paisa
-        )
-    `).bind(marker, id),
-
     env.DB.prepare(`
       UPDATE wallets
       SET available_balance_paisa =
@@ -1304,53 +1280,61 @@ async function reviewWithdrawal(env, body) {
             pending_balance_paisa - ?,
           updated_at = CURRENT_TIMESTAMP
       WHERE user_id = ?
-        AND pending_balance_paisa >= ?
         AND available_balance_paisa >= ?
+        AND pending_balance_paisa >= ?
         AND EXISTS (
           SELECT 1
           FROM withdrawal_requests
           WHERE id = ?
-            AND reviewed_at = ?
-            AND status = 'approved'
             AND user_id = ?
+            AND status = 'pending'
         )
-    `).bind(
-      request.amount_paisa,
-      request.amount_paisa,
-      request.user_id,
-      request.amount_paisa,
-      request.amount_paisa,
-      id,
-      marker,
-      request.user_id
-    ),
-
-    env.DB.prepare(`
-      INSERT INTO wallet_transactions
-        (id, user_id, type, amount_paisa,
-         reference_id, description)
-      SELECT
-        ?,
-        user_id,
-        'withdraw',
-        amount_paisa,
-        ?,
-        'Withdrawal approved'
-      FROM withdrawal_requests
-      WHERE id = ?
-        AND reviewed_at = ?
-        AND status = 'approved'
         AND NOT EXISTS (
           SELECT 1
           FROM wallet_transactions
           WHERE reference_id = ?
         )
     `).bind(
+      amount, amount, userId,
+      amount, amount, id, userId, reference
+    ),
+
+    env.DB.prepare(`
+      UPDATE withdrawal_requests
+      SET status = 'approved',
+          reviewed_at = ?
+      WHERE id = ?
+        AND user_id = ?
+        AND status = 'pending'
+    `).bind(marker, id, userId),
+
+    env.DB.prepare(`
+      INSERT INTO wallet_transactions
+        (id, user_id, type, amount_paisa,
+         reference_id, description)
+      SELECT ?, ?, 'withdraw', ?, ?, 'Withdrawal approved'
+      WHERE EXISTS (
+        SELECT 1
+        FROM withdrawal_requests
+        WHERE id = ?
+          AND user_id = ?
+          AND status = 'approved'
+          AND reviewed_at = ?
+      )
+      AND NOT EXISTS (
+        SELECT 1
+        FROM wallet_transactions
+        WHERE reference_id = ?
+      )
+    `).bind(
       randomId("tx_"),
-      "withdraw_" + id,
+      userId,
+      amount,
+      reference,
       id,
+      userId,
       marker,
-      "withdraw_" + id
+      reference
     )
   ]);
 
@@ -1367,6 +1351,8 @@ async function reviewWithdrawal(env, body) {
   return { status: "approved" };
 }
 
+
+       
 /* ADMIN DASHBOARD OVERVIEW */
 
 async function getAdminOverview(env) {
