@@ -248,7 +248,9 @@
 
     filtered.forEach((item) => {
       const id = item.id || item.request_id || "";
-      const type = String(item.type || "deposit").toLowerCase();
+      const type = String(
+  item.type || item.request_type || item.requestType || "deposit"
+).toLowerCase();
       const status = normalizeStatus(item.status);
       const phone =
         item.sender_number ||
