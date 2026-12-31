@@ -1204,6 +1204,8 @@ async function reviewDeposit(env, body) {
 
 
 
+
+
 /* ADMIN WITHDRAW APPROVE / REJECT */
 
 async function reviewWithdrawal(env, body) {
@@ -1258,6 +1260,7 @@ async function reviewWithdrawal(env, body) {
         WHERE id = ?
           AND user_id = ?
           AND status = 'pending'
+          AND changes() > 0
       `).bind(marker, id, userId)
     ]);
 
@@ -1306,6 +1309,7 @@ async function reviewWithdrawal(env, body) {
       WHERE id = ?
         AND user_id = ?
         AND status = 'pending'
+        AND changes() > 0
     `).bind(marker, id, userId),
 
     env.DB.prepare(`
