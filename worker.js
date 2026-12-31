@@ -847,7 +847,6 @@ async function createDeposit(env, user, body) {
   };
 }
 
-
 /* WITHDRAW REQUEST */
 
 async function createWithdrawal(env, user, body) {
@@ -866,13 +865,44 @@ async function createWithdrawal(env, user, body) {
     body.paymentMethod || body.payment_method
   );
 
+  const clientRequestId = String(
+    body.clientRequestId ||
+    body.client_request_id ||
+    body.requestKey ||
+    ""
+  ).trim().slice(0, 120);
+
   await getOrCreateWallet(env, user.user_id);
 
-  const id = randomId("wd_");
+  const recentDuplicate = await env.DB.prepare(`
+    SELECT id, status
+    FROM withdrawal_requests
+    WHERE user_id = ?
+      AND amount_paisa = ?
+      AND bkash_number = ?
+      AND payment_method = ?
+      AND status = 'pending'
+      AND created_at >= datetime('now', '-15 seconds')
+    ORDER BY created_at DESC
+    LIMIT 1
+  `).bind(user.user_id, amount, number, method).first();
+
+  if (recentDuplicate) {
+    return {
+      requestId: recentDuplicate.id,
+      status: recentDuplicate.status,
+      deduplicated: true,
+      message: "আপনার Withdraw অনুরোধ ইতিমধ্যে জমা হয়েছে।"
+    };
+  }
+
+  const id = clientRequestId
+    ? "wd_" + clientRequestId.replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 60)
+    : randomId("wd_");
 
   const results = await env.DB.batch([
     env.DB.prepare(`
-      INSERT INTO withdrawal_requests
+      INSERT OR IGNORE INTO withdrawal_requests
         (id, user_id, amount_paisa, bkash_number,
          payment_method, status)
       SELECT ?, user_id, ?, ?, ?, 'pending'
@@ -902,17 +932,36 @@ async function createWithdrawal(env, user, body) {
             AND user_id = ?
             AND status = 'pending'
         )
+        AND NOT EXISTS (
+          SELECT 1
+          FROM wallet_transactions
+          WHERE reference_id = ?
+        )
     `).bind(
       amount,
       amount,
       user.user_id,
       amount,
       id,
-      user.user_id
+      user.user_id,
+      "withdraw_" + id
     )
   ]);
 
   if (!results[0]?.meta?.changes) {
+    const existing = await env.DB.prepare(
+      "SELECT id, status FROM withdrawal_requests WHERE id = ? AND user_id = ?"
+    ).bind(id, user.user_id).first();
+
+    if (existing) {
+      return {
+        requestId: existing.id,
+        status: existing.status,
+        deduplicated: true,
+        message: "আপনার Withdraw অনুরোধ ইতিমধ্যে জমা হয়েছে।"
+      };
+    }
+
     throw new Error("পর্যাপ্ত Available Balance নেই।");
   }
 
@@ -926,8 +975,6 @@ async function createWithdrawal(env, user, body) {
     message: "আপনার Withdraw অনুরোধ জমা হয়েছে।"
   };
 }
-
-
 
 /* ADMIN REQUEST LIST */
 
@@ -1187,9 +1234,6 @@ async function reviewDeposit(env, body) {
   return { status: "approved" };
 }
 
-
-
-
 /* ADMIN WITHDRAW APPROVE / REJECT */
 
 async function reviewWithdrawal(env, body) {
@@ -1220,12 +1264,6 @@ async function reviewWithdrawal(env, body) {
   }
 
   await getOrCreateWallet(env, userId);
-
-  /*
-    REJECT:
-    1. Request rejected হবে।
-    2. Pending থেকে কমবে এবং Available Balance-এ টাকা ফেরত যাবে।
-  */
 
   if (decision === "reject") {
     const results = await env.DB.batch([
@@ -1280,13 +1318,6 @@ async function reviewWithdrawal(env, body) {
 
     return { status: "rejected" };
   }
-
-  /*
-    APPROVE:
-    1. Request approved হবে।
-    2. শুধু Pending Balance কমবে (Available আগেই কাটা হয়েছে)।
-    3. Transaction Ledger-এ একবার Entry হবে।
-  */
 
   const results = await env.DB.batch([
     env.DB.prepare(`
@@ -1385,8 +1416,6 @@ async function reviewWithdrawal(env, body) {
 
   return { status: "approved" };
 }
-
-  
 
 /* ADMIN DASHBOARD OVERVIEW */
 
@@ -2096,13 +2125,16 @@ export default {
       return await handleRequest(request, env);
     } catch (error) {
       const status =
-        error.status ||
-        (error instanceof AuthError ? 401 : 500);
+        error instanceof AuthError
+          ? error.status
+          : typeof error?.status === "number"
+            ? error.status
+            : 500;
 
       return response(request, env, {
         success: false,
         error:
-          error.message ||
+          error?.message ||
           "Internal server error."
       }, status);
     }
