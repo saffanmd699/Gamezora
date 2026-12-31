@@ -882,7 +882,12 @@ async function createWithdrawal(env, user, body) {
       FROM wallets
       WHERE user_id = ?
         AND available_balance_paisa -
-            pending_balance_paisa >= ?
+    COALESCE((
+      SELECT SUM(wr.amount_paisa)
+      FROM withdrawal_requests wr
+      WHERE wr.user_id = wallets.user_id
+        AND wr.status = 'pending'
+    ), 0) >= ?
     `).bind(
       id,
       amount,
