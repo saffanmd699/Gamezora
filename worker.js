@@ -847,6 +847,7 @@ async function createDeposit(env, user, body) {
   };
 }
 
+
 /* WITHDRAW REQUEST */
 
 async function createWithdrawal(env, user, body) {
@@ -877,13 +878,7 @@ async function createWithdrawal(env, user, body) {
       SELECT ?, user_id, ?, ?, ?, 'pending'
       FROM wallets
       WHERE user_id = ?
-        AND available_balance_paisa -
-          COALESCE((
-            SELECT SUM(wr.amount_paisa)
-            FROM withdrawal_requests wr
-            WHERE wr.user_id = wallets.user_id
-              AND wr.status = 'pending'
-          ), 0) >= ?
+        AND available_balance_paisa >= ?
     `).bind(
       id,
       amount,
@@ -895,10 +890,11 @@ async function createWithdrawal(env, user, body) {
 
     env.DB.prepare(`
       UPDATE wallets
-      SET pending_balance_paisa =
-            pending_balance_paisa + ?,
+      SET available_balance_paisa = available_balance_paisa - ?,
+          pending_balance_paisa = pending_balance_paisa + ?,
           updated_at = CURRENT_TIMESTAMP
       WHERE user_id = ?
+        AND available_balance_paisa >= ?
         AND EXISTS (
           SELECT 1
           FROM withdrawal_requests
@@ -908,7 +904,9 @@ async function createWithdrawal(env, user, body) {
         )
     `).bind(
       amount,
+      amount,
       user.user_id,
+      amount,
       id,
       user.user_id
     )
@@ -928,6 +926,8 @@ async function createWithdrawal(env, user, body) {
     message: "আপনার Withdraw অনুরোধ জমা হয়েছে।"
   };
 }
+
+
 
 /* ADMIN REQUEST LIST */
 
@@ -1187,6 +1187,9 @@ async function reviewDeposit(env, body) {
   return { status: "approved" };
 }
 
+
+
+
 /* ADMIN WITHDRAW APPROVE / REJECT */
 
 async function reviewWithdrawal(env, body) {
@@ -1221,8 +1224,7 @@ async function reviewWithdrawal(env, body) {
   /*
     REJECT:
     1. Request rejected হবে।
-    2. একই Batch-এ Pending Balance থেকে টাকা ফেরত যাবে।
-    3. Available Balance পরিবর্তন হবে না।
+    2. Pending থেকে কমবে এবং Available Balance-এ টাকা ফেরত যাবে।
   */
 
   if (decision === "reject") {
@@ -1245,7 +1247,9 @@ async function reviewWithdrawal(env, body) {
 
       env.DB.prepare(`
         UPDATE wallets
-        SET pending_balance_paisa =
+        SET available_balance_paisa =
+              available_balance_paisa + ?,
+            pending_balance_paisa =
               pending_balance_paisa - ?,
             updated_at = CURRENT_TIMESTAMP
         WHERE user_id = ?
@@ -1258,6 +1262,7 @@ async function reviewWithdrawal(env, body) {
               AND reviewed_at = ?
           )
       `).bind(
+        amount,
         amount,
         userId,
         id,
@@ -1278,10 +1283,9 @@ async function reviewWithdrawal(env, body) {
 
   /*
     APPROVE:
-    1. Request approved হবে যদি Available ও Pending যথেষ্ট থাকে।
-    2. Available এবং Pending থেকে একবার করে টাকা কমবে।
+    1. Request approved হবে।
+    2. শুধু Pending Balance কমবে (Available আগেই কাটা হয়েছে)।
     3. Transaction Ledger-এ একবার Entry হবে।
-    4. একই Request আবার Approve করা যাবে না।
   */
 
   const results = await env.DB.batch([
@@ -1296,8 +1300,6 @@ async function reviewWithdrawal(env, body) {
           SELECT 1
           FROM wallets
           WHERE wallets.user_id = withdrawal_requests.user_id
-            AND wallets.available_balance_paisa >=
-                withdrawal_requests.amount_paisa
             AND wallets.pending_balance_paisa >=
                 withdrawal_requests.amount_paisa
         )
@@ -1315,9 +1317,7 @@ async function reviewWithdrawal(env, body) {
 
     env.DB.prepare(`
       UPDATE wallets
-      SET available_balance_paisa =
-            available_balance_paisa - ?,
-          pending_balance_paisa =
+      SET pending_balance_paisa =
             pending_balance_paisa - ?,
           updated_at = CURRENT_TIMESTAMP
       WHERE user_id = ?
@@ -1330,7 +1330,6 @@ async function reviewWithdrawal(env, body) {
             AND reviewed_at = ?
         )
     `).bind(
-      amount,
       amount,
       userId,
       id,
@@ -1380,12 +1379,14 @@ async function reviewWithdrawal(env, body) {
     !results[2]?.meta?.changes
   ) {
     throw new Error(
-      "Withdrawal approval failed or balance insufficient."
+      "Withdrawal approval failed."
     );
   }
 
   return { status: "approved" };
 }
+
+  
 
 /* ADMIN DASHBOARD OVERVIEW */
 
