@@ -1,4 +1,3 @@
-
 const DEFAULT_ALLOWED_ORIGINS = [
   "https://saffanmd699.github.io",
   "https://nmd699.github.io",
@@ -72,7 +71,11 @@ function parseAmountToPaisa(value) {
 
   const paisa = Math.round(amount * 100);
 
-  if (paisa <= 0 || paisa > MAX_AMOUNT_PAISA) {
+  if (
+    !Number.isSafeInteger(paisa) ||
+    paisa <= 0 ||
+    paisa > MAX_AMOUNT_PAISA
+  ) {
     throw new Error("টাকার পরিমাণ সীমার বাইরে।");
   }
 
@@ -311,7 +314,6 @@ let adminTokenCache = {
   expiresAt: 0
 };
 
- 
 function base64UrlEncode(value) {
   let bytes;
 
@@ -328,9 +330,7 @@ function base64UrlEncode(value) {
   } else if (Array.isArray(value)) {
     bytes = new Uint8Array(value);
   } else {
-    throw new Error(
-      "Invalid data for Base64URL encoding."
-    );
+    throw new Error("Invalid data for Base64URL encoding.");
   }
 
   let binary = "";
@@ -344,7 +344,6 @@ function base64UrlEncode(value) {
     .replace(/\//g, "_")
     .replace(/=+$/g, "");
 }
-
 
 function pemToBytes(pem) {
   const clean = pem
@@ -584,8 +583,7 @@ async function updateFirebaseUserStatus(
   return data;
 }
 
-/* ADMIN USERS FOR LOCK SELECTOR
-   This is only for the lock selector, not a dashboard page. */
+/* ADMIN USERS FOR LOCK SELECTOR */
 
 async function getAdminUsers(env, limit = 150) {
   const token = await getFirebaseAdminToken(env);
@@ -828,9 +826,7 @@ async function createDeposit(env, user, body) {
       !results[0]?.meta?.changes ||
       !results[1]?.meta?.changes
     ) {
-      throw new Error(
-        "Deposit request তৈরি করা যায়নি।"
-      );
+      throw new Error("Deposit request তৈরি করা যায়নি।");
     }
   } catch (error) {
     if (
@@ -882,12 +878,12 @@ async function createWithdrawal(env, user, body) {
       FROM wallets
       WHERE user_id = ?
         AND available_balance_paisa -
-    COALESCE((
-      SELECT SUM(wr.amount_paisa)
-      FROM withdrawal_requests wr
-      WHERE wr.user_id = wallets.user_id
-        AND wr.status = 'pending'
-    ), 0) >= ?
+          COALESCE((
+            SELECT SUM(wr.amount_paisa)
+            FROM withdrawal_requests wr
+            WHERE wr.user_id = wallets.user_id
+              AND wr.status = 'pending'
+          ), 0) >= ?
     `).bind(
       id,
       amount,
@@ -919,15 +915,11 @@ async function createWithdrawal(env, user, body) {
   ]);
 
   if (!results[0]?.meta?.changes) {
-    throw new Error(
-      "পর্যাপ্ত Available Balance নেই।"
-    );
+    throw new Error("পর্যাপ্ত Available Balance নেই।");
   }
 
   if (!results[1]?.meta?.changes) {
-    throw new Error(
-      "Withdraw request তৈরি করা যায়নি।"
-    );
+    throw new Error("Withdraw request তৈরি করা যায়নি।");
   }
 
   return {
@@ -1023,7 +1015,6 @@ async function listRequests(env, type, status = "") {
 
 /* ADMIN DEPOSIT APPROVE / REJECT */
 
-
 async function reviewDeposit(env, body) {
   const id = String(body.requestId || "").trim();
   const decision = String(body.decision || "").toLowerCase();
@@ -1047,7 +1038,14 @@ async function reviewDeposit(env, body) {
     );
   }
 
-  await getOrCreateWallet(env, request.user_id);
+  const amount = Number(request.amount_paisa);
+  const userId = request.user_id;
+
+  if (!Number.isSafeInteger(amount) || amount <= 0) {
+    throw new Error("Invalid deposit amount.");
+  }
+
+  await getOrCreateWallet(env, userId);
 
   const marker = randomId("review_");
 
@@ -1058,6 +1056,7 @@ async function reviewDeposit(env, body) {
         SET status = 'rejected',
             reviewed_at = ?
         WHERE id = ?
+          AND user_id = ?
           AND status = 'pending'
           AND EXISTS (
             SELECT 1
@@ -1066,7 +1065,7 @@ async function reviewDeposit(env, body) {
               AND wallets.pending_balance_paisa >=
                   deposit_requests.amount_paisa
           )
-      `).bind(marker, id),
+      `).bind(marker, id, userId),
 
       env.DB.prepare(`
         UPDATE wallets
@@ -1074,7 +1073,6 @@ async function reviewDeposit(env, body) {
               pending_balance_paisa - ?,
             updated_at = CURRENT_TIMESTAMP
         WHERE user_id = ?
-          AND pending_balance_paisa >= ?
           AND EXISTS (
             SELECT 1
             FROM deposit_requests
@@ -1083,14 +1081,7 @@ async function reviewDeposit(env, body) {
               AND status = 'rejected'
               AND reviewed_at = ?
           )
-      `).bind(
-        request.amount_paisa,
-        request.user_id,
-        request.amount_paisa,
-        id,
-        request.user_id,
-        marker
-      )
+      `).bind(amount, userId, id, userId, marker)
     ]);
 
     if (
@@ -1111,6 +1102,7 @@ async function reviewDeposit(env, body) {
       SET status = 'approved',
           reviewed_at = ?
       WHERE id = ?
+        AND user_id = ?
         AND status = 'pending'
         AND EXISTS (
           SELECT 1
@@ -1124,7 +1116,7 @@ async function reviewDeposit(env, body) {
           FROM wallet_transactions
           WHERE reference_id = ?
         )
-    `).bind(marker, id, referenceId),
+    `).bind(marker, id, userId, referenceId),
 
     env.DB.prepare(`
       UPDATE wallets
@@ -1134,7 +1126,6 @@ async function reviewDeposit(env, body) {
             pending_balance_paisa - ?,
           updated_at = CURRENT_TIMESTAMP
       WHERE user_id = ?
-        AND pending_balance_paisa >= ?
         AND EXISTS (
           SELECT 1
           FROM deposit_requests
@@ -1144,12 +1135,11 @@ async function reviewDeposit(env, body) {
             AND reviewed_at = ?
         )
     `).bind(
-      request.amount_paisa,
-      request.amount_paisa,
-      request.user_id,
-      request.amount_paisa,
+      amount,
+      amount,
+      userId,
       id,
-      request.user_id,
+      userId,
       marker
     ),
 
@@ -1169,11 +1159,6 @@ async function reviewDeposit(env, body) {
         AND user_id = ?
         AND status = 'approved'
         AND reviewed_at = ?
-        AND EXISTS (
-          SELECT 1
-          FROM wallets
-          WHERE wallets.user_id = deposit_requests.user_id
-        )
         AND NOT EXISTS (
           SELECT 1
           FROM wallet_transactions
@@ -1183,7 +1168,7 @@ async function reviewDeposit(env, body) {
       randomId("tx_"),
       referenceId,
       id,
-      request.user_id,
+      userId,
       marker,
       referenceId
     )
@@ -1201,10 +1186,6 @@ async function reviewDeposit(env, body) {
 
   return { status: "approved" };
 }
-
-
-
-
 
 /* ADMIN WITHDRAW APPROVE / REJECT */
 
@@ -1235,24 +1216,17 @@ async function reviewWithdrawal(env, body) {
     throw new Error("Invalid withdrawal amount.");
   }
 
+  await getOrCreateWallet(env, userId);
+
+  /*
+    REJECT:
+    1. Request rejected হবে।
+    2. একই Batch-এ Pending Balance থেকে টাকা ফেরত যাবে।
+    3. Available Balance পরিবর্তন হবে না।
+  */
+
   if (decision === "reject") {
     const results = await env.DB.batch([
-      env.DB.prepare(`
-        UPDATE wallets
-        SET pending_balance_paisa =
-              pending_balance_paisa - ?,
-            updated_at = CURRENT_TIMESTAMP
-        WHERE user_id = ?
-          AND pending_balance_paisa >= ?
-          AND EXISTS (
-            SELECT 1
-            FROM withdrawal_requests
-            WHERE id = ?
-              AND user_id = ?
-              AND status = 'pending'
-          )
-      `).bind(amount, userId, amount, id, userId),
-
       env.DB.prepare(`
         UPDATE withdrawal_requests
         SET status = 'rejected',
@@ -1260,8 +1234,36 @@ async function reviewWithdrawal(env, body) {
         WHERE id = ?
           AND user_id = ?
           AND status = 'pending'
-          AND changes() > 0
-      `).bind(marker, id, userId)
+          AND EXISTS (
+            SELECT 1
+            FROM wallets
+            WHERE wallets.user_id = withdrawal_requests.user_id
+              AND wallets.pending_balance_paisa >=
+                  withdrawal_requests.amount_paisa
+          )
+      `).bind(marker, id, userId),
+
+      env.DB.prepare(`
+        UPDATE wallets
+        SET pending_balance_paisa =
+              pending_balance_paisa - ?,
+            updated_at = CURRENT_TIMESTAMP
+        WHERE user_id = ?
+          AND EXISTS (
+            SELECT 1
+            FROM withdrawal_requests
+            WHERE id = ?
+              AND user_id = ?
+              AND status = 'rejected'
+              AND reviewed_at = ?
+          )
+      `).bind(
+        amount,
+        userId,
+        id,
+        userId,
+        marker
+      )
     ]);
 
     if (
@@ -1274,7 +1276,43 @@ async function reviewWithdrawal(env, body) {
     return { status: "rejected" };
   }
 
+  /*
+    APPROVE:
+    1. Request approved হবে যদি Available ও Pending যথেষ্ট থাকে।
+    2. Available এবং Pending থেকে একবার করে টাকা কমবে।
+    3. Transaction Ledger-এ একবার Entry হবে।
+    4. একই Request আবার Approve করা যাবে না।
+  */
+
   const results = await env.DB.batch([
+    env.DB.prepare(`
+      UPDATE withdrawal_requests
+      SET status = 'approved',
+          reviewed_at = ?
+      WHERE id = ?
+        AND user_id = ?
+        AND status = 'pending'
+        AND EXISTS (
+          SELECT 1
+          FROM wallets
+          WHERE wallets.user_id = withdrawal_requests.user_id
+            AND wallets.available_balance_paisa >=
+                withdrawal_requests.amount_paisa
+            AND wallets.pending_balance_paisa >=
+                withdrawal_requests.amount_paisa
+        )
+        AND NOT EXISTS (
+          SELECT 1
+          FROM wallet_transactions
+          WHERE reference_id = ?
+        )
+    `).bind(
+      marker,
+      id,
+      userId,
+      reference
+    ),
+
     env.DB.prepare(`
       UPDATE wallets
       SET available_balance_paisa =
@@ -1283,40 +1321,34 @@ async function reviewWithdrawal(env, body) {
             pending_balance_paisa - ?,
           updated_at = CURRENT_TIMESTAMP
       WHERE user_id = ?
-        AND available_balance_paisa >= ?
-        AND pending_balance_paisa >= ?
         AND EXISTS (
           SELECT 1
           FROM withdrawal_requests
           WHERE id = ?
             AND user_id = ?
-            AND status = 'pending'
-        )
-        AND NOT EXISTS (
-          SELECT 1
-          FROM wallet_transactions
-          WHERE reference_id = ?
+            AND status = 'approved'
+            AND reviewed_at = ?
         )
     `).bind(
-      amount, amount, userId,
-      amount, amount, id, userId, reference
+      amount,
+      amount,
+      userId,
+      id,
+      userId,
+      marker
     ),
-
-    env.DB.prepare(`
-      UPDATE withdrawal_requests
-      SET status = 'approved',
-          reviewed_at = ?
-      WHERE id = ?
-        AND user_id = ?
-        AND status = 'pending'
-        AND changes() > 0
-    `).bind(marker, id, userId),
 
     env.DB.prepare(`
       INSERT INTO wallet_transactions
         (id, user_id, type, amount_paisa,
          reference_id, description)
-      SELECT ?, ?, 'withdraw', ?, ?, 'Withdrawal approved'
+      SELECT
+        ?,
+        ?,
+        'withdraw',
+        ?,
+        ?,
+        'Withdrawal approved'
       WHERE EXISTS (
         SELECT 1
         FROM withdrawal_requests
@@ -1355,8 +1387,6 @@ async function reviewWithdrawal(env, body) {
   return { status: "approved" };
 }
 
-
-       
 /* ADMIN DASHBOARD OVERVIEW */
 
 async function getAdminOverview(env) {
@@ -1870,9 +1900,7 @@ async function handleRequest(request, env) {
           ].includes(status)
         )
       ) {
-        throw new Error(
-          "Invalid request filter."
-        );
+        throw new Error("Invalid request filter.");
       }
 
       const requests = await listRequests(
@@ -1924,8 +1952,6 @@ async function handleRequest(request, env) {
 
       const decision = depositMatch[2];
 
-      await readBody(request);
-
       const result = await reviewDeposit(env, {
         requestId,
         decision
@@ -1947,8 +1973,6 @@ async function handleRequest(request, env) {
       );
 
       const decision = withdrawMatch[2];
-
-      await readBody(request);
 
       const result = await reviewWithdrawal(env, {
         requestId,
