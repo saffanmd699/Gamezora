@@ -2,6 +2,8 @@
 (function () {
   "use strict";
 
+  const LOGIN_SESSION_KEY = "gz_login_completed";
+
   const state = {
     historyType: "all",
     transactions: [],
@@ -42,12 +44,25 @@
     return auth ? auth.currentUser : null;
   }
 
+  function hasExplicitLogin() {
+    try {
+      return (
+        sessionStorage.getItem(LOGIN_SESSION_KEY) === "yes"
+      );
+    } catch (error) {
+      return false;
+    }
+  }
+
   function isAuthenticated() {
+    const user = getCurrentUser();
+
     return Boolean(
+      hasExplicitLogin() &&
       state.authReady &&
       state.currentUid &&
-      getCurrentUser() &&
-      getCurrentUser().uid === state.currentUid
+      user &&
+      user.uid === state.currentUid
     );
   }
 
@@ -91,6 +106,7 @@
     const depMsg = document.getElementById("gzDepositMessage");
 
     showModalMessage("");
+
     if (depMsg) depMsg.textContent = "";
 
     if (depositForm) {
@@ -168,9 +184,11 @@
     const method = getActivePaymentMethod();
 
     const numEl = document.getElementById("gzPaymentNumber");
+
     const stepNumEl = document.querySelector(
       ".gz-step .step-num-txt"
     );
+
     const quickLabel = document.querySelector(
       "#quickCopyBtn .copy-label"
     );
@@ -213,9 +231,11 @@
     const mainEl = document.getElementById("mainBalance");
     const bonusEl = document.getElementById("bonusBalance");
     const pendingEl = document.getElementById("pendingBalance");
+
     const pendingCardEl = document.getElementById(
       "pendingBalanceCard"
     );
+
     const notifBadge = document.getElementById("notifBadge");
 
     const mainPaisa =
@@ -781,7 +801,10 @@
     if (!auth || typeof auth.onAuthStateChanged !== "function") {
       state.authReady = true;
       state.currentUid = null;
+      state.requestVersion++;
+
       clearWalletForLoggedOutUser();
+      closeModal();
 
       console.error(
         "Firebase Auth is not available. Wallet remains cleared."
@@ -796,19 +819,20 @@
       state.requestVersion++;
       state.loading = false;
 
-      if (!user) {
+      // Firebase-এর পুরোনো সেশন একা Wallet খুলতে পারবে না
+      if (!user || !hasExplicitLogin()) {
         state.currentUid = null;
+
         clearWalletForLoggedOutUser();
         closeModal();
+
         return;
       }
 
       state.currentUid = user.uid;
 
-      // পুরোনো অ্যাকাউন্টের ডেটা আগে মুছে দিন
+      // পুরোনো ডেটা মুছে বর্তমান ইউজারের Wallet লোড
       clearWalletForLoggedOutUser();
-
-      // বর্তমান Firebase user-এর Wallet লোড করুন
       refreshWallet(true);
     });
   }
