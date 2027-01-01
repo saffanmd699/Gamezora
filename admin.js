@@ -8,7 +8,8 @@
     pendingAction: null,
     uiBound: false,
     reqSeq: 0,
-    usersSyncing: false
+    usersSyncing: false,
+    showAll: false
   };
 
   function getApi() {
@@ -342,6 +343,19 @@
 
     setStatus(filtered.length + " Records found", false);
 
+    if (els.refreshBtn) {
+      els.refreshBtn.textContent = state.showAll
+        ? "Show Less ↑"
+        : "View All →";
+
+      els.refreshBtn.style.display =
+        filtered.length > 4 ? "inline-flex" : "none";
+    }
+
+    const visibleItems = state.showAll
+      ? filtered
+      : filtered.slice(0, 4);
+
     els.list.replaceChildren();
 
     if (!filtered.length) {
@@ -352,7 +366,7 @@
       return;
     }
 
-    filtered.forEach((item) => {
+    visibleItems.forEach((item) => {
       const id = item.id || item.request_id || "";
 
       const type = String(
@@ -542,11 +556,6 @@
     setDiag("");
 
     try {
-      /*
-       * Always load the complete request list.
-       * Filters are applied locally in renderList().
-       * This keeps Dashboard KPI totals independent of filters.
-       */
       const res = await adminApi.getRequests({});
 
       if (seq !== state.reqSeq) return;
@@ -556,10 +565,8 @@
 
       state.allItems = Array.isArray(items) ? items : [];
 
-      // KPI always uses the complete request list.
       updateKPIs(state.allItems);
 
-      // Search and filters are applied only to the visible list.
       renderList();
 
       if (!options.preserveToast) {
@@ -601,6 +608,8 @@
     if (els.search) els.search.value = "";
     if (els.typeFilter) els.typeFilter.value = "";
     if (els.statusFilter) els.statusFilter.value = "";
+
+    state.showAll = true;
 
     loadConsole();
   }
@@ -891,10 +900,22 @@
     const els = getEls();
 
     if (els.refreshBtn) {
-      els.refreshBtn.addEventListener(
-        "click",
-        resetAndLoadAll
-      );
+      els.refreshBtn.addEventListener("click", () => {
+        if (state.showAll) {
+          const scrollY = window.scrollY;
+
+          state.showAll = false;
+          renderList();
+
+          requestAnimationFrame(() => {
+            window.scrollTo(0, scrollY);
+          });
+
+          return;
+        }
+
+        resetAndLoadAll();
+      });
     }
 
     if (els.diagRetryBtn) {
@@ -1031,7 +1052,6 @@
 
           if (!act || !adminApi) return;
 
-          // Prevent repeated clicks while request is processing.
           if (els.actionConfirm.disabled) return;
 
           els.actionConfirm.disabled = true;
@@ -1078,7 +1098,6 @@
 
             closeActionModal();
 
-            // Reload data without clearing the upcoming success message.
             await loadConsole({ preserveToast: true });
 
             const actionText =
@@ -1181,6 +1200,7 @@
     firebase.auth().onAuthStateChanged((user) => {
       if (!user) {
         state.allItems = [];
+        state.showAll = false;
 
         updateKPIs([]);
         renderList();
@@ -1205,6 +1225,8 @@
       if (els.loginModal) {
         els.loginModal.style.display = "none";
       }
+
+      state.showAll = false;
 
       loadConsole();
       syncAllLockPanel();
