@@ -847,7 +847,9 @@ async function createDeposit(env, user, body) {
   };
 }
 
-/* WITHDRAW REQUEST */
+
+
+/* WITHDRAW REQUEST — DOUBLE DEDUCTION FIX */
 
 async function createWithdrawal(env, user, body) {
   const amount = getAmountPaisa(body);
@@ -865,7 +867,7 @@ async function createWithdrawal(env, user, body) {
     body.paymentMethod || body.payment_method
   );
 
-    const clientRequestId = String(
+  const clientRequestId = String(
     body.idempotencyKey ||
     body.idempotency_key ||
     body.clientRequestId ||
@@ -874,9 +876,10 @@ async function createWithdrawal(env, user, body) {
     ""
   ).trim().slice(0, 120);
 
-
   await getOrCreateWallet(env, user.user_id);
 
+  // Prevent two identical rapid requests from creating
+  // separate pending withdrawal requests.
   const recentDuplicate = await env.DB.prepare(`
     SELECT id, status
     FROM withdrawal_requests
@@ -888,7 +891,12 @@ async function createWithdrawal(env, user, body) {
       AND created_at >= datetime('now', '-15 seconds')
     ORDER BY created_at DESC
     LIMIT 1
-  `).bind(user.user_id, amount, number, method).first();
+  `).bind(
+    user.user_id,
+    amount,
+    number,
+    method
+  ).first();
 
   if (recentDuplicate) {
     return {
@@ -899,16 +907,49 @@ async function createWithdrawal(env, user, body) {
     };
   }
 
-  const id = clientRequestId
-    ? "wd_" + clientRequestId.replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 60)
+  // Avoid adding wd_ twice when the frontend already
+  // sends a request ID beginning with wd_.
+  const cleanRequestId = clientRequestId.replace(
+    /[^a-zA-Z0-9_-]/g,
+    ""
+  ).slice(0, 60);
+
+  const id = cleanRequestId
+    ? (
+        cleanRequestId.startsWith("wd_")
+          ? cleanRequestId
+          : "wd_" + cleanRequestId
+      )
     : randomId("wd_");
+
+  /*
+   * IMPORTANT FIX:
+   *
+   * The wallet update must happen only if the INSERT
+   * immediately before it actually inserted a NEW row.
+   *
+   * changes() = 1 prevents an ignored duplicate INSERT
+   * from deducting the wallet balance again.
+   */
 
   const results = await env.DB.batch([
     env.DB.prepare(`
       INSERT OR IGNORE INTO withdrawal_requests
-        (id, user_id, amount_paisa, bkash_number,
-         payment_method, status)
-      SELECT ?, user_id, ?, ?, ?, 'pending'
+        (
+          id,
+          user_id,
+          amount_paisa,
+          bkash_number,
+          payment_method,
+          status
+        )
+      SELECT
+        ?,
+        user_id,
+        ?,
+        ?,
+        ?,
+        'pending'
       FROM wallets
       WHERE user_id = ?
         AND available_balance_paisa >= ?
@@ -923,11 +964,22 @@ async function createWithdrawal(env, user, body) {
 
     env.DB.prepare(`
       UPDATE wallets
-      SET available_balance_paisa = available_balance_paisa - ?,
-          pending_balance_paisa = pending_balance_paisa + ?,
-          updated_at = CURRENT_TIMESTAMP
+      SET
+        available_balance_paisa =
+          available_balance_paisa - ?,
+
+        pending_balance_paisa =
+          pending_balance_paisa + ?,
+
+        updated_at = CURRENT_TIMESTAMP
+
       WHERE user_id = ?
         AND available_balance_paisa >= ?
+
+        -- Only debit when the preceding INSERT
+        -- successfully created a new withdrawal row.
+        AND changes() = 1
+
         AND EXISTS (
           SELECT 1
           FROM withdrawal_requests
@@ -935,6 +987,7 @@ async function createWithdrawal(env, user, body) {
             AND user_id = ?
             AND status = 'pending'
         )
+
         AND NOT EXISTS (
           SELECT 1
           FROM wallet_transactions
@@ -951,10 +1004,26 @@ async function createWithdrawal(env, user, body) {
     )
   ]);
 
-  if (!results[0]?.meta?.changes) {
-    const existing = await env.DB.prepare(
-      "SELECT id, status FROM withdrawal_requests WHERE id = ? AND user_id = ?"
-    ).bind(id, user.user_id).first();
+  const inserted = Number(
+    results[0]?.meta?.changes || 0
+  );
+
+  const debited = Number(
+    results[1]?.meta?.changes || 0
+  );
+
+  // INSERT was ignored: return the existing request
+  // without deducting the wallet again.
+  if (inserted === 0) {
+    const existing = await env.DB.prepare(`
+      SELECT id, status
+      FROM withdrawal_requests
+      WHERE id = ?
+        AND user_id = ?
+    `).bind(
+      id,
+      user.user_id
+    ).first();
 
     if (existing) {
       return {
@@ -965,19 +1034,28 @@ async function createWithdrawal(env, user, body) {
       };
     }
 
-    throw new Error("পর্যাপ্ত Available Balance নেই।");
+    throw new Error(
+      "পর্যাপ্ত Available Balance নেই।"
+    );
   }
 
-  if (!results[1]?.meta?.changes) {
-    throw new Error("Withdraw request তৈরি করা যায়নি।");
+  if (debited !== 1) {
+    throw new Error(
+      "Withdraw request তৈরি করা যায়নি। Wallet balance যাচাই করুন।"
+    );
   }
 
   return {
     requestId: id,
     status: "pending",
+    deduplicated: false,
     message: "আপনার Withdraw অনুরোধ জমা হয়েছে।"
   };
 }
+
+
+  
+    
 
 /* ADMIN REQUEST LIST */
 
