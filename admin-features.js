@@ -28,7 +28,9 @@
     el.style.cssText =
       "position:fixed;bottom:85px;left:50%;transform:translateX(-50%);" +
       "z-index:999999;padding:12px 18px;" +
-      "background:" + (error ? "#74352e" : "#075c3d") +
+      "background:" + (error
+        ? "linear-gradient(110deg,#f06b55,#b83232,#681b2c)"
+        : "linear-gradient(110deg,#20d6a0,#078b62,#034536)") +
       ";color:#fff;font-size:13px;max-width:90%;text-align:center;" +
       "border:1px solid #d8bd7b;border-radius:5px;";
 
@@ -163,7 +165,7 @@
         font-size:11px;
       }
 
-      /* FOUR PREMIUM FEATURE CARDS */
+      /* FOUR ORIGINAL PREMIUM FEATURE CARDS */
       #gzAdminFeatures .gz-cards {
         display:grid;
         grid-template-columns:repeat(2,minmax(0,1fr));
@@ -377,6 +379,7 @@
         resize:vertical;
       }
 
+      /* THREE-COLOR PREMIUM BUTTONS */
       #gzAdminFeatures .gz-submit {
         width:100%;
         margin-top:11px;
@@ -384,27 +387,38 @@
         color:#fff;
         font-size:12px;
         font-weight:800;
-        background:linear-gradient(110deg,#07865b,#075437);
+        background:linear-gradient(
+          110deg,
+          #20d6a0 0%,
+          #07865b 50%,
+          #063c35 100%
+        );
         border:1px solid #d8bd7b;
         border-radius:5px;
-        box-shadow:0 3px 9px rgba(0,0,0,.22);
+        box-shadow:
+          0 4px 12px rgba(0,0,0,.30),
+          0 0 10px rgba(32,214,160,.18),
+          inset 0 1px 0 rgba(255,255,255,.20);
         cursor:pointer;
+        transition:transform .15s,filter .15s;
       }
 
       #gzAdminFeatures .gz-submit:active {
-        transform:scale(.99);
+        transform:scale(.98);
+        filter:brightness(1.15);
       }
 
-      /* USER AREA */
-      #gzAdminFeatures .gz-user-box {
-        background:transparent;
-        border:0;
-        border-top:1px solid rgba(76,139,122,.25);
-        border-radius:0;
-        padding:8px 0;
-        margin:9px 0;
+      #gzAdminFeatures .gz-cancel {
+        background:linear-gradient(
+          110deg,
+          #718096 0%,
+          #475569 50%,
+          #1e293b 100%
+        );
+        border-color:#a9c1d2;
       }
 
+      /* RECORDS */
       #gzAdminFeatures .gz-record {
         padding:10px;
         margin-top:8px;
@@ -427,6 +441,52 @@
         line-height:1.6;
         white-space:pre-wrap;
         margin:6px 0 0;
+      }
+
+      #gzAdminFeatures .gz-record-actions {
+        display:flex;
+        gap:7px;
+        margin-top:10px;
+      }
+
+      #gzAdminFeatures .gz-record-actions button {
+        flex:1;
+        padding:9px 6px;
+        border-radius:5px;
+        border:1px solid rgba(255,255,255,.30);
+        color:#fff;
+        font-size:11px;
+        font-weight:800;
+        cursor:pointer;
+        box-shadow:
+          0 3px 9px rgba(0,0,0,.30),
+          inset 0 1px 0 rgba(255,255,255,.20);
+        transition:transform .15s,filter .15s;
+      }
+
+      #gzAdminFeatures .gz-record-actions button:active {
+        transform:scale(.97);
+        filter:brightness(1.15);
+      }
+
+      #gzAdminFeatures .gz-edit-offer {
+        background:linear-gradient(
+          110deg,
+          #69c8ff 0%,
+          #167edb 50%,
+          #092d70 100%
+        );
+        border-color:#8bd6ff;
+      }
+
+      #gzAdminFeatures .gz-delete-offer {
+        background:linear-gradient(
+          110deg,
+          #ff8a75 0%,
+          #d64242 50%,
+          #701c35 100%
+        );
+        border-color:#ffaaa0;
       }
 
       #gzAdminFeatures .gz-muted {
@@ -515,7 +575,7 @@
           <span class="gz-card-icon">✧</span>
           <span>
             <strong>Gifts & Bonus</strong>
-            <small>Assign rewards to a UID</small>
+            <small>Publish offers to all users</small>
           </span>
         </button>
 
@@ -568,53 +628,43 @@
         </div>
       </div>
 
+      <!-- GLOBAL BONUS OFFERS -->
       <div class="gz-panel" id="gzPanelGifts">
-        <h3>Gifts & Bonus</h3>
+        <h3>Global Bonus Offers</h3>
         <p class="gz-help">
-          নির্দিষ্ট User UID-তে Gift অথবা Bonus রেকর্ড তৈরি করুন।
+          এখানে Bonus Offer তৈরি ও প্রকাশ করুন।
+          কোনো User UID প্রয়োজন নেই।
         </p>
 
-        <div class="gz-user-box">
-          <label>Target User UID</label>
-          <input id="gzTargetUid"
-            placeholder="Paste exact Firebase UID">
+        <form id="gzGiftForm">
+          <input type="hidden" id="gzOfferId">
 
-          <button type="button" class="gz-submit" id="gzLoadUser">
-            Find User & Load Records
+          <label>Offer Title</label>
+          <input id="gzGiftTitle" maxlength="100"
+            placeholder="Example: Special Welcome Bonus" required>
+
+          <label>Offer Description</label>
+          <textarea id="gzGiftDescription" maxlength="2000"
+            placeholder="Write offer details..." required></textarea>
+
+          <label>Button Text</label>
+          <input id="gzGiftButtonText" maxlength="40"
+            placeholder="Example: Claim Now" required>
+
+          <button class="gz-submit" id="gzGiftSubmit" type="submit">
+            Publish Offer
           </button>
 
-          <div id="gzTargetInfo" class="gz-muted"></div>
-        </div>
-
-        <form id="gzGiftForm">
-          <label>Record Type</label>
-          <select id="gzGiftType">
-            <option value="gifts">Gift</option>
-            <option value="bonuses">Bonus</option>
-          </select>
-
-          <label>Title</label>
-          <input id="gzGiftTitle" maxlength="100"
-            placeholder="Gift / Bonus title" required>
-
-          <label>Amount (BDT)</label>
-          <input id="gzGiftAmount" type="number"
-            min="0" step="0.01" placeholder="Amount" required>
-
-          <label>Description</label>
-          <textarea id="gzGiftDescription" maxlength="1000"
-            placeholder="Details"></textarea>
-
-          <button class="gz-submit" type="submit">
-            Add Gift / Bonus
+          <button class="gz-submit gz-cancel"
+            id="gzOfferCancel" type="button" hidden>
+            Cancel Edit
           </button>
         </form>
 
-        <h3 style="margin-top:18px">Gift Records</h3>
-        <div id="gzGiftList" class="gz-muted">No user selected.</div>
-
-        <h3 style="margin-top:18px">Bonus Records</h3>
-        <div id="gzBonusList" class="gz-muted">No user selected.</div>
+        <h3 style="margin-top:20px">Published Offers</h3>
+        <div id="gzGiftList" class="gz-muted">
+          Loading offers...
+        </div>
       </div>
 
       <div class="gz-panel" id="gzPanelCoupons">
@@ -661,7 +711,7 @@
           রেকর্ড যোগ করুন।
         </p>
 
-        <div class="gz-user-box">
+        <div>
           <label>Target User UID</label>
           <input id="gzStatsUid"
             placeholder="Exact Firebase UID">
@@ -869,18 +919,114 @@
     renderRecords(containerId, records);
   }
 
+  /* GLOBAL OFFER LIST */
   async function loadGiftRecords() {
-    const uid = text($("gzTargetUid").value).trim();
-    const data = await verifyTargetUser(uid);
+    requireAdmin();
 
-    $("gzTargetInfo").textContent =
-      "User found: " +
-      (data.name || data.email || data.phone || uid);
+    const container = $("gzGiftList");
+    container.textContent = "Loading offers...";
 
-    await Promise.all([
-      loadUserCollection(uid, "gifts", "gzGiftList"),
-      loadUserCollection(uid, "bonuses", "gzBonusList")
-    ]);
+    const snapshot = await state.db
+      .collection("globalOffers")
+      .orderBy("createdAt", "desc")
+      .limit(100)
+      .get();
+
+    const records = snapshot.docs.map((doc) => ({
+      id: doc.id,
+      ...doc.data()
+    }));
+
+    renderGlobalOffers(records);
+  }
+
+  function renderGlobalOffers(records) {
+    const container = $("gzGiftList");
+    if (!container) return;
+
+    container.innerHTML = "";
+
+    if (!records.length) {
+      container.textContent =
+        "এখনো কোনো Offer প্রকাশ করা হয়নি।";
+      container.className = "gz-muted";
+      return;
+    }
+
+    container.className = "";
+
+    records.forEach((record) => {
+      const item = document.createElement("div");
+      item.className = "gz-record";
+
+      const title = document.createElement("strong");
+      title.textContent = record.title || "Untitled Offer";
+
+      const details = document.createElement("p");
+
+      details.textContent =
+        (record.description || "") +
+        "\nButton: " + (record.buttonText || "Claim Now") +
+        "\nStatus: " +
+        (record.active === false ? "Inactive" : "Published") +
+        "\nCreated: " + dateText(record.createdAt);
+
+      const actions = document.createElement("div");
+      actions.className = "gz-record-actions";
+
+      const editButton = document.createElement("button");
+      editButton.type = "button";
+      editButton.className = "gz-edit-offer";
+      editButton.textContent = "Edit";
+
+      editButton.addEventListener("click", () => {
+        if (state.busy) return;
+
+        $("gzOfferId").value = record.id;
+        $("gzGiftTitle").value = record.title || "";
+        $("gzGiftDescription").value = record.description || "";
+        $("gzGiftButtonText").value = record.buttonText || "";
+
+        $("gzGiftSubmit").textContent = "Update Offer";
+        $("gzOfferCancel").hidden = false;
+
+        $("gzGiftForm").scrollIntoView({
+          behavior: "smooth",
+          block: "start"
+        });
+      });
+
+      const deleteButton = document.createElement("button");
+      deleteButton.type = "button";
+      deleteButton.className = "gz-delete-offer";
+      deleteButton.textContent = "Delete";
+
+      deleteButton.addEventListener("click", () => {
+        if (state.busy) return;
+
+        if (!confirm("এই Offer স্থায়ীভাবে Delete করবেন?")) return;
+
+        runTask(async () => {
+          await state.db.collection("globalOffers")
+            .doc(record.id)
+            .delete();
+
+          toast("Offer Delete করা হয়েছে।");
+          await loadGiftRecords();
+        });
+      });
+
+      actions.append(editButton, deleteButton);
+      item.append(title, details, actions);
+      container.appendChild(item);
+    });
+  }
+
+  function resetOfferForm() {
+    $("gzGiftForm").reset();
+    $("gzOfferId").value = "";
+    $("gzGiftSubmit").textContent = "Publish Offer";
+    $("gzOfferCancel").hidden = true;
   }
 
   async function loadCouponRecords() {
@@ -928,40 +1074,47 @@
     toast("Notification সব ব্যবহারকারীর জন্য প্রকাশ হয়েছে।");
   }
 
+  /* CREATE OR UPDATE GLOBAL OFFER */
   async function addGiftBonus(event) {
     event.preventDefault();
+    requireAdmin();
 
-    const uid = text($("gzTargetUid").value).trim();
-    await verifyTargetUser(uid);
-
-    const collectionName = $("gzGiftType").value;
+    const offerId = $("gzOfferId").value.trim();
     const title = $("gzGiftTitle").value.trim();
-    const amount = Number($("gzGiftAmount").value);
     const description = $("gzGiftDescription").value.trim();
+    const buttonText = $("gzGiftButtonText").value.trim();
 
-    if (!title || !Number.isFinite(amount) || amount < 0) {
-      throw new Error("সঠিক Title ও Amount দিন।");
+    if (!title || !description || !buttonText) {
+      throw new Error("সব Offer তথ্য পূরণ করুন।");
     }
 
-    await state.db.collection("Users")
-      .doc(uid)
-      .collection(collectionName)
-      .add({
-        title,
-        amount,
-        description,
-        status: "available",
-        createdBy: state.admin.uid,
-        createdAt: SERVER_TIME()
-      });
+    const offerData = {
+      title,
+      description,
+      buttonText,
+      active: true,
+      updatedBy: state.admin.uid,
+      updatedAt: SERVER_TIME()
+    };
 
-    $("gzGiftTitle").value = "";
-    $("gzGiftAmount").value = "";
-    $("gzGiftDescription").value = "";
+    if (offerId) {
+      await state.db.collection("globalOffers")
+        .doc(offerId)
+        .update(offerData);
 
+      toast("Offer Update হয়েছে।");
+    } else {
+      offerData.createdBy = state.admin.uid;
+      offerData.createdAt = SERVER_TIME();
+
+      await state.db.collection("globalOffers")
+        .add(offerData);
+
+      toast("Global Offer Publish হয়েছে।");
+    }
+
+    resetOfferForm();
     await loadGiftRecords();
-
-    toast("Gift / Bonus রেকর্ড তৈরি হয়েছে।");
   }
 
   async function createCoupon(event) {
@@ -1079,6 +1232,11 @@
       (event) => runTask(() => addGiftBonus(event))
     );
 
+    $("gzOfferCancel").addEventListener("click", () => {
+      if (state.busy) return;
+      resetOfferForm();
+    });
+
     $("gzCouponForm").addEventListener(
       "submit",
       (event) => runTask(() => createCoupon(event))
@@ -1087,10 +1245,6 @@
     $("gzStatsForm").addEventListener(
       "submit",
       (event) => runTask(() => addStatistics(event))
-    );
-
-    $("gzLoadUser").addEventListener("click", () =>
-      runTask(loadGiftRecords)
     );
 
     $("gzLoadStats").addEventListener("click", () =>
@@ -1139,6 +1293,7 @@
       }
 
       await loadNotifications();
+      await loadGiftRecords();
 
       console.log("GameZora Admin Studio ready.");
     } catch (error) {
