@@ -1,3 +1,4 @@
+
 (function () {
   "use strict";
 
@@ -398,7 +399,6 @@
         .get()
     ]);
 
-    // Account changed while data was loading.
     if (!state.user || state.user.uid !== user.uid) return;
 
     state.readIds = new Set(
@@ -523,28 +523,47 @@
     });
   }
 
+  // UPDATED: Global Offers + existing personal Gifts and Bonuses
   async function loadGiftsAndBonuses() {
-    // Both collections belong to this signed-in user's UID.
-    const results = await Promise.all([
+    const db = getDB();
+
+    const privateResults = await Promise.all([
       getPrivateDocuments("gifts"),
       getPrivateDocuments("bonuses")
     ]);
 
-    const gifts = results[0].map(function (item) {
+    const gifts = privateResults[0].map(function (item) {
       return {
         ...item,
         recordType: "Gift"
       };
     });
 
-    const bonuses = results[1].map(function (item) {
+    const bonuses = privateResults[1].map(function (item) {
       return {
         ...item,
         recordType: "Bonus"
       };
     });
 
-    const docs = gifts.concat(bonuses);
+    // Read offers published by Admin Studio
+    const globalSnapshot = await db
+      .collection("globalOffers")
+      .get();
+
+    const globalOffers = globalSnapshot.docs
+      .map(function (doc) {
+        return {
+          id: doc.id,
+          ...doc.data(),
+          recordType: "Global Bonus Offer"
+        };
+      })
+      .filter(function (item) {
+        return item.active !== false;
+      });
+
+    const docs = gifts.concat(bonuses, globalOffers);
 
     docs.sort(function (a, b) {
       return getTimestamp(b.createdAt) -
@@ -560,8 +579,15 @@
     }
 
     docs.forEach(function (item) {
-      addCard(item, {
-        fallbackTitle: item.recordType,
+      const displayData = {
+        title: item.title || item.name || "Bonus Offer",
+        description: item.description || item.message || "",
+        buttonText: item.buttonText || "",
+        createdAt: item.createdAt
+      };
+
+      addCard(displayData, {
+        fallbackTitle: "Bonus Offer",
         recordType: item.recordType
       });
     });
@@ -630,7 +656,6 @@
         await loadPrivateCollection(config.type);
       }
 
-      // Ignore an old response if the user opened another section.
       if (requestId !== state.requestVersion) return;
 
     } catch (error) {
@@ -670,7 +695,6 @@
     getAuth().onAuthStateChanged(async function (user) {
       state.user = user || null;
 
-      // Clear previous account's data immediately.
       state.notifications = [];
       state.readIds = new Set();
       updateNotificationBadge();
@@ -680,7 +704,6 @@
         return;
       }
 
-      // Load unread count as soon as the user signs in.
       try {
         await refreshNotificationData(user);
       } catch (error) {
