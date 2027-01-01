@@ -100,6 +100,14 @@
     }
   }
 
+  function escapeHtml(val) {
+    return String(val == null ? "" : val)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
   function updateWalletUI(data) {
     if (!data || typeof data !== "object") return;
 
@@ -110,7 +118,11 @@
     const pendingCardEl = document.getElementById("pendingBalanceCard");
     const notifBadge = document.getElementById("notifBadge");
 
-    const mainPaisa = wallet.main_balance_paisa ?? wallet.balance_paisa ?? 0;
+    const mainPaisa =
+      wallet.available_balance_paisa ??
+      wallet.main_balance_paisa ??
+      wallet.balance_paisa ??
+      0;
     const bonusPaisa = wallet.bonus_balance_paisa ?? 0;
     const pendingPaisa = wallet.pending_balance_paisa ?? 0;
 
@@ -178,34 +190,55 @@
             ? "rejected"
             : "pending";
 
-        const label = String(tx.type || "Transaction").toUpperCase();
+        const label = escapeHtml(String(tx.type || "Transaction").toUpperCase());
         const method = tx.payment_method || tx.paymentMethod || "";
-        const amt = tx.amount_paisa != null ? formatBdt(tx.amount_paisa) : "৳" + Number(tx.amount || 0).toFixed(2);
+        const amt =
+          tx.amount_paisa != null
+            ? formatBdt(tx.amount_paisa)
+            : "৳" + Number(tx.amount || 0).toFixed(2);
         const trx = tx.trx_id || tx.trxId || tx.reference || "";
 
         return (
           '<div class="gz-history-item">' +
           "<div>" +
-          "<strong>" + label + (method ? " (" + String(method).toUpperCase() + ")" : "") + "</strong>" +
-          (trx ? '<div style="font-size:10.5px;opacity:.85;">TrxID: ' + String(trx) + "</div>" : "") +
-          '<span class="gz-status ' + statusClass + '">' + status + "</span>" +
+          "<strong>" +
+          label +
+          (method ? " (" + escapeHtml(String(method).toUpperCase()) + ")" : "") +
+          "</strong>" +
+          (trx
+            ? '<div style="font-size:10.5px;opacity:.85;">TrxID: ' +
+              escapeHtml(String(trx)) +
+              "</div>"
+            : "") +
+          '<span class="gz-status ' +
+          escapeHtml(statusClass) +
+          '">' +
+          escapeHtml(status) +
+          "</span>" +
           "</div>" +
-          '<div style="font-weight:900;color:#fff0a8;">' + amt + "</div>" +
+          '<div style="font-weight:900;color:#fff0a8;">' +
+          escapeHtml(amt) +
+          "</div>" +
           "</div>"
         );
       })
       .join("");
   }
 
-  async function refreshWallet() {
-    if (state.loading) return;
-    if (!window.api) return;
+  function getWalletApi() {
+    return window.api || window.GameZoraWalletAPI || window.WalletAPI || null;
+  }
+
+  async function refreshWallet(force) {
+    if (state.loading && !force) return;
+    const apiObj = getWalletApi();
+    if (!apiObj) return;
 
     const fetcher =
-      typeof window.api.getWalletSummary === "function"
-        ? window.api.getWalletSummary.bind(window.api)
-        : typeof window.api.getWallet === "function"
-        ? window.api.getWallet.bind(window.api)
+      typeof apiObj.getWalletSummary === "function"
+        ? apiObj.getWalletSummary.bind(apiObj)
+        : typeof apiObj.getWallet === "function"
+        ? apiObj.getWallet.bind(apiObj)
         : null;
 
     if (!fetcher) return;
@@ -217,15 +250,15 @@
         updateWalletUI(data);
         document.dispatchEvent(new CustomEvent("gz:wallet-loaded", { detail: data }));
       }
-    } catch (_) {
-      // Silent fail on background refresh
+    } catch (err) {
+      console.warn("Wallet refresh failed:", err);
     } finally {
       state.loading = false;
     }
   }
 
-  function getWalletApi() {
-    return window.api || window.GameZoraWalletAPI || window.WalletAPI || null;
+  function createIdempotencyKey() {
+    return "wd_" + Date.now() + "_" + Math.random().toString(36).slice(2, 10);
   }
 
   async function handleWithdrawSubmit(btn) {
@@ -267,6 +300,7 @@
     showModalMessage("সাবমিট হচ্ছে...");
 
     try {
+      const idempotencyKey = createIdempotencyKey();
       const res = await apiObj.requestWithdraw({
         payment_method: "bkash",
         paymentMethod: "bkash",
@@ -274,7 +308,8 @@
         amount_paisa: Math.round(amountBdt * 100),
         account_number: "0" + phoneDigits,
         phone: "0" + phoneDigits,
-        password: password
+        password: password,
+        idempotencyKey: idempotencyKey
       });
 
       if (res && res.success === false) {
@@ -284,7 +319,10 @@
 
       showModalMessage((res && res.message) || "উইথড্রো অনুরোধ জমা হয়েছে।");
       if (passEl) passEl.value = "";
-      await refreshWallet();
+      if (res && (res.wallet || res.available_balance_paisa != null)) {
+        updateWalletUI(res);
+      }
+      await refreshWallet(true);
     } catch (err) {
       showModalMessage((err && err.message) || "উইথড্রো ব্যর্থ হয়েছে।");
     } finally {
@@ -305,6 +343,17 @@
     if (withdrawSubmitBtn) {
       e.preventDefault();
       await handleWithdrawSubmit(withdrawSubmitBtn);
+      return;
+    }
+
+    // Withdraw preset amount chips
+    const chipBtn = target.closest("#withdrawForm .gz-chip[data-amt]");
+    if (chipBtn) {
+      const amtInput = document.getElementById("wdAmount");
+      if (amtInput) amtInput.value = chipBtn.dataset.amt || "";
+      document.querySelectorAll("#withdrawForm .gz-chip").forEach(function (c) {
+        c.classList.toggle("is-active", c === chipBtn);
+      });
       return;
     }
 
@@ -388,10 +437,10 @@
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", function () {
       syncPaymentNumbersToDom();
-      refreshWallet();
+      refreshWallet(true);
     });
   } else {
     syncPaymentNumbersToDom();
-    refreshWallet();
+    refreshWallet(true);
   }
 })();
