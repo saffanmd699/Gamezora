@@ -1,4 +1,3 @@
-
 (function () {
   "use strict";
 
@@ -7,16 +6,15 @@
 
   const state = {
     user: null,
-    loading: false,
     currentType: "",
     notifications: [],
-    readIds: new Set()
+    readIds: new Set(),
+    requestVersion: 0
   };
 
   const TYPES = {
     notifRow: {
       title: "Notifications",
-      collection: "notifications",
       type: "notifications"
     },
     giftsRow: {
@@ -64,24 +62,35 @@
     return el;
   }
 
+  function getTimestamp(value) {
+    if (!value) return 0;
+
+    if (typeof value.toMillis === "function") {
+      return value.toMillis();
+    }
+
+    if (typeof value.toDate === "function") {
+      return value.toDate().getTime();
+    }
+
+    if (typeof value === "number") {
+      return value;
+    }
+
+    if (typeof value === "string") {
+      const parsed = new Date(value).getTime();
+      return isNaN(parsed) ? 0 : parsed;
+    }
+
+    return 0;
+  }
+
   function formatDate(value) {
-    if (!value) return "";
+    const timestamp = getTimestamp(value);
 
-    let date = value;
+    if (!timestamp) return "";
 
-    if (value && typeof value.toDate === "function") {
-      date = value.toDate();
-    } else if (typeof value === "number") {
-      date = new Date(value);
-    } else if (typeof value === "string") {
-      date = new Date(value);
-    }
-
-    if (!(date instanceof Date) || isNaN(date.getTime())) {
-      return "";
-    }
-
-    return date.toLocaleString();
+    return new Date(timestamp).toLocaleString();
   }
 
   function addStyles() {
@@ -188,7 +197,7 @@
 
       .gz-feature-status {
         display: inline-block;
-        margin-top: 8px;
+        margin: 8px 6px 0 0;
         padding: 4px 9px;
         background: #263b30;
         color: #e5c77e;
@@ -206,6 +215,11 @@
         font-weight: 600;
         cursor: pointer;
       }
+
+      .gz-feature-action:disabled {
+        opacity: .65;
+        cursor: default;
+      }
     `;
 
     document.head.appendChild(style);
@@ -218,7 +232,6 @@
     overlay.id = "gzFeatureModal";
 
     const box = make("div", "gz-feature-box");
-
     const head = make("div", "gz-feature-head");
 
     const title = make("h3", "gz-feature-title", "GameZora");
@@ -246,7 +259,12 @@
 
   function closeModal() {
     const modal = $("gzFeatureModal");
-    if (modal) modal.classList.remove("gz-feature-open");
+
+    if (modal) {
+      modal.classList.remove("gz-feature-open");
+    }
+
+    state.requestVersion++;
   }
 
   function showMessage(message) {
@@ -258,21 +276,33 @@
     );
   }
 
-  function addCard(data, options) {
+  function addCard(data, options = {}) {
     const content = $("gzFeatureContent");
+    if (!content) return;
+
     const card = make("article", "gz-feature-card");
 
-    const title = data.title || data.name ||
-      data.gameName || data.code ||
-      options.fallbackTitle || "GameZora";
+    const titleText =
+      data.title ||
+      data.name ||
+      data.gameName ||
+      data.code ||
+      options.fallbackTitle ||
+      "GameZora";
 
     card.appendChild(
-      make("h4", "gz-feature-card-title", title)
+      make("h4", "gz-feature-card-title", titleText)
     );
 
     const excluded = [
-      "title", "name", "gameName", "code",
-      "createdAt", "updatedAt", "isRead"
+      "id",
+      "title",
+      "name",
+      "gameName",
+      "code",
+      "createdAt",
+      "updatedAt",
+      "isRead"
     ];
 
     Object.keys(data).forEach(function (key) {
@@ -284,15 +314,17 @@
         value === null ||
         value === undefined ||
         typeof value === "object"
-      ) return;
+      ) {
+        return;
+      }
 
-      const line = make(
-        "p",
-        "gz-feature-card-text",
-        key + ": " + value
+      card.appendChild(
+        make(
+          "p",
+          "gz-feature-card-text",
+          key + ": " + value
+        )
       );
-
-      card.appendChild(line);
     });
 
     const date = formatDate(data.createdAt);
@@ -306,6 +338,12 @@
     if (data.status) {
       card.appendChild(
         make("span", "gz-feature-status", data.status)
+      );
+    }
+
+    if (options.recordType) {
+      card.appendChild(
+        make("span", "gz-feature-status", options.recordType)
       );
     }
 
@@ -334,35 +372,6 @@
     content.appendChild(card);
   }
 
-  async function markNotificationRead(id, button) {
-    try {
-      const user = state.user;
-      if (!user) throw new Error("Please log in again.");
-
-      await getDB()
-        .collection("Users")
-        .doc(user.uid)
-        .collection("notificationReads")
-        .doc(id)
-        .set({
-          isRead: true,
-          updatedAt: firebase.firestore.FieldValue.serverTimestamp()
-        });
-
-      state.readIds.add(id);
-
-      if (button) {
-        button.textContent = "Read";
-        button.disabled = true;
-      }
-
-      updateNotificationBadge();
-
-    } catch (error) {
-      alert(error.message || "Could not update notification.");
-    }
-  }
-
   function updateNotificationBadge() {
     const badge = $("notifBadge");
     if (!badge) return;
@@ -375,22 +384,31 @@
     badge.style.display = unread ? "" : "none";
   }
 
-  async function loadNotifications() {
+  async function refreshNotificationData(user) {
+    if (!user) return;
+
     const db = getDB();
-    const user = state.user;
 
     const results = await Promise.all([
       db.collection("notifications").get(),
+
       db.collection("Users")
         .doc(user.uid)
         .collection("notificationReads")
         .get()
     ]);
 
+    // Account changed while data was loading.
+    if (!state.user || state.user.uid !== user.uid) return;
+
     state.readIds = new Set(
       results[1].docs
-        .filter(doc => doc.data().isRead === true)
-        .map(doc => doc.id)
+        .filter(function (doc) {
+          return doc.data().isRead === true;
+        })
+        .map(function (doc) {
+          return doc.id;
+        })
     );
 
     state.notifications = results[0].docs.map(function (doc) {
@@ -401,15 +419,74 @@
     });
 
     state.notifications.sort(function (a, b) {
-      const da = formatDate(a.createdAt);
-      const db = formatDate(b.createdAt);
-
-      return new Date(db || 0) - new Date(da || 0);
+      return getTimestamp(b.createdAt) -
+        getTimestamp(a.createdAt);
     });
 
     updateNotificationBadge();
+  }
+
+  async function markNotificationRead(id, button) {
+    try {
+      const user = state.user;
+
+      if (!user) {
+        throw new Error("Please log in again.");
+      }
+
+      if (button) {
+        button.disabled = true;
+        button.textContent = "Updating...";
+      }
+
+      await getDB()
+        .collection("Users")
+        .doc(user.uid)
+        .collection("notificationReads")
+        .doc(id)
+        .set({
+          isRead: true,
+          updatedAt:
+            firebase.firestore.FieldValue.serverTimestamp()
+        });
+
+      state.readIds.add(id);
+
+      if (button) {
+        button.textContent = "Read";
+        button.disabled = true;
+      }
+
+      updateNotificationBadge();
+
+      const card = button && button.closest(".gz-feature-card");
+
+      if (card) {
+        const unreadLabel = Array.from(
+          card.querySelectorAll(".gz-feature-status")
+        ).find(function (item) {
+          return item.textContent === "Unread";
+        });
+
+        if (unreadLabel) unreadLabel.remove();
+      }
+
+    } catch (error) {
+      if (button) {
+        button.disabled = false;
+        button.textContent = "Mark as read";
+      }
+
+      alert(error.message || "Could not update notification.");
+    }
+  }
+
+  async function loadNotifications() {
+    await refreshNotificationData(state.user);
 
     const content = $("gzFeatureContent");
+    if (!content) return;
+
     content.replaceChildren();
 
     if (!state.notifications.length) {
@@ -429,7 +506,7 @@
     });
   }
 
-  async function loadPrivateCollection(collectionName) {
+  async function getPrivateDocuments(collectionName) {
     const user = state.user;
 
     const snapshot = await getDB()
@@ -438,16 +515,64 @@
       .collection(collectionName)
       .get();
 
-    const docs = snapshot.docs.map(function (doc) {
+    return snapshot.docs.map(function (doc) {
       return {
         id: doc.id,
         ...doc.data()
       };
     });
+  }
+
+  async function loadGiftsAndBonuses() {
+    // Both collections belong to this signed-in user's UID.
+    const results = await Promise.all([
+      getPrivateDocuments("gifts"),
+      getPrivateDocuments("bonuses")
+    ]);
+
+    const gifts = results[0].map(function (item) {
+      return {
+        ...item,
+        recordType: "Gift"
+      };
+    });
+
+    const bonuses = results[1].map(function (item) {
+      return {
+        ...item,
+        recordType: "Bonus"
+      };
+    });
+
+    const docs = gifts.concat(bonuses);
 
     docs.sort(function (a, b) {
-      return new Date(formatDate(b.createdAt) || 0) -
-        new Date(formatDate(a.createdAt) || 0);
+      return getTimestamp(b.createdAt) -
+        getTimestamp(a.createdAt);
+    });
+
+    const content = $("gzFeatureContent");
+    content.replaceChildren();
+
+    if (!docs.length) {
+      showMessage("You have no gifts or bonuses yet.");
+      return;
+    }
+
+    docs.forEach(function (item) {
+      addCard(item, {
+        fallbackTitle: item.recordType,
+        recordType: item.recordType
+      });
+    });
+  }
+
+  async function loadPrivateCollection(collectionName) {
+    const docs = await getPrivateDocuments(collectionName);
+
+    docs.sort(function (a, b) {
+      return getTimestamp(b.createdAt) -
+        getTimestamp(a.createdAt);
     });
 
     const content = $("gzFeatureContent");
@@ -455,24 +580,29 @@
 
     if (!docs.length) {
       const messages = {
-        gifts: "You have no gifts or bonuses yet.",
         coupons: "You have no top-up coupons yet.",
         gameStatistics: "No game statistics available yet."
       };
 
-      showMessage(messages[collectionName]);
+      showMessage(
+        messages[collectionName] || "No records available yet."
+      );
+
       return;
     }
 
     docs.forEach(function (item) {
       addCard(item, {
-        fallbackTitle: collectionName
+        fallbackTitle:
+          collectionName === "coupons"
+            ? "Top-Up Coupon"
+            : "Game Statistics"
       });
     });
   }
 
-  async function openFeature(type) {
-    const config = TYPES[type];
+  async function openFeature(buttonId) {
+    const config = TYPES[buttonId];
     if (!config) return;
 
     const user = state.user;
@@ -482,6 +612,8 @@
       return;
     }
 
+    const requestId = ++state.requestVersion;
+
     state.currentType = config.type;
 
     $("gzFeatureTitle").textContent = config.title;
@@ -490,29 +622,33 @@
     showMessage("Loading...");
 
     try {
-      if (state.loading) return;
-      state.loading = true;
-
       if (config.type === "notifications") {
         await loadNotifications();
+      } else if (config.type === "gifts") {
+        await loadGiftsAndBonuses();
       } else {
         await loadPrivateCollection(config.type);
       }
 
+      // Ignore an old response if the user opened another section.
+      if (requestId !== state.requestVersion) return;
+
     } catch (error) {
       console.error("GameZora wallet feature error:", error);
-      showMessage(
-        "Could not load data. Please try again. " +
-        (error.message || "")
-      );
-    } finally {
-      state.loading = false;
+
+      if (requestId === state.requestVersion) {
+        showMessage(
+          "Could not load data. Please try again. " +
+          (error.message || "")
+        );
+      }
     }
   }
 
   function bindButtons() {
     Object.keys(TYPES).forEach(function (id) {
       const button = $(id);
+
       if (!button || button.dataset.gzFeatureBound === "1") {
         return;
       }
@@ -531,14 +667,27 @@
     createModal();
     bindButtons();
 
-    getAuth().onAuthStateChanged(function (user) {
+    getAuth().onAuthStateChanged(async function (user) {
       state.user = user || null;
 
+      // Clear previous account's data immediately.
+      state.notifications = [];
+      state.readIds = new Set();
+      updateNotificationBadge();
+
       if (!user) {
-        state.notifications = [];
-        state.readIds.clear();
-        updateNotificationBadge();
         closeModal();
+        return;
+      }
+
+      // Load unread count as soon as the user signs in.
+      try {
+        await refreshNotificationData(user);
+      } catch (error) {
+        console.error(
+          "GameZora notification badge error:",
+          error
+        );
       }
     });
   }
