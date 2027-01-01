@@ -1,4 +1,6 @@
+
 document.addEventListener("DOMContentLoaded", function() {
+  "use strict";
 
   const profileName = document.getElementById("profileName");
   const profileEmail = document.getElementById("profileEmail");
@@ -12,6 +14,7 @@ document.addEventListener("DOMContentLoaded", function() {
   const logoutButton = document.getElementById("logoutButton");
 
   function showMessage(message, type) {
+    if (!profileMessage) return;
     profileMessage.textContent = message;
     profileMessage.className = type;
   }
@@ -25,21 +28,28 @@ document.addEventListener("DOMContentLoaded", function() {
     }
   }
 
-  document.getElementById("copyReferralId").addEventListener("click", function() {
-    const value = referralId.textContent.trim();
+  const copyReferralId = document.getElementById("copyReferralId");
+  const copyReferralLink = document.getElementById("copyReferralLink");
 
-    if (value && value !== "Loading...") {
-      copyText(value);
-    }
-  });
+  if (copyReferralId) {
+    copyReferralId.addEventListener("click", function() {
+      const value = referralId.textContent.trim();
 
-  document.getElementById("copyReferralLink").addEventListener("click", function() {
-    const value = referralLink.value.trim();
+      if (value && value !== "Loading...") {
+        copyText(value);
+      }
+    });
+  }
 
-    if (value && value !== "Loading...") {
-      copyText(value);
-    }
-  });
+  if (copyReferralLink) {
+    copyReferralLink.addEventListener("click", function() {
+      const value = referralLink.value.trim();
+
+      if (value && value !== "Loading...") {
+        copyText(value);
+      }
+    });
+  }
 
   async function loadProfile(user) {
     try {
@@ -53,7 +63,8 @@ document.addEventListener("DOMContentLoaded", function() {
       const data = userDoc.data();
 
       const name = data.name || "GameZora Member";
-      const email = data.email || data.phone || user.email || "Phone Account";
+      const email =
+        data.email || data.phone || user.email || "Phone Account";
 
       profileName.textContent = name;
       profileEmail.textContent = email;
@@ -80,7 +91,6 @@ document.addEventListener("DOMContentLoaded", function() {
         .get();
 
       referralCount.textContent = membersQuery.size;
-
       referralMembers.innerHTML = "";
 
       if (membersQuery.empty) {
@@ -94,7 +104,8 @@ document.addEventListener("DOMContentLoaded", function() {
           item.className = "member-item";
 
           const memberName = document.createElement("strong");
-          memberName.textContent = member.name || "GameZora Member";
+          memberName.textContent =
+            member.name || "GameZora Member";
 
           const memberType = document.createElement("span");
           memberType.textContent =
@@ -111,7 +122,10 @@ document.addEventListener("DOMContentLoaded", function() {
 
     } catch (error) {
       console.error("Profile error:", error);
-      showMessage(error.message || "Profile load করা যায়নি।", "error");
+      showMessage(
+        error.message || "Profile load করা যায়নি।",
+        "error"
+      );
     }
   }
 
@@ -123,24 +137,40 @@ document.addEventListener("DOMContentLoaded", function() {
     }
 
     await loadProfile(user);
-
   });
 
-  logoutButton.addEventListener("click", async function() {
+  // LOGOUT
+  if (logoutButton) {
+    logoutButton.addEventListener("click", async function() {
 
-    logoutButton.disabled = true;
-    logoutButton.textContent = "PLEASE WAIT...";
+      logoutButton.disabled = true;
+      logoutButton.textContent = "PLEASE WAIT...";
 
-    try {
-      await logoutUser();
-      window.location.replace("./login.html");
+      try {
+        await logoutUser();
 
-    } catch (error) {
-      showMessage("Logout করা যায়নি। আবার চেষ্টা করুন।", "error");
-      logoutButton.disabled = false;
-      logoutButton.textContent = "LOG OUT";
-    }
+        // Login session marker পরিষ্কার
+        try {
+          sessionStorage.removeItem("gz_login_completed");
+        } catch (error) {
+          console.warn("Session cleanup:", error);
+        }
 
-  });
+        // Logout শেষে Login পেজ
+        window.location.replace("./login.html");
+
+      } catch (error) {
+        console.error("Logout error:", error);
+
+        showMessage(
+          "Logout করা যায়নি। আবার চেষ্টা করুন।",
+          "error"
+        );
+
+        logoutButton.disabled = false;
+        logoutButton.textContent = "LOG OUT";
+      }
+    });
+  }
 
 });
