@@ -1,4 +1,3 @@
-
 (function () {
   "use strict";
 
@@ -105,23 +104,31 @@
         background-attachment:fixed;
       }
 
-      /* ONE MAIN CARD */
+      /* PREMIUM MAIN ADMIN CARD */
       #gzAdminFeatures {
         margin:20px 12px 115px;
         padding:13px;
         background:
           linear-gradient(
             160deg,
-            rgba(10,24,35,.96),
-            rgba(5,12,24,.98)
-          );
+            rgba(10,24,35,.97),
+            rgba(5,12,24,.99)
+          ) padding-box,
+          linear-gradient(
+            135deg,
+            #d9b96e,
+            #168b70,
+            #3979bd,
+            #d9b96e
+          ) border-box;
         color:#edf5ff;
-        border:1px solid rgba(38,190,145,.55);
+        border:1px solid transparent;
         border-radius:10px;
         font-family:Arial,sans-serif;
         box-shadow:
-          0 10px 35px rgba(0,0,0,.42),
-          0 0 18px rgba(0,150,110,.08);
+          0 10px 35px rgba(0,0,0,.45),
+          0 0 16px rgba(20,170,125,.13),
+          inset 0 1px 0 rgba(255,255,255,.06);
       }
 
       #gzAdminFeatures .gz-head {
@@ -155,7 +162,7 @@
         font-size:11px;
       }
 
-      /* SMALL FOUR FEATURE BUTTONS */
+      /* FOUR PREMIUM FEATURE BUTTONS */
       #gzAdminFeatures .gz-cards {
         display:grid;
         grid-template-columns:repeat(2,minmax(0,1fr));
@@ -248,24 +255,60 @@
         z-index:1;
       }
 
+      /* GREEN - GLOBAL NOTIFICATIONS */
       #gzAdminFeatures .gz-card-notice {
-        background:linear-gradient(135deg,#087b57,#07523f 55%,#06382f);
-        border-color:#18b98a;
+        background:linear-gradient(
+          125deg,
+          #10a875 0%,
+          #087b57 45%,
+          #043b35 100%
+        );
+        border:1px solid #48e0ad;
+        box-shadow:
+          0 0 10px rgba(16,168,117,.22),
+          inset 0 1px 0 rgba(255,255,255,.22);
       }
 
+      /* BLUE - GIFTS & BONUS */
       #gzAdminFeatures .gz-card-gift {
-        background:linear-gradient(135deg,#1478d4,#124d9a 55%,#092b62);
-        border-color:#368cff;
+        background:linear-gradient(
+          125deg,
+          #36a8f5 0%,
+          #1478d4 48%,
+          #082d70 100%
+        );
+        border:1px solid #65c3ff;
+        box-shadow:
+          0 0 10px rgba(54,168,245,.22),
+          inset 0 1px 0 rgba(255,255,255,.22);
       }
 
+      /* INDIGO - TOP-UP COUPONS */
       #gzAdminFeatures .gz-card-coupon {
-        background:linear-gradient(135deg,#8245ce,#542b9c 55%,#351b70);
-        border-color:#a66bff;
+        background:linear-gradient(
+          125deg,
+          #9b75f5 0%,
+          #6242c5 48%,
+          #29165f 100%
+        );
+        border:1px solid #c0a3ff;
+        box-shadow:
+          0 0 10px rgba(155,117,245,.22),
+          inset 0 1px 0 rgba(255,255,255,.22);
       }
 
+      /* GOLD - GAME STATISTICS */
       #gzAdminFeatures .gz-card-stats {
-        background:linear-gradient(135deg,#d18a25,#a95a18 55%,#71350f);
-        border-color:#e8a63c;
+        background:linear-gradient(
+          125deg,
+          #f4bd55 0%,
+          #d18a25 48%,
+          #71350f 100%
+        );
+        border:1px solid #ffdc8b;
+        box-shadow:
+          0 0 10px rgba(244,189,85,.22),
+          inset 0 1px 0 rgba(255,255,255,.22);
       }
 
       /* PANELS INSIDE THE SAME MAIN CARD */
