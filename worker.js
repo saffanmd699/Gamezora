@@ -865,12 +865,15 @@ async function createWithdrawal(env, user, body) {
     body.paymentMethod || body.payment_method
   );
 
-  const clientRequestId = String(
+    const clientRequestId = String(
+    body.idempotencyKey ||
+    body.idempotency_key ||
     body.clientRequestId ||
     body.client_request_id ||
     body.requestKey ||
     ""
   ).trim().slice(0, 120);
+
 
   await getOrCreateWallet(env, user.user_id);
 
