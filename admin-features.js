@@ -1,3 +1,4 @@
+
 (function () {
   "use strict";
 
@@ -116,10 +117,10 @@
           ) padding-box,
           linear-gradient(
             135deg,
-            #d9b96e,
-            #168b70,
-            #3979bd,
-            #d9b96e
+            #f4d58b 0%,
+            #168b70 35%,
+            #3979bd 70%,
+            #f4d58b 100%
           ) border-box;
         color:#edf5ff;
         border:1px solid transparent;
@@ -127,8 +128,8 @@
         font-family:Arial,sans-serif;
         box-shadow:
           0 10px 35px rgba(0,0,0,.45),
-          0 0 16px rgba(20,170,125,.13),
-          inset 0 1px 0 rgba(255,255,255,.06);
+          0 0 18px rgba(20,170,125,.16),
+          inset 0 1px 0 rgba(255,255,255,.08);
       }
 
       #gzAdminFeatures .gz-head {
@@ -162,11 +163,11 @@
         font-size:11px;
       }
 
-      /* FOUR PREMIUM FEATURE BUTTONS */
+      /* FOUR PREMIUM FEATURE CARDS */
       #gzAdminFeatures .gz-cards {
         display:grid;
         grid-template-columns:repeat(2,minmax(0,1fr));
-        gap:6px;
+        gap:8px;
         margin-bottom:10px;
       }
 
@@ -186,20 +187,20 @@
         position:relative;
         overflow:hidden;
         box-shadow:
-          0 3px 8px rgba(0,0,0,.25),
-          inset 0 1px 0 rgba(255,255,255,.16);
+          0 4px 10px rgba(0,0,0,.30),
+          inset 0 1px 0 rgba(255,255,255,.20);
         transition:transform .15s,filter .15s;
       }
 
       #gzAdminFeatures .gz-card::after {
         content:"";
         position:absolute;
-        width:43px;
-        height:43px;
+        width:48px;
+        height:48px;
         right:-19px;
         top:-20px;
         border-radius:50%;
-        background:rgba(255,255,255,.09);
+        background:rgba(255,255,255,.12);
         pointer-events:none;
       }
 
@@ -208,12 +209,13 @@
       }
 
       #gzAdminFeatures .gz-card.active {
-        outline:1px solid #f0d28a;
+        outline:1px solid #ffe6a3;
         outline-offset:1px;
-        filter:brightness(1.12);
+        filter:brightness(1.10);
         box-shadow:
-          0 0 10px rgba(232,205,139,.18),
-          0 3px 8px rgba(0,0,0,.25);
+          0 0 13px rgba(232,205,139,.25),
+          0 4px 10px rgba(0,0,0,.30),
+          inset 0 1px 0 rgba(255,255,255,.20);
       }
 
       #gzAdminFeatures .gz-card .gz-card-icon {
@@ -229,7 +231,7 @@
         font-weight:bold;
         color:#fff;
         background:rgba(0,0,0,.22);
-        border:1px solid rgba(255,255,255,.24);
+        border:1px solid rgba(255,255,255,.30);
         position:relative;
         z-index:1;
       }
@@ -250,68 +252,68 @@
         font-size:8px;
         line-height:1.25;
         color:#fff;
-        opacity:.92;
+        opacity:.95;
         position:relative;
         z-index:1;
       }
 
-      /* GREEN - GLOBAL NOTIFICATIONS */
+      /* 1. GREEN - GLOBAL NOTIFICATIONS */
       #gzAdminFeatures .gz-card-notice {
         background:linear-gradient(
-          125deg,
-          #10a875 0%,
-          #087b57 45%,
-          #043b35 100%
+          115deg,
+          #20d6a0 0%,
+          #078b62 50%,
+          #034536 100%
         );
-        border:1px solid #48e0ad;
+        border:1px solid #65f2c5;
         box-shadow:
-          0 0 10px rgba(16,168,117,.22),
-          inset 0 1px 0 rgba(255,255,255,.22);
+          0 0 12px rgba(32,214,160,.30),
+          inset 0 1px 0 rgba(255,255,255,.25);
       }
 
-      /* BLUE - GIFTS & BONUS */
+      /* 2. BLUE - GIFTS & BONUS */
       #gzAdminFeatures .gz-card-gift {
         background:linear-gradient(
-          125deg,
-          #36a8f5 0%,
-          #1478d4 48%,
-          #082d70 100%
+          115deg,
+          #69c8ff 0%,
+          #167edb 50%,
+          #092d70 100%
         );
-        border:1px solid #65c3ff;
+        border:1px solid #8bd6ff;
         box-shadow:
-          0 0 10px rgba(54,168,245,.22),
-          inset 0 1px 0 rgba(255,255,255,.22);
+          0 0 12px rgba(54,168,245,.30),
+          inset 0 1px 0 rgba(255,255,255,.25);
       }
 
-      /* INDIGO - TOP-UP COUPONS */
+      /* 3. PURPLE - TOP-UP COUPONS */
       #gzAdminFeatures .gz-card-coupon {
         background:linear-gradient(
-          125deg,
-          #9b75f5 0%,
-          #6242c5 48%,
-          #29165f 100%
+          115deg,
+          #d09aff 0%,
+          #8549dc 50%,
+          #38146f 100%
         );
-        border:1px solid #c0a3ff;
+        border:1px solid #d7b5ff;
         box-shadow:
-          0 0 10px rgba(155,117,245,.22),
-          inset 0 1px 0 rgba(255,255,255,.22);
+          0 0 12px rgba(155,117,245,.30),
+          inset 0 1px 0 rgba(255,255,255,.25);
       }
 
-      /* GOLD - GAME STATISTICS */
+      /* 4. GOLD - GAME STATISTICS */
       #gzAdminFeatures .gz-card-stats {
         background:linear-gradient(
-          125deg,
-          #f4bd55 0%,
-          #d18a25 48%,
-          #71350f 100%
+          115deg,
+          #ffe18a 0%,
+          #e49a27 50%,
+          #78350f 100%
         );
-        border:1px solid #ffdc8b;
+        border:1px solid #ffe6a3;
         box-shadow:
-          0 0 10px rgba(244,189,85,.22),
-          inset 0 1px 0 rgba(255,255,255,.22);
+          0 0 12px rgba(244,189,85,.30),
+          inset 0 1px 0 rgba(255,255,255,.25);
       }
 
-      /* PANELS INSIDE THE SAME MAIN CARD */
+      /* PANELS */
       #gzAdminFeatures .gz-panel {
         display:none;
         padding:10px 0 0;
@@ -393,7 +395,7 @@
         transform:scale(.99);
       }
 
-      /* USER AREA - NO SEPARATE CARD */
+      /* USER AREA */
       #gzAdminFeatures .gz-user-box {
         background:transparent;
         border:0;
