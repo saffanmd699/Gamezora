@@ -1,0 +1,1018 @@
+
+(function () {
+  "use strict";
+
+  const state = {
+    db: null,
+    auth: null,
+    admin: null,
+    busy: false,
+    authVersion: 0
+  };
+
+  const $ = (id) => document.getElementById(id);
+
+  const SERVER_TIME = () =>
+    firebase.firestore.FieldValue.serverTimestamp();
+
+  function toast(message, error = false) {
+    let el = $("gzAdminFeatureToast");
+
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "gzAdminFeatureToast";
+      document.body.appendChild(el);
+    }
+
+    el.textContent = message;
+    el.style.cssText =
+      "position:fixed;bottom:85px;left:50%;transform:translateX(-50%);" +
+      "z-index:999999;padding:12px 18px;" +
+      "background:" + (error ? "#74352e" : "#075c3d") +
+      ";color:#fff;font-size:13px;max-width:90%;text-align:center;" +
+      "border:1px solid #d8bd7b;border-radius:5px;";
+
+    clearTimeout(el._timer);
+    el._timer = setTimeout(() => el.remove(), 3500);
+  }
+
+  function text(value) {
+    return String(value == null ? "" : value);
+  }
+
+  function dateText(value) {
+    if (!value) return "Waiting for timestamp";
+
+    const date = value.toDate
+      ? value.toDate()
+      : new Date(value);
+
+    return isNaN(date.getTime())
+      ? "Unknown date"
+      : date.toLocaleString();
+  }
+
+  function money(value) {
+    return "৳" + Number(value || 0).toFixed(2);
+  }
+
+  function requireAdmin() {
+    if (!state.admin || !state.db) {
+      throw new Error("Admin login বা permission পাওয়া যায়নি।");
+    }
+  }
+
+  async function verifyTargetUser(uid) {
+    requireAdmin();
+
+    uid = text(uid).trim();
+
+    if (!uid) throw new Error("User UID লিখুন।");
+
+    const doc = await state.db
+      .collection("Users")
+      .doc(uid)
+      .get();
+
+    if (!doc.exists) {
+      throw new Error("এই UID-এর User পাওয়া যায়নি।");
+    }
+
+    return doc.data();
+  }
+
+  function addStyles() {
+    if ($("gzAdminFeatureStyles")) return;
+
+    const style = document.createElement("style");
+    style.id = "gzAdminFeatureStyles";
+
+    style.textContent = `
+      #gzAdminFeatures {
+        margin:20px 12px 115px;
+        padding:16px;
+        background:#0b1914;
+        color:#edf5ef;
+        border:1px solid #b99a59;
+        border-radius:8px;
+        font-family:Arial,sans-serif;
+        box-shadow:0 8px 30px rgba(0,0,0,.3);
+      }
+
+      #gzAdminFeatures .gz-head {
+        padding:4px 0 15px;
+        border-bottom:1px solid #315440;
+        margin-bottom:16px;
+      }
+
+      #gzAdminFeatures .gz-head h2 {
+        margin:0 0 7px;
+        color:#e8cd8b;
+        font-size:20px;
+        letter-spacing:.4px;
+      }
+
+      #gzAdminFeatures .gz-subtitle {
+        color:#a9c1b3;
+        font-size:12px;
+        line-height:1.6;
+      }
+
+      #gzAdminFeatures .gz-status {
+        padding:10px;
+        margin-bottom:14px;
+        background:#14291f;
+        border-left:3px solid #d8bd7b;
+        color:#d8e9dd;
+        font-size:12px;
+      }
+
+      #gzAdminFeatures .gz-cards {
+        display:grid;
+        grid-template-columns:repeat(2,minmax(0,1fr));
+        gap:10px;
+        margin-bottom:18px;
+      }
+
+      #gzAdminFeatures .gz-card {
+        min-height:112px;
+        padding:13px 10px;
+        text-align:left;
+        border:1px solid #b99a59;
+        border-radius:6px;
+        color:white;
+        cursor:pointer;
+        box-shadow:0 4px 12px rgba(0,0,0,.25);
+        transition:transform .15s,filter .15s;
+      }
+
+      #gzAdminFeatures .gz-card:active {
+        transform:scale(.98);
+      }
+
+      #gzAdminFeatures .gz-card.active {
+        outline:2px solid #e8cd8b;
+        outline-offset:2px;
+        filter:brightness(1.13);
+      }
+
+      #gzAdminFeatures .gz-card .gz-card-icon {
+        display:block;
+        font-size:23px;
+        margin-bottom:9px;
+      }
+
+      #gzAdminFeatures .gz-card strong {
+        display:block;
+        font-size:13px;
+        margin-bottom:5px;
+      }
+
+      #gzAdminFeatures .gz-card small {
+        display:block;
+        font-size:10px;
+        line-height:1.4;
+        color:#fff;
+        opacity:.9;
+      }
+
+      #gzAdminFeatures .gz-card-notice {
+        background:linear-gradient(135deg,#07583e,#087d53);
+      }
+
+      #gzAdminFeatures .gz-card-gift {
+        background:linear-gradient(135deg,#164b83,#176cb4);
+      }
+
+      #gzAdminFeatures .gz-card-coupon {
+        background:linear-gradient(135deg,#58358a,#7546b2);
+      }
+
+      #gzAdminFeatures .gz-card-stats {
+        background:linear-gradient(135deg,#9a571c,#c17b27);
+      }
+
+      #gzAdminFeatures .gz-panel {
+        display:none;
+        padding:14px;
+        background:#11231a;
+        border:1px solid #49654b;
+        border-radius:6px;
+      }
+
+      #gzAdminFeatures .gz-panel.active {
+        display:block;
+      }
+
+      #gzAdminFeatures .gz-panel h3 {
+        color:#e8cd8b;
+        font-size:16px;
+        margin:0 0 9px;
+      }
+
+      #gzAdminFeatures .gz-help {
+        color:#aec4b5;
+        font-size:12px;
+        line-height:1.6;
+        margin:0 0 14px;
+      }
+
+      #gzAdminFeatures label {
+        display:block;
+        color:#d0dfd4;
+        font-size:12px;
+        margin:13px 0 6px;
+      }
+
+      #gzAdminFeatures input,
+      #gzAdminFeatures textarea,
+      #gzAdminFeatures select {
+        display:block;
+        width:100%;
+        box-sizing:border-box;
+        padding:12px;
+        background:#09150f;
+        border:1px solid #48644f;
+        border-radius:4px;
+        color:#fff;
+        font-size:14px;
+        outline:none;
+      }
+
+      #gzAdminFeatures input:focus,
+      #gzAdminFeatures textarea:focus,
+      #gzAdminFeatures select:focus {
+        border-color:#d8bd7b;
+      }
+
+      #gzAdminFeatures textarea {
+        min-height:85px;
+        resize:vertical;
+      }
+
+      #gzAdminFeatures .gz-submit {
+        width:100%;
+        margin-top:15px;
+        padding:13px;
+        color:#fff;
+        font-size:13px;
+        font-weight:700;
+        background:linear-gradient(110deg,#087b50,#075437);
+        border:1px solid #d8bd7b;
+        border-radius:4px;
+      }
+
+      #gzAdminFeatures .gz-user-box {
+        background:#0c1b13;
+        border:1px solid #45644c;
+        padding:12px;
+        margin:12px 0;
+      }
+
+      #gzAdminFeatures .gz-record {
+        padding:12px;
+        margin-top:9px;
+        background:#0c1b13;
+        border:1px solid #426047;
+        border-left:3px solid #d8bd7b;
+        overflow-wrap:anywhere;
+      }
+
+      #gzAdminFeatures .gz-record strong {
+        display:block;
+        color:#e8cd8b;
+        font-size:13px;
+      }
+
+      #gzAdminFeatures .gz-record p {
+        color:#c4d6c9;
+        font-size:12px;
+        line-height:1.6;
+        white-space:pre-wrap;
+        margin:7px 0 0;
+      }
+
+      #gzAdminFeatures .gz-muted {
+        color:#9eb5a5;
+        font-size:12px;
+        line-height:1.6;
+      }
+
+      #gzAdminFeatures .gz-loading {
+        color:#e8cd8b;
+        padding:12px 0;
+        font-size:12px;
+      }
+
+      #gzAdminFeatures button:disabled {
+        opacity:.5;
+        cursor:not-allowed;
+      }
+
+      @media(max-width:360px) {
+        #gzAdminFeatures { padding:11px; }
+        #gzAdminFeatures .gz-card { min-height:105px; }
+      }
+    `;
+
+    document.head.appendChild(style);
+  }
+
+  function createInterface() {
+    if ($("gzAdminFeatures")) return;
+
+    const root = document.createElement("section");
+    root.id = "gzAdminFeatures";
+
+    root.innerHTML = `
+      <div class="gz-head">
+        <h2>GAMEZORA ADMIN STUDIO</h2>
+        <div class="gz-subtitle">
+          Premium Control Center · User Management
+        </div>
+      </div>
+
+      <div id="gzFeatureStatus" class="gz-status">
+        Checking Admin permission...
+      </div>
+
+      <div class="gz-cards">
+        <button type="button"
+          class="gz-card gz-card-notice active"
+          data-tab="notifications">
+          <span class="gz-card-icon">♢</span>
+          <strong>Global Notifications</strong>
+          <small>Send updates to all users</small>
+        </button>
+
+        <button type="button"
+          class="gz-card gz-card-gift"
+          data-tab="gifts">
+          <span class="gz-card-icon">✧</span>
+          <strong>Gifts & Bonus</strong>
+          <small>Assign rewards to a UID</small>
+        </button>
+
+        <button type="button"
+          class="gz-card gz-card-coupon"
+          data-tab="coupons">
+          <span class="gz-card-icon">◇</span>
+          <strong>Top-Up Coupons</strong>
+          <small>Create user-specific coupons</small>
+        </button>
+
+        <button type="button"
+          class="gz-card gz-card-stats"
+          data-tab="statistics">
+          <span class="gz-card-icon">▥</span>
+          <strong>Game Statistics</strong>
+          <small>View and record game data</small>
+        </button>
+      </div>
+
+      <div class="gz-panel active" id="gzPanelNotifications">
+        <h3>Global Notifications</h3>
+        <p class="gz-help">
+          এখানে পাঠানো নোটিফিকেশন সব লগইন করা ব্যবহারকারীর কাছে
+          দেখা যাবে। প্রত্যেক ব্যবহারকারীর Read/Unread অবস্থা
+          আলাদা থাকবে।
+        </p>
+
+        <form id="gzNotificationForm">
+          <label>Notification Title</label>
+          <input id="gzNoticeTitle" maxlength="100"
+            placeholder="Enter notification title" required>
+
+          <label>Notification Message</label>
+          <textarea id="gzNoticeMessage" maxlength="2000"
+            placeholder="Write your message..." required></textarea>
+
+          <button class="gz-submit" type="submit">
+            Publish Notification
+          </button>
+        </form>
+
+        <h3 style="margin-top:24px">Recent Notifications</h3>
+        <div id="gzNoticeList" class="gz-muted">
+          Loading...
+        </div>
+      </div>
+
+      <div class="gz-panel" id="gzPanelGifts">
+        <h3>Gifts & Bonus</h3>
+        <p class="gz-help">
+          নির্দিষ্ট User UID-তে Gift অথবা Bonus রেকর্ড তৈরি করুন।
+        </p>
+
+        <div class="gz-user-box">
+          <label>Target User UID</label>
+          <input id="gzTargetUid"
+            placeholder="Paste exact Firebase UID">
+
+          <button type="button" class="gz-submit" id="gzLoadUser">
+            Find User & Load Records
+          </button>
+
+          <div id="gzTargetInfo" class="gz-muted"></div>
+        </div>
+
+        <form id="gzGiftForm">
+          <label>Record Type</label>
+          <select id="gzGiftType">
+            <option value="gifts">Gift</option>
+            <option value="bonuses">Bonus</option>
+          </select>
+
+          <label>Title</label>
+          <input id="gzGiftTitle" maxlength="100"
+            placeholder="Gift / Bonus title" required>
+
+          <label>Amount (BDT)</label>
+          <input id="gzGiftAmount" type="number"
+            min="0" step="0.01" placeholder="Amount" required>
+
+          <label>Description</label>
+          <textarea id="gzGiftDescription" maxlength="1000"
+            placeholder="Details"></textarea>
+
+          <button class="gz-submit" type="submit">
+            Add Gift / Bonus
+          </button>
+        </form>
+
+        <h3 style="margin-top:22px">Gift Records</h3>
+        <div id="gzGiftList" class="gz-muted">No user selected.</div>
+
+        <h3 style="margin-top:22px">Bonus Records</h3>
+        <div id="gzBonusList" class="gz-muted">No user selected.</div>
+      </div>
+
+      <div class="gz-panel" id="gzPanelCoupons">
+        <h3>Top-Up Coupons</h3>
+        <p class="gz-help">
+          একটি Coupon নির্দিষ্ট UID-এর অধীনে তৈরি হবে।
+        </p>
+
+        <form id="gzCouponForm">
+          <label>Coupon Code</label>
+          <input id="gzCouponCode" maxlength="40"
+            placeholder="Example: GZ100" required>
+
+          <label>Target User UID</label>
+          <input id="gzCouponUid"
+            placeholder="Exact Firebase UID" required>
+
+          <label>Coupon Amount (BDT)</label>
+          <input id="gzCouponAmount" type="number"
+            min="0.01" step="0.01" required>
+
+          <label>Minimum Top-Up (BDT)</label>
+          <input id="gzCouponMinimum" type="number"
+            min="0" step="0.01" value="0" required>
+
+          <label>Expiry Date (Optional)</label>
+          <input id="gzCouponExpiry" type="date">
+
+          <button class="gz-submit" type="submit">
+            Create & Assign Coupon
+          </button>
+        </form>
+
+        <h3 style="margin-top:22px">Assigned Coupons</h3>
+        <div id="gzCouponList" class="gz-muted">
+          Enter a UID to load coupons.
+        </div>
+      </div>
+
+      <div class="gz-panel" id="gzPanelStatistics">
+        <h3>Game Statistics</h3>
+        <p class="gz-help">
+          নির্দিষ্ট UID-এর Game Statistics রেকর্ড দেখুন এবং নতুন
+          রেকর্ড যোগ করুন।
+        </p>
+
+        <div class="gz-user-box">
+          <label>Target User UID</label>
+          <input id="gzStatsUid"
+            placeholder="Exact Firebase UID">
+
+          <button type="button" class="gz-submit" id="gzLoadStats">
+            Load Statistics
+          </button>
+        </div>
+
+        <form id="gzStatsForm">
+          <label>Game Name</label>
+          <input id="gzGameName" maxlength="80"
+            placeholder="Example: Wingo" required>
+
+          <label>Total Rounds</label>
+          <input id="gzRounds" type="number"
+            min="0" step="1" value="0" required>
+
+          <label>Total Bet (BDT)</label>
+          <input id="gzTotalBet" type="number"
+            min="0" step="0.01" value="0" required>
+
+          <label>Total Win (BDT)</label>
+          <input id="gzTotalWin" type="number"
+            min="0" step="0.01" value="0" required>
+
+          <label>Note</label>
+          <textarea id="gzStatsNote" maxlength="500"
+            placeholder="Optional note"></textarea>
+
+          <button class="gz-submit" type="submit">
+            Add Statistics Record
+          </button>
+        </form>
+
+        <h3 style="margin-top:22px">Statistics Records</h3>
+        <div id="gzStatsList" class="gz-muted">
+          Enter a UID to load records.
+        </div>
+      </div>
+    `;
+
+    const nav = document.querySelector(
+      ".bottom-nav, .admin-bottom-nav"
+    );
+
+    if (nav && nav.parentNode) {
+      nav.parentNode.insertBefore(root, nav);
+    } else {
+      document.body.appendChild(root);
+    }
+
+    bindEvents();
+  }
+
+  function showTab(tab) {
+    const valid = [
+      "notifications", "gifts", "coupons", "statistics"
+    ];
+
+    if (!valid.includes(tab)) return;
+
+    document.querySelectorAll("#gzAdminFeatures .gz-card")
+      .forEach((card) => {
+        card.classList.toggle("active", card.dataset.tab === tab);
+      });
+
+    document.querySelectorAll("#gzAdminFeatures .gz-panel")
+      .forEach((panel) => panel.classList.remove("active"));
+
+    const panel = $("gzPanel" +
+      tab.charAt(0).toUpperCase() + tab.slice(1));
+
+    if (panel) panel.classList.add("active");
+  }
+
+  function setBusy(value) {
+    state.busy = value;
+
+    document.querySelectorAll(
+      "#gzAdminFeatures button[type='submit']"
+    ).forEach((button) => {
+      button.disabled = value;
+    });
+  }
+
+  async function runTask(task) {
+    if (state.busy) return;
+
+    setBusy(true);
+
+    try {
+      requireAdmin();
+      await task();
+    } catch (error) {
+      console.error("Admin Studio:", error);
+      toast(error.message || "কাজটি সম্পন্ন হয়নি।", true);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  function renderRecords(containerId, records) {
+    const container = $(containerId);
+    if (!container) return;
+
+    container.innerHTML = "";
+
+    if (!records.length) {
+      container.textContent = "No records found.";
+      container.className = "gz-muted";
+      return;
+    }
+
+    container.className = "";
+
+    records.forEach((record) => {
+      const item = document.createElement("div");
+      item.className = "gz-record";
+
+      const title = document.createElement("strong");
+      title.textContent =
+        record.title ||
+        record.code ||
+        record.gameName ||
+        "Record";
+
+      const details = document.createElement("p");
+
+      const lines = [];
+
+      if (record.description) lines.push(record.description);
+      if (record.note) lines.push("Note: " + record.note);
+      if (record.amount != null) {
+        lines.push("Amount: " + money(record.amount));
+      }
+      if (record.minimumTopup != null) {
+        lines.push("Minimum Top-Up: " + money(record.minimumTopup));
+      }
+      if (record.status) lines.push("Status: " + record.status);
+      if (record.rounds != null) lines.push("Rounds: " + record.rounds);
+      if (record.totalBet != null) {
+        lines.push("Total Bet: " + money(record.totalBet));
+      }
+      if (record.totalWin != null) {
+        lines.push("Total Win: " + money(record.totalWin));
+      }
+      if (record.netResult != null) {
+        lines.push("Net Result: " + money(record.netResult));
+      }
+      if (record.expiresAt) {
+        lines.push("Expires: " + record.expiresAt);
+      }
+      if (record.createdAt) {
+        lines.push("Created: " + dateText(record.createdAt));
+      }
+
+      details.textContent = lines.join("\n");
+
+      item.append(title, details);
+      container.appendChild(item);
+    });
+  }
+
+  async function loadNotifications() {
+    requireAdmin();
+
+    const container = $("gzNoticeList");
+    container.textContent = "Loading notifications...";
+
+    const snapshot = await state.db
+      .collection("notifications")
+      .orderBy("createdAt", "desc")
+      .limit(50)
+      .get();
+
+    const records = snapshot.docs.map((doc) => ({
+      id: doc.id,
+      ...doc.data()
+    }));
+
+    renderRecords("gzNoticeList", records);
+  }
+
+  async function loadUserCollection(uid, collectionName, containerId) {
+    const snapshot = await state.db
+      .collection("Users")
+      .doc(uid)
+      .collection(collectionName)
+      .limit(100)
+      .get();
+
+    const records = snapshot.docs.map((doc) => ({
+      id: doc.id,
+      ...doc.data()
+    }));
+
+    renderRecords(containerId, records);
+  }
+
+  async function loadGiftRecords() {
+    const uid = text($("gzTargetUid").value).trim();
+    const data = await verifyTargetUser(uid);
+
+    $("gzTargetInfo").textContent =
+      "User found: " +
+      (data.name || data.email || data.phone || uid);
+
+    await Promise.all([
+      loadUserCollection(uid, "gifts", "gzGiftList"),
+      loadUserCollection(uid, "bonuses", "gzBonusList")
+    ]);
+  }
+
+  async function loadCouponRecords() {
+    const uid = text($("gzCouponUid").value).trim();
+
+    await verifyTargetUser(uid);
+
+    await loadUserCollection(
+      uid, "coupons", "gzCouponList"
+    );
+  }
+
+  async function loadStatistics() {
+    const uid = text($("gzStatsUid").value).trim();
+
+    await verifyTargetUser(uid);
+
+    await loadUserCollection(
+      uid, "gameStatistics", "gzStatsList"
+    );
+  }
+
+  async function sendNotification(event) {
+    event.preventDefault();
+
+    const title = $("gzNoticeTitle").value.trim();
+    const message = $("gzNoticeMessage").value.trim();
+
+    if (!title || !message) {
+      throw new Error("Title এবং Message পূরণ করুন।");
+    }
+
+    await state.db.collection("notifications").add({
+      title,
+      message,
+      active: true,
+      createdBy: state.admin.uid,
+      createdAt: SERVER_TIME()
+    });
+
+    $("gzNotificationForm").reset();
+
+    await loadNotifications();
+
+    toast("Notification সব ব্যবহারকারীর জন্য প্রকাশ হয়েছে।");
+  }
+
+  async function addGiftBonus(event) {
+    event.preventDefault();
+
+    const uid = text($("gzTargetUid").value).trim();
+    await verifyTargetUser(uid);
+
+    const collectionName = $("gzGiftType").value;
+    const title = $("gzGiftTitle").value.trim();
+    const amount = Number($("gzGiftAmount").value);
+    const description = $("gzGiftDescription").value.trim();
+
+    if (!title || !Number.isFinite(amount) || amount < 0) {
+      throw new Error("সঠিক Title ও Amount দিন।");
+    }
+
+    await state.db.collection("Users")
+      .doc(uid)
+      .collection(collectionName)
+      .add({
+        title,
+        amount,
+        description,
+        status: "available",
+        createdBy: state.admin.uid,
+        createdAt: SERVER_TIME()
+      });
+
+    $("gzGiftTitle").value = "";
+    $("gzGiftAmount").value = "";
+    $("gzGiftDescription").value = "";
+
+    await loadGiftRecords();
+
+    toast("Gift / Bonus রেকর্ড তৈরি হয়েছে।");
+  }
+
+  async function createCoupon(event) {
+    event.preventDefault();
+
+    const uid = text($("gzCouponUid").value).trim();
+    await verifyTargetUser(uid);
+
+    const code = $("gzCouponCode").value.trim().toUpperCase();
+    const amount = Number($("gzCouponAmount").value);
+    const minimumTopup = Number($("gzCouponMinimum").value || 0);
+    const expiry = $("gzCouponExpiry").value;
+
+    if (!code || !Number.isFinite(amount) || amount <= 0) {
+      throw new Error("সঠিক Coupon Code ও Amount দিন।");
+    }
+
+    if (!Number.isFinite(minimumTopup) || minimumTopup < 0) {
+      throw new Error("Minimum Top-Up সঠিক নয়।");
+    }
+
+    const collection = state.db.collection("Users")
+      .doc(uid)
+      .collection("coupons");
+
+    const existing = await collection
+      .where("code", "==", code)
+      .limit(1)
+      .get();
+
+    if (!existing.empty) {
+      throw new Error("এই UID-তে Coupon Code আগে থেকেই আছে।");
+    }
+
+    await collection.add({
+      code,
+      amount,
+      minimumTopup,
+      expiresAt: expiry || null,
+      status: "active",
+      createdBy: state.admin.uid,
+      createdAt: SERVER_TIME()
+    });
+
+    $("gzCouponCode").value = "";
+    $("gzCouponAmount").value = "";
+    $("gzCouponMinimum").value = "0";
+    $("gzCouponExpiry").value = "";
+
+    await loadCouponRecords();
+
+    toast("Coupon নির্দিষ্ট UID-তে তৈরি হয়েছে।");
+  }
+
+  async function addStatistics(event) {
+    event.preventDefault();
+
+    const uid = text($("gzStatsUid").value).trim();
+    await verifyTargetUser(uid);
+
+    const gameName = $("gzGameName").value.trim();
+    const rounds = Number($("gzRounds").value);
+    const totalBet = Number($("gzTotalBet").value);
+    const totalWin = Number($("gzTotalWin").value);
+
+    if (
+      !gameName ||
+      !Number.isInteger(rounds) || rounds < 0 ||
+      !Number.isFinite(totalBet) || totalBet < 0 ||
+      !Number.isFinite(totalWin) || totalWin < 0
+    ) {
+      throw new Error("Statistics-এর তথ্য সঠিকভাবে দিন।");
+    }
+
+    await state.db.collection("Users")
+      .doc(uid)
+      .collection("gameStatistics")
+      .add({
+        gameName,
+        rounds,
+        totalBet,
+        totalWin,
+        netResult: totalWin - totalBet,
+        note: $("gzStatsNote").value.trim(),
+        createdBy: state.admin.uid,
+        createdAt: SERVER_TIME()
+      });
+
+    $("gzGameName").value = "";
+    $("gzRounds").value = "0";
+    $("gzTotalBet").value = "0";
+    $("gzTotalWin").value = "0";
+    $("gzStatsNote").value = "";
+
+    await loadStatistics();
+
+    toast("Game Statistics রেকর্ড তৈরি হয়েছে।");
+  }
+
+  function bindEvents() {
+    document.querySelectorAll("#gzAdminFeatures .gz-card")
+      .forEach((button) => {
+        button.addEventListener("click", () => {
+          showTab(button.dataset.tab);
+        });
+      });
+
+    $("gzNotificationForm").addEventListener(
+      "submit",
+      (event) => runTask(() => sendNotification(event))
+    );
+
+    $("gzGiftForm").addEventListener(
+      "submit",
+      (event) => runTask(() => addGiftBonus(event))
+    );
+
+    $("gzCouponForm").addEventListener(
+      "submit",
+      (event) => runTask(() => createCoupon(event))
+    );
+
+    $("gzStatsForm").addEventListener(
+      "submit",
+      (event) => runTask(() => addStatistics(event))
+    );
+
+    $("gzLoadUser").addEventListener("click", () =>
+      runTask(loadGiftRecords)
+    );
+
+    $("gzLoadStats").addEventListener("click", () =>
+      runTask(loadStatistics)
+    );
+
+    $("gzCouponUid").addEventListener("change", () =>
+      runTask(loadCouponRecords)
+    );
+  }
+
+  async function handleAuth(user, version) {
+    state.admin = null;
+
+    const status = $("gzFeatureStatus");
+
+    if (!user) {
+      if (status) status.textContent =
+        "Admin login করুন, তারপর এই ফিচারগুলো ব্যবহার করুন।";
+      return;
+    }
+
+    try {
+      const adminDoc = await state.db
+        .collection("admins")
+        .doc(user.uid)
+        .get();
+
+      if (version !== state.authVersion) return;
+
+      if (!adminDoc.exists ||
+          adminDoc.data().role !== "admin") {
+        if (status) status.textContent =
+          "Admin permission পাওয়া যায়নি।";
+        return;
+      }
+
+      state.admin = user;
+
+      if (status) status.textContent =
+        "Admin Verified · All four features are ready.";
+
+      await loadNotifications();
+
+      console.log("GameZora Admin Studio ready.");
+    } catch (error) {
+      console.error("Admin verification:", error);
+
+      if (status) status.textContent =
+        error.message || "Admin verification failed.";
+    }
+  }
+
+  function init() {
+    if (!window.firebase ||
+        !firebase.auth ||
+        typeof firebase.firestore !== "function") {
+      console.error("Firebase Auth / Firestore SDK missing.");
+      return;
+    }
+
+    state.auth = firebase.auth();
+    state.db = firebase.firestore();
+
+    addStyles();
+    createInterface();
+
+    state.auth.onAuthStateChanged((user) => {
+      const version = ++state.authVersion;
+      handleAuth(user, version);
+    });
+  }
+
+  function waitForFirebase() {
+    let attempts = 0;
+
+    const timer = setInterval(() => {
+      attempts++;
+
+      if (
+        window.firebase &&
+        firebase.auth &&
+        typeof firebase.firestore === "function"
+      ) {
+        clearInterval(timer);
+        init();
+      }
+
+      if (attempts >= 40) {
+        clearInterval(timer);
+        console.error("Firebase SDK not found.");
+      }
+    }, 250);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", waitForFirebase);
+  } else {
+    waitForFirebase();
+  }
+
+})();
