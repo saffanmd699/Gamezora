@@ -81,355 +81,359 @@
     return doc.data();
   }
 
-          
+  function addStyles() {
+    if ($("gzAdminFeatureStyles")) return;
 
-function addStyles() {
-  if ($("gzAdminFeatureStyles")) return;
+    const style = document.createElement("style");
+    style.id = "gzAdminFeatureStyles";
 
-  const style = document.createElement("style");
-  style.id = "gzAdminFeatureStyles";
+    style.textContent = `
+      body {
+        background:
+          radial-gradient(
+            ellipse at 50% 0%,
+            rgba(0,120,91,.30) 0%,
+            rgba(0,65,55,.12) 25%,
+            transparent 48%
+          ),
+          linear-gradient(
+            180deg,
+            #061b1b 0%,
+            #07111e 38%,
+            #050a14 100%
+          );
+        background-attachment:fixed;
+      }
 
-  style.textContent = `
-    /* PREMIUM DARK PAGE BACKGROUND */
-    body {
-      background:
-        radial-gradient(
-          ellipse at 50% 0%,
-          rgba(0, 120, 91, .30) 0%,
-          rgba(0, 65, 55, .12) 25%,
-          transparent 48%
-        ),
-        linear-gradient(
-          180deg,
-          #061b1b 0%,
-          #07111e 38%,
-          #050a14 100%
-        );
-      background-attachment: fixed;
-    }
-
-    /* MAIN FEATURE AREA */
-    #gzAdminFeatures {
-      margin:20px 12px 115px;
-      padding:16px;
-      background:
-        linear-gradient(
-          160deg,
-          rgba(10, 24, 35, .96),
-          rgba(5, 12, 24, .98)
-        );
-      color:#edf5ff;
-      border:1px solid rgba(38, 190, 145, .55);
-      border-radius:12px;
-      font-family:Arial,sans-serif;
-      box-shadow:
-        0 10px 35px rgba(0,0,0,.42),
-        0 0 18px rgba(0,150,110,.08);
-    }
-
-    /* HEADER */
-    #gzAdminFeatures .gz-head {
-      padding:4px 0 15px;
-      border-bottom:1px solid rgba(68, 155, 126, .35);
-      margin-bottom:16px;
-    }
-
-    #gzAdminFeatures .gz-head h2 {
-      margin:0 0 7px;
-      color:#f0d99e;
-      font-size:20px;
-      letter-spacing:.5px;
-      font-weight:800;
-    }
-
-    #gzAdminFeatures .gz-subtitle {
-      color:#a9c1c8;
-      font-size:12px;
-      line-height:1.6;
-    }
-
-    #gzAdminFeatures .gz-status {
-      padding:11px;
-      margin-bottom:15px;
-      background:linear-gradient(110deg,#102c29,#102033);
-      border:1px solid rgba(50,177,137,.28);
-      border-left:3px solid #d8bd7b;
-      border-radius:7px;
-      color:#d8e9e8;
-      font-size:12px;
-    }
-
-    /* FEATURE CARDS */
-    #gzAdminFeatures .gz-cards {
-      display:grid;
-      grid-template-columns:repeat(2,minmax(0,1fr));
-      gap:10px;
-      margin-bottom:19px;
-    }
-
-    #gzAdminFeatures .gz-card {
-      min-height:116px;
-      padding:13px 11px;
-      text-align:left;
-      border:1px solid rgba(255,255,255,.25);
-      border-radius:10px;
-      color:#fff;
-      cursor:pointer;
-      position:relative;
-      overflow:hidden;
-      box-shadow:
-        0 5px 14px rgba(0,0,0,.30),
-        inset 0 1px 0 rgba(255,255,255,.16);
-      transition:transform .15s,filter .15s,box-shadow .15s;
-    }
-
-    #gzAdminFeatures .gz-card::after {
-      content:"";
-      position:absolute;
-      width:90px;
-      height:90px;
-      right:-30px;
-      top:-35px;
-      border-radius:50%;
-      background:rgba(255,255,255,.10);
-      pointer-events:none;
-    }
-
-    #gzAdminFeatures .gz-card:active {
-      transform:scale(.97);
-    }
-
-    #gzAdminFeatures .gz-card.active {
-      outline:2px solid #f0d28a;
-      outline-offset:2px;
-      filter:brightness(1.12);
-      box-shadow:
-        0 0 15px rgba(232,205,139,.22),
-        0 5px 14px rgba(0,0,0,.3);
-    }
-
-    #gzAdminFeatures .gz-card .gz-card-icon {
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      width:37px;
-      height:37px;
-      margin-bottom:9px;
-      border-radius:50%;
-      font-size:21px;
-      font-weight:bold;
-      color:#fff;
-      background:rgba(0,0,0,.22);
-      border:1px solid rgba(255,255,255,.24);
-      box-shadow:inset 0 1px 5px rgba(255,255,255,.10);
-      position:relative;
-      z-index:1;
-    }
-
-    #gzAdminFeatures .gz-card strong {
-      display:block;
-      font-size:13px;
-      line-height:1.35;
-      margin-bottom:5px;
-      font-weight:800;
-      position:relative;
-      z-index:1;
-    }
-
-    #gzAdminFeatures .gz-card small {
-      display:block;
-      font-size:10px;
-      line-height:1.4;
-      color:#fff;
-      opacity:.92;
-      position:relative;
-      z-index:1;
-    }
-
-    /* EMERALD NOTIFICATION */
-    #gzAdminFeatures .gz-card-notice {
-      background:
-        linear-gradient(135deg,#087b57 0%,#07523f 55%,#06382f 100%);
-      border-color:#18b98a;
-    }
-
-    /* ROYAL BLUE GIFT */
-    #gzAdminFeatures .gz-card-gift {
-      background:
-        linear-gradient(135deg,#1478d4 0%,#124d9a 55%,#092b62 100%);
-      border-color:#368cff;
-    }
-
-    /* VIOLET COUPON */
-    #gzAdminFeatures .gz-card-coupon {
-      background:
-        linear-gradient(135deg,#8245ce 0%,#542b9c 55%,#351b70 100%);
-      border-color:#a66bff;
-    }
-
-    /* AMBER STATISTICS */
-    #gzAdminFeatures .gz-card-stats {
-      background:
-        linear-gradient(135deg,#d18a25 0%,#a95a18 55%,#71350f 100%);
-      border-color:#e8a63c;
-    }
-
-    /* FEATURE PANELS */
-    #gzAdminFeatures .gz-panel {
-      display:none;
-      padding:14px;
-      background:
-        linear-gradient(145deg,#101e2c,#091321);
-      border:1px solid rgba(76,139,122,.48);
-      border-radius:9px;
-      box-shadow:inset 0 1px 8px rgba(0,0,0,.22);
-    }
-
-    #gzAdminFeatures .gz-panel.active {
-      display:block;
-    }
-
-    #gzAdminFeatures .gz-panel h3 {
-      color:#f0d99e;
-      font-size:16px;
-      margin:0 0 9px;
-      font-weight:800;
-    }
-
-    #gzAdminFeatures .gz-help {
-      color:#b2c5d1;
-      font-size:12px;
-      line-height:1.7;
-      margin:0 0 14px;
-    }
-
-    #gzAdminFeatures label {
-      display:block;
-      color:#d4e0e9;
-      font-size:12px;
-      font-weight:600;
-      margin:13px 0 6px;
-    }
-
-    #gzAdminFeatures input,
-    #gzAdminFeatures textarea,
-    #gzAdminFeatures select {
-      display:block;
-      width:100%;
-      box-sizing:border-box;
-      padding:12px;
-      background:#070f1c;
-      border:1px solid #34495e;
-      border-radius:6px;
-      color:#fff;
-      font-size:14px;
-      outline:none;
-    }
-
-    #gzAdminFeatures input:focus,
-    #gzAdminFeatures textarea:focus,
-    #gzAdminFeatures select:focus {
-      border-color:#d8bd7b;
-      box-shadow:0 0 0 2px rgba(216,189,123,.10);
-    }
-
-    #gzAdminFeatures textarea {
-      min-height:85px;
-      resize:vertical;
-    }
-
-    #gzAdminFeatures .gz-submit {
-      width:100%;
-      margin-top:15px;
-      padding:13px;
-      color:#fff;
-      font-size:13px;
-      font-weight:800;
-      background:
-        linear-gradient(110deg,#07865b,#075437);
-      border:1px solid #d8bd7b;
-      border-radius:6px;
-      box-shadow:0 4px 12px rgba(0,0,0,.25);
-      cursor:pointer;
-    }
-
-    #gzAdminFeatures .gz-submit:active {
-      transform:scale(.99);
-    }
-
-    /* USER BOX */
-    #gzAdminFeatures .gz-user-box {
-      background:linear-gradient(140deg,#0b1b29,#0a1422);
-      border:1px solid #344f60;
-      border-radius:7px;
-      padding:12px;
-      margin:12px 0;
-    }
-
-    /* RECORD ITEMS */
-    #gzAdminFeatures .gz-record {
-      padding:12px;
-      margin-top:9px;
-      background:linear-gradient(140deg,#0c1b29,#0a1421);
-      border:1px solid #344b5b;
-      border-left:3px solid #d8bd7b;
-      border-radius:6px;
-      overflow-wrap:anywhere;
-    }
-
-    #gzAdminFeatures .gz-record strong {
-      display:block;
-      color:#f0d99e;
-      font-size:13px;
-    }
-
-    #gzAdminFeatures .gz-record p {
-      color:#c4d6e2;
-      font-size:12px;
-      line-height:1.7;
-      white-space:pre-wrap;
-      margin:7px 0 0;
-    }
-
-    #gzAdminFeatures .gz-muted {
-      color:#a8bac9;
-      font-size:12px;
-      line-height:1.6;
-    }
-
-    #gzAdminFeatures .gz-loading {
-      color:#e8cd8b;
-      padding:12px 0;
-      font-size:12px;
-    }
-
-    #gzAdminFeatures button:disabled {
-      opacity:.5;
-      cursor:not-allowed;
-    }
-
-    @media(max-width:360px) {
+      /* ONE MAIN CARD */
       #gzAdminFeatures {
-        padding:11px;
-        margin-left:9px;
-        margin-right:9px;
+        margin:20px 12px 115px;
+        padding:13px;
+        background:
+          linear-gradient(
+            160deg,
+            rgba(10,24,35,.96),
+            rgba(5,12,24,.98)
+          );
+        color:#edf5ff;
+        border:1px solid rgba(38,190,145,.55);
+        border-radius:10px;
+        font-family:Arial,sans-serif;
+        box-shadow:
+          0 10px 35px rgba(0,0,0,.42),
+          0 0 18px rgba(0,150,110,.08);
+      }
+
+      #gzAdminFeatures .gz-head {
+        padding:3px 0 11px;
+        border-bottom:1px solid rgba(68,155,126,.35);
+        margin-bottom:11px;
+      }
+
+      #gzAdminFeatures .gz-head h2 {
+        margin:0 0 5px;
+        color:#f0d99e;
+        font-size:18px;
+        letter-spacing:.4px;
+        font-weight:800;
+      }
+
+      #gzAdminFeatures .gz-subtitle {
+        color:#a9c1c8;
+        font-size:11px;
+        line-height:1.5;
+      }
+
+      #gzAdminFeatures .gz-status {
+        padding:8px 9px;
+        margin-bottom:10px;
+        background:linear-gradient(110deg,#102c29,#102033);
+        border:1px solid rgba(50,177,137,.28);
+        border-left:3px solid #d8bd7b;
+        border-radius:5px;
+        color:#d8e9e8;
+        font-size:11px;
+      }
+
+      /* SMALL FOUR FEATURE BUTTONS */
+      #gzAdminFeatures .gz-cards {
+        display:grid;
+        grid-template-columns:repeat(2,minmax(0,1fr));
+        gap:6px;
+        margin-bottom:10px;
       }
 
       #gzAdminFeatures .gz-card {
-        min-height:108px;
-        padding:11px 9px;
+        min-width:0;
+        min-height:57px;
+        height:57px;
+        padding:6px 7px;
+        display:flex;
+        align-items:center;
+        gap:7px;
+        text-align:left;
+        border:1px solid rgba(255,255,255,.25);
+        border-radius:6px;
+        color:#fff;
+        cursor:pointer;
+        position:relative;
+        overflow:hidden;
+        box-shadow:
+          0 3px 8px rgba(0,0,0,.25),
+          inset 0 1px 0 rgba(255,255,255,.16);
+        transition:transform .15s,filter .15s;
+      }
+
+      #gzAdminFeatures .gz-card::after {
+        content:"";
+        position:absolute;
+        width:43px;
+        height:43px;
+        right:-19px;
+        top:-20px;
+        border-radius:50%;
+        background:rgba(255,255,255,.09);
+        pointer-events:none;
+      }
+
+      #gzAdminFeatures .gz-card:active {
+        transform:scale(.97);
+      }
+
+      #gzAdminFeatures .gz-card.active {
+        outline:1px solid #f0d28a;
+        outline-offset:1px;
+        filter:brightness(1.12);
+        box-shadow:
+          0 0 10px rgba(232,205,139,.18),
+          0 3px 8px rgba(0,0,0,.25);
+      }
+
+      #gzAdminFeatures .gz-card .gz-card-icon {
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        flex:0 0 23px;
+        width:23px;
+        height:23px;
+        margin:0;
+        border-radius:50%;
+        font-size:13px;
+        font-weight:bold;
+        color:#fff;
+        background:rgba(0,0,0,.22);
+        border:1px solid rgba(255,255,255,.24);
+        position:relative;
+        z-index:1;
       }
 
       #gzAdminFeatures .gz-card strong {
+        display:block;
+        font-size:10px;
+        line-height:1.25;
+        margin:0 0 3px;
+        font-weight:800;
+        position:relative;
+        z-index:1;
+        overflow-wrap:anywhere;
+      }
+
+      #gzAdminFeatures .gz-card small {
+        display:block;
+        font-size:8px;
+        line-height:1.25;
+        color:#fff;
+        opacity:.92;
+        position:relative;
+        z-index:1;
+      }
+
+      #gzAdminFeatures .gz-card-notice {
+        background:linear-gradient(135deg,#087b57,#07523f 55%,#06382f);
+        border-color:#18b98a;
+      }
+
+      #gzAdminFeatures .gz-card-gift {
+        background:linear-gradient(135deg,#1478d4,#124d9a 55%,#092b62);
+        border-color:#368cff;
+      }
+
+      #gzAdminFeatures .gz-card-coupon {
+        background:linear-gradient(135deg,#8245ce,#542b9c 55%,#351b70);
+        border-color:#a66bff;
+      }
+
+      #gzAdminFeatures .gz-card-stats {
+        background:linear-gradient(135deg,#d18a25,#a95a18 55%,#71350f);
+        border-color:#e8a63c;
+      }
+
+      /* PANELS INSIDE THE SAME MAIN CARD */
+      #gzAdminFeatures .gz-panel {
+        display:none;
+        padding:10px 0 0;
+        background:transparent;
+        border:0;
+        border-top:1px solid rgba(76,139,122,.35);
+        border-radius:0;
+        box-shadow:none;
+      }
+
+      #gzAdminFeatures .gz-panel.active {
+        display:block;
+      }
+
+      #gzAdminFeatures .gz-panel h3 {
+        color:#f0d99e;
+        font-size:14px;
+        margin:0 0 8px;
+        font-weight:800;
+      }
+
+      #gzAdminFeatures .gz-help {
+        color:#b2c5d1;
+        font-size:11px;
+        line-height:1.6;
+        margin:0 0 10px;
+      }
+
+      #gzAdminFeatures label {
+        display:block;
+        color:#d4e0e9;
+        font-size:11px;
+        font-weight:600;
+        margin:10px 0 5px;
+      }
+
+      #gzAdminFeatures input,
+      #gzAdminFeatures textarea,
+      #gzAdminFeatures select {
+        display:block;
+        width:100%;
+        box-sizing:border-box;
+        padding:10px;
+        background:#070f1c;
+        border:1px solid #34495e;
+        border-radius:5px;
+        color:#fff;
+        font-size:13px;
+        outline:none;
+      }
+
+      #gzAdminFeatures input:focus,
+      #gzAdminFeatures textarea:focus,
+      #gzAdminFeatures select:focus {
+        border-color:#d8bd7b;
+        box-shadow:0 0 0 2px rgba(216,189,123,.10);
+      }
+
+      #gzAdminFeatures textarea {
+        min-height:70px;
+        resize:vertical;
+      }
+
+      #gzAdminFeatures .gz-submit {
+        width:100%;
+        margin-top:11px;
+        padding:11px;
+        color:#fff;
+        font-size:12px;
+        font-weight:800;
+        background:linear-gradient(110deg,#07865b,#075437);
+        border:1px solid #d8bd7b;
+        border-radius:5px;
+        box-shadow:0 3px 9px rgba(0,0,0,.22);
+        cursor:pointer;
+      }
+
+      #gzAdminFeatures .gz-submit:active {
+        transform:scale(.99);
+      }
+
+      /* USER AREA - NO SEPARATE CARD */
+      #gzAdminFeatures .gz-user-box {
+        background:transparent;
+        border:0;
+        border-top:1px solid rgba(76,139,122,.25);
+        border-radius:0;
+        padding:8px 0;
+        margin:9px 0;
+      }
+
+      #gzAdminFeatures .gz-record {
+        padding:10px;
+        margin-top:8px;
+        background:linear-gradient(140deg,#0c1b29,#0a1421);
+        border:1px solid #344b5b;
+        border-left:3px solid #d8bd7b;
+        border-radius:5px;
+        overflow-wrap:anywhere;
+      }
+
+      #gzAdminFeatures .gz-record strong {
+        display:block;
+        color:#f0d99e;
         font-size:12px;
       }
-    }
-  `;
 
-  document.head.appendChild(style);
-}
+      #gzAdminFeatures .gz-record p {
+        color:#c4d6e2;
+        font-size:11px;
+        line-height:1.6;
+        white-space:pre-wrap;
+        margin:6px 0 0;
+      }
 
-      
+      #gzAdminFeatures .gz-muted {
+        color:#a8bac9;
+        font-size:11px;
+        line-height:1.5;
+      }
+
+      #gzAdminFeatures .gz-loading {
+        color:#e8cd8b;
+        padding:10px 0;
+        font-size:11px;
+      }
+
+      #gzAdminFeatures button:disabled {
+        opacity:.5;
+        cursor:not-allowed;
+      }
+
+      @media(max-width:360px) {
+        #gzAdminFeatures {
+          padding:10px;
+          margin-left:8px;
+          margin-right:8px;
+        }
+
+        #gzAdminFeatures .gz-card {
+          min-height:52px;
+          height:52px;
+          padding:5px;
+          gap:5px;
+        }
+
+        #gzAdminFeatures .gz-card .gz-card-icon {
+          flex-basis:20px;
+          width:20px;
+          height:20px;
+          font-size:11px;
+        }
+
+        #gzAdminFeatures .gz-card strong {
+          font-size:9px;
+        }
+
+        #gzAdminFeatures .gz-card small {
+          font-size:7px;
+        }
+      }
+    `;
+
+    document.head.appendChild(style);
+  }
 
   function createInterface() {
     if ($("gzAdminFeatures")) return;
@@ -454,32 +458,40 @@ function addStyles() {
           class="gz-card gz-card-notice active"
           data-tab="notifications">
           <span class="gz-card-icon">♢</span>
-          <strong>Global Notifications</strong>
-          <small>Send updates to all users</small>
+          <span>
+            <strong>Global Notifications</strong>
+            <small>Send updates to all users</small>
+          </span>
         </button>
 
         <button type="button"
           class="gz-card gz-card-gift"
           data-tab="gifts">
           <span class="gz-card-icon">✧</span>
-          <strong>Gifts & Bonus</strong>
-          <small>Assign rewards to a UID</small>
+          <span>
+            <strong>Gifts & Bonus</strong>
+            <small>Assign rewards to a UID</small>
+          </span>
         </button>
 
         <button type="button"
           class="gz-card gz-card-coupon"
           data-tab="coupons">
           <span class="gz-card-icon">◇</span>
-          <strong>Top-Up Coupons</strong>
-          <small>Create user-specific coupons</small>
+          <span>
+            <strong>Top-Up Coupons</strong>
+            <small>Create user-specific coupons</small>
+          </span>
         </button>
 
         <button type="button"
           class="gz-card gz-card-stats"
           data-tab="statistics">
           <span class="gz-card-icon">▥</span>
-          <strong>Game Statistics</strong>
-          <small>View and record game data</small>
+          <span>
+            <strong>Game Statistics</strong>
+            <small>View and record game data</small>
+          </span>
         </button>
       </div>
 
@@ -505,7 +517,7 @@ function addStyles() {
           </button>
         </form>
 
-        <h3 style="margin-top:24px">Recent Notifications</h3>
+        <h3 style="margin-top:20px">Recent Notifications</h3>
         <div id="gzNoticeList" class="gz-muted">
           Loading...
         </div>
@@ -553,10 +565,10 @@ function addStyles() {
           </button>
         </form>
 
-        <h3 style="margin-top:22px">Gift Records</h3>
+        <h3 style="margin-top:18px">Gift Records</h3>
         <div id="gzGiftList" class="gz-muted">No user selected.</div>
 
-        <h3 style="margin-top:22px">Bonus Records</h3>
+        <h3 style="margin-top:18px">Bonus Records</h3>
         <div id="gzBonusList" class="gz-muted">No user selected.</div>
       </div>
 
@@ -591,7 +603,7 @@ function addStyles() {
           </button>
         </form>
 
-        <h3 style="margin-top:22px">Assigned Coupons</h3>
+        <h3 style="margin-top:18px">Assigned Coupons</h3>
         <div id="gzCouponList" class="gz-muted">
           Enter a UID to load coupons.
         </div>
@@ -640,7 +652,7 @@ function addStyles() {
           </button>
         </form>
 
-        <h3 style="margin-top:22px">Statistics Records</h3>
+        <h3 style="margin-top:18px">Statistics Records</h3>
         <div id="gzStatsList" class="gz-muted">
           Enter a UID to load records.
         </div>
@@ -733,31 +745,38 @@ function addStyles() {
         "Record";
 
       const details = document.createElement("p");
-
       const lines = [];
 
       if (record.description) lines.push(record.description);
       if (record.note) lines.push("Note: " + record.note);
+
       if (record.amount != null) {
         lines.push("Amount: " + money(record.amount));
       }
+
       if (record.minimumTopup != null) {
         lines.push("Minimum Top-Up: " + money(record.minimumTopup));
       }
+
       if (record.status) lines.push("Status: " + record.status);
       if (record.rounds != null) lines.push("Rounds: " + record.rounds);
+
       if (record.totalBet != null) {
         lines.push("Total Bet: " + money(record.totalBet));
       }
+
       if (record.totalWin != null) {
         lines.push("Total Win: " + money(record.totalWin));
       }
+
       if (record.netResult != null) {
         lines.push("Net Result: " + money(record.netResult));
       }
+
       if (record.expiresAt) {
         lines.push("Expires: " + record.expiresAt);
       }
+
       if (record.createdAt) {
         lines.push("Created: " + dateText(record.createdAt));
       }
@@ -1044,8 +1063,10 @@ function addStyles() {
     const status = $("gzFeatureStatus");
 
     if (!user) {
-      if (status) status.textContent =
-        "Admin login করুন, তারপর এই ফিচারগুলো ব্যবহার করুন।";
+      if (status) {
+        status.textContent =
+          "Admin login করুন, তারপর এই ফিচারগুলো ব্যবহার করুন।";
+      }
       return;
     }
 
@@ -1059,15 +1080,18 @@ function addStyles() {
 
       if (!adminDoc.exists ||
           adminDoc.data().role !== "admin") {
-        if (status) status.textContent =
-          "Admin permission পাওয়া যায়নি।";
+        if (status) {
+          status.textContent = "Admin permission পাওয়া যায়নি।";
+        }
         return;
       }
 
       state.admin = user;
 
-      if (status) status.textContent =
-        "Admin Verified · All four features are ready.";
+      if (status) {
+        status.textContent =
+          "Admin Verified · All four features are ready.";
+      }
 
       await loadNotifications();
 
@@ -1075,8 +1099,10 @@ function addStyles() {
     } catch (error) {
       console.error("Admin verification:", error);
 
-      if (status) status.textContent =
-        error.message || "Admin verification failed.";
+      if (status) {
+        status.textContent =
+          error.message || "Admin verification failed.";
+      }
     }
   }
 
