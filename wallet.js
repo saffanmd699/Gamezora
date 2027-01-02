@@ -103,15 +103,18 @@
     if (depMsg) depMsg.textContent = "";
 
     if (depositForm) {
-      depositForm.style.display = mode === "deposit" ? "block" : "none";
+      depositForm.style.display =
+        mode === "deposit" ? "block" : "none";
     }
 
     if (withdrawForm) {
-      withdrawForm.style.display = mode === "withdraw" ? "block" : "none";
+      withdrawForm.style.display =
+        mode === "withdraw" ? "block" : "none";
     }
 
     if (titleEl) {
-      titleEl.textContent = mode === "withdraw" ? "WITHDRAW" : "DEPOSIT";
+      titleEl.textContent =
+        mode === "withdraw" ? "WITHDRAW" : "DEPOSIT";
     }
 
     if (modal) modal.style.display = "flex";
@@ -282,6 +285,7 @@
     );
   }
 
+  // Wallet main page: show one record only
   function renderHistory() {
     const listEl = document.getElementById("depositHistoryList");
     const countEl = document.getElementById("depositHistoryCount");
@@ -291,8 +295,7 @@
 
     if (titleEl) {
       titleEl.textContent =
-        HISTORY_TITLES[state.historyType] ||
-        HISTORY_TITLES.all;
+        HISTORY_TITLES[state.historyType] || HISTORY_TITLES.all;
     }
 
     if (countEl) {
@@ -307,7 +310,7 @@
     }
 
     listEl.innerHTML = filtered
-      .slice(0, 3)
+      .slice(0, 1)
       .map(getTransactionHtml)
       .join("");
   }
@@ -373,10 +376,10 @@
     if (view) view.style.display = "none";
 
     document.body.style.overflow = "";
-
     state.historyExpanded = false;
   }
 
+  // Full history: one record first, then Show More / Show Less
   function renderFullHistory() {
     const view = ensureHistoryView();
 
@@ -389,8 +392,7 @@
 
     if (titleEl) {
       titleEl.textContent =
-        HISTORY_TITLES[state.historyType] ||
-        HISTORY_TITLES.all;
+        HISTORY_TITLES[state.historyType] || HISTORY_TITLES.all;
     }
 
     if (countEl) {
@@ -407,12 +409,12 @@
 
     const visible = state.historyExpanded
       ? filtered
-      : filtered.slice(0, 5);
+      : filtered.slice(0, 1);
 
     listEl.innerHTML = visible.map(getTransactionHtml).join("");
 
     if (toggleBtn) {
-      if (filtered.length > 5) {
+      if (filtered.length > 1) {
         toggleBtn.style.display = "block";
         toggleBtn.textContent = state.historyExpanded
           ? "Show Less"
