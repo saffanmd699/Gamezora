@@ -13,29 +13,25 @@
     submittingWithdraw: false,
     authReady: false,
     currentUid: null,
-    requestVersion: 0
+    requestVersion: 0,
+    historyExpanded: false
   };
 
   const HISTORY_TITLES = {
-    all: "Recent Transaction History",
-    deposit: "Recent Deposit History",
-    withdraw: "Recent Withdraw History",
-    game: "Recent Game History"
+    all: "Transaction History",
+    deposit: "Deposit History",
+    withdraw: "Withdraw History",
+    game: "Game History"
   };
 
   function formatBdt(paisa) {
-    const num = Number(paisa || 0) / 100;
-    return "৳" + num.toFixed(2);
+    return "৳" + (Number(paisa || 0) / 100).toFixed(2);
   }
 
   function getFirebaseAuth() {
-    if (
-      window.firebase &&
-      typeof firebase.auth === "function"
-    ) {
+    if (window.firebase && typeof firebase.auth === "function") {
       return firebase.auth();
     }
-
     return window.auth || null;
   }
 
@@ -46,9 +42,7 @@
 
   function hasExplicitLogin() {
     try {
-      return (
-        sessionStorage.getItem(LOGIN_SESSION_KEY) === "yes"
-      );
+      return sessionStorage.getItem(LOGIN_SESSION_KEY) === "yes";
     } catch (error) {
       return false;
     }
@@ -67,14 +61,12 @@
   }
 
   function clearWalletForLoggedOutUser() {
-    const balanceIds = [
+    [
       "mainBalance",
       "bonusBalance",
       "pendingBalance",
       "pendingBalanceCard"
-    ];
-
-    balanceIds.forEach(function (id) {
+    ].forEach(function (id) {
       const el = document.getElementById(id);
       if (el) el.textContent = "৳0.00";
     });
@@ -84,7 +76,9 @@
 
     state.transactions = [];
     state.loading = false;
+    state.historyExpanded = false;
 
+    closeHistoryView();
     renderHistory();
   }
 
@@ -106,22 +100,18 @@
     const depMsg = document.getElementById("gzDepositMessage");
 
     showModalMessage("");
-
     if (depMsg) depMsg.textContent = "";
 
     if (depositForm) {
-      depositForm.style.display =
-        mode === "deposit" ? "block" : "none";
+      depositForm.style.display = mode === "deposit" ? "block" : "none";
     }
 
     if (withdrawForm) {
-      withdrawForm.style.display =
-        mode === "withdraw" ? "block" : "none";
+      withdrawForm.style.display = mode === "withdraw" ? "block" : "none";
     }
 
     if (titleEl) {
-      titleEl.textContent =
-        mode === "withdraw" ? "WITHDRAW" : "DEPOSIT";
+      titleEl.textContent = mode === "withdraw" ? "WITHDRAW" : "DEPOSIT";
     }
 
     if (modal) modal.style.display = "flex";
@@ -143,7 +133,6 @@
 
   async function copyText(text) {
     const val = String(text || "").trim();
-
     if (!val) throw new Error("Empty text");
 
     if (
@@ -174,8 +163,7 @@
       "#depositForm [data-gz-method].active"
     );
 
-    return activeBtn &&
-      activeBtn.dataset.gzMethod === "nagad"
+    return activeBtn && activeBtn.dataset.gzMethod === "nagad"
       ? "nagad"
       : "bkash";
   }
@@ -184,20 +172,12 @@
     const method = getActivePaymentMethod();
 
     const numEl = document.getElementById("gzPaymentNumber");
-
-    const stepNumEl = document.querySelector(
-      ".gz-step .step-num-txt"
-    );
-
-    const quickLabel = document.querySelector(
-      "#quickCopyBtn .copy-label"
-    );
+    const stepNumEl = document.querySelector(".gz-step .step-num-txt");
+    const quickLabel = document.querySelector("#quickCopyBtn .copy-label");
 
     if (numEl) {
       numEl.textContent =
-        method === "nagad"
-          ? state.nagadNumber
-          : state.bkashNumber;
+        method === "nagad" ? state.nagadNumber : state.bkashNumber;
     }
 
     if (stepNumEl) {
@@ -218,6 +198,231 @@
       .replace(/"/g, "&quot;");
   }
 
+  function getFilteredTransactions() {
+    return state.transactions.filter(function (tx) {
+      if (!tx) return false;
+
+      if (state.historyType === "all") return true;
+
+      const type = String(
+        tx.type || tx.category || ""
+      ).toLowerCase();
+
+      if (state.historyType === "game") {
+        return (
+          type.includes("game") ||
+          type.includes("bet") ||
+          type.includes("win") ||
+          type.includes("loss")
+        );
+      }
+
+      return type.includes(state.historyType);
+    });
+  }
+
+  function getTransactionHtml(tx) {
+    const status = String(tx.status || "pending").toLowerCase();
+
+    const statusClass =
+      status === "approved" ||
+      status === "completed" ||
+      status === "success"
+        ? "approved"
+        : status === "rejected" || status === "failed"
+        ? "rejected"
+        : "pending";
+
+    const label = escapeHtml(
+      String(tx.type || "Transaction").toUpperCase()
+    );
+
+    const method = tx.payment_method || tx.paymentMethod || "";
+
+    const amount =
+      tx.amount_paisa != null
+        ? formatBdt(tx.amount_paisa)
+        : "৳" + Number(tx.amount || 0).toFixed(2);
+
+    const trx = tx.trx_id || tx.trxId || tx.reference || "";
+
+    return (
+      '<div class="gz-history-item">' +
+        "<div>" +
+          "<strong>" + label +
+            (method
+              ? " (" + escapeHtml(String(method).toUpperCase()) + ")"
+              : "") +
+          "</strong>" +
+          (trx
+            ? '<div style="font-size:10.5px;opacity:.85;">TrxID: ' +
+                escapeHtml(String(trx)) +
+              "</div>"
+            : "") +
+          '<span class="gz-status ' + statusClass + '">' +
+            escapeHtml(status) +
+          "</span>" +
+        "</div>" +
+        '<div style="font-weight:900;color:#fff0a8;">' +
+          escapeHtml(amount) +
+        "</div>" +
+      "</div>"
+    );
+  }
+
+  function emptyHistoryHtml() {
+    return (
+      '<div class="empty">' +
+        '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">' +
+          '<rect x="4" y="4" width="16" height="16" rx="3" stroke="#E2F3ED" stroke-width="2"/>' +
+          '<path d="M8 9H16M8 13H16M8 17H13" stroke="#E2F3ED" stroke-width="2" stroke-linecap="round"/>' +
+        "</svg>" +
+        "<span>No history records yet.</span>" +
+      "</div>"
+    );
+  }
+
+  function renderHistory() {
+    const listEl = document.getElementById("depositHistoryList");
+    const countEl = document.getElementById("depositHistoryCount");
+    const titleEl = document.getElementById("historySectionTitle");
+
+    const filtered = getFilteredTransactions();
+
+    if (titleEl) {
+      titleEl.textContent =
+        HISTORY_TITLES[state.historyType] ||
+        HISTORY_TITLES.all;
+    }
+
+    if (countEl) {
+      countEl.textContent = String(filtered.length);
+    }
+
+    if (!listEl) return;
+
+    if (!filtered.length) {
+      listEl.innerHTML = emptyHistoryHtml();
+      return;
+    }
+
+    listEl.innerHTML = filtered
+      .slice(0, 3)
+      .map(getTransactionHtml)
+      .join("");
+  }
+
+  function ensureHistoryView() {
+    let view = document.getElementById("gzHistoryFullView");
+    if (view) return view;
+
+    view = document.createElement("section");
+    view.id = "gzHistoryFullView";
+
+    view.style.cssText = [
+      "position:fixed",
+      "inset:0",
+      "z-index:9998",
+      "display:none",
+      "overflow-y:auto",
+      "background:#071d18",
+      "color:#ffffff",
+      "padding:0 14px 35px",
+      "box-sizing:border-box",
+      "font-family:inherit"
+    ].join(";");
+
+    view.innerHTML =
+      '<div style="position:sticky;top:0;z-index:2;background:#0b3027;border-bottom:1px solid rgba(244,203,72,.35);padding:15px 0;display:flex;align-items:center;gap:12px;">' +
+        '<button type="button" id="gzHistoryBack" style="width:42px;height:40px;border:1px solid rgba(244,203,72,.5);border-radius:10px;background:#123e32;color:#fff;font-size:23px;cursor:pointer;">‹</button>' +
+        '<div style="flex:1;min-width:0;">' +
+          '<div id="gzHistoryViewTitle" style="font-size:18px;font-weight:900;color:#fff0a8;">Transaction History</div>' +
+          '<div style="font-size:11px;color:#b9d5ca;margin-top:3px;">Your wallet activity</div>' +
+        "</div>" +
+        '<div id="gzHistoryViewCount" style="min-width:32px;text-align:center;padding:7px 10px;border-radius:20px;background:#f4cb48;color:#18271e;font-size:12px;font-weight:900;">0</div>' +
+      "</div>" +
+      '<div id="gzHistoryFullList" style="padding-top:16px;"></div>' +
+      '<button type="button" id="gzHistoryToggle" style="display:none;width:100%;margin-top:15px;padding:13px;border:1px solid rgba(244,203,72,.65);border-radius:10px;background:linear-gradient(135deg,#f4cb48,#d99a19);color:#17251d;font-weight:900;font-size:14px;cursor:pointer;">Show More</button>';
+
+    document.body.appendChild(view);
+    return view;
+  }
+
+  function openHistoryView(type) {
+    state.historyType = type || "all";
+    state.historyExpanded = false;
+
+    const view = ensureHistoryView();
+
+    view.style.display = "block";
+    document.body.style.overflow = "hidden";
+
+    document.querySelectorAll(".gz-hist-card").forEach(function (card) {
+      card.classList.toggle(
+        "is-active",
+        card.dataset.historyType === state.historyType
+      );
+    });
+
+    renderFullHistory();
+  }
+
+  function closeHistoryView() {
+    const view = document.getElementById("gzHistoryFullView");
+
+    if (view) view.style.display = "none";
+
+    document.body.style.overflow = "";
+
+    state.historyExpanded = false;
+  }
+
+  function renderFullHistory() {
+    const view = ensureHistoryView();
+
+    const titleEl = view.querySelector("#gzHistoryViewTitle");
+    const countEl = view.querySelector("#gzHistoryViewCount");
+    const listEl = view.querySelector("#gzHistoryFullList");
+    const toggleBtn = view.querySelector("#gzHistoryToggle");
+
+    const filtered = getFilteredTransactions();
+
+    if (titleEl) {
+      titleEl.textContent =
+        HISTORY_TITLES[state.historyType] ||
+        HISTORY_TITLES.all;
+    }
+
+    if (countEl) {
+      countEl.textContent = String(filtered.length);
+    }
+
+    if (!listEl) return;
+
+    if (!filtered.length) {
+      listEl.innerHTML = emptyHistoryHtml();
+      if (toggleBtn) toggleBtn.style.display = "none";
+      return;
+    }
+
+    const visible = state.historyExpanded
+      ? filtered
+      : filtered.slice(0, 5);
+
+    listEl.innerHTML = visible.map(getTransactionHtml).join("");
+
+    if (toggleBtn) {
+      if (filtered.length > 5) {
+        toggleBtn.style.display = "block";
+        toggleBtn.textContent = state.historyExpanded
+          ? "Show Less"
+          : "Show More";
+      } else {
+        toggleBtn.style.display = "none";
+      }
+    }
+  }
+
   function updateWalletUI(data) {
     if (!isAuthenticated()) {
       clearWalletForLoggedOutUser();
@@ -231,11 +436,7 @@
     const mainEl = document.getElementById("mainBalance");
     const bonusEl = document.getElementById("bonusBalance");
     const pendingEl = document.getElementById("pendingBalance");
-
-    const pendingCardEl = document.getElementById(
-      "pendingBalanceCard"
-    );
-
+    const pendingCardEl = document.getElementById("pendingBalanceCard");
     const notifBadge = document.getElementById("notifBadge");
 
     const mainPaisa =
@@ -244,27 +445,13 @@
       wallet.balance_paisa ??
       0;
 
-    const bonusPaisa =
-      wallet.bonus_balance_paisa ?? 0;
+    const bonusPaisa = wallet.bonus_balance_paisa ?? 0;
+    const pendingPaisa = wallet.pending_balance_paisa ?? 0;
 
-    const pendingPaisa =
-      wallet.pending_balance_paisa ?? 0;
-
-    if (mainEl) {
-      mainEl.textContent = formatBdt(mainPaisa);
-    }
-
-    if (bonusEl) {
-      bonusEl.textContent = formatBdt(bonusPaisa);
-    }
-
-    if (pendingEl) {
-      pendingEl.textContent = formatBdt(pendingPaisa);
-    }
-
-    if (pendingCardEl) {
-      pendingCardEl.textContent = formatBdt(pendingPaisa);
-    }
+    if (mainEl) mainEl.textContent = formatBdt(mainPaisa);
+    if (bonusEl) bonusEl.textContent = formatBdt(bonusPaisa);
+    if (pendingEl) pendingEl.textContent = formatBdt(pendingPaisa);
+    if (pendingCardEl) pendingCardEl.textContent = formatBdt(pendingPaisa);
 
     const bkash =
       data.bkashNumber ||
@@ -276,147 +463,24 @@
       data.nagad_number ||
       wallet.nagad_number;
 
-    if (bkash) {
-      state.bkashNumber = String(bkash).trim();
-    }
+    if (bkash) state.bkashNumber = String(bkash).trim();
+    if (nagad) state.nagadNumber = String(nagad).trim();
 
-    if (nagad) {
-      state.nagadNumber = String(nagad).trim();
-    }
-
-    if (
-      typeof data.unreadNotifications === "number" &&
-      notifBadge
-    ) {
-      notifBadge.textContent =
-        String(data.unreadNotifications);
+    if (typeof data.unreadNotifications === "number" && notifBadge) {
+      notifBadge.textContent = String(data.unreadNotifications);
     }
 
     if (Array.isArray(data.transactions)) {
       state.transactions = data.transactions;
       renderHistory();
+
+      const view = document.getElementById("gzHistoryFullView");
+      if (view && view.style.display !== "none") {
+        renderFullHistory();
+      }
     }
 
     syncPaymentNumbersToDom();
-  }
-
-  function renderHistory() {
-    const listEl = document.getElementById(
-      "depositHistoryList"
-    );
-
-    const countEl = document.getElementById(
-      "depositHistoryCount"
-    );
-
-    const titleEl = document.getElementById(
-      "historySectionTitle"
-    );
-
-    if (titleEl) {
-      titleEl.textContent =
-        HISTORY_TITLES[state.historyType] ||
-        HISTORY_TITLES.all;
-    }
-
-    const filtered = state.transactions.filter(function (tx) {
-      if (!tx) return false;
-
-      if (state.historyType === "all") return true;
-
-      const t = String(
-        tx.type || tx.category || ""
-      ).toLowerCase();
-
-      return t.includes(state.historyType);
-    });
-
-    if (countEl) {
-      countEl.textContent = String(filtered.length);
-    }
-
-    if (!listEl) return;
-
-    if (!filtered.length) {
-      listEl.innerHTML =
-        '<div class="empty">' +
-        '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">' +
-        '<rect x="4" y="4" width="16" height="16" rx="3" stroke="#E2F3ED" stroke-width="2"/>' +
-        '<path d="M8 9H16M8 13H16M8 17H13" stroke="#E2F3ED" stroke-width="2" stroke-linecap="round"/>' +
-        "</svg>" +
-        "<span>No history records yet.</span>" +
-        "</div>";
-
-      return;
-    }
-
-    listEl.innerHTML = filtered
-      .slice(0, 20)
-      .map(function (tx) {
-        const status = String(
-          tx.status || "pending"
-        ).toLowerCase();
-
-        const statusClass =
-          status === "approved" ||
-          status === "completed" ||
-          status === "success"
-            ? "approved"
-            : status === "rejected" ||
-              status === "failed"
-            ? "rejected"
-            : "pending";
-
-        const label = escapeHtml(
-          String(tx.type || "Transaction").toUpperCase()
-        );
-
-        const method =
-          tx.payment_method ||
-          tx.paymentMethod ||
-          "";
-
-        const amt =
-          tx.amount_paisa != null
-            ? formatBdt(tx.amount_paisa)
-            : "৳" +
-              Number(tx.amount || 0).toFixed(2);
-
-        const trx =
-          tx.trx_id ||
-          tx.trxId ||
-          tx.reference ||
-          "";
-
-        return (
-          '<div class="gz-history-item">' +
-          "<div>" +
-          "<strong>" +
-          label +
-          (method
-            ? " (" +
-              escapeHtml(String(method).toUpperCase()) +
-              ")"
-            : "") +
-          "</strong>" +
-          (trx
-            ? '<div style="font-size:10.5px;opacity:.85;">TrxID: ' +
-              escapeHtml(String(trx)) +
-              "</div>"
-            : "") +
-          '<span class="gz-status ' +
-          escapeHtml(statusClass) +
-          '">' +
-          escapeHtml(status) +
-          "</span>" +
-          "</div>" +
-          '<div style="font-weight:900;color:#fff0a8;">' +
-          escapeHtml(amt) +
-          "</div>" +
-          "</div>"
-        );
-      })
-      .join("");
   }
 
   function getWalletApi() {
@@ -438,7 +502,6 @@
 
     const userAtStart = state.currentUid;
     const requestId = ++state.requestVersion;
-
     const apiObj = getWalletApi();
 
     if (!apiObj) {
@@ -472,9 +535,7 @@
         updateWalletUI(data);
 
         document.dispatchEvent(
-          new CustomEvent("gz:wallet-loaded", {
-            detail: data
-          })
+          new CustomEvent("gz:wallet-loaded", { detail: data })
         );
       }
     } catch (err) {
@@ -512,10 +573,7 @@
 
     const apiObj = getWalletApi();
 
-    if (
-      !apiObj ||
-      typeof apiObj.requestWithdraw !== "function"
-    ) {
+    if (!apiObj || typeof apiObj.requestWithdraw !== "function") {
       showModalMessage("Wallet API পাওয়া যাচ্ছে না।");
       return;
     }
@@ -524,17 +582,9 @@
     const phoneEl = document.getElementById("wdBkash");
     const passEl = document.getElementById("wdPassword");
 
-    const amountBdt = Number(
-      amountEl ? amountEl.value : 0
-    );
-
-    const phoneDigits = String(
-      phoneEl ? phoneEl.value : ""
-    ).replace(/\D/g, "");
-
-    const password = String(
-      passEl ? passEl.value : ""
-    );
+    const amountBdt = Number(amountEl ? amountEl.value : 0);
+    const phoneDigits = String(phoneEl ? phoneEl.value : "").replace(/\D/g, "");
+    const password = String(passEl ? passEl.value : "");
 
     if (!Number.isFinite(amountBdt) || amountBdt <= 0) {
       showModalMessage("সঠিক অ্যামাউন্ট দিন।");
@@ -552,7 +602,6 @@
     }
 
     const submitUid = state.currentUid;
-
     state.submittingWithdraw = true;
 
     const origText = btn ? btn.textContent : "";
@@ -578,31 +627,22 @@
         idempotencyKey: idempotencyKey
       });
 
-      if (
-        !isAuthenticated() ||
-        state.currentUid !== submitUid
-      ) {
+      if (!isAuthenticated() || state.currentUid !== submitUid) {
         return;
       }
 
       if (res && res.success === false) {
-        showModalMessage(
-          res.message || "উইথড্রো ব্যর্থ হয়েছে।"
-        );
+        showModalMessage(res.message || "উইথড্রো ব্যর্থ হয়েছে।");
         return;
       }
 
       showModalMessage(
-        (res && res.message) ||
-        "উইথড্রো অনুরোধ জমা হয়েছে।"
+        (res && res.message) || "উইথড্রো অনুরোধ জমা হয়েছে।"
       );
 
       if (passEl) passEl.value = "";
 
-      if (
-        res &&
-        (res.wallet || res.available_balance_paisa != null)
-      ) {
+      if (res && (res.wallet || res.available_balance_paisa != null)) {
         updateWalletUI(res);
       }
 
@@ -610,8 +650,7 @@
     } catch (err) {
       if (isAuthenticated()) {
         showModalMessage(
-          (err && err.message) ||
-          "উইথড্রো ব্যর্থ হয়েছে।"
+          (err && err.message) || "উইথড্রো ব্যর্থ হয়েছে।"
         );
       }
     } finally {
@@ -619,8 +658,7 @@
 
       if (btn) {
         btn.disabled = false;
-        btn.textContent =
-          origText || "SUBMIT WITHDRAW";
+        btn.textContent = origText || "SUBMIT WITHDRAW";
       }
     }
   }
@@ -628,15 +666,22 @@
   document.addEventListener("click", async function (e) {
     const target = e.target;
 
-    if (
-      !target ||
-      typeof target.closest !== "function"
-    ) {
+    if (!target || typeof target.closest !== "function") return;
+
+    if (target.closest("#gzHistoryBack")) {
+      e.preventDefault();
+      closeHistoryView();
       return;
     }
 
-    const withdrawSubmitBtn =
-      target.closest("#submitWithdraw");
+    if (target.closest("#gzHistoryToggle")) {
+      e.preventDefault();
+      state.historyExpanded = !state.historyExpanded;
+      renderFullHistory();
+      return;
+    }
+
+    const withdrawSubmitBtn = target.closest("#submitWithdraw");
 
     if (withdrawSubmitBtn) {
       e.preventDefault();
@@ -644,25 +689,15 @@
       return;
     }
 
-    const chipBtn = target.closest(
-      "#withdrawForm .gz-chip[data-amt]"
-    );
+    const chipBtn = target.closest("#withdrawForm .gz-chip[data-amt]");
 
     if (chipBtn) {
-      const amtInput =
-        document.getElementById("wdAmount");
+      const amtInput = document.getElementById("wdAmount");
 
-      if (amtInput) {
-        amtInput.value = chipBtn.dataset.amt || "";
-      }
+      if (amtInput) amtInput.value = chipBtn.dataset.amt || "";
 
-      document.querySelectorAll(
-        "#withdrawForm .gz-chip"
-      ).forEach(function (c) {
-        c.classList.toggle(
-          "is-active",
-          c === chipBtn
-        );
+      document.querySelectorAll("#withdrawForm .gz-chip").forEach(function (c) {
+        c.classList.toggle("is-active", c === chipBtn);
       });
 
       return;
@@ -680,11 +715,7 @@
       return;
     }
 
-    if (
-      target.closest(
-        "#closeWalletModal, #withdrawCloseBtn"
-      )
-    ) {
+    if (target.closest("#closeWalletModal, #withdrawCloseBtn")) {
       e.preventDefault();
       closeModal();
       return;
@@ -695,14 +726,9 @@
     );
 
     if (copyBtn) {
-      const isQuick = Boolean(
-        target.closest("#quickCopyBtn")
-      );
-
+      const isQuick = Boolean(target.closest("#quickCopyBtn"));
       const method = getActivePaymentMethod();
-
-      const isNagad =
-        !isQuick && method === "nagad";
+      const isNagad = !isQuick && method === "nagad";
 
       const numberToCopy = isNagad
         ? state.nagadNumber
@@ -713,62 +739,41 @@
       try {
         await copyText(numberToCopy);
 
-        const depMsg = document.getElementById(
-          "gzDepositMessage"
-        );
+        const depMsg = document.getElementById("gzDepositMessage");
 
         if (depMsg && !isQuick) {
-          depMsg.textContent =
-            label + " নম্বর কপি হয়েছে।";
+          depMsg.textContent = label + " নম্বর কপি হয়েছে।";
         } else {
-          showModalMessage(
-            label +
-            " নম্বর কপি হয়েছে: " +
-            numberToCopy
-          );
+          showModalMessage(label + " নম্বর কপি হয়েছে: " + numberToCopy);
         }
       } catch (_) {
-        showModalMessage(
-          "নম্বরটি কপি করুন: " + numberToCopy
-        );
+        showModalMessage("নম্বরটি কপি করুন: " + numberToCopy);
       }
 
       return;
     }
 
-    const histCard = target.closest(
-      ".gz-hist-card[data-history-type]"
-    );
+    const histCard = target.closest(".gz-hist-card[data-history-type]");
 
     if (histCard) {
-      document.querySelectorAll(
-        ".gz-hist-card"
-      ).forEach(function (c) {
-        c.classList.toggle(
-          "is-active",
-          c === histCard
-        );
-      });
+      e.preventDefault();
 
-      state.historyType =
-        histCard.dataset.historyType || "all";
+      if (!isAuthenticated()) {
+        showModalMessage("প্রথমে লগইন করুন।");
+        return;
+      }
 
-      renderHistory();
+      openHistoryView(histCard.dataset.historyType || "all");
       return;
     }
 
-    if (
-      target.closest(
-        "#depositForm [data-gz-method]"
-      )
-    ) {
+    if (target.closest("#depositForm [data-gz-method]")) {
       setTimeout(syncPaymentNumbersToDom, 0);
     }
   });
 
   document.addEventListener("click", function (e) {
-    const modal =
-      document.getElementById("walletModal");
+    const modal = document.getElementById("walletModal");
 
     if (modal && e.target === modal) {
       closeModal();
@@ -778,22 +783,20 @@
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape") {
       closeModal();
+      closeHistoryView();
     }
   });
 
-  document.addEventListener(
-    "gz:wallet-sync",
-    function (e) {
-      if (!isAuthenticated()) {
-        clearWalletForLoggedOutUser();
-        return;
-      }
-
-      if (e && e.detail) {
-        updateWalletUI(e.detail);
-      }
+  document.addEventListener("gz:wallet-sync", function (e) {
+    if (!isAuthenticated()) {
+      clearWalletForLoggedOutUser();
+      return;
     }
-  );
+
+    if (e && e.detail) {
+      updateWalletUI(e.detail);
+    }
+  });
 
   function initializeWalletAuth() {
     const auth = getFirebaseAuth();
@@ -815,23 +818,18 @@
 
     auth.onAuthStateChanged(function (user) {
       state.authReady = true;
-
       state.requestVersion++;
       state.loading = false;
 
-      // Firebase-এর পুরোনো সেশন একা Wallet খুলতে পারবে না
       if (!user || !hasExplicitLogin()) {
         state.currentUid = null;
-
         clearWalletForLoggedOutUser();
         closeModal();
-
         return;
       }
 
       state.currentUid = user.uid;
 
-      // পুরোনো ডেটা মুছে বর্তমান ইউজারের Wallet লোড
       clearWalletForLoggedOutUser();
       refreshWallet(true);
     });
@@ -840,10 +838,7 @@
   syncPaymentNumbersToDom();
 
   if (document.readyState === "loading") {
-    document.addEventListener(
-      "DOMContentLoaded",
-      initializeWalletAuth
-    );
+    document.addEventListener("DOMContentLoaded", initializeWalletAuth);
   } else {
     initializeWalletAuth();
   }
