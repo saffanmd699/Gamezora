@@ -18,7 +18,9 @@
   };
 
   const HISTORY_TITLES = {
-    all: "Transaction History",
+    all: "All Transactions",
+    transaction: "All Transactions",
+    transactions: "All Transactions",
     deposit: "Deposit History",
     withdraw: "Withdraw History",
     game: "Game History"
@@ -201,26 +203,66 @@
       .replace(/"/g, "&quot;");
   }
 
+  // Normalize history category names.
+  function getTransactionType(tx) {
+    return String(
+      tx.type ||
+      tx.category ||
+      tx.transaction_type ||
+      tx.transactionType ||
+      tx.kind ||
+      tx.direction ||
+      ""
+    ).toLowerCase().trim();
+  }
+
+  // Filter history for the selected category.
   function getFilteredTransactions() {
     return state.transactions.filter(function (tx) {
       if (!tx) return false;
 
-      if (state.historyType === "all") return true;
+      const selected = state.historyType;
+      const type = getTransactionType(tx);
 
-      const type = String(
-        tx.type || tx.category || ""
-      ).toLowerCase();
+      // All Transactions: show every record.
+      if (
+        selected === "all" ||
+        selected === "transaction" ||
+        selected === "transactions"
+      ) {
+        return true;
+      }
 
-      if (state.historyType === "game") {
+      // Game History.
+      if (selected === "game") {
         return (
           type.includes("game") ||
           type.includes("bet") ||
           type.includes("win") ||
-          type.includes("loss")
+          type.includes("loss") ||
+          type.includes("spin") ||
+          type.includes("lottery")
         );
       }
 
-      return type.includes(state.historyType);
+      // Deposit History.
+      if (selected === "deposit") {
+        return (
+          type.includes("deposit") ||
+          type.includes("topup") ||
+          type.includes("top_up")
+        );
+      }
+
+      // Withdraw History.
+      if (selected === "withdraw") {
+        return (
+          type.includes("withdraw") ||
+          type.includes("withdrawal")
+        );
+      }
+
+      return false;
     });
   }
 
@@ -237,7 +279,12 @@
         : "pending";
 
     const label = escapeHtml(
-      String(tx.type || "Transaction").toUpperCase()
+      String(
+        tx.type ||
+        tx.category ||
+        tx.transaction_type ||
+        "Transaction"
+      ).toUpperCase()
     );
 
     const method = tx.payment_method || tx.paymentMethod || "";
@@ -247,7 +294,12 @@
         ? formatBdt(tx.amount_paisa)
         : "৳" + Number(tx.amount || 0).toFixed(2);
 
-    const trx = tx.trx_id || tx.trxId || tx.reference || "";
+    const trx =
+      tx.trx_id ||
+      tx.trxId ||
+      tx.reference ||
+      tx.reference_id ||
+      "";
 
     return (
       '<div class="gz-history-item">' +
@@ -285,7 +337,7 @@
     );
   }
 
-  // Wallet main page: show one record only
+  // Main wallet history: initially show one record.
   function renderHistory() {
     const listEl = document.getElementById("depositHistoryList");
     const countEl = document.getElementById("depositHistoryCount");
@@ -315,6 +367,7 @@
       .join("");
   }
 
+  // Create the separate full history screen.
   function ensureHistoryView() {
     let view = document.getElementById("gzHistoryFullView");
     if (view) return view;
@@ -339,19 +392,30 @@
       '<div style="position:sticky;top:0;z-index:2;background:#0b3027;border-bottom:1px solid rgba(244,203,72,.35);padding:15px 0;display:flex;align-items:center;gap:12px;">' +
         '<button type="button" id="gzHistoryBack" style="width:42px;height:40px;border:1px solid rgba(244,203,72,.5);border-radius:10px;background:#123e32;color:#fff;font-size:23px;cursor:pointer;">‹</button>' +
         '<div style="flex:1;min-width:0;">' +
-          '<div id="gzHistoryViewTitle" style="font-size:18px;font-weight:900;color:#fff0a8;">Transaction History</div>' +
+          '<div id="gzHistoryViewTitle" style="font-size:18px;font-weight:900;color:#fff0a8;">All Transactions</div>' +
           '<div style="font-size:11px;color:#b9d5ca;margin-top:3px;">Your wallet activity</div>' +
         "</div>" +
         '<div id="gzHistoryViewCount" style="min-width:32px;text-align:center;padding:7px 10px;border-radius:20px;background:#f4cb48;color:#18271e;font-size:12px;font-weight:900;">0</div>' +
       "</div>" +
-      '<div id="gzHistoryFullList" style="padding-top:16px;"></div>' +
-      '<button type="button" id="gzHistoryToggle" style="display:none;width:100%;margin-top:15px;padding:13px;border:1px solid rgba(244,203,72,.65);border-radius:10px;background:linear-gradient(135deg,#f4cb48,#d99a19);color:#17251d;font-weight:900;font-size:14px;cursor:pointer;">Show More</button>';
+
+      // Show More button is ABOVE the history list.
+      '<button type="button" id="gzHistoryToggle" style="display:none;width:100%;margin-top:15px;padding:13px;border:1px solid rgba(244,203,72,.65);border-radius:10px;background:linear-gradient(135deg,#f4cb48,#d99a19);color:#17251d;font-weight:900;font-size:14px;cursor:pointer;">Show More</button>' +
+
+      '<div id="gzHistoryFullList" style="padding-top:16px;"></div>';
 
     document.body.appendChild(view);
     return view;
   }
 
   function openHistoryView(type) {
+    // Map Transaction card aliases to All Transactions.
+    if (
+      type === "transaction" ||
+      type === "transactions"
+    ) {
+      type = "all";
+    }
+
     state.historyType = type || "all";
     state.historyExpanded = false;
 
@@ -361,9 +425,18 @@
     document.body.style.overflow = "hidden";
 
     document.querySelectorAll(".gz-hist-card").forEach(function (card) {
+      const cardType = card.dataset.historyType;
+
       card.classList.toggle(
         "is-active",
-        card.dataset.historyType === state.historyType
+        cardType === state.historyType ||
+        (
+          state.historyType === "all" &&
+          (
+            cardType === "transaction" ||
+            cardType === "transactions"
+          )
+        )
       );
     });
 
@@ -379,7 +452,7 @@
     state.historyExpanded = false;
   }
 
-  // Full history: one record first, then Show More / Show Less
+  // Full history: one record first, then Show More / Show Less.
   function renderFullHistory() {
     const view = ensureHistoryView();
 
@@ -403,7 +476,11 @@
 
     if (!filtered.length) {
       listEl.innerHTML = emptyHistoryHtml();
-      if (toggleBtn) toggleBtn.style.display = "none";
+
+      if (toggleBtn) {
+        toggleBtn.style.display = "none";
+      }
+
       return;
     }
 
@@ -411,7 +488,9 @@
       ? filtered
       : filtered.slice(0, 1);
 
-    listEl.innerHTML = visible.map(getTransactionHtml).join("");
+    listEl.innerHTML = visible
+      .map(getTransactionHtml)
+      .join("");
 
     if (toggleBtn) {
       if (filtered.length > 1) {
@@ -474,9 +553,11 @@
 
     if (Array.isArray(data.transactions)) {
       state.transactions = data.transactions;
+
       renderHistory();
 
       const view = document.getElementById("gzHistoryFullView");
+
       if (view && view.style.display !== "none") {
         renderFullHistory();
       }
@@ -678,7 +759,9 @@
 
     if (target.closest("#gzHistoryToggle")) {
       e.preventDefault();
+
       state.historyExpanded = !state.historyExpanded;
+
       renderFullHistory();
       return;
     }
